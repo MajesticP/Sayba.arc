@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { siteConfig, legalitas } from "@/lib/data"
+import { legalLinks } from "@/lib/legal-links"
 
 interface FooterLink { label: string; href: string }
 interface SocialLink { name: string; icon: string; href: string }
@@ -101,6 +102,21 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
               />
               <span className="text-[11px] text-ice/65 leading-tight">{legalitas.ossLabel}</span>
             </div>
+
+            {/* Tautan dokumen legal: di kaki halaman, tempat pembaca
+                mencarinya, dan ikut terjangkau dari setiap halaman situs. */}
+            <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
+              {legalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-[11.5px] text-ice/60 hover:text-orange-soft transition-colors duration-200 underline decoration-ice/25 underline-offset-2 hover:decoration-orange-soft"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Contact */}

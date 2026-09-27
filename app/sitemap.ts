@@ -19,6 +19,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/berita`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/about`, lastModified: now, changeFrequency: "yearly", priority: 0.6 },
     { url: `${base}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.8 },
+    // Halaman legal: dokumen acuan yang jarang berubah, jadi prioritasnya
+    // rendah. Tetap didaftarkan supaya bisa ditemukan lewat pencarian.
+    { url: `${base}/kebijakan-privasi`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/syarat-ketentuan`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/sanggahan`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ]
 
   const [layananRes, informasiRes, portfolioRes, beritaRes] = await Promise.all([
