@@ -5,9 +5,41 @@ situs publik **dan panel admin**. Setiap keputusan warna harus bisa dijelaskan
 dalam satu baris, dan setiap angka di dokumen ini harus bisa diproduksi ulang
 oleh salah satu skrip di bagian Verifikasi.
 
-**Versi 2.1 (Glass + Admin).** Menggantikan v2.0 (Glass) dan v1.1 (Executive
-Navy / meja potong terang). Fitur, konten, struktur halaman, dan kontrak API
-**tidak berubah**; yang berubah hanya lapisan visual dan dokumen ini.
+**Versi 3.0 (Editorial Bands).** Menggantikan v2.1 (Glass + Admin), v2.0
+(Glass), dan v1.1 (Executive Navy / meja potong terang). Fitur, konten,
+struktur data, dan kontrak API **tidak berubah**; yang berubah adalah
+ARSITEKTUR TAMPILAN dan lapisan visual.
+
+Amendemen v3.0 atas v2.1 — ini perubahan wajah, bukan poles:
+
+1. **Panel melayang diganti pita selebar layar.** v2.1 membungkus tiap section
+   sebagai lembar kertas mengambang: ada celah kiri-kanan, sudut membulat,
+   bayangan, titik jendela, dan bilah judul. Hasilnya halaman terbaca sebagai
+   tumpukan kartu terpisah. v3.0 memakai pita yang menempel ke tepi, dipisah
+   garis rambut 1px, sehingga halaman terbaca sebagai satu dokumen panjang.
+   Primitifnya `Band` di `components/band.tsx`; `BoardSection` dihapus.
+2. **Kepala section bernomor.** Setiap pita punya nomor besar (01, 02, …) di
+   kiri sebagai penanda posisi, dengan judul, keterangan, dan aksi sejajar
+   pada satu garis. Ini pola laporan teknik, bukan pola kartu.
+3. **Hero asimetris.** Rata tengah dengan bola dunia di belakang judul diganti
+   rata kiri + tabel spesifikasi di kolom kanan. Bola dunia dihapus seluruhnya:
+   ia melanggar larangan orb dan di wajah editorial terbaca sebagai hiasan.
+4. **Informasi jadi daftar isi bernomor.** Carousel kartu diganti baris
+   bernomor dengan garis rambut — dokumen dibaca karena judulnya, jadi semua
+   terlihat sekaligus tanpa isi tersembunyi di luar jendela gulir.
+5. **CTA asimetris dan bernada gelap.** Rata tengah diganti dua kolom (judul
+   kiri, aksi kanan) supaya sumbu baca tidak berpindah di akhir halaman.
+6. **Pita terang = kertas, bukan kaca.** Diukur: pita putih tembus pandang di
+   atas meja navy selalu terbaca abu (alfa 0.80 → 207,211,216; alfa 0.90 →
+   231,233,236). Untuk mencapai putih, alfa harus 0.97 dan blur tidak lagi
+   terlihat. Jadi pembagiannya ditegaskan: pita baca = kertas solid `#f7f6f3`,
+   pita gelap + kartu = kaca. Kaca dipakai di tempat ia bekerja, kertas di
+   tempat ia dibaca.
+7. **Panel admin masuk wajah baru.** Login: palet teal `#00c8a0` + lima
+   lingkaran berdenyut dihapus (melanggar larangan orb), diganti kaca navy
+   dengan aksen orange. Dashboard: chrome hijau-abu `#242c29`/`#2d3733` →
+   keluarga navy. 189 teks di bawah 4.5:1 dinaikkan; 88 teks di bawah 11px
+   dinaikkan ke 11px.
 
 Amendemen v2.1 atas v2.0, semuanya hasil audit independen + pengukuran ulang:
 
@@ -27,17 +59,30 @@ Amendemen v2.1 atas v2.0, semuanya hasil audit independen + pengukuran ulang:
 ## Arah
 
 **Dibaca sebagai:** situs konsultan IT & engineering untuk klien bisnis dan
-instansi di Kalimantan Barat, dengan bahasa visual *kaca di atas meja gelap* —
-presisi, tenang, berlapis, tanpa dekorasi berlebih.
+instansi di Kalimantan Barat, dengan bahasa visual *pita editorial di atas meja
+gambar gelap* — presisi, tenang, berurutan, tanpa dekorasi berlebih.
 
 **Design Read:** B2B konsultan teknik untuk pengambil keputusan instansi, gaya
-*glass panel over dark drafting surface*, dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
+*technical report / editorial bands*, dial **ENERGY 2 / RHYTHM 2 / MOTION 2**.
 
 | Dial | Nilai | Artinya di situs ini |
 |---|---|---|
 | **ENERGY** | 2 | Hero tegas, sisanya tenang. Bukan halaman yang berteriak. |
-| **RHYTHM** | 3 | Tiga lapisan yang selalu terbaca: meja → panel kaca → kartu kaca. |
-| **MOTION** | 2 | Reveal saat masuk viewport + transisi hover. Dua pengecualian yang disengaja: bola dunia hero berputar pelan, banner promosi bergeser tiap 4 detik. Keduanya punya kendali berhenti dan patuh `prefers-reduced-motion`. |
+| **RHYTHM** | 2 | Dua lapisan yang selalu terbaca: meja → pita. Kartu hanya di dalam pita. Pita dipisah garis rambut, bukan jarak dan bayangan. |
+| **MOTION** | 2 | Reveal saat masuk viewport + transisi hover. Satu pengecualian yang disengaja: banner promosi bergeser tiap 4 detik, punya kendali berhenti, dan patuh `prefers-reduced-motion`. Bola dunia hero dihapus di v3.0. |
+
+### Wajah: pita editorial
+
+| Aspek | v2.1 (panel melayang) | v3.0 (pita editorial) |
+|---|---|---|
+| Wadah section | lembar mengambang, celah kiri-kanan | pita penuh, menempel tepi |
+| Pemisah | jarak + bayangan | garis rambut 1px |
+| Penanda | titik jendela + bilah judul | nomor section besar (01, 02, …) |
+| Hero | rata tengah, globe di belakang | rata kiri + tabel spesifikasi kanan |
+| Daftar dokumen | carousel kartu | daftar isi bernomor |
+| Penutup | rata tengah, pita terang | dua kolom, pita gelap |
+| Permukaan baca | kaca putih 80–88% | kertas solid `#f7f6f3` |
+| Permukaan kaca | panel + kartu | pita gelap + kartu |
 
 ## Palet: Executive Navy + Glass
 
@@ -443,7 +488,7 @@ ini yang tidak dihasilkan salah satunya.
 python _reports/glass-redesign/contrast-check.py
 # keluaran: 60/60 LULUS, exit 0
 
-# 2. Dokumen vs kode: 32 nilai token + 10 penjaga kode
+# 2. Dokumen vs kode: 33 nilai token + 7 penjaga kode + 3 pemeriksaan tambahan kode
 python _reports/glass-redesign/design-drift-check.py
 # keluaran: 43/43 sinkron, exit 0
 
