@@ -508,8 +508,9 @@ npm run start && python tools/smoke-test.py
 
 # 5. Lebar 320px di browser sungguhan (CDP, bukan tebakan)
 node tools/measure-overflow.cjs http://localhost:3000/ 320 bukti.png
-# keluaran: viewport 320, dokumen 320, OVERFLOW 0px, 0 elemen melebar
-#   diuji juga di /admin/login, /contact, /syarat-ketentuan -> sama 0px
+# keluaran: viewport 320, dokumen 320, OVERFLOW 0px, 0 elemen melebar,
+#   isi ter-render 1.921 karakter / tinggi 3.664px (bukan loading.tsx)
+#   sama di 1440 (2.024 karakter) dan di /admin/login, /contact, /services
 ```
 
 `contrast-check.py` menghitung di atas **kasus terburuk yang jujur**: latar
@@ -542,6 +543,23 @@ build, 14 token baru harus benar-benar ter-emit, dan 25 token yang didokumentasi
 harus dirujuk CSS (2 sisanya berstatus CADANGAN: `--navy-600` dan `--peringatan`
 ada sebagai nilai palet/data, bukan utility aktif).
 
+Pengukuran di browser punya tiga jebakan yang sempat menghasilkan angka palsu,
+dan `measure-overflow.cjs` sekarang menutup ketiganya:
+
+1. **Ukuran jendela bukan ukuran viewport.** Screenshot headless dengan
+   `--window-size=320` memotong teks yang di viewport 320px sungguhan tidak
+   terpotong. Yang dipakai sekarang `Emulation.setDeviceMetricsOverride`.
+2. **Keadaan sebelum reveal terbaca sebagai overflow.** Elemen animasi masuk
+   masih `opacity-0` + `translate-x`, jadi lebarnya lebih besar dari kanvas dan
+   laporan pertama menunjukkan 18px yang tidak nyata. Harness sekarang menggulir
+   halaman penuh, menunggu, lalu mengukur dengan `--force-prefers-reduced-motion`
+   — sekaligus membuktikan jalur reduced-motion tidak meninggalkan konten tak
+   terlihat.
+3. **Halaman kosong terlihat seperti halaman yang lolos.** Tanpa data, `/`
+   berhenti di `loading.tsx` dan pasti 0 overflow. Karena itu keluaran menyertakan
+   jumlah karakter dan tinggi dokumen; angka di tabel di atas berasal dari render
+   dengan isi (1.921 karakter), bukan dari skeleton.
+
 Hasil pengukuran langsung di Chromium 1440px dan 320px (bukan perhitungan di
 atas kertas):
 
@@ -552,7 +570,7 @@ atas kertas):
 | Teks admin `white/65–/75` di `.admin-kaca` | 6,39–8,00:1 |
 | `.kaca-gelap` ter-render | (28,52,79), std 0,16 → kisi tidak tembus |
 | `.admin-board` ter-render | kisi aktif, `--kaca-admin` = rgba(22,52,90,.82) |
-| Overflow horizontal, diukur lewat CDP | 0px di 320 dan 1440, 0 elemen melebar, pada `/`, `/admin/login`, `/contact`, `/syarat-ketentuan` |
+| Overflow horizontal, diukur lewat CDP | 0px di 320 dan 1440, 0 elemen melebar, pada `/`, `/admin/login`, `/contact`, `/services` — dengan bukti isi benar-benar ter-render (1.921 karakter, tinggi 3.664px), bukan halaman `loading.tsx` |
 | Emoji di antarmuka | 0 |
 
 **Yang berubah di rupa, bukan hanya di kode:** kapsul header jadi navy
@@ -574,14 +592,20 @@ hero kehilangan blur-nya, dan tombol hapus/chip galat admin beralih dari
 3. **Sisanya target sentuh warisan** di 320px: tautan footer 15–17px dan
    hamburger 38×44. Panah banner sudah dibetulkan (44×44).
 4. **FPS blur pada tablet 768–1024px belum diukur.**
-5. **Data tidak bisa diverifikasi di mesin ini.** `.env.local` menunjuk
-   `https://demo.supabase.co`, dan host itu menolak TLS (`SSL:
-   UNEXPECTED_EOF_WHILE_READING`). Akibatnya: build tetap keluar 0 dengan 8
-   `Error fetching`, halaman berdata tampil sebagai empty state, dan beranda
-   butuh ~25 detik sebelum lepas dari `loading.tsx`. Screenshot bukti di bawah
-   diambil dari server produksi lokal (`next start`) — tampilan kacanya nyata,
-   isi datanya tidak. Rilis dengan data penuh harus dicek ulang di lingkungan
-   yang punya URL Supabase asli.
+5. **Verifikasi data tidak mungkin selesai di mesin ini, dan `.env.local`
+   Hilang.** Waktu build 09:50–10:07 berkas itu masih ada dan menunjuk
+   `https://demo.supabase.co` (host itu menolak TLS: `SSL:
+   UNEXPECTED_EOF_WHILE_READING`). Sekarang berkasnya tidak ada lagi — tidak di
+   proyek, tidak di salinan lain workspace, dan tidak di git (ia di-ignore, jadi
+   tidak bisa dipulihkan dari riwayat). Akibatnya `npm run build` keluar 1 dengan
+   `Error: Missing required environment variables: NEXT_PUBLIC_SUPABASE_URL dan
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dari `lib/supabase-server.ts`. Semua
+   angka di bagian Verifikasi ini diulang dengan **nilai placeholder yang
+   diberikan lewat environment shell, bukan ditulis ke berkas**, supaya build
+   bisa jalan tanpa meninggalkan kredensial palsu di disk. Artinya: tampilan
+   kaca dan tipografinya nyata terukur, **isi datanya tidak**. Pemilik harus
+   memulihkan `.env.local` (URL + publishable key + service role asli) sebelum
+   rilis, lalu mengulang suite 4 dan 5.
 6. **Bukti visual** tersimpan di `_reports/glass-redesign/` (di luar repo,
    tidak ikut ter-push): `v21-home-1440.png`, `v21-home-320.png`,
    `v21-admin-login-1440.png`, `v21-admin-login-320.png`, `v21-contact-320.png`,

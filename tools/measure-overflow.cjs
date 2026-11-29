@@ -19,6 +19,11 @@ const chrome = spawn(CHROME, [
   `--remote-debugging-port=${PORT}`,
   "--no-first-run",
   "--no-default-browser-check",
+  // Animasi reveal berbasis IntersectionObserver + translate-x. Kalau diukur
+  // sebelum halaman digulir, elemen masih di posisi pra-animasi dan lebarnya
+  // terbaca sebagai overflow palsu. Dua cara sekaligus: gulir penuh, lalu
+  // paksa reduced-motion supaya state akhir yang diukur.
+  "--force-prefers-reduced-motion",
   "--user-data-dir=" + process.env.TEMP + "/qoder-overflow-profile",
   "about:blank",
 ])
@@ -83,7 +88,9 @@ const JS = `(() => {
     }
   }
   pelanggar.sort((a, b) => b.kanan - a.kanan)
-  return JSON.stringify({ vw, lebar, overflow: lebar - vw, jumlah: pelanggar.length, atas: pelanggar.slice(0, 12) }, null, 1)
+  return JSON.stringify({ vw, lebar, overflow: lebar - vw, jumlah: pelanggar.length,
+    tinggi: document.body.scrollHeight, aksara: (document.body.innerText || "").length,
+    atas: pelanggar.slice(0, 12) }, null, 1)
 })()`
 
 ;(async () => {
@@ -95,11 +102,25 @@ const JS = `(() => {
   })
   await s.send("Page.navigate", { url })
   await sleep(Number(process.env.WAIT_MS || 9000))
+  // Gulir penuh supaya IntersectionObserver reveal sempat menyala, lalu kembali
+  // ke atas. Tanpa ini, elemen pra-animasi (opacity-0 + translate-x) terhitung
+  // sebagai elemen melebar.
+  await s.send("Runtime.evaluate", {
+    expression: `(async () => {
+      const h = document.body.scrollHeight
+      for (let y = 0; y <= h; y += 500) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)) }
+      window.scrollTo(0, 0)
+      return h
+    })()`,
+    awaitPromise: true,
+  })
+  await sleep(1500)
   const res = await s.send("Runtime.evaluate", { expression: JS, returnByValue: true })
   const data = JSON.parse(res.result.value)
   console.log(`lebar viewport : ${data.vw}px`)
   console.log(`lebar dokumen : ${data.lebar}px`)
   console.log(`OVERFLOW      : ${data.overflow}px  (target 0)`)
+  console.log(`isi ter-render: ${data.aksara} karakter, tinggi ${data.tinggi}px  (loading.tsx cuma ~120 karakter)`)
   console.log(`elemen melebar: ${data.jumlah}`)
   for (const p of data.atas) {
     console.log(`  ${p.tag}.${p.kelas.slice(0, 60)}  x=${p.kiri}..${p.kanan} w=${p.lebar}  "${p.teks}"`)
