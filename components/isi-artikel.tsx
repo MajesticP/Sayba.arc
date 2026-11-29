@@ -49,14 +49,14 @@ function GambarIsi({ url, alt }: { url: string; alt: string }) {
         className="w-full rounded-2xl border border-dashed px-4 py-6 text-center"
         style={{ borderColor: "#d8e0ea", backgroundColor: "#f7f9fc" }}
       >
-        <p className="text-[length:var(--teks-meta)] mb-1.5" style={{ color: "#5a5c62" }}>
+        <p className="text-[length:var(--teks-badan)] mb-1.5" style={{ color: "#5a5c62" }}>
           Gambar ini tidak bisa ditampilkan — sumbernya menolak ditampilkan di situs lain.
         </p>
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[length:var(--teks-meta)] font-semibold underline break-all"
+          className="text-[length:var(--teks-badan)] font-semibold underline break-all"
           style={{ color: "#f07a26" }}
         >
           Buka gambar di situs asalnya
@@ -101,7 +101,7 @@ export default function IsiArtikel({
           return (
             <p
               key={i}
- className=" text-[length:var(--teks-pimpin)] leading-[1.7] mb-5 max-w-[68ch] font-medium"
+ className=" text-[length:var(--teks-judul-kecil)] leading-[1.7] mb-5 max-w-[68ch] font-medium"
               style={{ color: warnaTeks }}
             >
               {renderSebaris(b.teks, warnaTebal)}
@@ -129,7 +129,7 @@ export default function IsiArtikel({
               <h3
                 key={i}
                 data-info-heading={b.teks}
- className=" text-[length:var(--teks-pimpin)] font-bold mt-7 mb-3 leading-snug scroll-mt-28"
+ className=" text-[length:var(--teks-judul-kecil)] font-bold mt-7 mb-3 leading-snug scroll-mt-28"
                 style={{ color: warnaTebal }}
               >
                 {b.teks}
@@ -140,7 +140,7 @@ export default function IsiArtikel({
             <h2
               key={i}
               data-info-heading={b.teks}
- className=" text-[length:var(--teks-judul-2)] font-black mt-9 mb-4 pb-2.5 border-b flex items-start gap-2.5 scroll-mt-28 leading-snug"
+ className=" text-[length:var(--teks-judul-besar)] font-black mt-9 mb-4 pb-2.5 border-b flex items-start gap-2.5 scroll-mt-28 leading-snug"
               style={{ color: warnaTebal, borderColor: "#d8e0ea" }}
             >
               <span className="w-1 self-stretch rounded-full shrink-0" style={{ backgroundColor: aksen }} aria-hidden="true" />
@@ -211,7 +211,7 @@ export default function IsiArtikel({
             <figure key={i} className="my-7">
               <GambarIsi url={b.url} alt={b.alt} />
               {b.alt && (
-                <figcaption className="text-[length:var(--teks-kecil)] mt-2 text-center" style={{ color: "#5a5c62" }}>
+                <figcaption className="text-[length:var(--teks-mikro)] mt-2 text-center" style={{ color: "#5a5c62" }}>
                   {b.alt}
                 </figcaption>
               )}
@@ -240,7 +240,7 @@ export default function IsiArtikel({
                     {b.kepala.map((sel, j) => (
                       <th
                         key={j}
- className=" text-[length:var(--teks-meta)] font-bold uppercase tracking-wide pb-2.5 px-3 first:pl-0 border-b-2"
+ className=" text-[length:var(--teks-badan)] font-bold uppercase tracking-wide pb-2.5 px-3 first:pl-0 border-b-2"
                         style={{ borderColor: aksen, color: warnaTebal ?? "#112a46" }}
                       >
                         {renderSebaris(sel, warnaTebal)}

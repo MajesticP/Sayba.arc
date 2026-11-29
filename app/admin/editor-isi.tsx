@@ -334,14 +334,14 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
               onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); sisipGambar() } }}
               placeholder="Tempel tautan gambar di sini, lalu tekan Enter"
               autoFocus
-              className="flex-1 min-w-[200px] bg-topeng-tipis border border-white/[0.08] rounded-md px-2 py-1 text-[length:var(--teks-kecil)] text-white placeholder:text-white/75 outline-none focus:border-ice/40"
+              className="flex-1 min-w-[200px] bg-topeng-tipis border border-white/[0.08] rounded-md px-2 py-1 text-[length:var(--teks-mikro)] text-white placeholder:text-white/75 outline-none focus:border-ice/40"
             />
             <input
               type="text"
               value={keteranganGambar}
               onChange={(e) => setKeteranganGambar(e.target.value)}
               placeholder="Keterangan (opsional)"
-              className="w-[170px] bg-topeng-tipis border border-white/[0.08] rounded-md px-2 py-1 text-[length:var(--teks-kecil)] text-white placeholder:text-white/75 outline-none focus:border-ice/40"
+              className="w-[170px] bg-topeng-tipis border border-white/[0.08] rounded-md px-2 py-1 text-[length:var(--teks-mikro)] text-white placeholder:text-white/75 outline-none focus:border-ice/40"
             />
             <button
               type="button" onClick={sisipGambar} disabled={!tautanGambar.trim()}
@@ -372,7 +372,7 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
           onKeyDown={papanTunjuk}
           rows={14}
           placeholder={"Tulis isi artikel di sini, lalu pakai tombol di atas untuk mengatur bentuknya.\n\nTidak perlu menulis penanda apa pun secara manual."}
-          className="w-full bg-transparent px-3 py-2.5 text-[length:var(--teks-meta)] leading-relaxed text-white placeholder:text-white/75 outline-none resize-y font-mono"
+          className="w-full bg-transparent px-3 py-2.5 text-[length:var(--teks-badan)] leading-relaxed text-white placeholder:text-white/75 outline-none resize-y font-mono"
         />
       ) : (
         <div className="max-h-[420px] overflow-y-auto bg-panel">
@@ -381,7 +381,7 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
               <IsiArtikel body={value} />
             </div>
           ) : (
-            <p className="px-4 py-8 text-center text-[length:var(--teks-kecil)] text-white/65">
+            <p className="px-4 py-8 text-center text-[length:var(--teks-mikro)] text-white/65">
               Belum ada isi untuk dipratinjau.
             </p>
           )}

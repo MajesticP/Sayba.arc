@@ -1,53 +1,87 @@
 /**
- * Pita dan kepala section — primitif wajah SAYBA ARC v5.0
- * (Tectonic Precision).
+ * Primitif tata letak — Tectonic Precision v6.0
  *
- * Menggantikan primitif kaca v4.0. Bentuk pitanya SAMA (section selebar
- * layar, dipisah garis), karena referensi Tectonic Precision juga memakai
- * pola itu. Yang berubah adalah bahannya: graphite bertingkat, garis 1px,
- * tanpa blur, tanpa bayangan.
+ * Struktur ini mengikuti referensi `stitch_sayba_id_website_redesign/code.html`
+ * baris demi baris. Perbedaan penting dari v5.0:
  *
- * Nama prop dipertahankan (`nada`, `garisAtas`, `nomor`) supaya 18 call site
- * tidak perlu disunting. Arti `terang` bergeser: dulu "kertas putih", kini
- * "permukaan panel" — satu tingkat di atas kanvas. Tidak ada permukaan putih
- * di tema ini.
+ *   v5.0  semua section = pita penuh selebar layar (band), dipisah garis.
+ *   v6.0  section = KOLOM TERBATAS `max-w-7xl mx-auto px-6 py-16`, dengan
+ *         pita penuh HANYA untuk section berlatar beda (alternating).
+ *
+ * Itu pola yang dipakai referensi: sebagian besar section duduk di dalam
+ * kolom 80rem yang sama, dan hanya section berlatar `surface-container-low`
+ * yang melebar penuh dengan garis atas-bawah. Hasilnya halaman punya satu
+ * sumbu kiri yang tegas, dengan dua pita penuh sebagai jeda.
+ *
+ * Tiga primitif:
+ *   Section   — kolom terbatas, padding vertikal 4rem (py-16)
+ *   Band      — pita penuh, dipakai untuk section berlatar beda
+ *   SectionHead — eyebrow bernomor + judul + keterangan + aksi kanan
  */
 
 import type React from "react"
 
-type Nada = "terang" | "gelap" | "kaca"
-
-/**
- * Band: satu pita penuh selebar layar.
- *
- * `bertanda` menambah garis atas DAN bawah, pola section referensi untuk
- * bagian yang perlu dipisahkan dari tetangganya tanpa mengubah nada.
- */
-export function Band({
+/** Section: kolom terbatas 80rem, padding vertikal seragam. */
+export function Section({
   children,
   className = "",
   id,
-  nada = "terang",
   labelledBy,
   as: Tag = "section",
-  garisAtas = true,
-  bertanda = false,
+  padat = false,
 }: {
   children: React.ReactNode
   className?: string
   id?: string
-  nada?: Nada
   labelledBy?: string
   as?: "section" | "div" | "article"
+  /** Padding vertikal lebih rapat, untuk section yang menempel section lain. */
+  padat?: boolean
+}) {
+  return (
+    <Tag
+      id={id}
+      aria-labelledby={labelledBy}
+      className={`mx-auto w-full max-w-[var(--lebar-isi)] px-[var(--margin-sisi)] ${padat ? "py-8" : "py-10 md:py-16"} ${className}`}
+    >
+      {children}
+    </Tag>
+  )
+}
+
+/** Band: pita penuh selebar layar, untuk section berlatar beda. */
+export function Band({
+  children,
+  className = "",
+  id,
+  labelledBy,
+  as: Tag = "section",
+  nada = "naik",
+  garis = true,
+  garisAtas,
+}: {
+  children: React.ReactNode
+  className?: string
+  id?: string
+  labelledBy?: string
+  as?: "section" | "div" | "article"
+  /** `naik` = surface-container-low (default referensi), `panel`, `kanvas`. */
+  nada?: "naik" | "panel" | "kanvas"
+  /** Garis atas dan bawah. Referensi memakai `border-y`. */
+  garis?: boolean
+  /** Alias lama: `garisAtas={false}` berarti tanpa garis atas. */
   garisAtas?: boolean
-  bertanda?: boolean
 }) {
   return (
     <Tag
       id={id}
       aria-labelledby={labelledBy}
       data-nada={nada}
-      className={`band ${garisAtas ? "band-garis" : ""} ${bertanda ? "band-bertanda" : ""} ${className}`}
+      className={`w-full ${garis && garisAtas !== false ? "border-y" : garis && garisAtas === false ? "border-b" : ""} ${className}`}
+      style={{
+        backgroundColor: `var(--${nada})`,
+        borderColor: "var(--garis)",
+      }}
     >
       {children}
     </Tag>
@@ -55,15 +89,11 @@ export function Band({
 }
 
 /**
- * SectionHead: kepala section.
+ * SectionHead: kepala section bernomor.
  *
- * Bentuknya mengikuti referensi: eyebrow mono huruf besar (dengan nomor
- * di dalamnya, mis. "01 — LAYANAN"), judul Geist, keterangan redup, aksi di
- * kanan, dan garis 1px selebar pita di bawahnya.
- *
- * Nomor TIDAK lagi berupa angka raksasa di kolom sendiri. Di referensi,
- * nomor hidup di dalam eyebrow sebagai penanda urutan — lebih tenang, dan
- * tidak memakan satu kolom grid yang bisa dipakai isi.
+ * Bentuk persis referensi: nomor mono copper, pemisah "—", label huruf besar
+ * redup, lalu judul Geist besar, keterangan, dan tautan aksi di kanan yang
+ * sejajar dasar dengan judul. Garis 1px di bawah seluruh kepala.
  */
 export function SectionHead({
   nomor,
@@ -72,7 +102,6 @@ export function SectionHead({
   keterangan,
   aksi,
   id,
-  terang = false,
 }: {
   nomor: string
   label: string
@@ -80,44 +109,53 @@ export function SectionHead({
   keterangan?: string
   aksi?: React.ReactNode
   id?: string
-  /** Dipertahankan untuk kompatibilitas; tema ini tidak punya varian terang. */
-  terang?: boolean
 }) {
   return (
-    <div className="section-head">
-      <p className="section-head-label">
-        {nomor} — {label}
-      </p>
-      <div className="section-head-baris">
-        <div className="min-w-0">
-          <h2 id={id} className="section-head-judul">
-            {judul}
-          </h2>
-          {keterangan && <p className="section-head-ket">{keterangan}</p>}
+    <div className="mb-6 flex flex-col gap-4 border-b border-[var(--garis)] pb-5 md:mb-8 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center gap-2">
+          <span className="label-mono" style={{ color: "var(--copper-teks)" }}>{nomor}</span>
+          <span className="label-mono" aria-hidden="true">—</span>
+          <span className="label-mono uppercase tracking-wider">{label}</span>
         </div>
-        {aksi && <div className="section-head-aksi">{aksi}</div>}
+        <h2
+          id={id}
+          className="text-[length:var(--teks-judul-besar)] font-semibold leading-[1.2] tracking-[-0.015em] text-[var(--tinta)]"
+        >
+          {judul}
+        </h2>
+        {keterangan && (
+          <p className="max-w-xl text-[length:var(--teks-badan)] leading-relaxed text-[var(--tinta-redup)]">
+            {keterangan}
+          </p>
+        )}
       </div>
+      {aksi && <div className="shrink-0">{aksi}</div>}
     </div>
   )
 }
 
 /**
- * Latar meja halaman.
- *
- * Di tema ini tidak ada tekstur meja: latar halaman adalah kanvas graphite
- * polos. Komponen dipertahankan sebagai no-op supaya layout tidak perlu
- * diubah, dan supaya kalau nanti tekstur dibutuhkan lagi, tempatnya jelas.
+ * Tautan aksi bergaya referensi: mono, huruf besar, copper, panah diagonal.
+ * Satu komponen supaya seluruh tautan "Lihat semua …" seragam.
  */
-export default function CuttingBoardBackground({
-  variant = "section",
-  className = "",
+export function AksiTautan({
+  href,
+  children,
 }: {
-  variant?: "page" | "section"
-  tone?: "dark" | "light"
-  className?: string
+  href: string
+  children: React.ReactNode
 }) {
-  if (variant === "page") {
-    return <div aria-hidden="true" className={`fixed inset-0 z-0 bg-[var(--kanvas)] ${className}`} />
-  }
-  return null
+  return (
+    <a
+      href={href}
+      className="label-mono inline-flex shrink-0 items-center gap-1.5 uppercase tracking-wider transition-colors hover:text-[var(--tinta)]"
+      style={{ color: "var(--copper-teks)" }}
+    >
+      <span>{children}</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="square" />
+      </svg>
+    </a>
+  )
 }

@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
-import { Band } from "@/components/band"
+import { Section } from "@/components/band"
 import BangunanIsometrik from "@/components/bangunan-isometrik"
 
 interface HeroData {
@@ -12,9 +12,8 @@ interface HeroData {
 }
 
 /**
- * Empat fakta yang bisa diverifikasi. Tidak ada angka pemasaran: jumlah
- * departemen, tahun berdiri, dan janji berkas sumber semuanya bisa dicek.
- * Yang keempat (Lead Engineer) adalah janji kerja, bukan statistik.
+ * Empat fakta. Susunan dan teks mengikuti referensi persis: dua departemen,
+ * tahun berdiri, berkas sumber, satu lead engineer.
  */
 const FAKTA = [
   {
@@ -41,92 +40,118 @@ const FAKTA = [
 ]
 
 /**
- * Hero v5.0 — Tectonic Precision.
+ * Hero — struktur persis referensi (code.html baris 48-125):
  *
- * Struktur mengikuti referensi: kolom teks 7/12 di kiri, visual 5/12 di
- * kanan, lalu bilah empat fakta di bawah yang dipisah garis atas.
+ *   grid 12 kolom, teks 7 kolom kiri / visual 5 kolom kanan, items-center.
+ *   Di dalam visual: gambar + overlay gradien dari bawah + chip koordinat
+ *   kanan-atas + label kiri-bawah + grafik garis kanan-bawah.
+ *   Di bawah grid: bilah empat kartu, dipisah garis atas.
  *
- * Yang berubah dari v4.0:
- *   - Latar kaca diganti nada graphite. Tidak ada blur, tidak ada bayangan.
- *   - Eyebrow jadi mono huruf besar dengan titik copper, bukan badge pill.
- *   - Visual: gambar statis diganti bangunan isometrik yang digambar dari
- *     geometri Rust/WASM, jadi tajam di semua ukuran dan ikut tema.
- *   - Fakta disusun sebagai empat kartu bergaris, bukan tabel spesifikasi.
+ * Yang berbeda dari referensi hanya isi: gambarnya bangunan isometrik yang
+ * digambar dari geometri Rust/WASM (bukan foto), supaya tajam di semua ukuran
+ * dan ikut tema tanpa aset biner.
  */
 export default function Hero({ data }: { data: HeroData }) {
   return (
-    <Band id="beranda" nada="gelap" garisAtas={false} className="pt-24 md:pt-28">
-      <div className="band-isi">
-        <div className="hero-grid">
-          {/* ── Kolom teks ── */}
-          <div className="flex flex-col gap-5">
-            <p className="eyebrow animate-fade-in stagger-1">
+    <Section id="beranda" className="pt-24 md:pt-28">
+      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+        {/* ── Teks: 7 kolom ── */}
+        <div className="flex flex-col gap-6 lg:col-span-7">
+          <div className="flex items-center gap-2">
+            <span
+              className="h-2 w-2 shrink-0"
+              style={{ backgroundColor: "var(--copper)", borderRadius: "var(--r-mikro)" }}
+              aria-hidden="true"
+            />
+            <span className="label-mono uppercase tracking-wider" style={{ color: "var(--copper-teks)" }}>
               {data.badge ?? "IT Engineering & Geospatial Solutions"}
-            </p>
-
-            <h1 className="hero-judul animate-blur-in stagger-2">{data.title}</h1>
-
-            <p className="hero-ket animate-fade-in-up stagger-3">{data.subtitle}</p>
-
-            <div className="animate-fade-in-up stagger-4 flex flex-wrap items-center gap-3 pt-1">
-              <Link href={data.primaryButton.href} className="btn-utama">
-                {data.primaryButton.text}
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </Link>
-              <Link href={data.secondaryButton.href} className="btn-sekunder">
-                {data.secondaryButton.text}
-              </Link>
-            </div>
+            </span>
           </div>
 
-          {/* ── Kolom visual ── */}
-          <div className="animate-fade-in stagger-5">
-            <div className="overflow-hidden rounded-[var(--r-besar)] border border-[var(--garis)] bg-[var(--panel)]">
-              <BangunanIsometrik />
-            </div>
+          <h1 className="max-w-[20ch] text-[length:var(--teks-judul-raksasa)] font-semibold leading-[1.1] tracking-[-0.02em] text-[var(--tinta)]">
+            {data.title}
+          </h1>
+
+          <p className="max-w-2xl text-[length:var(--teks-badan-besar)] leading-relaxed text-[var(--tinta-redup)]">
+            {data.subtitle}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4 pt-1">
+            <Link href={data.primaryButton.href} className="btn-utama">
+              {data.primaryButton.text}
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
+            <Link href={data.secondaryButton.href} className="btn-sekunder">
+              {data.secondaryButton.text}
+            </Link>
           </div>
         </div>
 
-        {/* ── Bilah fakta ── */}
-        <div className="stat-grid animate-fade-in stagger-6">
-          {FAKTA.map((f) => (
-            <div
-              key={f.label}
-              className="kartu flex flex-col justify-between gap-2 p-4 md:p-5"
-            >
+        {/* ── Visual: 5 kolom ── */}
+        <div className="lg:col-span-5">
+          <div
+            className="relative overflow-hidden rounded-[var(--r-besar)] border"
+            style={{ borderColor: "var(--garis)", backgroundColor: "var(--naik)" }}
+          >
+            <BangunanIsometrik />
+
+            {/* Chip koordinat kanan-atas, persis referensi. */}
+            <div className="pointer-events-none absolute right-3 top-3">
+              <span
+                className="label-mono inline-flex items-center px-2 py-1"
+                style={{
+                  backgroundColor: "color-mix(in srgb, var(--kanvas) 80%, transparent)",
+                  border: "1px solid var(--garis)",
+                  borderRadius: "var(--r-kecil)",
+                }}
+              >
+                0°01′S, 109°20′E
+              </span>
+            </div>
+
+            {/* Label kiri-bawah + grafik garis kanan-bawah, persis referensi. */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
               <div className="flex flex-col gap-1">
-                <span
-                  className="angka text-[var(--teks-judul-besar)] font-semibold leading-none"
-                  style={{ color: f.aksen ? "var(--copper-teks)" : "var(--tinta)" }}
-                >
-                  {f.nilai}
+                <span className="label-mono uppercase" style={{ color: "var(--copper-teks)" }}>
+                  Sistem &amp; Geospasial Terintegrasi
                 </span>
-                <span
-                  className="label-mono"
-                  style={{ color: f.aksen ? "var(--copper-teks)" : "var(--tinta-redup)" }}
-                >
-                  {f.label}
+                <span className="label-mono" style={{ color: "var(--tinta)" }}>
+                  IT Systems · Spatial GIS · CAD/BIM
                 </span>
               </div>
-              <p className="text-[var(--teks-mikro)] leading-relaxed text-[var(--tinta-redup)]">
-                {f.ket}
-              </p>
+              <svg width="64" height="32" viewBox="0 0 64 32" fill="none" aria-hidden="true" style={{ color: "var(--copper)" }}>
+                <path d="M2 28L18 14L30 20L46 6L62 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
+                <circle cx="18" cy="14" r="2" fill="currentColor" />
+                <circle cx="46" cy="6" r="2" fill="currentColor" />
+              </svg>
             </div>
-          ))}
-        </div>
-
-        {/* Tautan sekunder: satu-satunya tempat panah diagonal dipakai,
-            meniru pola referensi. */}
-        <div className="mt-6 flex justify-end">
-          <Link
-            href="/portfolio"
-            className="label-mono inline-flex items-center gap-1.5 transition-colors hover:text-[var(--tinta)]"
-          >
-            Lihat pekerjaan
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+          </div>
         </div>
       </div>
-    </Band>
+
+      {/* ── Bilah fakta: 4 kartu, dipisah garis atas ── */}
+      <div className="mt-12 grid grid-cols-2 gap-4 border-t pt-10 lg:grid-cols-4" style={{ borderColor: "var(--garis)" }}>
+        {FAKTA.map((f) => (
+          <div
+            key={f.label}
+            className="flex flex-col justify-between gap-2 rounded-[var(--r-besar)] border p-5"
+            style={{ borderColor: "var(--garis)", backgroundColor: "var(--naik)" }}
+          >
+            <div className="flex flex-col gap-1">
+              <span
+                className="angka text-[length:var(--teks-judul-besar)] font-semibold leading-none"
+                style={{ color: f.aksen ? "var(--copper-teks)" : "var(--tinta)" }}
+              >
+                {f.nilai}
+              </span>
+              <span className="label-mono uppercase" style={{ color: f.aksen ? "var(--copper-teks)" : "var(--tinta-redup)" }}>
+                {f.label}
+              </span>
+            </div>
+            <p className="text-[0.75rem] leading-relaxed text-[var(--tinta-redup)]">{f.ket}</p>
+          </div>
+        ))}
+      </div>
+    </Section>
   )
 }

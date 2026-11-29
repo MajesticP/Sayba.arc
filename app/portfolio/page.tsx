@@ -83,10 +83,10 @@ export default async function PortfolioPage() {
               /* Keadaan kosong yang jujur: sebutkan sebabnya dan beri satu
                  tindakan, bukan sekadar "belum ada data". */
               <div className="text-center py-14 md:py-20 max-w-md mx-auto">
- <p className="text-navy font-bold text-[length:var(--teks-pimpin)] mb-2">
+ <p className="text-navy font-bold text-[length:var(--teks-judul-kecil)] mb-2">
                   Portofolio sedang disiapkan
                 </p>
-                <p className="text-slate-brand text-[length:var(--teks-meta)] leading-relaxed mb-6">
+                <p className="text-slate-brand text-[length:var(--teks-badan)] leading-relaxed mb-6">
                   Katalog proyek belum kami tampilkan di sini. Sementara itu, Anda bisa
                   melihat lingkup pekerjaan kami atau langsung menanyakan proyek serupa.
                 </p>
@@ -114,7 +114,7 @@ export default async function PortfolioPage() {
             )}
 
             <div className="mt-8 md:mt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ice-line">
-              <p className="text-slate-brand text-[length:var(--teks-meta)] text-center sm:text-left leading-relaxed">
+              <p className="text-slate-brand text-[length:var(--teks-badan)] text-center sm:text-left leading-relaxed">
                 Tertarik dengan proyek serupa?
               </p>
               <Link href="/contact" className="btn-solid w-full sm:w-auto shrink-0">
@@ -211,13 +211,13 @@ function PortfolioCard({ item, thumbnail, dept, hexToRgba }: {
           </h3>
 
           {item.description && (
-            <p className="text-slate-brand text-[length:var(--teks-kecil)] leading-relaxed line-clamp-3">
+            <p className="text-slate-brand text-[length:var(--teks-mikro)] leading-relaxed line-clamp-3">
               {item.description}
             </p>
           )}
 
           {/* Tautan detail: teks selalu navy, warna dept hanya pada ikon. */}
-          <div className="mt-auto flex items-center gap-1 text-[length:var(--teks-kecil)] font-bold text-navy flex-shrink-0 pt-3">
+          <div className="mt-auto flex items-center gap-1 text-[length:var(--teks-mikro)] font-bold text-navy flex-shrink-0 pt-3">
             Lihat Detail
             <ArrowRight size={12} className="transition-transform duration-200 group-hover:translate-x-1" style={{ color }} />
           </div>

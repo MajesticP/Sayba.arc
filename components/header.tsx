@@ -75,7 +75,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
             decoding="async"
             className="h-7 w-7 rounded-[var(--r-kecil)] object-contain"
           />
-          <span className="text-[var(--teks-judul-kecil)] font-semibold tracking-tight text-[var(--tinta)]">
+          <span className="text-[length:var(--teks-judul-kecil)] font-semibold tracking-tight text-[var(--tinta)]">
             {siteConfig.name}
           </span>
         </Link>
@@ -89,7 +89,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 aria-current={aktif ? "page" : undefined}
-                className="relative py-1 text-[var(--teks-badan)] transition-colors"
+                className="relative py-1 text-[length:var(--teks-badan)] transition-colors"
                 style={{ color: aktif ? "var(--copper-teks)" : "var(--tinta-redup)" }}
               >
                 {item.label}
@@ -110,7 +110,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
         {ctaText && ctaHref ? (
           <Link
             href={ctaHref}
-            className="ml-auto hidden shrink-0 items-center gap-1.5 rounded-[var(--r-kecil)] px-3.5 py-2 text-[var(--teks-badan)] font-medium transition-colors md:ml-0 md:inline-flex"
+            className="ml-auto hidden shrink-0 items-center gap-1.5 rounded-[var(--r-kecil)] px-3.5 py-2 text-[length:var(--teks-badan)] font-medium transition-colors md:ml-0 md:inline-flex"
             style={{ backgroundColor: "var(--copper)", color: "var(--tinta-invers)" }}
           >
             {ctaText}
@@ -149,7 +149,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
                   href={item.href}
                   onClick={() => setIsOpen(false)}
                   aria-current={aktif ? "page" : undefined}
-                  className="flex min-h-[44px] items-center border-b py-2.5 text-[var(--teks-badan-besar)] transition-colors last:border-b-0"
+                  className="flex min-h-[44px] items-center border-b py-2.5 text-[length:var(--teks-badan-besar)] transition-colors last:border-b-0"
                   style={{
                     borderColor: "var(--garis-redup)",
                     color: aktif ? "var(--copper-teks)" : "var(--tinta)",
@@ -163,7 +163,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
               <Link
                 href={ctaHref}
                 onClick={() => setIsOpen(false)}
-                className="mt-3 mb-2 flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-kecil)] text-[var(--teks-badan)] font-medium"
+                className="mt-3 mb-2 flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-kecil)] text-[length:var(--teks-badan)] font-medium"
                 style={{ backgroundColor: "var(--copper)", color: "var(--tinta-invers)" }}
               >
                 {ctaText}

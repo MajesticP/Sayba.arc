@@ -101,7 +101,7 @@ export default function ServiceCard({
             {item.title}
           </h3>
           {item.description && (
- <p className=" text-[length:var(--teks-meta)] text-slate-brand leading-snug line-clamp-1 mt-0.5">
+ <p className=" text-[length:var(--teks-badan)] text-slate-brand leading-snug line-clamp-1 mt-0.5">
               {item.description}
             </p>
           )}

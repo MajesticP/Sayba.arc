@@ -86,7 +86,7 @@ function Blok({ blok, aksen }: { blok: LegalBlok; aksen: string }) {
               {blok.kepala.map((sel, j) => (
                 <th
                   key={j}
- className=" text-[length:var(--teks-meta)] font-bold uppercase tracking-wide pb-2.5 px-3 first:pl-0 border-b-2 text-navy"
+ className=" text-[length:var(--teks-badan)] font-bold uppercase tracking-wide pb-2.5 px-3 first:pl-0 border-b-2 text-navy"
                   style={{ borderColor: aksen }}
                 >
                   {renderSebaris(sel, "#112a46")}
@@ -155,7 +155,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                 {/* Paragraf pembuka: huruf lebih besar, seperti lead di majalah.
                     Fungsinya memberi tahu pembaca dalam satu tarikan napas
                     dokumen ini mengatur apa. */}
- <p className=" text-[length:var(--teks-pimpin)] leading-[1.7] mb-8 max-w-[68ch] font-medium text-navy">
+ <p className=" text-[length:var(--teks-judul-kecil)] leading-[1.7] mb-8 max-w-[68ch] font-medium text-navy">
                   {renderSebaris(dok.pengantar, "#112a46")}
                 </p>
 
@@ -164,7 +164,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                     <h2
                       id={idBagian(i)}
                       data-legal-heading
- className=" text-[length:var(--teks-judul-2)] font-black mt-10 mb-4 pb-2.5 border-b flex items-start gap-2.5 scroll-mt-28 leading-snug text-navy"
+ className=" text-[length:var(--teks-judul-besar)] font-black mt-10 mb-4 pb-2.5 border-b flex items-start gap-2.5 scroll-mt-28 leading-snug text-navy"
                       style={{ borderColor: ICE_LINE }}
                     >
                       <span
@@ -193,7 +193,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                   className="mt-10 rounded-2xl border p-5 md:p-6"
                   style={{ borderColor: ICE_LINE, backgroundColor: "#f7f9fc" }}
                 >
-                  <p className="text-[length:var(--teks-meta)] leading-relaxed" style={{ color: SLATE }}>
+                  <p className="text-[length:var(--teks-badan)] leading-relaxed" style={{ color: SLATE }}>
                     Dokumen ini terakhir diperbarui pada{" "}
                     <strong className="text-navy">{dok.diperbarui}</strong> dan berlaku untuk situs{" "}
                     <strong className="text-navy">sayba.id</strong>. Bila Anda menyimpan salinan
@@ -226,7 +226,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                     pembaca justru isinya. */}
                 <details className="lg:hidden">
                   <summary
-                    className="cursor-pointer text-[length:var(--teks-meta)] font-semibold py-1.5 select-none"
+                    className="cursor-pointer text-[length:var(--teks-badan)] font-semibold py-1.5 select-none"
                     style={{ color: "var(--orange-text)" }}
                   >
                     Lihat daftar isi
@@ -236,7 +236,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                       <li key={bagian.judul}>
                         <a
                           href={`#${idBagian(i)}`}
-                          className="flex items-start gap-2 py-1.5 text-[length:var(--teks-meta)] leading-snug"
+                          className="flex items-start gap-2 py-1.5 text-[length:var(--teks-badan)] leading-snug"
                           style={{ color: SLATE }}
                         >
                           <span className="tabular-nums shrink-0 opacity-60">{i + 1}.</span>
@@ -256,7 +256,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                         <a
                           href={`#${id}`}
                           aria-current={sedang ? "true" : undefined}
-                          className={`flex items-start gap-2 py-1.5 text-[length:var(--teks-meta)] leading-snug transition-colors ${
+                          className={`flex items-start gap-2 py-1.5 text-[length:var(--teks-badan)] leading-snug transition-colors ${
                             sedang ? "font-semibold" : ""
                           }`}
                           style={{ color: sedang ? "var(--orange-text)" : SLATE }}
@@ -280,7 +280,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                     <li key={d.slug}>
                       <Link
                         href={`/${d.slug}`}
-                        className="group flex items-start gap-2.5 text-[length:var(--teks-meta)] font-semibold text-navy hover:text-orange-text transition-colors"
+                        className="group flex items-start gap-2.5 text-[length:var(--teks-badan)] font-semibold text-navy hover:text-orange-text transition-colors"
                       >
                         <FileText className="w-4 h-4 mt-0.5 shrink-0" style={{ color: SLATE }} aria-hidden="true" />
                         <span className="flex-1">{d.judul}</span>
@@ -306,13 +306,13 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                     <MessageSquare className="w-4 h-4" style={{ color: ORANGE }} aria-hidden="true" />
                   </div>
                   <h2 className="text-[length:var(--teks-badan)] font-bold text-ice mb-1.5">Ada yang perlu dijelaskan?</h2>
-                  <p className="text-[length:var(--teks-kecil)] leading-relaxed mb-4" style={{ color: "rgba(244,246,249,0.72)" }}>
+                  <p className="text-[length:var(--teks-mikro)] leading-relaxed mb-4" style={{ color: "rgba(244,246,249,0.72)" }}>
                     Pertanyaan soal dokumen ini, atau permintaan terkait data pribadi Anda, bisa
                     disampaikan langsung ke tim kami.
                   </p>
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="inline-flex items-center gap-1.5 text-[length:var(--teks-kecil)] font-semibold text-orange-soft hover:text-ice transition-colors break-all"
+                    className="inline-flex items-center gap-1.5 text-[length:var(--teks-mikro)] font-semibold text-orange-soft hover:text-ice transition-colors break-all"
                   >
                     <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     {siteConfig.email}
@@ -326,7 +326,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                   walau skrip gagal dimuat. */}
               <a
                 href="#atas"
-                className="hidden lg:flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border text-[length:var(--teks-kecil)] font-semibold transition-colors"
+                className="hidden lg:flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border text-[length:var(--teks-mikro)] font-semibold transition-colors"
                 style={{ borderColor: ICE_LINE, color: SLATE }}
               >
                 <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -343,7 +343,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
 /** Keterangan tanggal berlaku di kepala halaman dokumen legal. */
 export function LegalMeta({ diperbarui }: { diperbarui: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-[length:var(--teks-kecil)]" style={{ color: "rgba(244,246,249,0.72)" }}>
+    <span className="inline-flex items-center gap-1.5 text-[length:var(--teks-mikro)]" style={{ color: "rgba(244,246,249,0.72)" }}>
       <Clock className="w-3.5 h-3.5" aria-hidden="true" />
       Terakhir diperbarui: {diperbarui}
     </span>

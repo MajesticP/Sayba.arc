@@ -65,6 +65,12 @@ for sub in ("app", "components"):
                     continue
                 if not re.search(rf"(?:^|[:-]){STEM}", tok):
                     continue
+                # Prop camelCase (garisAtas, nomor) bukan kelas CSS.
+                if re.search(r"[a-z][A-Z]", tok):
+                    continue
+                # Token tanpa awalan utility bukan kelas.
+                if tok in {"garis", "garisAtas", "nomor", "nada", "panel", "naik", "tinggi", "kanvas"}:
+                    continue
                 used.setdefault(tok, set()).add(p.name)
 
 missing = {t: f for t, f in used.items() if not hadir(t)}

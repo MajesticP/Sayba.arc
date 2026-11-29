@@ -161,11 +161,11 @@ export default async function BeritaDetailPage({ params }: PageProps) {
       <Header navItems={navItems} />
 
       {/* ══ JUDUL ARTIKEL ══ */}
-      <Band nada="gelap" id="judul-artikel">
+      <Band nada="kanvas" id="judul-artikel">
         {/* Kisi meja potong, sama seperti hero beranda dan halaman lain. */}
         <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 pt-20 pb-10 md:pt-28 md:pb-14">
           <nav
-            className="flex items-center gap-1.5 text-[length:var(--teks-kecil)] text-orange-soft mb-6 flex-wrap"
+            className="flex items-center gap-1.5 text-[length:var(--teks-mikro)] text-orange-soft mb-6 flex-wrap"
             aria-label="Breadcrumb"
           >
             <Link href="/" className="hover:text-ice transition-colors">
@@ -188,7 +188,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
             {catLabel}
           </span>
 
- <h1 className=" text-[length:var(--teks-judul-1)] font-bold text-ice leading-tight mb-4">
+ <h1 className=" text-[length:var(--teks-judul-raksasa)] font-bold text-ice leading-tight mb-4">
             {article.title}
           </h1>
 
@@ -196,7 +196,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
  <p className="text-ice/75 text-[length:var(--teks-badan)] leading-relaxed mb-6">{article.excerpt}</p>
           )}
 
-          <div className="flex items-center flex-wrap gap-x-3 gap-y-2 pt-5 border-t border-white/10 text-[length:var(--teks-kecil)] text-ice/70">
+          <div className="flex items-center flex-wrap gap-x-3 gap-y-2 pt-5 border-t border-white/10 text-[length:var(--teks-mikro)] text-ice/70">
             <span className="text-ice font-medium">{article.author}</span>
             <span aria-hidden="true">·</span>
             <span>{formatNewsDate(article.published_at)}</span>
@@ -238,7 +238,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
 
           {/* Ajakan */}
           <div className="kartu kartu-padat mt-9 rounded-2xl p-6 md:p-8">
- <h2 className=" text-[length:var(--teks-pimpin)] font-bold text-ice mb-2">
+ <h2 className=" text-[length:var(--teks-judul-kecil)] font-bold text-ice mb-2">
               Ada pekerjaan teknis yang sedang direncanakan?
             </h2>
  <p className="text-orange-soft text-[length:var(--teks-badan)] leading-relaxed mb-5 max-w-lg">
@@ -256,10 +256,10 @@ export default async function BeritaDetailPage({ params }: PageProps) {
         <Band id="artikel-lain">
           <div className="band-isi">
             <div className="flex items-baseline justify-between gap-3 mb-5">
-              <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-navy">Artikel Lainnya</h2>
+              <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy">Artikel Lainnya</h2>
               <Link
                 href="/berita"
-                className="text-[length:var(--teks-meta)] font-semibold text-slate-brand hover:text-navy transition-colors"
+                className="text-[length:var(--teks-badan)] font-semibold text-slate-brand hover:text-navy transition-colors"
               >
                 Lihat semua
               </Link>
@@ -282,7 +282,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
                     />
                   </div>
                   <div className="p-4">
-                    <h3 className="text-[length:var(--teks-meta)] font-bold text-navy leading-snug line-clamp-2 mb-2 group-hover:text-slate-brand transition-colors">
+                    <h3 className="text-[length:var(--teks-badan)] font-bold text-navy leading-snug line-clamp-2 mb-2 group-hover:text-slate-brand transition-colors">
                       {item.title}
                     </h3>
                     <div className="text-[length:var(--teks-mikro)] text-slate-brand">

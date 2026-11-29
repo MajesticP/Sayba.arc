@@ -103,13 +103,13 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
   return (
     <>
       {/* ══ HERO: rata kiri, sumbu sama dengan sisa halaman ══ */}
-      <Band nada="gelap" id="informasi-hero" garisAtas={false} className="pt-24 pb-10 md:pt-28 md:pb-14">
+      <Band nada="kanvas" id="informasi-hero" garisAtas={false} className="pt-24 pb-10 md:pt-28 md:pb-14">
         <div className="band-isi">
           <div className="max-w-3xl">
             <p className="animate-fade-in stagger-1 mb-4 text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.18em] text-orange-soft">
               Informasi
             </p>
- <h1 className="animate-blur-in stagger-2 max-w-[22ch] font-bold leading-[1.1] tracking-[-0.025em] text-ice text-[length:var(--teks-judul-1)]">
+ <h1 className="animate-blur-in stagger-2 max-w-[22ch] font-bold leading-[1.1] tracking-[-0.025em] text-ice text-[length:var(--teks-judul-raksasa)]">
               Panduan, Standar &amp; Pengumuman
             </h1>
  <p className="animate-fade-in-up stagger-3 mt-5 max-w-[54ch] leading-relaxed text-ice/70 text-[length:var(--teks-badan)]">
@@ -127,7 +127,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari panduan, standar, atau pengumuman…"
               aria-label="Cari informasi"
-              className="search-no-native-clear w-full pl-11 pr-11 py-3.5 rounded-2xl bg-ice text-[length:var(--teks-meta)] text-ink placeholder:text-ink/50 outline-none focus:ring-2 focus:ring-orange transition-all"
+              className="search-no-native-clear w-full pl-11 pr-11 py-3.5 rounded-2xl bg-ice text-[length:var(--teks-badan)] text-ink placeholder:text-ink/50 outline-none focus:ring-2 focus:ring-orange transition-all"
             />
             {search && (
               <button
@@ -154,8 +154,8 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
               <div className="w-14 h-14 rounded-2xl bg-ice-dim border border-ice-line flex items-center justify-center mx-auto mb-5">
                 <FileText className="w-6 h-6 text-slate-brand" aria-hidden="true" />
               </div>
-              <h2 className="text-[length:var(--teks-pimpin)] font-bold text-navy mb-2">Belum ada dokumen</h2>
-              <p className="text-[length:var(--teks-meta)] text-slate-brand max-w-md mx-auto mb-6 leading-relaxed">
+              <h2 className="text-[length:var(--teks-judul-kecil)] font-bold text-navy mb-2">Belum ada dokumen</h2>
+              <p className="text-[length:var(--teks-badan)] text-slate-brand max-w-md mx-auto mb-6 leading-relaxed">
                 Panduan dan standar kerja sedang disiapkan. Untuk pertanyaan teknis, hubungi tim kami
                 langsung.
               </p>
@@ -202,7 +202,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                 <p className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-orange-soft mb-3">
                   Sorotan
                 </p>
- <h2 className=" text-[length:var(--teks-judul-2)] font-bold text-ice leading-snug mb-3 group-hover:text-orange-soft transition-colors max-w-3xl">
+ <h2 className=" text-[length:var(--teks-judul-besar)] font-bold text-ice leading-snug mb-3 group-hover:text-orange-soft transition-colors max-w-3xl">
                   {featured.title}
                 </h2>
                 {featured.excerpt && (
@@ -224,11 +224,11 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
           {/* ── Toolbar ── */}
           {initialArticles.length > 0 && (
             <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-ice-line">
-              <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-navy">
+              <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy">
                 {activeCategory === "semua"
                   ? "Semua Dokumen"
                   : catOf(activeCategory).label}
-                <span className="ml-2 text-[length:var(--teks-meta)] font-medium text-slate-brand align-middle tabular-nums">
+                <span className="ml-2 text-[length:var(--teks-badan)] font-medium text-slate-brand align-middle tabular-nums">
                   {filtered.length} dokumen
                 </span>
               </h2>
@@ -270,7 +270,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
           {initialArticles.length > 0 && filtered.length === 0 && (
             <div className="py-16 text-center">
               <h3 className="text-[length:var(--teks-badan)] font-bold text-navy mb-1.5">Tidak ada dokumen yang cocok</h3>
-              <p className="text-[length:var(--teks-meta)] text-slate-brand max-w-md mx-auto mb-5">
+              <p className="text-[length:var(--teks-badan)] text-slate-brand max-w-md mx-auto mb-5">
                 {search
                   ? `Tidak ada hasil untuk "${search}". Coba kata kunci lain.`
                   : "Belum ada dokumen pada kategori ini."}
@@ -323,11 +323,11 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                           {article.read_minutes} mnt
                         </span>
                       </span>
-                      <span className="block text-[length:var(--teks-meta)] font-semibold text-navy leading-snug group-hover:text-orange-text transition-colors line-clamp-2">
+                      <span className="block text-[length:var(--teks-badan)] font-semibold text-navy leading-snug group-hover:text-orange-text transition-colors line-clamp-2">
                         {article.title}
                       </span>
                       {article.excerpt && (
-                        <span className="block text-[length:var(--teks-meta)] text-slate-brand leading-relaxed line-clamp-1 mt-1">
+                        <span className="block text-[length:var(--teks-badan)] text-slate-brand leading-relaxed line-clamp-1 mt-1">
                           {article.excerpt}
                         </span>
                       )}
@@ -346,10 +346,10 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
           {/* ── FAQ ── */}
           {initialArticles.length > 0 && (
             <section className="mt-14 md:mt-20 pt-10 md:pt-14 border-t border-ice-line">
-              <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-navy mb-2">
+              <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy mb-2">
                 Pertanyaan yang Sering Diajukan
               </h2>
-              <p className="text-[length:var(--teks-meta)] text-slate-brand mb-6 max-w-2xl">
+              <p className="text-[length:var(--teks-badan)] text-slate-brand mb-6 max-w-2xl">
                 Seputar alur kerja, penyerahan berkas, dan revisi di SAYBA ARC.
               </p>
 
@@ -373,7 +373,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                         aria-expanded={isOpen}
                         className="search-no-native-clear w-full p-4 text-left flex items-start justify-between gap-4"
                       >
-                        <span className="text-[length:var(--teks-meta)] font-semibold text-navy leading-snug">
+                        <span className="text-[length:var(--teks-badan)] font-semibold text-navy leading-snug">
                           {faq.q}
                         </span>
                         <ChevronDown
@@ -384,7 +384,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                         />
                       </button>
                       {isOpen && (
-                        <div className="px-4 pb-4 -mt-1 text-[length:var(--teks-meta)] text-slate-brand leading-relaxed">
+                        <div className="px-4 pb-4 -mt-1 text-[length:var(--teks-badan)] text-slate-brand leading-relaxed">
                           {faq.a}
                         </div>
                       )}
@@ -441,7 +441,7 @@ function FilterChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[length:var(--teks-meta)] font-semibold border transition-colors ${
+      className={`shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[length:var(--teks-badan)] font-semibold border transition-colors ${
         active
           ? "bg-navy text-ice border-navy"
           : "bg-panel text-slate-brand border-ice-line hover:border-orange hover:text-navy"
@@ -486,7 +486,7 @@ function DocumentCard({ article, cat }: { article: Informasi; cat: KategoriItem 
         </span>
 
         {article.excerpt && (
-          <span className="block text-[length:var(--teks-meta)] text-slate-brand leading-relaxed line-clamp-3 flex-1">
+          <span className="block text-[length:var(--teks-badan)] text-slate-brand leading-relaxed line-clamp-3 flex-1">
             {article.excerpt}
           </span>
         )}

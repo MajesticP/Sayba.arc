@@ -91,8 +91,8 @@ export default async function AboutPage() {
             <PageTransition delay={100}>
               <div className="text-center mb-5 md:mb-14">
                 <span className="text-[length:var(--teks-mikro)] font-bold text-slate-brand uppercase tracking-widest mb-1 block">Tim Kami</span>
-                <h2 className="text-[length:var(--teks-pimpin)] md:text-3xl font-bold text-navy mb-1 md:mb-3">Kenali Tim SAYBA ARC</h2>
-                <p className="text-slate-brand text-[length:var(--teks-kecil)] md:text-base">Para ahli di balik setiap proyek yang kami kerjakan</p>
+                <h2 className="text-[length:var(--teks-judul-kecil)] md:text-3xl font-bold text-navy mb-1 md:mb-3">Kenali Tim SAYBA ARC</h2>
+                <p className="text-slate-brand text-[length:var(--teks-mikro)] md:text-base">Para ahli di balik setiap proyek yang kami kerjakan</p>
               </div>
             </PageTransition>
             <TeamSection team={team} />
@@ -106,7 +106,7 @@ export default async function AboutPage() {
       <Band id="cta">
         <PageTransition delay={200}>
           <div className="px-5 sm:px-8 lg:px-12 pb-8 md:pb-14 text-center max-w-2xl mx-auto">
- <h2 className=" text-[length:var(--teks-judul-1)] font-bold text-navy mb-2.5 md:mb-3.5 leading-tight">Siap Berkolaborasi?</h2>
+ <h2 className=" text-[length:var(--teks-judul-raksasa)] font-bold text-navy mb-2.5 md:mb-3.5 leading-tight">Siap Berkolaborasi?</h2>
  <p className="text-slate-brand text-[length:var(--teks-badan)] leading-relaxed mb-6 md:mb-8">Mari diskusikan bagaimana SAYBA ARC dapat membantu proyek Anda.</p>
             <div className="btn-row justify-center">
               <Link href="/contact" className="btn-solid">Hubungi Kami</Link>

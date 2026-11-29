@@ -1,27 +1,24 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, Clock } from "lucide-react"
-import { Band, SectionHead } from "@/components/band"
-import { useInView } from "@/hooks/use-in-view"
+import { ArrowRight } from "lucide-react"
+import { Band, Section, SectionHead, AksiTautan } from "@/components/band"
 import type { Informasi } from "@/lib/database.types"
 import type { KategoriItem } from "@/lib/kategori"
 import { formatInformasiDate } from "@/lib/informasi-data"
 
 /**
- * InformasiHighlight: section Informasi di beranda.
+ * Informasi — struktur persis referensi (code.html baris 246-315).
  *
- * Bentuknya daftar dokumen bernomor yang digulir vertikal: kartunya benar-benar
- * digulir (bukan digeser satu langkah dengan lompatan), bisa diseret manual,
- * dan bergulir otomatis. Jendelanya setinggi DUA kartu, jadi tinggi section
- * tetap sama berapa pun jumlah dokumennya.
+ * Pita penuh berlatar `surface-container-low` dengan garis atas-bawah, isi
+ * dibatasi 80rem. Tiga kartu sejajar dalam grid, masing-masing:
+ *   baris atas: label "01 · Standar" (copper) + "7 mnt baca" (redup)
+ *   judul
+ *   ringkasan dua baris
+ *   tautan "Baca panduan" di bawah
  *
- * Kenapa daftar, bukan kartu bergambar: dokumen teknis dibaca karena judulnya,
- * bukan karena fotonya. Bentuk daftar juga memberi variasi komposisi di
- * beranda sehingga tidak terasa kembar dengan section Berita.
- *
- * Gulirannya aktif hanya kalau dokumennya lebih dari dua. Dengan dua dokumen
- * atau kurang, semuanya tampil sekaligus dan tidak ada guliran sama sekali.
+ * v5.0 memakai daftar baris bernomor — itu menyimpang dari referensi.
+ * v6.0 kembali ke grid tiga kartu.
  */
 export default function InformasiHighlight({
   articles,
@@ -30,91 +27,67 @@ export default function InformasiHighlight({
   articles: Informasi[]
   kategori: KategoriItem[]
 }) {
-  const header = useInView()
-
-  // Belum ada dokumen: section tidak ditampilkan sama sekali.
   if (!articles.length) return null
 
   const labelOf = (slug: string) =>
     kategori.find((k) => k.slug.toLowerCase() === slug.toLowerCase())?.label ?? slug
 
   return (
-    <Band id="informasi" labelledBy="informasi-heading">
-      <div className="band-isi">
+    <Band id="informasi" labelledBy="informasi-heading" nada="naik">
+      <Section labelledBy="informasi-heading">
         <SectionHead
           nomor="02"
           label="Informasi"
           judul="Panduan & Standar Kerja"
-          keterangan="Acuan yang kami pakai sehari-hari, terbuka untuk Anda baca."
+          keterangan="Dokumentasi teknis, standard operating procedure (SOP), dan acuan kerja geospasial."
           id="informasi-heading"
-          aksi={
-            <Link
-              href="/informasi"
-              className="inline-flex items-center gap-1.5 text-[length:var(--teks-meta)] font-semibold text-slate-brand hover:text-navy transition-colors group shrink-0"
-            >
-              Lihat semua informasi
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-            </Link>
-          }
+          aksi={<AksiTautan href="/informasi">Lihat Semua Informasi</AksiTautan>}
         />
 
-        {/* v3.0: daftar isi bernomor, bukan carousel kartu.
-            Dokumen dibaca karena judulnya, jadi bentuk yang benar adalah
-            daftar — bukan kartu yang harus digeser satu per satu. Semua
-            dokumen terlihat sekaligus; tidak ada isi yang tersembunyi di
-            luar jendela gulir. */}
-        <div ref={header.ref}>
-          {articles.map((article, i) => (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {articles.slice(0, 3).map((article, i) => (
             <Link
               key={article.id}
               href={`/informasi/${article.slug}`}
-              className="doc-row group"
+              className="group flex flex-col justify-between gap-4 rounded-[var(--r-besar)] border p-6 transition-colors"
+              style={{ borderColor: "var(--garis)", backgroundColor: "var(--panel)" }}
             >
-              <span className="doc-row-nomor">{String(i + 1).padStart(2, "0")}</span>
-
-              <span className="min-w-0">
-                <span className="mb-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.1em] text-orange-text">
-                    {labelOf(article.category)}
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="label-mono uppercase" style={{ color: "var(--copper-teks)" }}>
+                    {String(i + 1).padStart(2, "0")} — {labelOf(article.category)}
                   </span>
-                  <span aria-hidden="true" className="text-slate-brand/60">·</span>
-                  <span className="inline-flex items-center gap-1 text-[length:var(--teks-kecil)] text-slate-brand">
-                    <Clock className="h-3 w-3" aria-hidden="true" />
+                  <span className="label-mono shrink-0">
                     {article.read_minutes} mnt baca
                   </span>
-                  <span aria-hidden="true" className="text-slate-brand/60">·</span>
-                  <span className="text-[length:var(--teks-kecil)] text-slate-brand">
-                    {formatInformasiDate(article.published_at)}
-                  </span>
-                </span>
- <span className="block font-bold leading-snug text-navy transition-colors group-hover:text-orange-text text-[length:var(--teks-pimpin)]">
-                  {article.title}
-                </span>
-                {article.excerpt && (
- <span className="mt-1 block leading-relaxed text-slate-brand line-clamp-1 text-[length:var(--teks-meta)]">
-                    {article.excerpt}
-                  </span>
-                )}
-              </span>
+                </div>
 
-              <ArrowRight
-                className="h-4 w-4 shrink-0 text-slate-brand/70 transition-all group-hover:translate-x-1 group-hover:text-orange-text"
-                aria-hidden="true"
-              />
+                <h3 className="text-[0.9375rem] font-semibold leading-snug text-[var(--tinta)] transition-colors group-hover:text-[var(--copper-teks)]">
+                  {article.title}
+                </h3>
+
+                {article.excerpt && (
+                  <p className="line-clamp-2 text-[length:var(--teks-badan)] leading-relaxed text-[var(--tinta-redup)]">
+                    {article.excerpt}
+                  </p>
+                )}
+              </div>
+
+              <span
+                className="label-mono inline-flex items-center gap-1.5 uppercase tracking-wider transition-colors group-hover:text-[var(--tinta)]"
+                style={{ color: "var(--copper-teks)" }}
+              >
+                Baca panduan
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
             </Link>
           ))}
         </div>
 
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ice-line">
-          <p className="text-slate-brand text-[length:var(--teks-meta)] text-center sm:text-left leading-relaxed">
-            Butuh dokumen yang belum ada di daftar?
-          </p>
-          <Link href="/contact" className="btn-outline w-full sm:w-auto shrink-0">
-            Tanyakan ke tim kami
-            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
+        <p className="mt-6 text-[length:var(--teks-mikro)] text-[var(--tinta-hantu)]">
+          Terakhir diperbarui {articles[0] ? formatInformasiDate(articles[0].published_at) : "—"}
+        </p>
+      </Section>
     </Band>
   )
 }

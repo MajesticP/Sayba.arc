@@ -46,7 +46,7 @@ export default function FeatureTabs({ features, techStack, accent }: Props) {
               role="tab"
               aria-selected={aktif}
               onClick={() => setActive(tab.id)}
-              className={`relative min-h-[44px] px-5 md:px-7 py-3 font-bold text-[length:var(--teks-meta)] md:text-sm transition-colors duration-200 ${
+              className={`relative min-h-[44px] px-5 md:px-7 py-3 font-bold text-[length:var(--teks-badan)] md:text-sm transition-colors duration-200 ${
                 aktif ? "text-navy" : "text-slate-brand hover:text-navy"
               }`}
             >

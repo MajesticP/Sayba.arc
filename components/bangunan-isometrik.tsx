@@ -40,15 +40,36 @@ const SISI = [
   [3, 0, 4, 7], // kiri
 ]
 
-/** Normal bidang, dipakai untuk menentukan sisi mana yang menghadap kamera. */
-function normalTerlihat(pts: number[][], sisi: number[]): boolean {
-  // Isometrik: kamera di arah (1, 1, 1). Cukup uji tanda dari cross product
-  // dua rusuk; sisi yang menghadap kamera digambar, sisanya dilewati.
-  const [a, b, c] = sisi.map((i) => pts[i])
-  const ux = b[0] - a[0], uy = b[1] - a[1]
-  const vx = c[0] - a[0], vy = c[1] - a[1]
-  const cross = ux * vy - uy * vx
-  return cross < 0
+/**
+ * Uji sisi menghadap kamera — dengan normal 3D yang benar.
+ *
+ * Versi sebelumnya salah dua kali:
+ *   1. cross product 2D: tandanya bergantung urutan titik, jadi separuh sisi
+ *      yang seharusnya terlihat ikut terbuang.
+ *   2. uji "titik terluar": hanya satu sisi per balok yang lolos, hasilnya
+ *      tetap wireframe.
+ *
+ * Cara yang benar: setiap balok punya enam sisi dengan NORMAL yang diketahui
+ * dari definisi geometrinya (balok sejajar sumbu). Kamera isometrik berada di
+ * arah (1,1,1), jadi sisi terlihat kalau dot(normal, kamera) > 0.
+ *
+ * Normal ditulis langsung per sisi, bukan dihitung dari titik layar — titik
+ * layar sudah terproyeksi dan kehilangan informasi sumbu.
+ */
+const NORMAL_SISI: ReadonlyArray<readonly [number, number, number]> = [
+  [0, 0, -1],  // 0 bawah
+  [0, 0, 1],   // 1 atas
+  [0, -1, 0],  // 2 depan  (y-)
+  [1, 0, 0],   // 3 kanan  (x+)
+  [0, 1, 0],   // 4 belakang (y+)
+  [-1, 0, 0],  // 5 kiri   (x-)
+]
+
+function normalTerlihat(_pts: number[][], sisi: number[]): boolean {
+  const n = NORMAL_SISI[SISI.indexOf(sisi)]
+  if (!n) return true
+  // Kamera isometrik di (1,1,1).
+  return n[0] * 1 + n[1] * 1 + n[2] * 1 > 0
 }
 
 export default function BangunanIsometrik({ className = "" }: { className?: string }) {
@@ -154,14 +175,22 @@ export default function BangunanIsometrik({ className = "" }: { className?: stri
               {SISI.map((sisi, si) => {
                 if (!normalTerlihat(b.pts, sisi)) return null
                 const d = sisi.map((i) => `${b.pts[i][0].toFixed(1)},${b.pts[i][1].toFixed(1)}`).join(" ")
-                // Sisi atas lebih terang: sumber cahaya dari atas, sama
-                // seperti tema lain di situs ini.
+                // Tiga nada, bukan dua. Sisi atas paling terang (menangkap
+                // lampu), sisi samping sedang, sisi depan/belakang paling
+                // gelap. Dengan dua nada yang mirip, bangunan terbaca sebagai
+                // wireframe — terbukti pada render pertama v6.0.
                 const atas = si === 1
+                const samping = si === 3 || si === 2
+                const isi = atas
+                  ? "color-mix(in srgb, var(--tinggi) 70%, var(--panel))"
+                  : samping
+                    ? "var(--naik)"
+                    : "color-mix(in srgb, var(--panel) 60%, var(--kanvas))"
                 return (
                   <polygon
                     key={si}
                     points={d}
-                    fill={atas ? "var(--naik)" : "var(--panel)"}
+                    fill={isi}
                     stroke="var(--garis-terang)"
                     strokeWidth="1"
                     strokeLinejoin="miter"
@@ -190,15 +219,11 @@ export default function BangunanIsometrik({ className = "" }: { className?: stri
         />
       )}
 
-      {/* Label teknis: mono, huruf besar. Menandai visual ini sebagai data,
-          bukan hiasan. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3">
-        <div className="flex flex-col gap-1">
-          <span className="label-mono text-[var(--copper-teks)]">Sistem &amp; Geospasial</span>
-          <span className="label-mono">IT · GIS · CAD/BIM</span>
-        </div>
-        <span className="label-mono angka">0°01′S 109°20′E</span>
-      </div>
+      {/* Catatan: label "Sistem & Geospasial", koordinat, dan grafik garis
+          TIDAK dipasang di sini. Itu bagian dari komposisi hero (referensi
+          menaruhnya sebagai overlay kartu). Menaruhnya juga di sini membuat
+          dua lapisan teks bertumpuk di sudut yang sama — terbukti pada
+          screenshot pertama v6.0. */}
 
       {/* Sumber geometri: ditampilkan kecil di sudut. Bukan hiasan — ini
           membuktikan jalur mana yang dipakai saat runtime, dan berguna saat

@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
-import { Band, SectionHead } from "@/components/band"
+import { Section, SectionHead } from "@/components/band"
 
 interface AboutData {
   title: string; description: string
@@ -35,8 +35,8 @@ function StatCard({ value, label, active, delay }: { value: string; label: strin
     // Kemiringannya tidak dipakai di sini karena kartunya kecil dan angkanya
     // dibaca sekilas — memiringkannya justru menyulitkan.
     <div className={`kartu-sorot kartu kartu-padat rounded-xl p-3 md:p-5 hover:-translate-y-1 transition-all duration-500 ${active ? "animate-fade-in-up" : "opacity-0"}`} style={{ animationDelay: `${delay}ms` }}>
-      <div className="text-[length:var(--teks-pimpin)] md:text-3xl font-bold text-ice mb-1 tabular-nums leading-none">{value}</div>
- <div className="text-orange-soft text-[length:var(--teks-meta)] leading-snug">{label}</div>
+      <div className="text-[length:var(--teks-judul-kecil)] md:text-3xl font-bold text-ice mb-1 tabular-nums leading-none">{value}</div>
+ <div className="text-orange-soft text-[length:var(--teks-badan)] leading-snug">{label}</div>
     </div>
   )
 }
@@ -53,8 +53,7 @@ export default function About({ data }: { data: AboutData }) {
   const left = useInView(); const right = useInView()
 
   return (
-    <Band id="about" aria-labelledby="about-heading">
-      <div className="band-isi">
+    <Section id="about" labelledBy="about-heading">
         <SectionHead
           nomor="04"
           label="Tentang Kami"
@@ -66,7 +65,7 @@ export default function About({ data }: { data: AboutData }) {
 
           {/* Kartu statistik: satu-satunya bidang navy di section ini. */}
           <div ref={left.ref} className={`transition-all duration-700 ease-out ${left.inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}>
-            <div className="kartu kartu-padat rounded-xl p-5 md:p-8 h-full">
+            <div className="h-full rounded-[var(--r-besar)] border p-5 md:p-8">
               <div className="grid grid-cols-2 gap-2.5 md:gap-4">
                 {data.stats.map((stat, index) => (
                   <StatCard key={index} value={stat.value} label={stat.label} active={left.inView} delay={index * 100} />
@@ -81,7 +80,7 @@ export default function About({ data }: { data: AboutData }) {
                   <circle cx="75" cy="45" r="5" fill="#f07a26" />
                   <circle cx="190" cy="55" r="4" fill="#f4f6f9" opacity="0.5" />
                 </svg>
-                <div className="text-[length:var(--teks-kecil)] text-ice/85 text-center mt-1.5 relative z-10">Kalimantan Barat, Indonesia</div>
+                <div className="text-[length:var(--teks-mikro)] text-ice/85 text-center mt-1.5 relative z-10">Kalimantan Barat, Indonesia</div>
               </div>
             </div>
           </div>
@@ -105,7 +104,6 @@ export default function About({ data }: { data: AboutData }) {
             </div>
           </div>
         </div>
-      </div>
-    </Band>
+    </Section>
   )
 }

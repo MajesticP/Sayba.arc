@@ -128,16 +128,16 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
       aria-roledescription="Alur proses kerja"
     >
       <div className="flex items-end justify-between gap-4 mb-1.5">
-        <h2 id="process-flow-title" className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-navy">
+        <h2 id="process-flow-title" className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy">
           Proses Kerja Layanan
         </h2>
         {/* "Tahap 3 dari 6" lebih informatif daripada titik polos, dan sekaligus
             memberi tahu bahwa bagian ini memang berganti-ganti. */}
-        <span className="text-[length:var(--teks-kecil)] text-slate-brand tabular-nums whitespace-nowrap" aria-live="polite">
+        <span className="text-[length:var(--teks-mikro)] text-slate-brand tabular-nums whitespace-nowrap" aria-live="polite">
           Tahap {aktif + 1} dari {items.length}
         </span>
       </div>
-      <p className="text-[length:var(--teks-meta)] text-slate-brand mb-6 md:mb-8 max-w-2xl">
+      <p className="text-[length:var(--teks-badan)] text-slate-brand mb-6 md:mb-8 max-w-2xl">
         Enam tahap yang kami lalui bersama klien, dari konsultasi awal sampai serah terima berkas.
         Klik salah satu nomor untuk melihat penjelasannya.
       </p>
@@ -202,7 +202,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                       onClick={() => pindah(i)}
                       aria-label={`Tahap ${i + 1}: ${step.title}`}
                       aria-current={ini ? "step" : undefined}
-                      className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-[length:var(--teks-meta)] font-bold tabular-nums transition-all ease-out ${durasi} ${
+                      className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-[length:var(--teks-badan)] font-bold tabular-nums transition-all ease-out ${durasi} ${
                         ini || lewat
                           ? "border-orange bg-orange text-white"
                           : "border-ice-line bg-panel text-slate-brand hover:border-orange/50 hover:text-orange-text"
@@ -225,7 +225,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                         tahap aktif sudah tampil di kotak penjelasan di bawahnya,
                         jadi di sini cukup lingkarannya saja. */}
                     <span
-                      className={`mt-2.5 hidden sm:block text-[length:var(--teks-kecil)] leading-snug transition-colors ${durasiIsi} ${
+                      className={`mt-2.5 hidden sm:block text-[length:var(--teks-mikro)] leading-snug transition-colors ${durasiIsi} ${
                         ini ? "font-bold text-navy" : "font-medium text-slate-brand"
                       }`}
                     >

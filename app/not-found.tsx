@@ -24,10 +24,10 @@ export default function NotFound() {
     <main className="min-h-screen flex flex-col">
       <Header navItems={navItems} />
 
-      <Band nada="gelap" id="not-found" className="flex-1">
+      <Band nada="kanvas" id="not-found" className="flex-1">
 
         <div className="relative z-10 w-full max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24 text-center">
-          <p className="text-[length:var(--teks-kecil)] font-bold uppercase tracking-widest text-orange-soft mb-4">
+          <p className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-orange-soft mb-4">
             Kesalahan 404
           </p>
 
@@ -35,7 +35,7 @@ export default function NotFound() {
             404
           </h1>
 
- <h2 className=" text-[length:var(--teks-judul-2)] font-bold text-ice mb-3">
+ <h2 className=" text-[length:var(--teks-judul-besar)] font-bold text-ice mb-3">
             Halaman tidak ditemukan
           </h2>
 

@@ -1,44 +1,29 @@
 "use client"
 
 import Link from "next/link"
-import { isGambarContoh } from "@/lib/image-path"
-import { gambarAmanAtau } from "@/lib/gambar"
 import { ArrowRight } from "lucide-react"
-import { useInView } from "@/hooks/use-in-view"
-import { Band, SectionHead } from "@/components/band"
-import TiltCard from "@/components/tilt-card"
+import { Section, SectionHead, AksiTautan } from "@/components/band"
+import { gambarAmanAtau } from "@/lib/gambar"
+import { isGambarContoh } from "@/lib/image-path"
 import type { Berita } from "@/lib/database.types"
 import type { KategoriItem } from "@/lib/kategori"
 import { formatNewsDate } from "@/lib/news-data"
 
-/**
- * Gambar cadangan bila berita belum punya foto.
- *
- * Sebelumnya ini menunjuk berkas contoh di /public/berita. Berkas contoh itu
- * sudah dihapus, dan memakai foto contoh sebagai cadangan justru menyesatkan
- * pembaca (foto proyek lain tampil seolah milik berita ini). Karena itu
- * cadangannya bukan gambar, melainkan bidang bergaris ukur dengan inisial
- * judul: jujur bahwa fotonya belum ada, dan tetap rapi.
- */
-const FALLBACK_IMG = ""
-
-/** Link Google Drive → proxy gambar lokal */
 function gdriveToImg(url: string | null): string {
-  if (!url || isGambarContoh(url)) return FALLBACK_IMG
-  return gambarAmanAtau(url, FALLBACK_IMG)
+  if (!url || isGambarContoh(url)) return ""
+  return gambarAmanAtau(url, "")
 }
 
 /**
- * NewsHighlight: section Berita di beranda.
+ * Berita — struktur persis referensi (code.html baris 316-395).
  *
- * Kartu dengan foto, berbeda dari section Informasi yang berbentuk daftar.
- * Perbedaan bentuk ini disengaja: berita dibaca karena ketertarikan pada
- * gambar dan topik, dokumen dibaca karena judulnya.
+ * Tiga kartu sejajar, masing-masing: gambar h-44 di atas, lalu isi berpadd,
+ * lalu baris "Baca selengkapnya" di bawah (di luar blok isi, seperti
+ * referensi). Label kategori memakai latar `--tinggi` dengan teks copper —
+ * bukan tint warna kategori, karena referensi memakai satu warna aksen saja.
  *
- * Label kategori memakai warna kategorinya sebagai GARIS dan TINT saja,
- * sedangkan teksnya selalu navy. Alasannya, warna kategori dipilih untuk
- * tampil sebagai bidang, bukan sebagai teks, dan sebagian di antaranya
- * (mis. orange) gagal kontras bila dipakai menulis di latar terang.
+ * Kalau berita belum punya gambar, dipakai pola garis teknik + inisial judul.
+ * Bukan foto contoh: itu akan menyesatkan pembaca.
  */
 export default function NewsHighlight({
   articles,
@@ -47,133 +32,93 @@ export default function NewsHighlight({
   articles: Berita[]
   kategori: KategoriItem[]
 }) {
-
-  const cards = useInView({ threshold: 0.08 })
-
-  // Belum ada artikel terbit: section tidak ditampilkan sama sekali.
   if (!articles.length) return null
 
-  const kategoriOf = (slug: string) =>
-    kategori.find((k) => k.slug.toLowerCase() === slug.toLowerCase())
+  const labelOf = (slug: string) =>
+    kategori.find((k) => k.slug.toLowerCase() === slug.toLowerCase())?.label ?? slug
 
   return (
-    <Band id="berita" aria-labelledby="berita-heading">
-      <div className="band-isi">
-        <SectionHead
-          nomor="03"
-          label="Berita"
-          judul="Catatan Kerja & Kabar Tim"
-          keterangan="Ditulis dari pengalaman lapangan, bukan dari brosur."
-          id="berita-heading"
-          aksi={
+    <Section id="berita" labelledBy="berita-heading">
+      <SectionHead
+        nomor="03"
+        label="Berita"
+        judul="Kabar & Pembaruan Teknis"
+        keterangan="Catatan proyek, pembaruan standar geospasial, dan perkembangan teknologi SAYBA ARC."
+        id="berita-heading"
+        aksi={<AksiTautan href="/berita">Lihat Semua Berita</AksiTautan>}
+      />
+
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {articles.slice(0, 3).map((article) => {
+          const img = gdriveToImg(article.image_url)
+          return (
             <Link
-              href="/berita"
-              className="inline-flex items-center gap-1.5 text-[length:var(--teks-meta)] font-semibold text-slate-brand hover:text-navy transition-colors group shrink-0"
+              key={article.id}
+              href={`/berita/${article.slug}`}
+              className="group flex h-full flex-col justify-between overflow-hidden rounded-[var(--r-besar)] border transition-colors"
+              style={{ borderColor: "var(--garis)", backgroundColor: "var(--naik)" }}
             >
-              Lihat semua berita
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-            </Link>
-          }
-        />
-
-        {/* Di ponsel kartu digulir mendatar dengan lebar 84% supaya kartu
-            berikutnya tetap mengintip, jadi jelas masih ada lanjutannya. */}
-        <div
-          ref={cards.ref}
-          className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 -mb-3 scrollbar-hide sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 md:gap-6 sm:overflow-visible sm:pb-0 sm:mb-0"
-        >
-          {articles.map((article, i) => {
-            const kat = kategoriOf(article.category)
-            const warna = kat?.color ?? "#5a5c62"
-            const label = kat?.label ?? article.category
-            return (
-              /* Kartu berita miring mengikuti kursor, efek TiltedCard dari
-                 React Bits. Di layar sentuh efeknya mati sendiri. */
-              <TiltCard
-                key={article.id}
-                max={4}
-                lift={3}
-                className="shrink-0 w-[85%] snap-center sm:w-auto sm:shrink"
-              >
-                <Link
-                  href={`/berita/${article.slug}`}
-                  className={`kartu-sorot kartu-angkat kartu group flex flex-col items-stretch justify-start h-full overflow-hidden transition-all duration-700 hover:border-orange ${
-                    cards.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                  }`}
-                  style={{ transitionDelay: `${i * 100}ms` }}
-                >
-                  <div className="relative w-full aspect-[8/5] overflow-hidden bg-ice-dim">
-                    {gdriveToImg(article.image_url) ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={gdriveToImg(article.image_url)}
-                        alt=""
-                        loading="lazy"
-                        className="card-img-fill transition-transform duration-500 group-hover:scale-105"
+              <div className="flex flex-col">
+                <div className="h-44 w-full overflow-hidden" style={{ backgroundColor: "var(--kanvas)" }}>
+                  {img ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={img}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="relative h-full w-full" aria-hidden="true">
+                      <div
+                        className="absolute inset-0"
+                        style={{
+                          backgroundImage:
+                            "linear-gradient(to right, rgba(243,244,246,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(243,244,246,0.05) 1px, transparent 1px)",
+                          backgroundSize: "20px 20px",
+                        }}
                       />
-                    ) : (
-                      /* Belum ada foto: bidang garis ukur dengan inisial judul.
-                         Bukan foto contoh, supaya tidak menyesatkan pembaca. */
-                      <span className="absolute inset-0 flex items-center justify-center cutting-grid">
-                        <span className="text-[length:var(--teks-judul-1)] font-bold text-navy/25 select-none" aria-hidden="true">
-                          {article.title.charAt(0)}
-                        </span>
+                      <span className="absolute inset-0 flex items-center justify-center label-mono" style={{ color: "var(--tinta-hantu)" }}>
+                        {article.title.charAt(0)}
                       </span>
-                    )}
-                    {/* Label kategori: warna kategori jadi garis + tint tipis,
-                        teksnya tetap navy supaya selalu lolos kontras. */}
-                    <span
-                      className="absolute top-2.5 left-2.5 inline-flex items-center px-2.5 py-1 rounded-full text-[length:var(--teks-mikro)] font-bold text-navy"
-                      style={{
-                        backgroundColor: "var(--kaca-panel)",
-                        boxShadow: `inset 0 0 0 1.5px ${warna}`,
-                      }}
-                    >
-                      {label}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col flex-1 p-4 md:p-5">
- <h3 className=" text-[length:var(--teks-badan)] font-bold text-navy leading-snug mb-1.5 line-clamp-2 group-hover:text-orange-text transition-colors duration-200">
-                      {article.title}
-                    </h3>
-                    {article.excerpt && (
-                      <p className="text-slate-brand text-[length:var(--teks-meta)] leading-relaxed line-clamp-3 flex-1">
-                        {article.excerpt}
-                      </p>
-                    )}
-                    <div className="mt-3 pt-2.5 border-t border-ice-line flex items-center gap-2 text-[length:var(--teks-kecil)] text-slate-brand">
-                      <span>{formatNewsDate(article.published_at)}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{article.read_minutes} mnt baca</span>
                     </div>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-3 p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className="label-mono uppercase tracking-wider"
+                      style={{ backgroundColor: "var(--tinggi)", color: "var(--copper-teks)", padding: "0.125rem 0.5rem", borderRadius: "var(--r-kecil)" }}
+                    >
+                      {labelOf(article.category)}
+                    </span>
+                    <span className="label-mono shrink-0">{formatNewsDate(article.published_at)}</span>
                   </div>
-                </Link>
-              </TiltCard>
-            )
-          })}
-        </div>
 
-        {/* Petunjuk geser: mobile saja. Penanda dekoratif, bukan kontrol. */}
-        <div className="flex items-center justify-center mt-4 sm:hidden">
-          {articles.map((a) => (
-            <span key={a.id} className="flex items-center justify-center w-6 h-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-brand/60" />
-            </span>
-          ))}
-          <span className="text-[length:var(--teks-mikro)] text-slate-brand ml-1.5">Geser untuk lihat lainnya</span>
-        </div>
+                  <h3 className="text-[0.9375rem] font-semibold leading-snug text-[var(--tinta)] transition-colors group-hover:text-[var(--copper-teks)]">
+                    {article.title}
+                  </h3>
 
-        <div className="mt-6 md:mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ice-line">
-          <p className="text-slate-brand text-[length:var(--teks-meta)] text-center sm:text-left leading-relaxed">
-            Ada pertanyaan tentang cara kami bekerja?
-          </p>
-          <Link href="/contact" className="btn-outline w-full sm:w-auto shrink-0">
-            Hubungi kami
-            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </Link>
-        </div>
+                  {article.excerpt && (
+                    <p className="line-clamp-2 text-[length:var(--teks-badan)] leading-relaxed text-[var(--tinta-redup)]">
+                      {article.excerpt}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div
+                className="label-mono flex items-center gap-1.5 px-6 pb-6 uppercase tracking-wider transition-colors group-hover:text-[var(--tinta)]"
+                style={{ color: "var(--copper-teks)" }}
+              >
+                Baca selengkapnya
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </div>
+            </Link>
+          )
+        })}
       </div>
-    </Band>
+    </Section>
   )
 }

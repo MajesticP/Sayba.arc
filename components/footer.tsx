@@ -38,8 +38,8 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
               <img src="/logo-256.png" alt={siteConfig.name} width={32} height={32} loading="lazy" decoding="async" className="w-8 h-8 rounded-md object-contain" />
               <span className="font-bold text-ice text-[length:var(--teks-badan)]">{siteConfig.name}</span>
             </div>
-            <p className="text-[length:var(--teks-kecil)] leading-relaxed mb-1 max-w-sm text-ice/70">Konsultan IT dan engineering dari Pontianak. Melayani pengembangan perangkat lunak, sistem informasi, pemetaan spasial, dan dokumen rancang bangun.</p>
-            <p className="text-[length:var(--teks-kecil)] text-ice/65">{siteConfig.address}</p>
+            <p className="text-[length:var(--teks-mikro)] leading-relaxed mb-1 max-w-sm text-ice/70">Konsultan IT dan engineering dari Pontianak. Melayani pengembangan perangkat lunak, sistem informasi, pemetaan spasial, dan dokumen rancang bangun.</p>
+            <p className="text-[length:var(--teks-mikro)] text-ice/65">{siteConfig.address}</p>
             <div className="flex flex-wrap gap-1.5 mt-3">
               <span className="text-[length:var(--teks-mikro)] px-2 py-0.5 rounded-full border border-orange/40 text-orange-soft">IT Consultant</span>
               <span className="text-[length:var(--teks-mikro)] px-2 py-0.5 rounded-full border border-ice/20 text-ice/70">Engineering Consultant</span>
@@ -51,14 +51,14 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
               ponsel: Brand, Navigasi, Legalitas, Kontak. Kelas order-* memulihkan
               urutan desktop (Kontak sebelum Legalitas) tanpa mengubah urutan DOM. */}
           <div className="col-span-2 md:col-span-1 order-2 border-t border-ice/12 pt-5 md:border-t-0 md:pt-0">
-            <h3 className="text-ice font-semibold text-[length:var(--teks-kecil)] uppercase tracking-wider mb-2 md:mb-4">Navigasi</h3>
+            <h3 className="text-ice font-semibold text-[length:var(--teks-mikro)] uppercase tracking-wider mb-2 md:mb-4">Navigasi</h3>
             {/* Dua kolom supaya daftarnya tidak memanjang ke bawah. Pembagiannya
                 dihitung dari jumlah tautan, jadi tetap seimbang kalau menu
                 ditambah atau dikurangi di lib/data.ts. */}
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:gap-y-1.5">
               {footerLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-[length:var(--teks-kecil)] text-ice/75 hover:text-orange-soft transition-colors duration-200">{link.label}</Link>
+                  <Link href={link.href} className="text-[length:var(--teks-mikro)] text-ice/75 hover:text-orange-soft transition-colors duration-200">{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -66,9 +66,9 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
 
           {/* Legalitas */}
           <div className="col-span-2 md:col-span-1 order-3 md:order-4 border-t border-ice/12 pt-5 md:border-t-0 md:pt-0">
-            <h3 className="text-ice font-semibold text-[length:var(--teks-kecil)] uppercase tracking-wider mb-2 md:mb-4">Legalitas</h3>
+            <h3 className="text-ice font-semibold text-[length:var(--teks-mikro)] uppercase tracking-wider mb-2 md:mb-4">Legalitas</h3>
 
-            <p className="text-[length:var(--teks-kecil)] text-ice/85 font-semibold">
+            <p className="text-[length:var(--teks-mikro)] text-ice/85 font-semibold">
               {legalitas.namaUsaha}
               {legalitas.bentukUsaha && (
                 <span className="text-ice/65 font-normal"> · {legalitas.bentukUsaha}</span>
@@ -76,7 +76,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
             </p>
 
             {/* Nomor ditulis dengan angka tabular agar deretnya rata */}
-            <dl className="mt-1.5 space-y-0.5 text-[length:var(--teks-kecil)] text-ice/65 tabular-nums">
+            <dl className="mt-1.5 space-y-0.5 text-[length:var(--teks-mikro)] text-ice/65 tabular-nums">
               {legalitas.nib && (
                 <div className="flex gap-1.5">
                   <dt className="text-ice/65">NIB</dt>
@@ -117,7 +117,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[length:var(--teks-kecil)] text-ice/65 hover:text-orange-soft transition-colors duration-200 underline decoration-ice/30 underline-offset-2 hover:decoration-orange-soft"
+                    className="text-[length:var(--teks-mikro)] text-ice/65 hover:text-orange-soft transition-colors duration-200 underline decoration-ice/30 underline-offset-2 hover:decoration-orange-soft"
                   >
                     {link.label}
                   </Link>
@@ -128,13 +128,13 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
 
           {/* Contact */}
           <div className="col-span-2 md:col-span-1 order-4 md:order-3 border-t border-ice/12 pt-5 md:border-t-0 md:pt-0">
-            <h3 className="text-ice font-semibold text-[length:var(--teks-kecil)] uppercase tracking-wider mb-2 md:mb-4">Kontak</h3>
+            <h3 className="text-ice font-semibold text-[length:var(--teks-mikro)] uppercase tracking-wider mb-2 md:mb-4">Kontak</h3>
             <div className="space-y-1.5 mb-3">
-              <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-1.5 text-[length:var(--teks-kecil)] text-ice/75 hover:text-orange-soft transition-colors break-all">
+              <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-1.5 text-[length:var(--teks-mikro)] text-ice/75 hover:text-orange-soft transition-colors break-all">
                 <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                 {siteConfig.email}
               </a>
-              <p className="flex items-center gap-1.5 text-[length:var(--teks-kecil)] text-ice/75">
+              <p className="flex items-center gap-1.5 text-[length:var(--teks-mikro)] text-ice/75">
                 <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                 {siteConfig.phone}
               </p>
@@ -150,7 +150,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
           </div>
         </div>
 
-        <div className="border-t border-ice/12 pt-4 flex flex-col sm:flex-row justify-between items-center gap-1 text-[length:var(--teks-kecil)] text-ice/65">
+        <div className="border-t border-ice/12 pt-4 flex flex-col sm:flex-row justify-between items-center gap-1 text-[length:var(--teks-mikro)] text-ice/65">
           <span>© {new Date().getFullYear()} {siteConfig.name}. Hak cipta dilindungi.</span>
           <span className="hidden sm:block">Konsultan IT &amp; Engineering · Pontianak</span>
         </div>

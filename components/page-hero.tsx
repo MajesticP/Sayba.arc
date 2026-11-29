@@ -33,7 +33,7 @@ export default function PageHero({
   return (
     <Band
       id="page-hero"
-      nada="gelap"
+      nada="kanvas"
       garisAtas={false}
       className="pt-24 pb-10 md:pt-28 md:pb-14"
     >
@@ -45,7 +45,7 @@ export default function PageHero({
                 {eyebrow}
               </p>
             )}
- <h1 className="max-w-[22ch] font-bold leading-[1.1] tracking-[-0.025em] text-ice text-[length:var(--teks-judul-1)]">
+ <h1 className="max-w-[22ch] font-bold leading-[1.1] tracking-[-0.025em] text-ice text-[length:var(--teks-judul-raksasa)]">
               {title}
             </h1>
             {subtitle && (

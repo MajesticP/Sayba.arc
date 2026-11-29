@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next"
 import { Geist, JetBrains_Mono } from "next/font/google"
 import { headers } from "next/headers"
 import { ogImage } from "@/lib/data"
-import CuttingBoardBackground from "@/components/band"
 import KartuSorot from "@/components/kartu-sorot"
 import "./globals.css"
 
@@ -95,7 +94,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {/* Motif meja potong sebagai latar halaman penuh. Elemen ini fixed di
             belakang konten, jadi terlihat konsisten dari atas sampai bawah
             halaman, termasuk di sela-sela section yang mengambang di atasnya. */}
-        <CuttingBoardBackground variant="page" />
         <div className="relative z-10">{children}</div>
       </body>
     </html>

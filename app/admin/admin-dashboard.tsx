@@ -399,7 +399,7 @@ export default function AdminDashboard() {
             <Map size={13} className="text-navy" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-extrabold text-[length:var(--teks-kecil)] tracking-tight leading-none">SAYBA ARC</p>
+            <p className="font-extrabold text-[length:var(--teks-mikro)] tracking-tight leading-none">SAYBA ARC</p>
             <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5">Admin Panel</p>
           </div>
           <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-white/65 hover:text-white/95 p-1">
@@ -415,7 +415,7 @@ export default function AdminDashboard() {
               key={t}
               onClick={() => switchTab(t)}
               className={cn(
-                "w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-medium transition-all",
+                "w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-medium transition-all",
                 tab === t ? "bg-ice/10 text-ice" : "text-white/70 hover:text-white/95 hover:bg-white/[0.04]"
               )}
             >
@@ -447,7 +447,7 @@ export default function AdminDashboard() {
               href="https://supabase.com/dashboard"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-medium text-white/70 hover:text-white/95 hover:bg-white/[0.04] transition-all"
+              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-medium text-white/70 hover:text-white/95 hover:bg-white/[0.04] transition-all"
             >
               <Settings size={13} />Supabase
               <ExternalLink size={10} className="ml-auto opacity-50" />
@@ -478,7 +478,7 @@ export default function AdminDashboard() {
             <Menu size={18} />
           </button>
 
-          <h1 className="font-bold text-[length:var(--teks-meta)] flex-1 truncate">{tabLabel(tab)}</h1>
+          <h1 className="font-bold text-[length:var(--teks-badan)] flex-1 truncate">{tabLabel(tab)}</h1>
 
           {(tab === "portfolio" || tab === "layanan" || tab === "informasi" || tab === "kategori" || tab === "berita") && (
             <button
@@ -498,7 +498,7 @@ export default function AdminDashboard() {
 
           <button
             onClick={handleAdd}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-orange text-navy border border-orange/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-orange-soft transition-all flex-shrink-0"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[length:var(--teks-mikro)] font-semibold bg-orange text-navy border border-orange/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-orange-soft transition-all flex-shrink-0"
           >
             <Plus size={13} />
             <span className="hidden sm:inline">
@@ -518,7 +518,7 @@ export default function AdminDashboard() {
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder={`Cari ${tab}…`}
-              className="flex-1 bg-transparent text-[length:var(--teks-meta)] text-white placeholder:text-white/75 outline-none"
+              className="flex-1 bg-transparent text-[length:var(--teks-badan)] text-white placeholder:text-white/75 outline-none"
             />
             {search && <button onClick={() => setSearch("")} className="text-white/65 hover:text-white/95"><X size={12} /></button>}
           </div>
@@ -592,7 +592,7 @@ export default function AdminDashboard() {
           {/* Table card */}
           <div className="admin-kaca border border-white/[0.09] rounded-[var(--r-sedang)] overflow-hidden">
             <div className="flex items-center gap-2 px-4 py-3 border-b border-white/[0.07]">
-              <p className="font-bold text-[length:var(--teks-meta)] flex-1 truncate">
+              <p className="font-bold text-[length:var(--teks-badan)] flex-1 truncate">
                 {tab === "portfolio" ? "Daftar Portofolio"
                   : tab === "layanan" ? "Daftar Layanan"
                   : tab === "informasi" ? "Daftar Informasi"
@@ -720,13 +720,13 @@ export default function AdminDashboard() {
       <Modal open={!!deleteTarget} onClose={() => { deleteRef.current = null; setDeleteTarget(null) }} maxW="max-w-sm">
         <ModalHeader icon={<Trash2 size={15} className="text-bahaya-terang" />} iconBg="bg-bahaya/20" title="Konfirmasi Hapus" onClose={() => { deleteRef.current = null; setDeleteTarget(null) }} />
         <div className="px-4 py-4">
-          <p className="text-[length:var(--teks-meta)] text-white/75 leading-relaxed">
+          <p className="text-[length:var(--teks-badan)] text-white/75 leading-relaxed">
             Yakin hapus <span className="text-white font-semibold">"{deleteTarget?.name}"</span>? Tindakan ini tidak dapat dibatalkan.
           </p>
         </div>
         <ModalFooter>
-          <button onClick={() => { deleteRef.current = null; setDeleteTarget(null) }} disabled={deleting} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-          <button onClick={handleDelete} disabled={deleting} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-bahaya/20 text-bahaya-terang border border-bahaya-garis/40 hover:bg-bahaya/30 transition-all disabled:opacity-50">
+          <button onClick={() => { deleteRef.current = null; setDeleteTarget(null) }} disabled={deleting} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+          <button onClick={handleDelete} disabled={deleting} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold bg-bahaya/20 text-bahaya-terang border border-bahaya-garis/40 hover:bg-bahaya/30 transition-all disabled:opacity-50">
             {deleting ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
             {deleting ? "Menghapus…" : "Ya, Hapus"}
           </button>
@@ -737,7 +737,7 @@ export default function AdminDashboard() {
       <div className="fixed bottom-16 lg:bottom-5 right-3 flex flex-col gap-2 z-[999] max-w-[calc(100vw-24px)]">
         {toasts.map(t => (
           <div key={t.id} className={cn(
-            "flex items-center gap-2 px-3 py-2.5 rounded-[var(--r-sedang)] border text-[length:var(--teks-kecil)] font-medium shadow-xl bg-navy-700",
+            "flex items-center gap-2 px-3 py-2.5 rounded-[var(--r-sedang)] border text-[length:var(--teks-mikro)] font-medium shadow-xl bg-navy-700",
             t.type === "success" ? "border-sukses-terang/45" : "border-bahaya-garis/45"
           )}>
             {t.type === "success"
@@ -757,7 +757,7 @@ function StatCard({ label, value, color }: { label: string; value: number; color
     <div className="admin-kaca border border-white/[0.09] rounded-[var(--r-sedang)] p-2.5 sm:p-3 relative overflow-hidden hover:border-white/10 transition-colors min-w-[122px] flex-shrink-0 sm:min-w-0 sm:flex-shrink">
       <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ backgroundColor: color }} />
       <p className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-white/75 mb-1 sm:mb-1.5 leading-tight truncate">{label}</p>
- <p className=" text-[length:var(--teks-judul-2)] font-extrabold leading-none tracking-tight" style={{ color }}>{value}</p>
+ <p className=" text-[length:var(--teks-judul-besar)] font-extrabold leading-none tracking-tight" style={{ color }}>{value}</p>
     </div>
   )
 }
@@ -794,7 +794,7 @@ function PortfolioTable({ data, loading, onEdit, onDelete, depts }: {
             {data.map(p => (
               <tr key={p.id} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group">
                 <td className="px-4 py-3">
-                  <p className="text-[length:var(--teks-meta)] font-medium text-white">{p.title}</p>
+                  <p className="text-[length:var(--teks-badan)] font-medium text-white">{p.title}</p>
                   {p.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 max-w-[240px] truncate">{p.description}</p>}
                 </td>
                 <td className="px-4 py-3"><DeptBadge dept={p.dept} depts={depts} /></td>
@@ -814,7 +814,7 @@ function PortfolioTable({ data, loading, onEdit, onDelete, depts }: {
       <div className="lg:hidden">
         {data.map(p => (
           <CardRow key={p.id} actions={<><button onClick={() => onEdit(p)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(p)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
-            <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{p.title}</p>
+            <p className="text-[length:var(--teks-badan)] font-medium text-white truncate">{p.title}</p>
             {p.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 line-clamp-1">{p.description}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
               <DeptBadge dept={p.dept} depts={depts} />
@@ -851,7 +851,7 @@ function LayananTable({ data, loading, onEdit, onDelete, depts }: {
               <tr key={l.id} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group">
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-1.5">
-                    <p className="text-[length:var(--teks-meta)] font-medium text-white">{l.title}</p>
+                    <p className="text-[length:var(--teks-badan)] font-medium text-white">{l.title}</p>
                     {l.featured_order !== null && l.featured_order !== undefined && (
                       <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-ice/15 text-ice text-[length:var(--teks-mikro)] font-bold"><Star size={9} className="inline -mt-px" aria-hidden="true" /> #{l.featured_order}</span>
                     )}
@@ -902,7 +902,7 @@ function LayananTable({ data, loading, onEdit, onDelete, depts }: {
         {data.map(l => (
           <CardRow key={l.id} actions={<><button onClick={() => onEdit(l)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(l)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
             <div className="flex items-center gap-1.5 truncate">
-              <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{l.title}</p>
+              <p className="text-[length:var(--teks-badan)] font-medium text-white truncate">{l.title}</p>
               {l.featured_order !== null && l.featured_order !== undefined && (
                 <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-ice/15 text-ice text-[length:var(--teks-mikro)] font-bold flex-shrink-0"> #{l.featured_order}</span>
               )}
@@ -1034,8 +1034,8 @@ function PortfolioModal({ open, initial, onClose, onSaved, onError, depts }: {
 
       </div>
       <ModalFooter>
-        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -1084,7 +1084,7 @@ function GalleryEditor({ items, onChange, onTrackChange }: {
       <input id={inputId} type="file" multiple accept={IMAGE_ACCEPT} className="hidden"
         onChange={e => { handleFiles(e.target.files); e.target.value = "" }} />
       <label htmlFor={inputId} aria-disabled={uploading}
-        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-navy-700 border border-white/[0.07] text-white/75 hover:text-white hover:border-white/20 transition-all cursor-pointer aria-disabled:opacity-50 aria-disabled:pointer-events-none">
+        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold bg-navy-700 border border-white/[0.07] text-white/75 hover:text-white hover:border-white/20 transition-all cursor-pointer aria-disabled:opacity-50 aria-disabled:pointer-events-none">
         {uploading ? <Loader2 size={13} className="animate-spin" /> : <ImagePlus size={13} />}
         {uploading ? "Mengunggah…" : "Tambah Foto"}
       </label>
@@ -1412,7 +1412,7 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
                   type="button"
                   onClick={() => set("featured_order", v)}
                   className={cn(
-                    "relative px-3 py-1.5 rounded-lg text-[length:var(--teks-kecil)] font-semibold border transition-all text-left",
+                    "relative px-3 py-1.5 rounded-lg text-[length:var(--teks-mikro)] font-semibold border transition-all text-left",
                     isSelected
                       ? "bg-ice text-navy border-ice"
                       : isTaken
@@ -1475,8 +1475,8 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
         </BagianLipat>
       </div>
       <ModalFooter>
-        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -1514,7 +1514,7 @@ function InformasiTable({ data, loading, kategori, onEdit, onDelete }: {
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-1.5">
                     {b.featured && <span className="text-[length:var(--teks-mikro)] font-black uppercase tracking-widest text-ice bg-ice/10 border border-ice/25 px-1.5 py-0.5 rounded-md flex-shrink-0">Sorotan</span>}
-                    <p className="text-[length:var(--teks-meta)] font-medium text-white truncate max-w-[260px]">{b.title}</p>
+                    <p className="text-[length:var(--teks-badan)] font-medium text-white truncate max-w-[260px]">{b.title}</p>
                   </div>
                   {b.excerpt && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 max-w-[260px] truncate">{b.excerpt}</p>}
                 </td>
@@ -1531,7 +1531,7 @@ function InformasiTable({ data, loading, kategori, onEdit, onDelete }: {
                   ) : <span className="text-[length:var(--teks-mikro)] text-white/75 italic">, </span>}
                 </td>
                 <td className="px-4 py-3">
-                  <span className="text-[length:var(--teks-kecil)] text-white/70">{beritaDateLabel(b.published_at)}</span>
+                  <span className="text-[length:var(--teks-mikro)] text-white/70">{beritaDateLabel(b.published_at)}</span>
                   <span className="block text-[length:var(--teks-mikro)] text-white/75">{b.read_minutes} mnt · {b.views.toLocaleString("id-ID")} dibaca</span>
                 </td>
                 <td className="px-4 py-3"><StatusBadge status={b.status} /></td>
@@ -1550,7 +1550,7 @@ function InformasiTable({ data, loading, kategori, onEdit, onDelete }: {
       <div className="lg:hidden">
         {data.map(b => (
           <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
-            <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{b.title}</p>
+            <p className="text-[length:var(--teks-badan)] font-medium text-white truncate">{b.title}</p>
             {b.excerpt && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 line-clamp-1">{b.excerpt}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
               {b.featured && <span className="text-[length:var(--teks-mikro)] font-black uppercase tracking-widest text-ice bg-ice/10 border border-ice/25 px-1.5 py-0.5 rounded-md">Sorotan</span>}
@@ -1699,18 +1699,18 @@ function InformasiModal({ open, initial, kategori, onClose, onSaved, onError }: 
             <Field label="Penulis" hint="Nama yang tampil sebagai penulis artikel."><Input value={form.author} onChange={v => set("author", v)} placeholder="Tim GIS SAYBA ARC" /></Field>
             <Field label="Tanggal Terbit" hint="Tanggal resmi artikel dipublikasikan.">
               <input type="date" value={form.published_at} onChange={e => set("published_at", e.target.value)}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-badan)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <Field label="Waktu Baca (mnt)" hint="Tombol di editor isi mengisi ini otomatis.">
               <input type="number" min={1} value={form.read_minutes} onChange={e => set("read_minutes", e.target.value)}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-badan)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
             <Field label="Jumlah Dibaca" hint="Hitungan tampilan awal.">
               <input type="number" min={0} value={form.views} onChange={e => set("views", e.target.value)}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-badan)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
             <Field label="Status" hint="Draft disembunyikan dari publik.">
               <Select value={form.status} onChange={v => set("status", v)} options={[{ value: "active", label: "Active: tampil" }, { value: "draft", label: "Draft: tersembunyi" }, { value: "archived", label: "Archived: arsip" }]} />
@@ -1733,7 +1733,7 @@ function InformasiModal({ open, initial, kategori, onClose, onSaved, onError }: 
             {form.featured && <CheckCircle size={11} className="text-navy" />}
           </span>
           <span>
-            <span className={cn("block text-[length:var(--teks-kecil)] font-semibold", form.featured ? "text-ice" : "text-white/70")}>Jadikan artikel Sorotan</span>
+            <span className={cn("block text-[length:var(--teks-mikro)] font-semibold", form.featured ? "text-ice" : "text-white/70")}>Jadikan artikel Sorotan</span>
             <span className="block text-[length:var(--teks-mikro)] text-white/65 mt-0.5">Tampil sebagai kartu besar di atas halaman /informasi. Hanya satu artikel yang bisa jadi Sorotan: menandai ini otomatis melepas tanda dari artikel lain.</span>
           </span>
         </button>
@@ -1752,8 +1752,8 @@ function InformasiModal({ open, initial, kategori, onClose, onSaved, onError }: 
         />
       </div>
       <ModalFooter>
-        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -1778,7 +1778,7 @@ function ModalHeader({ icon, iconBg, title, onClose }: { icon: React.ReactNode; 
   return (
     <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/[0.07]">
       <div className={cn("w-8 h-8 rounded-[var(--r-sedang)] flex items-center justify-center flex-shrink-0", iconBg)}>{icon}</div>
-      <h2 className="font-bold text-[length:var(--teks-meta)] flex-1">{title}</h2>
+      <h2 className="font-bold text-[length:var(--teks-badan)] flex-1">{title}</h2>
       <button onClick={onClose} className="text-white/65 hover:text-white/95 transition-colors p-1 rounded-lg hover:bg-white/[0.06]"><X size={16} /></button>
     </div>
   )
@@ -1799,17 +1799,17 @@ function Field({ label, required, hint, children }: { label: string; required?: 
 }
 
 function Input({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
-  return <input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors" />
+  return <input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-badan)] text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors" />
 }
 
 function Textarea({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
-  return <textarea value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} rows={3} className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors resize-y" />
+  return <textarea value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} rows={3} className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-badan)] text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors resize-y" />
 }
 
 function Select({ value, onChange, options }: { value: string; onChange: (v: string) => void; options: { value: string; label: string }[] }) {
   return (
     <div className="relative">
-      <select value={value} onChange={e => onChange(e.target.value)} className="w-full appearance-none bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors pr-8">
+      <select value={value} onChange={e => onChange(e.target.value)} className="w-full appearance-none bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-badan)] text-white outline-none focus:border-ice/40 transition-colors pr-8">
         {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
       <ChevronDown size={12} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/65 pointer-events-none" />
@@ -1876,7 +1876,7 @@ function ImageUploadField({ value, onChange, folder, label = "Gambar (JPG/PNG/We
         onChange={e => { handleFile(e.target.files?.[0]); e.target.value = "" }} />
       <div className="flex items-center gap-2">
         <label htmlFor={inputId} aria-disabled={uploading}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-navy-700 border border-white/[0.07] text-white/75 hover:text-white hover:border-white/20 transition-all cursor-pointer aria-disabled:opacity-50 aria-disabled:pointer-events-none">
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold bg-navy-700 border border-white/[0.07] text-white/75 hover:text-white hover:border-white/20 transition-all cursor-pointer aria-disabled:opacity-50 aria-disabled:pointer-events-none">
           {uploading ? <Loader2 size={13} className="animate-spin" /> : <ImageIcon size={13} />}
           {uploading ? "Mengunggah…" : "Upload Gambar"}
         </label>
@@ -1896,11 +1896,11 @@ function ImageUploadField({ value, onChange, folder, label = "Gambar (JPG/PNG/We
 }
 
 function TableLoading() {
-  return <div className="flex items-center justify-center gap-2 py-10 text-white/65 text-[length:var(--teks-meta)]"><Loader2 size={15} className="animate-spin" /> Memuat data…</div>
+  return <div className="flex items-center justify-center gap-2 py-10 text-white/65 text-[length:var(--teks-badan)]"><Loader2 size={15} className="animate-spin" /> Memuat data…</div>
 }
 
 function TableEmpty({ label }: { label: string }) {
-  return <div className="py-10 text-center text-white/75 text-[length:var(--teks-meta)]"><LayoutGrid size={22} className="mx-auto mb-3 opacity-20" />Belum ada data {label}</div>
+  return <div className="py-10 text-center text-white/75 text-[length:var(--teks-badan)]"><LayoutGrid size={22} className="mx-auto mb-3 opacity-20" />Belum ada data {label}</div>
 }
 
 // ── SEO & Meta Tag (dipakai ulang oleh semua modal) ─────────────────────────
@@ -2056,7 +2056,7 @@ function KategoriTable({ data, loading, onEdit, onDelete, scopeLabel }: {
             {data.map(k => (
               <tr key={k.slug} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group">
                 <td className="px-4 py-3">
-                  <p className="text-[length:var(--teks-meta)] font-medium text-white">{k.label}</p>
+                  <p className="text-[length:var(--teks-badan)] font-medium text-white">{k.label}</p>
                   {k.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 max-w-[260px] truncate">{k.description}</p>}
                 </td>
                 <td className="px-4 py-3"><code className="text-[length:var(--teks-mikro)] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">{k.slug}</code></td>
@@ -2066,7 +2066,7 @@ function KategoriTable({ data, loading, onEdit, onDelete, scopeLabel }: {
                     <code className="text-[length:var(--teks-mikro)] text-white/65">{k.color}</code>
                   </div>
                 </td>
-                <td className="px-4 py-3"><span className="text-[length:var(--teks-kecil)] text-white/70 font-mono">{k.sort_order}</span></td>
+                <td className="px-4 py-3"><span className="text-[length:var(--teks-mikro)] text-white/70 font-mono">{k.sort_order}</span></td>
                 <td className="px-4 py-3">
                   <span className={cn("inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-semibold ring-1",
                     k.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
@@ -2089,7 +2089,7 @@ function KategoriTable({ data, loading, onEdit, onDelete, scopeLabel }: {
           <CardRow key={k.slug} actions={<><button onClick={() => onEdit(k)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(k)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
             <div className="flex items-center gap-2">
               <span className="w-3.5 h-3.5 rounded-[var(--r-kecil)] border border-white/15 flex-shrink-0" style={{ backgroundColor: k.color }} />
-              <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{k.label}</p>
+              <p className="text-[length:var(--teks-badan)] font-medium text-white truncate">{k.label}</p>
             </div>
             {k.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 line-clamp-1">{k.description}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
@@ -2212,7 +2212,7 @@ function KategoriModal({ open, initial, defaultScope, onClose, onSaved, onError 
           {initial ? (
             <div className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-navy-700 border border-white/[0.07]">
               <Tag size={12} className="text-ice" />
-              <span className="text-[length:var(--teks-kecil)] text-white/70">
+              <span className="text-[length:var(--teks-mikro)] text-white/70">
                 {KATEGORI_SCOPES.find(x => x.value === initial.scope)?.label ?? initial.scope}
               </span>
             </div>
@@ -2227,7 +2227,7 @@ function KategoriModal({ open, initial, defaultScope, onClose, onSaved, onError 
                   onClick={() => set("scope", sc.value as KategoriScope)}
                   title={sc.hint}
                   className={cn(
-                    "px-2.5 py-1.5 rounded-lg text-[length:var(--teks-kecil)] font-semibold border transition-all",
+                    "px-2.5 py-1.5 rounded-lg text-[length:var(--teks-mikro)] font-semibold border transition-all",
                     form.scope === sc.value
                       ? "bg-ice/10 text-ice border-ice/30"
                       : "bg-navy-700 text-white/70 border-white/[0.07] hover:text-white/95 hover:border-white/20"
@@ -2270,14 +2270,14 @@ function KategoriModal({ open, initial, defaultScope, onClose, onSaved, onError 
               onChange={e => set("color", e.target.value)}
               onBlur={e => { const v = e.target.value.trim(); if (!/^#[0-9a-fA-F]{6}$/.test(v)) set("color", "#5a5c62") }}
               placeholder="#5a5c62"
-              className="w-28 bg-navy-700 border border-white/[0.07] rounded-lg px-2 py-1 text-[length:var(--teks-kecil)] font-mono text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors"
+              className="w-28 bg-navy-700 border border-white/[0.07] rounded-lg px-2 py-1 text-[length:var(--teks-mikro)] font-mono text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors"
             />
           </div>
         </Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Urutan Tampil" hint="Angka kecil tampil lebih dulu.">
             <input type="number" value={form.sort_order} onChange={e => set("sort_order", Number(e.target.value))}
-              className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
+              className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-badan)] text-white outline-none focus:border-ice/40 transition-colors" />
           </Field>
           <Field label="Status" hint="Nonaktif menyembunyikan kategori dari pilihan.">
             <Select value={form.status} onChange={v => set("status", v as "active" | "draft")} options={[{ value: "active", label: "Aktif" }, { value: "draft", label: "Nonaktif" }]} />
@@ -2285,8 +2285,8 @@ function KategoriModal({ open, initial, defaultScope, onClose, onSaved, onError 
         </div>
       </div>
       <ModalFooter>
-        <button onClick={onClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={onClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -2316,8 +2316,8 @@ function DepartemenTable({ data, loading, jumlahLayanan, onEdit, onDelete }: {
   if (!data.length) {
     return (
       <div className="text-center py-12 px-4">
-        <p className="text-white/70 text-[length:var(--teks-meta)] font-medium mb-1.5">Belum ada departemen</p>
-        <p className="text-white/75 text-[length:var(--teks-kecil)] max-w-sm mx-auto leading-relaxed">
+        <p className="text-white/70 text-[length:var(--teks-badan)] font-medium mb-1.5">Belum ada departemen</p>
+        <p className="text-white/75 text-[length:var(--teks-mikro)] max-w-sm mx-auto leading-relaxed">
           Tekan tombol Tambah Departemen untuk membuat yang pertama. Departemen dipakai
           untuk mengelompokkan layanan dan portofolio.
         </p>
@@ -2341,12 +2341,12 @@ function DepartemenTable({ data, loading, jumlahLayanan, onEdit, onDelete }: {
               return (
                 <tr key={d.value} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group">
                   <td className="px-4 py-3">
-                    <p className="text-[length:var(--teks-meta)] font-medium text-white">{d.label}</p>
+                    <p className="text-[length:var(--teks-badan)] font-medium text-white">{d.label}</p>
                     {d.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 max-w-[300px] truncate">{d.description}</p>}
                   </td>
                   <td className="px-4 py-3"><code className="text-[length:var(--teks-mikro)] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">{d.value}</code></td>
                   <td className="px-4 py-3">
-                    <span className="text-[length:var(--teks-kecil)] text-white/70">{d.scope?.length ?? 0} butir</span>
+                    <span className="text-[length:var(--teks-mikro)] text-white/70">{d.scope?.length ?? 0} butir</span>
                   </td>
                   <td className="px-4 py-3">
                     <span className={cn("inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-semibold ring-1",
@@ -2382,9 +2382,9 @@ function DepartemenTable({ data, loading, jumlahLayanan, onEdit, onDelete }: {
               <div className="flex items-start gap-3">
                 <span className="w-8 h-8 rounded-lg flex-shrink-0 mt-0.5" style={{ backgroundColor: `${d.color}22`, boxShadow: `inset 0 0 0 1.5px ${d.color}` }} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{d.label}</p>
+                  <p className="text-[length:var(--teks-badan)] font-medium text-white truncate">{d.label}</p>
                   <code className="text-[length:var(--teks-mikro)] text-white/65">{d.value}</code>
-                  {d.description && <p className="text-[length:var(--teks-kecil)] text-white/65 mt-1 line-clamp-2">{d.description}</p>}
+                  {d.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-1 line-clamp-2">{d.description}</p>}
                   <div className="flex items-center gap-2 mt-2">
                     <span className={cn("inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-semibold ring-1",
                       dipakai > 0 ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-white/[0.04] text-white/65 ring-white/[0.06]")}>
@@ -2496,7 +2496,7 @@ function DepartemenModal({ open, initial, onClose, onSaved, onError }: {
             onChange={e => setScope(e.target.value)}
             rows={5}
             placeholder={"Website & aplikasi web\nAplikasi mobile & desktop\nBackend, API, dan basis data"}
-            className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-kecil)] text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors resize-y leading-relaxed"
+            className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-mikro)] text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors resize-y leading-relaxed"
           />
         </Field>
 
@@ -2512,12 +2512,12 @@ function DepartemenModal({ open, initial, onClose, onSaved, onError }: {
 
         <Field label="Urutan Tampil" hint="Angka kecil tampil lebih dulu di halaman Layanan.">
           <input type="number" value={sortOrder} onChange={e => setSortOrder(Number(e.target.value))}
-            className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
+            className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-badan)] text-white outline-none focus:border-ice/40 transition-colors" />
         </Field>
       </div>
       <ModalFooter>
-        <button onClick={onClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={onClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -2558,12 +2558,12 @@ function TimTable({ data, loading, onEdit, onDelete }: {
                           ? <img src={photoSrc} alt={m.name} className="w-full object-cover" style={{ height: "100%" }} onError={e => { (e.target as HTMLImageElement).style.display = "none" }} />
                           : <span className="text-sm font-bold text-ice">{m.name.charAt(0)}</span>}
                       </div>
-                      <p className="text-[length:var(--teks-meta)] font-medium text-white">{m.name}</p>
+                      <p className="text-[length:var(--teks-badan)] font-medium text-white">{m.name}</p>
                     </div>
                   </td>
-                  <td className="px-4 py-3"><p className="text-[length:var(--teks-kecil)] text-ice font-medium">{m.role}</p></td>
+                  <td className="px-4 py-3"><p className="text-[length:var(--teks-mikro)] text-ice font-medium">{m.role}</p></td>
                   <td className="px-4 py-3 max-w-[200px]"><p className="text-[length:var(--teks-mikro)] text-white/65 line-clamp-2">{m.bio ?? ", "}</p></td>
-                  <td className="px-4 py-3"><span className="text-[length:var(--teks-kecil)] text-white/70 font-mono">{m.order_num}</span></td>
+                  <td className="px-4 py-3"><span className="text-[length:var(--teks-mikro)] text-white/70 font-mono">{m.order_num}</span></td>
                   <td className="px-4 py-3">
                     <span className={cn("inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-semibold ring-1", m.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
                       {m.status === "active" ? "Active" : "Draft"}
@@ -2594,7 +2594,7 @@ function TimTable({ data, loading, onEdit, onDelete }: {
                     : <span className="font-bold text-ice">{m.name.charAt(0)}</span>}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{m.name}</p>
+                  <p className="text-[length:var(--teks-badan)] font-medium text-white truncate">{m.name}</p>
                   <p className="text-[length:var(--teks-mikro)] text-ice">{m.role}</p>
                 </div>
               </div>
@@ -2698,7 +2698,7 @@ function TimModal({ open, initial, onClose, onSaved, onError }: {
           <div className="grid grid-cols-2 gap-3">
             <Field label="Hierarki / Urutan Tampil" hint="Angka 1 = posisi teratas (pemimpin), angka lebih besar di bawahnya">
               <input type="number" value={form.order_num} onChange={e => set("order_num", Number(e.target.value))}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-badan)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
             <Field label="Status" hint="Draft disembunyikan dari halaman tim.">
               <Select value={form.status} onChange={v => set("status", v)} options={[{ value: "active", label: "Active: tampil" }, { value: "draft", label: "Draft: tersembunyi" }]} />
@@ -2707,8 +2707,8 @@ function TimModal({ open, initial, onClose, onSaved, onError }: {
         </BagianLipat>
       </div>
       <ModalFooter>
-        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -2748,7 +2748,7 @@ function BeritaTable({ data, loading, labelKategori, onEdit, onDelete }: {
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-1.5">
                     {b.featured && <span className="text-[length:var(--teks-mikro)] font-black uppercase tracking-widest text-ice bg-ice/10 border border-ice/25 px-1.5 py-0.5 rounded-md flex-shrink-0">Sorotan</span>}
-                    <p className="text-[length:var(--teks-meta)] font-medium text-white truncate max-w-[260px]">{b.title}</p>
+                    <p className="text-[length:var(--teks-badan)] font-medium text-white truncate max-w-[260px]">{b.title}</p>
                   </div>
                   {b.excerpt && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 max-w-[260px] truncate">{b.excerpt}</p>}
                 </td>
@@ -2765,7 +2765,7 @@ function BeritaTable({ data, loading, labelKategori, onEdit, onDelete }: {
                   ) : <span className="text-[length:var(--teks-mikro)] text-white/75 italic">, </span>}
                 </td>
                 <td className="px-4 py-3">
-                  <span className="text-[length:var(--teks-kecil)] text-white/70">{beritaDateLabel(b.published_at)}</span>
+                  <span className="text-[length:var(--teks-mikro)] text-white/70">{beritaDateLabel(b.published_at)}</span>
                   <span className="block text-[length:var(--teks-mikro)] text-white/75">{b.read_minutes} mnt · {b.views.toLocaleString("id-ID")} dibaca</span>
                 </td>
                 <td className="px-4 py-3"><StatusBadge status={b.status} /></td>
@@ -2784,7 +2784,7 @@ function BeritaTable({ data, loading, labelKategori, onEdit, onDelete }: {
       <div className="lg:hidden">
         {data.map(b => (
           <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
-            <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{b.title}</p>
+            <p className="text-[length:var(--teks-badan)] font-medium text-white truncate">{b.title}</p>
             {b.excerpt && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 line-clamp-1">{b.excerpt}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
               {b.featured && <span className="text-[length:var(--teks-mikro)] font-black uppercase tracking-widest text-ice bg-ice/10 border border-ice/25 px-1.5 py-0.5 rounded-md">Sorotan</span>}
@@ -2944,18 +2944,18 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
             <Field label="Penulis"><Input value={form.author} onChange={v => set("author", v)} placeholder="Tim GIS SAYBA ARC" /></Field>
             <Field label="Tanggal Terbit">
               <input type="date" value={form.published_at} onChange={e => set("published_at", e.target.value)}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-badan)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <Field label="Waktu Baca (mnt)" hint="Tombol di editor isi mengisi ini otomatis.">
               <input type="number" min={1} value={form.read_minutes} onChange={e => set("read_minutes", e.target.value)}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-badan)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
             <Field label="Jumlah Dibaca">
               <input type="number" min={0} value={form.views} onChange={e => set("views", e.target.value)}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-badan)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
             <Field label="Status" hint="Draft disembunyikan dari publik.">
               <Select value={form.status} onChange={v => set("status", v)} options={[{ value: "active", label: "Active" }, { value: "draft", label: "Draft" }, { value: "archived", label: "Archived" }]} />
@@ -2987,7 +2987,7 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
                   type="button"
                   onClick={() => set("featured_order", v)}
                   className={cn(
-                    "relative px-3 py-1.5 rounded-lg text-[length:var(--teks-kecil)] font-semibold border transition-all text-left",
+                    "relative px-3 py-1.5 rounded-lg text-[length:var(--teks-mikro)] font-semibold border transition-all text-left",
                     isSelected
                       ? "bg-ice text-navy border-ice"
                       : isTaken
@@ -3040,8 +3040,8 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
         />
       </div>
       <ModalFooter>
-        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -3079,7 +3079,7 @@ function PromoTable({ data, loading, onEdit, onDelete }: {
                   </div>
                 </td>
                 <td className="px-4 py-3">
-                  <p className="text-[length:var(--teks-meta)] font-medium text-white truncate max-w-[220px]">
+                  <p className="text-[length:var(--teks-badan)] font-medium text-white truncate max-w-[220px]">
                     {b.alt || <span className="text-white/75 italic">Tanpa keterangan</span>}
                   </p>
                   <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5">Gambar penuh, tanpa teks di atasnya</p>
@@ -3104,7 +3104,7 @@ function PromoTable({ data, loading, onEdit, onDelete }: {
       <div className="lg:hidden">
         {data.map(b => (
           <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
-            <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{b.alt || "Tanpa keterangan"}</p>
+            <p className="text-[length:var(--teks-badan)] font-medium text-white truncate">{b.alt || "Tanpa keterangan"}</p>
             <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 line-clamp-1">
               {b.cta_href ? `Link: ${b.cta_href}` : "Gambar tidak bisa diklik"}
             </p>
@@ -3213,7 +3213,7 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
         <div className="grid grid-cols-2 gap-3">
           <Field label="Urutan Tampil" hint="Angka kecil tampil lebih dulu">
             <input type="number" min={1} value={form.sort_order} onChange={e => set("sort_order", e.target.value)}
-              className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
+              className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-badan)] text-white outline-none focus:border-ice/40 transition-colors" />
           </Field>
           <Field label="Status">
             <Select value={form.status} onChange={v => set("status", v)} options={[{ value: "active", label: "Active" }, { value: "draft", label: "Draft" }]} />
@@ -3221,8 +3221,8 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
         </div>
       </div>
       <ModalFooter>
-        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-mikro)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>

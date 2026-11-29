@@ -62,7 +62,7 @@ export default function ContactPage() {
 
                 <div className="kartu kartu-padat p-4 md:p-6 rounded-2xl relative overflow-hidden">
                   <div className="absolute top-0 left-0 w-1 h-full bg-orange" />
-                  <p className="text-orange-soft text-[length:var(--teks-kecil)] md:text-sm leading-relaxed pl-3">
+                  <p className="text-orange-soft text-[length:var(--teks-mikro)] md:text-sm leading-relaxed pl-3">
                     Kami membalas pada hari kerja, lewat WhatsApp atau email. Untuk kebutuhan mendesak, WhatsApp adalah jalur tercepat.
                   </p>
                 </div>
@@ -77,7 +77,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h2 className="text-[length:var(--teks-badan)] md:text-xl font-bold text-navy mb-1.5">Chat Langsung via WhatsApp</h2>
-                  <p className="text-slate-brand text-[length:var(--teks-kecil)] md:text-sm leading-relaxed max-w-xs">
+                  <p className="text-slate-brand text-[length:var(--teks-mikro)] md:text-sm leading-relaxed max-w-xs">
                     Cara tercepat menghubungi kami, ceritakan kebutuhan Anda dan tim kami akan merespons pada hari kerja.
                   </p>
                 </div>

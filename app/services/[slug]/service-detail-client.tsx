@@ -43,10 +43,10 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
   return (
     <>
       {/* ══ HERO ══ */}
-      <Band nada="gelap" id="service-hero">
+      <Band nada="kanvas" id="service-hero">
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-[96px] pb-12 md:pt-32 md:pb-16">
-          <nav className="flex items-center gap-1.5 text-[length:var(--teks-kecil)] text-ice/70 mb-6 flex-wrap" aria-label="Breadcrumb">
+          <nav className="flex items-center gap-1.5 text-[length:var(--teks-mikro)] text-ice/70 mb-6 flex-wrap" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-ice transition-colors">Beranda</Link>
             <ChevronRight className="w-3 h-3" aria-hidden="true" />
             <Link href="/services" className="hover:text-ice transition-colors">Layanan</Link>
@@ -55,21 +55,21 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
           </nav>
 
           <div className="flex items-center gap-2.5 flex-wrap mb-3">
-            <p className="text-[length:var(--teks-kecil)] font-bold text-orange-soft">{deptLabel}</p>
+            <p className="text-[length:var(--teks-mikro)] font-bold text-orange-soft">{deptLabel}</p>
             {categoryLabel && (
               <>
                 <span aria-hidden="true" className="text-ice/75">·</span>
-                <p className="text-[length:var(--teks-kecil)] text-ice/75">{categoryLabel}</p>
+                <p className="text-[length:var(--teks-mikro)] text-ice/75">{categoryLabel}</p>
               </>
             )}
           </div>
 
- <h1 className=" text-[length:var(--teks-judul-1)] font-bold text-ice leading-tight tracking-tight mb-4">
+ <h1 className=" text-[length:var(--teks-judul-raksasa)] font-bold text-ice leading-tight tracking-tight mb-4">
             {service.title}
           </h1>
 
           {service.description && (
- <p className=" text-[length:var(--teks-pimpin)] text-ice/75 leading-relaxed max-w-2xl mb-7">
+ <p className=" text-[length:var(--teks-judul-kecil)] text-ice/75 leading-relaxed max-w-2xl mb-7">
               {service.description}
             </p>
           )}
@@ -128,10 +128,10 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
           {/* ── Galeri ── */}
           {gallery.length > 0 && (
             <section className="mt-12 md:mt-16">
-              <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-navy mb-1.5">
+              <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy mb-1.5">
                 Contoh Hasil Pekerjaan
               </h2>
-              <p className="text-[length:var(--teks-meta)] text-slate-brand mb-6">
+              <p className="text-[length:var(--teks-badan)] text-slate-brand mb-6">
                 Cuplikan keluaran dari layanan ini.
               </p>
 
@@ -157,10 +157,10 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
           {/* ── FAQ ── */}
           {faqs.length > 0 && (
             <section className="mt-12 md:mt-16">
-              <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-navy mb-1.5">
+              <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy mb-1.5">
                 Pertanyaan yang Sering Diajukan
               </h2>
-              <p className="text-[length:var(--teks-meta)] text-slate-brand mb-6 max-w-2xl">
+              <p className="text-[length:var(--teks-badan)] text-slate-brand mb-6 max-w-2xl">
                 Hal yang paling sering ditanyakan klien tentang layanan ini.
               </p>
 
@@ -184,7 +184,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
                         aria-expanded={isOpen}
                         className="w-full p-4 text-left flex items-start justify-between gap-4"
                       >
-                        <span className="text-[length:var(--teks-meta)] font-semibold text-navy leading-snug">
+                        <span className="text-[length:var(--teks-badan)] font-semibold text-navy leading-snug">
                           {faq.question}
                         </span>
                         <ChevronDown
@@ -195,7 +195,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
                         />
                       </button>
                       {isOpen && (
-                        <div className="px-4 pb-4 -mt-1 text-[length:var(--teks-meta)] text-slate-brand leading-relaxed">
+                        <div className="px-4 pb-4 -mt-1 text-[length:var(--teks-badan)] text-slate-brand leading-relaxed">
                           {faq.answer}
                         </div>
                       )}
@@ -210,7 +210,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
           <div className="kartu kartu-padat mt-12 md:mt-16 relative rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-9">
             <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
               <div className="max-w-xl">
-                <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-ice mb-2">
+                <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-ice mb-2">
                   Siap mendiskusikan layanan ini?
                 </h2>
  <p className="text-ice/75 text-[length:var(--teks-badan)] leading-relaxed">
@@ -233,7 +233,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
           {/* ── Layanan lain di departemen sama ── */}
           {others.length > 0 && (
             <section className="mt-12 md:mt-16">
-              <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-navy mb-5">
+              <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy mb-5">
                 Layanan Lain di {deptLabel}
               </h2>
               {/* Jaraknya disamakan dengan daftar kartu lain di situs (16 px),
@@ -254,11 +254,11 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
                         ) : null}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[length:var(--teks-meta)] font-semibold text-navy group-hover:text-orange-text transition-colors truncate">
+                        <span className="block text-[length:var(--teks-badan)] font-semibold text-navy group-hover:text-orange-text transition-colors truncate">
                           {o.title}
                         </span>
                         {o.description && (
-                          <span className="block text-[length:var(--teks-meta)] text-slate-brand line-clamp-1 mt-0.5">
+                          <span className="block text-[length:var(--teks-badan)] text-slate-brand line-clamp-1 mt-0.5">
                             {o.description}
                           </span>
                         )}
@@ -283,7 +283,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
 function ContentBlockView({ block }: { block: ContentBlock }) {
   if (block.type === "heading") {
     return (
-      <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-navy mt-10 mb-4 pb-2.5 border-b border-ice-line leading-snug first:mt-0">
+      <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy mt-10 mb-4 pb-2.5 border-b border-ice-line leading-snug first:mt-0">
         {block.text}
       </h2>
     )
@@ -299,7 +299,7 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
           <img src={src} alt={block.caption ?? ""} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
         </span>
         {block.caption && (
-          <figcaption className="text-[length:var(--teks-meta)] text-slate-brand mt-2 text-center">
+          <figcaption className="text-[length:var(--teks-badan)] text-slate-brand mt-2 text-center">
             {block.caption}
           </figcaption>
         )}
