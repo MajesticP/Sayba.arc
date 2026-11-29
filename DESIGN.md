@@ -480,27 +480,31 @@ transisi hover. Durasi: 75ms (mikro), 150ms (hover), 200ms (state), 300ms
 
 ## Verifikasi
 
-Empat perintah, semua dijalankan, semua keluar 0. Tidak ada angka di dokumen
-ini yang tidak dihasilkan salah satunya.
+Empat perintah, semua dijalankan dari akar proyek, semua keluar 0. Tidak ada
+angka di dokumen ini yang tidak dihasilkan salah satunya. Harness-nya ikut di
+repo (`tools/`) supaya verifikasi bisa diulang orang lain, bukan disimpan di
+folder laporan di luar proyek.
 
 ```bash
 # 1. Kontras, komposit setelah alpha, dari token yang didokumentasikan
-python _reports/glass-redesign/contrast-check.py
+python tools/contrast-check.py
 # keluaran: 60/60 LULUS, exit 0
 
-# 2. Dokumen vs kode: 33 nilai token + 7 penjaga kode + 3 pemeriksaan tambahan kode
-python _reports/glass-redesign/design-drift-check.py
+# 2. Dokumen vs kode: 33 nilai token + 7 penjaga + 3 pemeriksaan tambahan
+python tools/design-drift-check.py
 # keluaran: 43/43 sinkron, exit 0
 
-# 3. Kelas token benar-benar menghasilkan CSS
-npm run build && python _reports/glass-redesign/class-audit.py
+# 3. Kelas token benar-benar menghasilkan CSS di build produksi
+npm run build && python tools/class-audit.py
 # keluaran: build exit 0, 30 halaman statis
 #           LULUS: 123/123 kelas token ter-emit, 14/14 token baru,
 #                  25/25 token dirujuk, 0 kelas warisan
 
-# 4. Halaman tetap muat tanpa galat
-python _reports/glass-redesign/smoke-test.py
-# keluaran: 14 halaman publik 200 OK, /admin dialihkan ke /admin/login (307)
+# 4. Halaman termuat; kelas lama tidak ikut terkirim ke browser
+npm run start && python tools/smoke-test.py
+# keluaran: 25/25 OK, exit 0 -> 10 rute publik + /admin/login 200,
+#   4 rute slug palsu 200 (empty state ter-render), /admin 307 ke /admin/login,
+#   rute tak dikenal 404, 0 kelas terlarang di HTML ter-render
 ```
 
 `contrast-check.py` menghitung di atas **kasus terburuk yang jujur**: latar
