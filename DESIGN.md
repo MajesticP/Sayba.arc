@@ -505,6 +505,11 @@ npm run start && python tools/smoke-test.py
 # keluaran: 25/25 OK, exit 0 -> 10 rute publik + /admin/login 200,
 #   4 rute slug palsu 200 (empty state ter-render), /admin 307 ke /admin/login,
 #   rute tak dikenal 404, 0 kelas terlarang di HTML ter-render
+
+# 5. Lebar 320px di browser sungguhan (CDP, bukan tebakan)
+node tools/measure-overflow.cjs http://localhost:3000/ 320 bukti.png
+# keluaran: viewport 320, dokumen 320, OVERFLOW 0px, 0 elemen melebar
+#   diuji juga di /admin/login, /contact, /syarat-ketentuan -> sama 0px
 ```
 
 `contrast-check.py` menghitung di atas **kasus terburuk yang jujur**: latar
@@ -547,7 +552,7 @@ atas kertas):
 | Teks admin `white/65–/75` di `.admin-kaca` | 6,39–8,00:1 |
 | `.kaca-gelap` ter-render | (28,52,79), std 0,16 → kisi tidak tembus |
 | `.admin-board` ter-render | kisi aktif, `--kaca-admin` = rgba(22,52,90,.82) |
-| Overflow horizontal 320px (publik & admin) | 0 |
+| Overflow horizontal, diukur lewat CDP | 0px di 320 dan 1440, 0 elemen melebar, pada `/`, `/admin/login`, `/contact`, `/syarat-ketentuan` |
 | Emoji di antarmuka | 0 |
 
 **Yang berubah di rupa, bukan hanya di kode:** kapsul header jadi navy
@@ -569,9 +574,18 @@ hero kehilangan blur-nya, dan tombol hapus/chip galat admin beralih dari
 3. **Sisanya target sentuh warisan** di 320px: tautan footer 15–17px dan
    hamburger 38×44. Panah banner sudah dibetulkan (44×44).
 4. **FPS blur pada tablet 768–1024px belum diukur.**
-5. **Build menyentuh jaringan.** 8 `Error fetching` Supabase muncul saat
-   prerender di mesin ini (TLS terpotong); build tetap keluar 0 dan halaman
-   terbit dengan empty state. Bukan cacat desain, tapi berarti screenshot dari
-   build produksi di mesin ini bisa kosong datanya.
-6. Screenshot bukti diambil dari server produksi lokal; sebagian diambil saat
-   overlay development masih ada di berkas lama.
+5. **Data tidak bisa diverifikasi di mesin ini.** `.env.local` menunjuk
+   `https://demo.supabase.co`, dan host itu menolak TLS (`SSL:
+   UNEXPECTED_EOF_WHILE_READING`). Akibatnya: build tetap keluar 0 dengan 8
+   `Error fetching`, halaman berdata tampil sebagai empty state, dan beranda
+   butuh ~25 detik sebelum lepas dari `loading.tsx`. Screenshot bukti di bawah
+   diambil dari server produksi lokal (`next start`) — tampilan kacanya nyata,
+   isi datanya tidak. Rilis dengan data penuh harus dicek ulang di lingkungan
+   yang punya URL Supabase asli.
+6. **Bukti visual** tersimpan di `_reports/glass-redesign/` (di luar repo,
+   tidak ikut ter-push): `v21-home-1440.png`, `v21-home-320.png`,
+   `v21-admin-login-1440.png`, `v21-admin-login-320.png`, `v21-contact-320.png`,
+   `v21-statik-1440.png`, `v21-statik-320.png`. Semua diambil lewat CDP dengan
+   `Emulation.setDeviceMetricsOverride`, bukan lewat jendela browser yang
+   dipaksa — perbedaan itu penting karena screenshot `--window-size=320`
+   menampakkan teks terpotong yang tidak terjadi di viewport 320px sungguhan.
