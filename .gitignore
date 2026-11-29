@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.env/
+.env.local
+.env*.local
+
+# Artefak build TypeScript — tidak perlu masuk repo
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+_*.txt
+_*.cjs
+_*.py
+_*.json
+
+# Berkas sementara & artefak CLI Supabase
+supabase/.temp/
+_probe*.ts
