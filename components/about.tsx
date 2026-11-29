@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
-import { BoardSection } from "@/components/cutting-board-bg"
+import { Band, SectionHead } from "@/components/band"
 
 interface AboutData {
   title: string; description: string
@@ -53,20 +53,27 @@ export default function About({ data }: { data: AboutData }) {
   const left = useInView(); const right = useInView()
 
   return (
-    <BoardSection id="about" aria-labelledby="about-heading" panelClassName="panel-top-pad">
-      <div className="panel-pad">
+    <Band id="about" aria-labelledby="about-heading">
+      <div className="band-isi">
+        <SectionHead
+          nomor="04"
+          label="Tentang Kami"
+          judul={data.title}
+          id="about-heading"
+        />
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-7 items-stretch">
 
           {/* Kartu statistik: satu-satunya bidang navy di section ini. */}
           <div ref={left.ref} className={`transition-all duration-700 ease-out ${left.inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}>
-            <div className="bg-navy rounded-2xl p-5 md:p-8 h-full">
+            <div className="kaca-gelap rounded-xl p-5 md:p-8 h-full">
               <div className="grid grid-cols-2 gap-2.5 md:gap-4">
                 {data.stats.map((stat, index) => (
                   <StatCard key={index} value={stat.value} label={stat.label} active={left.inView} delay={index * 100} />
                 ))}
               </div>
               {/* Peta ringkas: memperlihatkan lokasi kerja, bukan hiasan. */}
-              <div className="mt-4 rounded-xl bg-white/[0.05] border border-white/10 p-3 relative overflow-hidden">
+              <div className="mt-4 rounded-lg bg-white/[0.05] border border-white/10 p-3 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-15" style={{ backgroundImage: "linear-gradient(rgba(244,246,249,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(244,246,249,0.4) 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
                 <svg className="w-full h-20 relative z-10 opacity-90" viewBox="0 0 300 100" role="img" aria-label="Peta ringkas wilayah kerja di Kalimantan Barat">
                   <polygon points="30,20 100,10 150,40 120,80 20,70" fill="rgba(244,246,249,0.20)" stroke="rgba(244,246,249,0.55)" strokeWidth="1" />
@@ -79,18 +86,13 @@ export default function About({ data }: { data: AboutData }) {
             </div>
           </div>
 
-          {/* Kartu teks: putih, sejajar tinggi dengan kartu statistik. */}
+          {/* Kartu teks: terang, sejajar tinggi dengan kartu statistik. */}
           <div
             ref={right.ref}
             className={`transition-all duration-700 ease-out ${right.inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"}`}
             style={{ transitionDelay: "150ms" }}
           >
-            <div className="kartu-putih p-5 md:p-8 h-full flex flex-col">
-              <div>
-                <span className="inline-block text-[11px] font-bold text-orange-text uppercase tracking-widest mb-2">Tentang Kami</span>
-                <h2 id="about-heading" className="text-[21px] md:text-[30px] font-bold text-navy leading-tight">{data.title}</h2>
-                <div className={`h-px bg-orange mb-4 mt-3 transition-all duration-1000 ${right.inView ? "w-16" : "w-0"}`} style={{ transitionDelay: "300ms" }} />
-              </div>
+            <div className="kaca-kartu p-5 md:p-8 h-full flex flex-col">
               <p className="text-slate-brand text-[13.5px] md:text-[15.5px] leading-relaxed">{data.description}</p>
               <div className="btn-row mt-6 md:mt-auto md:pt-7">
                 <Link href={data.buttonHref} className="btn-solid">
@@ -104,6 +106,6 @@ export default function About({ data }: { data: AboutData }) {
           </div>
         </div>
       </div>
-    </BoardSection>
+    </Band>
   )
 }

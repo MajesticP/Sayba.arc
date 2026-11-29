@@ -2,7 +2,7 @@ import Link from "next/link"
 import { navItems, footerLinks, socialLinks } from "@/lib/data"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import CuttingBoardBackground, { BoardSection } from "@/components/cutting-board-bg"
+import { Band } from "@/components/band"
 
 /**
  * 404 kustom, pengganti halaman default Next.js yang berbahasa Inggris.
@@ -21,11 +21,10 @@ export default function NotFound() {
   ]
 
   return (
-    <main className="board-area min-h-screen flex flex-col">
+    <main className="min-h-screen flex flex-col">
       <Header navItems={navItems} />
 
-      <BoardSection dark id="not-found" className="flex-1" panelClassName="relative overflow-hidden flex-1 flex items-center">
-        <CuttingBoardBackground tone="dark" />
+      <Band nada="gelap" id="not-found" className="flex-1">
 
         <div className="relative z-10 w-full max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24 text-center">
           <p className="text-[12px] font-bold uppercase tracking-widest text-orange-soft mb-4">
@@ -55,7 +54,7 @@ export default function NotFound() {
             ))}
           </nav>
         </div>
-      </BoardSection>
+      </Band>
 
       <div className="h-4 md:h-6" aria-hidden="true" />
       <Footer footerLinks={footerLinks} socialLinks={socialLinks} />

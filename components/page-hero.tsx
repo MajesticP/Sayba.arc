@@ -1,6 +1,6 @@
 import type React from "react"
 import PageTransition from "@/components/page-transition"
-import CuttingBoardBackground, { BoardSection } from "@/components/cutting-board-bg"
+import { Band } from "@/components/band"
 
 interface PageHeroProps {
   eyebrow?: string
@@ -11,18 +11,18 @@ interface PageHeroProps {
 }
 
 /**
- * PageHero: kepala halaman untuk halaman daftar (Tentang, Kontak, Portofolio).
+ * PageHero v3.0: kepala halaman untuk halaman daftar.
  *
- * Bentuknya panel gelap yang mengambang di atas meja potong, sama seperti
- * lembar-lembar lain di situs. Kisi meja potong DIPASANG di sini juga, karena
- * sebelumnya kepala halaman ini polos tanpa kisi sehingga terasa berbeda dari
- * beranda dan halaman lain yang berlatarkan meja. Sekarang seluruh halaman
- * memakai kisi yang sama, dengan ukuran huruf yang sama pula.
+ * Perubahan wajah dari v2.0:
  *
- * TIDAK memakai gambar banner. Sebelumnya kepala halaman memuat foto besar
- * dari /public/banners, dan foto itu harus disiapkan terpisah untuk setiap
- * halaman serta setiap ukuran layar. Motif meja potong sudah menjadi identitas
- * situs, jadi ia yang dipakai.
+ *   v2.0  panel gelap mengambang, isinya rata TENGAH, tinggi minimum tetap,
+ *         dan judulnya diapit eyebrow kecil di atasnya.
+ *   v3.0  pita gelap penuh selebar layar, isinya rata KIRI, dan judulnya
+ *         diberi nomor bagian di kiri seperti kepala bab.
+ *
+ * Rata kiri dipilih karena seluruh halaman di bawahnya rata kiri. Kepala
+ * halaman yang rata tengah membuat sumbu baca berpindah dua kali dalam satu
+ * layar; rata kiri menjaga satu sumbu dari atas ke bawah.
  */
 export default function PageHero({
   eyebrow,
@@ -31,28 +31,25 @@ export default function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <BoardSection
-      dark
+    <Band
       id="page-hero"
-      panelClassName="relative min-h-[210px] md:min-h-[320px] flex items-center justify-center"
+      nada="gelap"
+      garisAtas={false}
+      className="pt-24 pb-10 md:pt-28 md:pb-14"
     >
-      {/* Kisi meja potong, sama seperti hero beranda dan seluruh permukaan
-          lain di situs. Tanpa ini kepala halaman terlihat polos dan berbeda. */}
-      <CuttingBoardBackground tone="dark" />
-
-      <div className="relative z-10 w-full pt-20 pb-11 md:pt-24 md:pb-16">
+      <div className="band-isi">
         <PageTransition>
-          <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
+          <div className="max-w-3xl">
             {eyebrow && (
-              <span className="inline-block text-[11px] md:text-[12px] font-bold text-orange-soft uppercase tracking-widest mb-2.5 md:mb-3">
+              <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-orange-soft">
                 {eyebrow}
-              </span>
+              </p>
             )}
-            <h1 className="text-[24px] md:text-[38px] font-bold text-ice mb-2.5 md:mb-3 leading-tight">
+            <h1 className="max-w-[22ch] text-[27px] font-bold leading-[1.1] tracking-[-0.025em] text-ice md:text-[42px]">
               {title}
             </h1>
             {subtitle && (
-              <p className="text-ice/85 text-[13.5px] md:text-[17px] max-w-2xl mx-auto leading-relaxed">
+              <p className="mt-5 max-w-[54ch] text-[13.5px] leading-relaxed text-ice/70 md:text-[16px]">
                 {subtitle}
               </p>
             )}
@@ -60,9 +57,6 @@ export default function PageHero({
           </div>
         </PageTransition>
       </div>
-
-      {/* Garis ukur penutup: batas antara kepala halaman dan isinya. */}
-      <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-orange/55 to-transparent" />
-    </BoardSection>
+    </Band>
   )
 }

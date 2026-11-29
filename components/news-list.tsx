@@ -7,7 +7,7 @@ import Link from "next/link"
 import { ArrowRight, Clock, Eye, Search, X } from "lucide-react"
 import PageTransition from "@/components/page-transition"
 import TiltCard from "@/components/tilt-card"
-import CuttingBoardBackground, { BoardSection } from "@/components/cutting-board-bg"
+import { Band } from "@/components/band"
 import type { Berita } from "@/lib/database.types"
 import type { KategoriItem } from "@/lib/kategori"
 import { formatNewsDate } from "@/lib/news-data"
@@ -104,26 +104,25 @@ export default function NewsList({
 
   return (
     <>
-      {/* ══ HERO ══ */}
-      <BoardSection dark id="berita-hero" panelClassName="relative overflow-hidden">
-        <CuttingBoardBackground tone="dark" />
+      {/* ══ HERO: rata kiri, sumbu sama dengan sisa halaman ══ */}
+      <Band nada="gelap" id="berita-hero" garisAtas={false} className="pt-24 pb-10 md:pt-28 md:pb-14">
+        <div className="band-isi">
+          <div className="max-w-3xl">
+            <p className="animate-fade-in stagger-1 mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-orange-soft">
+              Berita
+            </p>
+            <h1 className="animate-blur-in stagger-2 max-w-[22ch] text-[27px] font-bold leading-[1.1] tracking-[-0.025em] text-ice md:text-[42px]">
+              Catatan Kerja &amp; Kabar Tim
+            </h1>
+            <p className="animate-fade-in-up stagger-3 mt-5 max-w-[54ch] text-[13.5px] leading-relaxed text-ice/70 md:text-[16px]">
+              Hal yang kami temui di lapangan, dan hal yang kami pelajari darinya.
+            </p>
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-[100px] pb-14 md:pt-36 md:pb-20">
-          <p className="animate-fade-in stagger-1 text-[12px] font-bold text-orange-soft mb-4">
-            Berita
-          </p>
-          <h1 className="animate-blur-in stagger-2 text-[24px] md:text-[38px] font-bold text-ice leading-tight mb-4 max-w-3xl">
-            Catatan Kerja &amp; Kabar Tim
-          </h1>
-          <p className="animate-fade-in-up stagger-3 text-[14px] md:text-lg text-ice/75 leading-relaxed max-w-2xl mb-7">
-            Hal yang kami temui di lapangan, dan hal yang kami pelajari darinya.
-          </p>
-
-          <div className="animate-fade-in-up stagger-4 relative max-w-xl">
-            <Search
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink/65 pointer-events-none"
-              aria-hidden="true"
-            />
+            <div className="animate-fade-in-up stagger-4 relative mt-7 max-w-xl">
+              <Search
+                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/65"
+                aria-hidden="true"
+              />
             <input
               type="text" inputMode="search"
               value={search}
@@ -142,13 +141,14 @@ export default function NewsList({
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             )}
+            </div>
           </div>
         </div>
-      </BoardSection>
+      </Band>
 
       {/* ══ ISI ══ */}
-      <BoardSection id="berita-list" panelClassName="panel-top-pad">
-        <div className="max-w-5xl mx-auto panel-pad pt-8 md:pt-14">
+      <Band id="berita-list">
+        <div className="band-isi">
 
           {/* ── Belum ada berita ── */}
           {initialArticles.length === 0 && (
@@ -210,7 +210,7 @@ export default function NewsList({
                   return (
                     <Link
                       href={`/berita/${utama.slug}`}
-                      className="kartu-angkat-gelap group block bg-navy rounded-2xl md:rounded-3xl overflow-hidden mb-3.5 transition-all duration-200"
+                      className="kartu-angkat-gelap kaca-gelap group block rounded-2xl md:rounded-3xl overflow-hidden mb-3.5 transition-all duration-200"
                     >
                       <div className="grid grid-cols-1 md:grid-cols-[1.15fr_1fr]">
                         {img && (
@@ -263,7 +263,7 @@ export default function NewsList({
                         <Link
                           key={item.id}
                           href={`/berita/${item.slug}`}
-                          className="kartu-sorot kartu-angkat kartu-putih group flex gap-3.5 overflow-hidden hover:border-orange transition-all duration-200 p-3"
+                          className="kartu-sorot kartu-angkat kaca-kartu group flex gap-3.5 overflow-hidden hover:border-orange transition-all duration-200 p-3"
                         >
                           {img ? (
                             <span className="relative w-24 sm:w-28 aspect-square rounded-xl overflow-hidden bg-ice-dim shrink-0">
@@ -279,10 +279,10 @@ export default function NewsList({
                           )}
                           <span className="flex flex-col flex-1 min-w-0 justify-center">
                             <span className="flex items-center gap-2 mb-1.5">
-                              <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-orange/15 text-orange-text text-[10px] font-black tabular-nums shrink-0">
+                              <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-orange/15 text-orange-text text-[11px] font-black tabular-nums shrink-0">
                                 {i + 2}
                               </span>
-                              <span className="text-[10.5px] font-bold text-orange-text truncate">{kat.label}</span>
+                              <span className="text-[11px] font-bold text-orange-text truncate">{kat.label}</span>
                             </span>
                             <span className="block text-[13.5px] md:text-[14.5px] font-bold text-navy leading-snug line-clamp-2 group-hover:text-orange-text transition-colors">
                               {item.title}
@@ -353,7 +353,7 @@ export default function NewsList({
                     <TiltCard max={4} lift={3}>
                     <Link
                       href={`/berita/${article.slug}`}
-                      className="kartu-sorot kartu-angkat kartu-putih group flex flex-col sm:flex-row gap-4 md:gap-5 overflow-hidden hover:border-orange transition-all duration-200 p-3 sm:p-4"
+                      className="kartu-sorot kartu-angkat kaca-kartu group flex flex-col sm:flex-row gap-4 md:gap-5 overflow-hidden hover:border-orange transition-all duration-200 p-3 sm:p-4"
                     >
                       {/* Foto 4:3 di kiri pada layar lebar */}
                       {img && (
@@ -417,7 +417,7 @@ export default function NewsList({
             </div>
           )}
         </div>
-      </BoardSection>
+      </Band>
     </>
   )
 }
@@ -442,7 +442,7 @@ function FilterChip({
       className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold border transition-colors ${
         active
           ? "bg-navy text-ice border-navy"
-          : "bg-white text-slate-brand border-ice-line hover:border-orange hover:text-navy"
+          : "bg-panel text-slate-brand border-ice-line hover:border-orange hover:text-navy"
       }`}
     >
       {label}

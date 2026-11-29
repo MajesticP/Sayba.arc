@@ -5,7 +5,7 @@ import { isGambarContoh } from "@/lib/image-path"
 import { gambarAmanAtau } from "@/lib/gambar"
 import { ArrowRight } from "lucide-react"
 import { useInView } from "@/hooks/use-in-view"
-import { BoardSection } from "@/components/cutting-board-bg"
+import { Band, SectionHead } from "@/components/band"
 import TiltCard from "@/components/tilt-card"
 import type { Berita } from "@/lib/database.types"
 import type { KategoriItem } from "@/lib/kategori"
@@ -47,7 +47,7 @@ export default function NewsHighlight({
   articles: Berita[]
   kategori: KategoriItem[]
 }) {
-  const header = useInView()
+
   const cards = useInView({ threshold: 0.08 })
 
   // Belum ada artikel terbit: section tidak ditampilkan sama sekali.
@@ -57,34 +57,24 @@ export default function NewsHighlight({
     kategori.find((k) => k.slug.toLowerCase() === slug.toLowerCase())
 
   return (
-    <BoardSection id="berita" aria-labelledby="berita-heading" panelClassName="panel-top-pad">
-      <div className="panel-pad">
-
-        <div
-          ref={header.ref}
-          className={`mb-6 md:mb-10 transition-all duration-700 ease-out ${
-            header.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <p className="text-[12px] font-bold text-orange-text mb-2">Berita</p>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
-            <div>
-              <h2 id="berita-heading" className="text-[22px] leading-tight md:text-[34px] font-bold text-navy">
-                Catatan Kerja &amp; Kabar Tim
-              </h2>
-              <p className="text-slate-brand text-[13.5px] md:text-[15px] mt-2 max-w-md leading-relaxed">
-                Ditulis dari pengalaman lapangan, bukan dari brosur.
-              </p>
-            </div>
+    <Band id="berita" aria-labelledby="berita-heading">
+      <div className="band-isi">
+        <SectionHead
+          nomor="03"
+          label="Berita"
+          judul="Catatan Kerja & Kabar Tim"
+          keterangan="Ditulis dari pengalaman lapangan, bukan dari brosur."
+          id="berita-heading"
+          aksi={
             <Link
               href="/berita"
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-slate-brand hover:text-navy transition-colors group self-start md:self-auto"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-brand hover:text-navy transition-colors group shrink-0"
             >
               Lihat semua berita
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </Link>
-          </div>
-        </div>
+          }
+        />
 
         {/* Di ponsel kartu digulir mendatar dengan lebar 84% supaya kartu
             berikutnya tetap mengintip, jadi jelas masih ada lanjutannya. */}
@@ -107,7 +97,7 @@ export default function NewsHighlight({
               >
                 <Link
                   href={`/berita/${article.slug}`}
-                  className={`kartu-sorot kartu-angkat kartu-putih group flex flex-col items-stretch justify-start h-full overflow-hidden transition-all duration-700 hover:border-orange ${
+                  className={`kartu-sorot kartu-angkat kaca-kartu group flex flex-col items-stretch justify-start h-full overflow-hidden transition-all duration-700 hover:border-orange ${
                     cards.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                   }`}
                   style={{ transitionDelay: `${i * 100}ms` }}
@@ -133,9 +123,9 @@ export default function NewsHighlight({
                     {/* Label kategori: warna kategori jadi garis + tint tipis,
                         teksnya tetap navy supaya selalu lolos kontras. */}
                     <span
-                      className="absolute top-2.5 left-2.5 inline-flex items-center px-2.5 py-1 rounded-full text-[10.5px] font-bold text-navy"
+                      className="absolute top-2.5 left-2.5 inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold text-navy"
                       style={{
-                        backgroundColor: "rgba(255,255,255,0.94)",
+                        backgroundColor: "var(--kaca-panel)",
                         boxShadow: `inset 0 0 0 1.5px ${warna}`,
                       }}
                     >
@@ -171,7 +161,7 @@ export default function NewsHighlight({
               <span className="w-1.5 h-1.5 rounded-full bg-slate-brand/60" />
             </span>
           ))}
-          <span className="text-[10.5px] text-slate-brand ml-1.5">Geser untuk lihat lainnya</span>
+          <span className="text-[11px] text-slate-brand ml-1.5">Geser untuk lihat lainnya</span>
         </div>
 
         <div className="mt-6 md:mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ice-line">
@@ -184,6 +174,6 @@ export default function NewsHighlight({
           </Link>
         </div>
       </div>
-    </BoardSection>
+    </Band>
   )
 }

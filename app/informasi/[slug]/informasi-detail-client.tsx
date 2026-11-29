@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import CuttingBoardBackground, { BoardSection } from "@/components/cutting-board-bg"
+import { Band } from "@/components/band"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import {
@@ -40,7 +40,7 @@ interface Props {
  * navy        #112a46  latar gelap, judul, blok penting
  * navy-800    #16345a  permukaan terangkat di atas navy
  * orange      #f07a26  AKSEN saja (garis, tombol di latar gelap), maks 10%
- * orange-text #b45610  orange sebagai TEKS di latar terang: 4.53:1 di ice
+ * orange-text #a34b09  orange sebagai TEKS di latar terang: 5.34:1 di kartu kaca
  * slate       #5a5c62  teks sekunder di latar terang, 6.17:1 di ice
  * ice         #f4f6f9  latar terang utama
  * ice-line    #d8e0ea  garis pemisah di latar terang
@@ -48,7 +48,7 @@ interface Props {
 const NAVY = "#112a46"
 const NAVY_800 = "#16345a"
 const ORANGE = "#f07a26"
-const ORANGE_TEXT = "#b45610"
+const ORANGE_TEXT = "#a34b09"  // = --orange-text; #b45610 gagal kontras (4.13:1)
 const SLATE = "#5a5c62"
 const ICE = "#f4f6f9"
 const ICE_LINE = "#d8e0ea"
@@ -145,8 +145,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
           atasnya jatuh di atas bidang terang, dan kisi mejanya jadi nyaris
           tak terlihat. Sekarang memakai nada gelap yang sama dengan berita,
           layanan, dan halaman lain, jadi seluruh situs terbaca satu kesatuan. */}
-      <BoardSection dark id="kepala-informasi" panelClassName="relative overflow-hidden">
-        <CuttingBoardBackground tone="dark" />
+      <Band nada="gelap" id="kepala-informasi">
 
         <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 pt-20 pb-10 md:pt-28 md:pb-14">
           <PageTransition>
@@ -237,11 +236,11 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
             </div>
           </PageTransition>
         </div>
-      </BoardSection>
+      </Band>
 
       {/* ══ ISI: dua kolom ══ */}
-      <BoardSection id="isi-informasi" panelClassName="panel-top-pad">
-        <div className="panel-pad">
+      <Band id="isi-informasi">
+        <div className="band-isi">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
 
             {/* ── Kiri: isi dokumen ── */}
@@ -375,7 +374,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                   <button
                     type="button"
                     onClick={copyLink}
-                    className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border text-[12px] font-semibold transition-colors hover:border-orange hover:text-orange-text"
+                    className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-panel border text-[12px] font-semibold transition-colors hover:border-orange hover:text-orange-text"
                     style={{ borderColor: ICE_LINE, color: SLATE }}
                   >
                     {copied ? (
@@ -405,10 +404,10 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                           <Link
                             key={r.id}
                             href={`/informasi/${r.slug}`}
-                            className="group block p-3 -mx-1 rounded-xl transition-colors hover:bg-black/[0.04]"
+                            className="group block p-3 -mx-1 rounded-xl transition-colors hover:bg-navy/[0.04]"
                           >
                             <span
-                              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[9.5px] font-bold uppercase tracking-wider mb-1.5"
+                              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider mb-1.5"
                               style={{ backgroundColor: `${rc.color}1f`, color: NAVY }}
                             >
                               <span className="w-1 h-1 rounded-full" style={{ backgroundColor: rc.color }} aria-hidden="true" />
@@ -417,7 +416,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                             <span className="block text-[12.5px] font-bold leading-snug line-clamp-2 mb-1 text-navy group-hover:text-orange-text transition-colors">
                               {r.title}
                             </span>
-                            <span className="text-[10.5px]" style={{ color: SLATE }}>
+                            <span className="text-[11px]" style={{ color: SLATE }}>
                               {formatInformasiDate(r.published_at)} · {r.read_minutes} mnt
                             </span>
                           </Link>
@@ -439,7 +438,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
 
           </div>
         </div>
-      </BoardSection>
+      </Band>
     </>
   )
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { isGambarContoh } from "@/lib/image-path"
-import { BoardSection } from "@/components/cutting-board-bg"
+import { Band } from "@/components/band"
 import { notFound } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
@@ -82,7 +82,7 @@ export default async function PortfolioSlugPage({ params }: Props) {
   const techStack: string[] = item.tech_stack ?? []
 
   return (
-    <main className="board-area min-h-screen flex flex-col">
+    <main className="min-h-screen flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema) }}
@@ -96,8 +96,8 @@ export default async function PortfolioSlugPage({ params }: Props) {
       <div className="flex-1">
         {/* Breadcrumb: panel tipis tersendiri, jadi ia juga bagian dari
             tumpukan lembar, bukan bilah yang menempel di tepi layar. */}
-        <BoardSection id="breadcrumb" className="pb-0" panelClassName="py-3 panel-tanpa-bilah" dots={false}>
-          <div className="panel-pad pt-0">
+        <Band id="breadcrumb" className="pb-0">
+          <div className="band-isi pt-0">
             <nav className="flex items-center gap-1.5 text-[12.5px] text-slate-brand flex-wrap" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-navy transition-colors">Beranda</Link>
               <ChevronRight size={13} />
@@ -106,12 +106,12 @@ export default async function PortfolioSlugPage({ params }: Props) {
               <span className="text-navy font-semibold truncate max-w-[200px]">{item.title}</span>
             </nav>
           </div>
-        </BoardSection>
+        </Band>
 
         {/* Hero Section - two column */}
-        <BoardSection id="hero-proyek" panelClassName="panel-top-pad">
+        <Band id="hero-proyek">
           <PageTransition>
-            <div className="panel-pad">
+            <div className="band-isi">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
 
                 {/* Left: Content */}
@@ -121,7 +121,7 @@ export default async function PortfolioSlugPage({ params }: Props) {
                     style={{ backgroundColor: `${accent}15` }}
                   >
                     {isEngineering
-                      ? <Map size={20} style={{ color: "#b45610" }} />
+                      ? <Map size={20} style={{ color: "var(--orange-text)" }} />
                       : <Globe size={20} style={{ color: accent }} />
                     }
                   </div>
@@ -196,7 +196,7 @@ export default async function PortfolioSlugPage({ params }: Props) {
                         style={{ backgroundColor: `${accent}08` }}
                       >
                         {isEngineering
-                          ? <Map size={40} style={{ color: "#b45610", opacity: 0.35 }} />
+                          ? <Map size={40} style={{ color: "var(--orange-text)", opacity: 0.35 }} />
                           : <Globe size={40} style={{ color: accent, opacity: 0.25 }} />
                         }
                         <span className="text-[13px] text-slate-brand">Belum ada gambar</span>
@@ -208,17 +208,17 @@ export default async function PortfolioSlugPage({ params }: Props) {
               </div>
             </div>
           </PageTransition>
-        </BoardSection>
+        </Band>
 
         {/* Feature + Tech Tabs */}
         {(features.length > 0 || techStack.length > 0) && (
-          <BoardSection id="detail-proyek" panelClassName="panel-top-pad">
+          <Band id="detail-proyek">
             <PageTransition delay={150}>
-              <div className="panel-pad">
+              <div className="band-isi">
                 <FeatureTabs features={features} techStack={techStack} accent={accent} />
               </div>
             </PageTransition>
-          </BoardSection>
+          </Band>
         )}
       </div>
 

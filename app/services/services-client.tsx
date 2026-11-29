@@ -5,7 +5,7 @@ import Link from "next/link"
 import { ArrowRight, Search } from "lucide-react"
 import ServiceCard from "@/components/service-card"
 import PageTransition from "@/components/page-transition"
-import CuttingBoardBackground, { BoardSection } from "@/components/cutting-board-bg"
+import { Band } from "@/components/band"
 import type { Layanan } from "@/lib/database.types"
 import type { LayananDept } from "@/lib/layanan-config"
 import { findDeptColor } from "@/lib/layanan-config"
@@ -68,27 +68,27 @@ export default function ServicesClient({ allLayanan, depts, kategori }: Props) {
 
   return (
     <>
-      {/* ══ HERO: pita gelap dengan kisi meja potong ══ */}
-      <BoardSection dark id="services-hero" panelClassName="relative overflow-hidden">
-        <CuttingBoardBackground tone="dark" />
-
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-[100px] pb-14 md:pt-36 md:pb-20">
-          <p className="animate-fade-in stagger-1 text-[12px] font-bold text-orange-soft mb-4">
-            Layanan
-          </p>
-          <h1 className="animate-blur-in stagger-2 text-[24px] md:text-[38px] font-bold text-ice leading-tight mb-4 max-w-3xl">
-            Dua Departemen, Lingkup Kerja yang Jelas
-          </h1>
-          <p className="animate-fade-in-up stagger-3 text-[14px] md:text-lg text-ice/75 leading-relaxed max-w-2xl">
-            Pilih bidang yang Anda butuhkan. Kalau pekerjaannya mencakup keduanya, satu tim kami yang
-            menangani.
-          </p>
+      {/* ══ HERO: pita gelap, rata kiri, sumbu sama dengan sisa halaman ══ */}
+      <Band nada="gelap" id="services-hero" garisAtas={false} className="pt-24 pb-10 md:pt-28 md:pb-14">
+        <div className="band-isi">
+          <div className="max-w-3xl">
+            <p className="animate-fade-in stagger-1 mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-orange-soft">
+              Layanan
+            </p>
+            <h1 className="animate-blur-in stagger-2 max-w-[22ch] text-[27px] font-bold leading-[1.1] tracking-[-0.025em] text-ice md:text-[42px]">
+              Dua Departemen, Lingkup Kerja yang Jelas
+            </h1>
+            <p className="animate-fade-in-up stagger-3 mt-5 max-w-[54ch] text-[13.5px] leading-relaxed text-ice/70 md:text-[16px]">
+              Pilih bidang yang Anda butuhkan. Kalau pekerjaannya mencakup keduanya, satu tim kami yang
+              menangani.
+            </p>
+          </div>
         </div>
-      </BoardSection>
+      </Band>
 
       {/* ══ DAFTAR LAYANAN ══ */}
-      <BoardSection id="services-list" panelClassName="panel-top-pad">
-        <div className="max-w-5xl mx-auto panel-pad pt-8 md:pt-14">
+      <Band id="services-list">
+        <div className="band-isi">
 
           {/* ── Filter departemen + pencarian ── */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 md:mb-12">
@@ -119,7 +119,7 @@ export default function ServicesClient({ allLayanan, depts, kategori }: Props) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Cari layanan…"
                 aria-label="Cari layanan"
-                className="search-no-native-clear w-full pl-10 pr-4 py-2.5 rounded-xl border border-ice-line bg-white text-[14px] text-ink placeholder:text-ink/70 outline-none focus:border-orange focus:ring-2 focus:ring-orange/25 transition-all"
+                className="search-no-native-clear w-full pl-10 pr-4 py-2.5 rounded-xl border border-ice-line bg-panel text-[14px] text-ink placeholder:text-ink/70 outline-none focus:border-orange focus:ring-2 focus:ring-orange/25 transition-all"
               />
             </div>
           </div>
@@ -173,7 +173,7 @@ export default function ServicesClient({ allLayanan, depts, kategori }: Props) {
                   {dept.scope.map((s) => (
                     <li
                       key={s}
-                      className="text-[11px] text-slate-brand bg-white border border-ice-line px-2.5 py-1 rounded-lg"
+                      className="text-[11px] text-slate-brand bg-panel border border-ice-line px-2.5 py-1 rounded-lg"
                     >
                       {s}
                     </li>
@@ -197,8 +197,7 @@ export default function ServicesClient({ allLayanan, depts, kategori }: Props) {
 
           {/* ── Ajakan ── */}
           <div className="mt-14 md:mt-20">
-            <div className="relative bg-navy rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-10">
-              <CuttingBoardBackground tone="dark" />
+            <div className="kaca-gelap relative rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-10">
               <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
                 <div className="max-w-xl">
                   <h2 className="text-[18px] md:text-2xl font-bold text-ice mb-2">
@@ -220,7 +219,7 @@ export default function ServicesClient({ allLayanan, depts, kategori }: Props) {
             </div>
           </div>
         </div>
-      </BoardSection>
+      </Band>
     </>
   )
 }
@@ -243,7 +242,7 @@ function FilterChip({
       className={`shrink-0 px-5 py-2.5 rounded-xl text-[13px] font-semibold border transition-colors ${
         active
           ? "bg-navy text-ice border-navy"
-          : "bg-white text-slate-brand border-ice-line hover:border-orange hover:text-navy"
+          : "bg-panel text-slate-brand border-ice-line hover:border-orange hover:text-navy"
       }`}
     >
       {label}

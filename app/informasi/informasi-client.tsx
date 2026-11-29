@@ -18,7 +18,7 @@ import {
 } from "lucide-react"
 import PageTransition from "@/components/page-transition"
 import TiltCard from "@/components/tilt-card"
-import CuttingBoardBackground, { BoardSection } from "@/components/cutting-board-bg"
+import { Band } from "@/components/band"
 import type { Informasi } from "@/lib/database.types"
 import type { KategoriItem } from "@/lib/kategori"
 import { formatInformasiDate } from "@/lib/informasi-data"
@@ -102,28 +102,27 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
 
   return (
     <>
-      {/* ══ HERO ══ */}
-      <BoardSection dark id="informasi-hero" panelClassName="relative overflow-hidden">
-        <CuttingBoardBackground tone="dark" />
+      {/* ══ HERO: rata kiri, sumbu sama dengan sisa halaman ══ */}
+      <Band nada="gelap" id="informasi-hero" garisAtas={false} className="pt-24 pb-10 md:pt-28 md:pb-14">
+        <div className="band-isi">
+          <div className="max-w-3xl">
+            <p className="animate-fade-in stagger-1 mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-orange-soft">
+              Informasi
+            </p>
+            <h1 className="animate-blur-in stagger-2 max-w-[22ch] text-[27px] font-bold leading-[1.1] tracking-[-0.025em] text-ice md:text-[42px]">
+              Panduan, Standar &amp; Pengumuman
+            </h1>
+            <p className="animate-fade-in-up stagger-3 mt-5 max-w-[54ch] text-[13.5px] leading-relaxed text-ice/70 md:text-[16px]">
+              Acuan kerja, format berkas, dan kabar layanan yang kami pakai sehari-hari.
+            </p>
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-[100px] pb-14 md:pt-36 md:pb-20">
-          <p className="animate-fade-in stagger-1 text-[12px] font-bold text-orange-soft mb-4">
-            Informasi
-          </p>
-          <h1 className="animate-blur-in stagger-2 text-[24px] md:text-[38px] font-bold text-ice leading-tight mb-4 max-w-3xl">
-            Panduan, Standar &amp; Pengumuman
-          </h1>
-          <p className="animate-fade-in-up stagger-3 text-[14px] md:text-lg text-ice/75 leading-relaxed max-w-2xl mb-7">
-            Acuan kerja, format berkas, dan kabar layanan yang kami pakai sehari-hari.
-          </p>
-
-          <div className="animate-fade-in-up stagger-4 relative max-w-xl">
-            <Search
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink/45 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              type="text" inputMode="search"
+            <div className="animate-fade-in-up stagger-4 relative mt-7 max-w-xl">
+              <Search
+                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/45"
+                aria-hidden="true"
+              />
+              <input
+                type="text" inputMode="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari panduan, standar, atau pengumuman…"
@@ -140,13 +139,14 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             )}
+            </div>
           </div>
         </div>
-      </BoardSection>
+      </Band>
 
       {/* ══ ISI ══ */}
-      <BoardSection id="informasi-list" panelClassName="panel-top-pad">
-        <div className="max-w-5xl mx-auto panel-pad pt-8 md:pt-14">
+      <Band id="informasi-list">
+        <div className="band-isi">
 
           {/* ── Belum ada dokumen sama sekali ── */}
           {initialArticles.length === 0 && (
@@ -197,7 +197,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
             <PageTransition>
               <Link
                 href={`/informasi/${featured.slug}`}
-                className="kartu-angkat-gelap group block bg-navy rounded-2xl md:rounded-3xl overflow-hidden mb-10 md:mb-14 p-6 md:p-9 transition-all duration-200"
+                className="kartu-angkat-gelap kaca-gelap group block rounded-2xl md:rounded-3xl overflow-hidden mb-10 md:mb-14 p-6 md:p-9 transition-all duration-200"
               >
                 <p className="text-[11px] font-bold uppercase tracking-wider text-orange-soft mb-3">
                   Sorotan
@@ -242,7 +242,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                   aria-pressed={viewMode === "grid"}
                   className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
                     viewMode === "grid"
-                      ? "bg-white text-navy shadow-sm"
+                      ? "bg-panel text-navy shadow-sm"
                       : "text-slate-brand hover:text-navy"
                   }`}
                 >
@@ -256,7 +256,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                   aria-pressed={viewMode === "list"}
                   className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
                     viewMode === "list"
-                      ? "bg-white text-navy shadow-sm"
+                      ? "bg-panel text-navy shadow-sm"
                       : "text-slate-brand hover:text-navy"
                   }`}
                 >
@@ -363,7 +363,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                       // Kemiringannya sengaja TIDAK dipakai di sini: isinya teks
                       // yang dibaca sambil menunggu, dan kartu yang bergerak saat
                       // kursor lewat justru mengganggu membaca.
-                      className={`kartu-sorot rounded-xl border bg-white transition-colors ${
+                      className={`kartu-sorot rounded-xl border bg-panel transition-colors ${
                         isOpen ? "border-orange" : "border-ice-line"
                       }`}
                     >
@@ -395,7 +395,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
             </section>
           )}
         </div>
-      </BoardSection>
+      </Band>
     </>
   )
 }
@@ -444,7 +444,7 @@ function FilterChip({
       className={`shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[13px] font-semibold border transition-colors ${
         active
           ? "bg-navy text-ice border-navy"
-          : "bg-white text-slate-brand border-ice-line hover:border-orange hover:text-navy"
+          : "bg-panel text-slate-brand border-ice-line hover:border-orange hover:text-navy"
       }`}
     >
       {label}
@@ -465,7 +465,7 @@ function DocumentCard({ article, cat }: { article: Informasi; cat: KategoriItem 
     <TiltCard max={4} lift={3} className="h-full">
     <Link
       href={`/informasi/${article.slug}`}
-      className="kartu-sorot kartu-angkat kartu-putih group flex flex-col h-full overflow-hidden hover:border-orange transition-all duration-200"
+      className="kartu-sorot kartu-angkat kaca-kartu group flex flex-col h-full overflow-hidden hover:border-orange transition-all duration-200"
     >
       <span className="block h-1 w-full" style={{ backgroundColor: cat.color }} aria-hidden="true" />
 

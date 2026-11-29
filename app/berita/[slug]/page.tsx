@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { isGambarContoh } from "@/lib/image-path"
-import CuttingBoardBackground, { BoardSection } from "@/components/cutting-board-bg"
+import { Band } from "@/components/band"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { siteConfig, navItems, footerLinks, socialLinks } from "@/lib/data"
@@ -145,7 +145,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
   // halaman lain. Dengan bg-ice, permukaan meja tertutup bidang putih sehingga
   // halaman ini terbaca berbeda dari yang lain.
   return (
-    <main className="board-area min-h-screen flex flex-col">
+    <main className="min-h-screen flex flex-col">
       {/* Penghitung tampilan: naik saat halaman dibuka atau di-refresh */}
       <ViewCounter table="berita" slug={article.slug} />
 
@@ -161,9 +161,8 @@ export default async function BeritaDetailPage({ params }: PageProps) {
       <Header navItems={navItems} />
 
       {/* ══ JUDUL ARTIKEL ══ */}
-      <BoardSection dark id="judul-artikel" panelClassName="relative overflow-hidden">
+      <Band nada="gelap" id="judul-artikel">
         {/* Kisi meja potong, sama seperti hero beranda dan halaman lain. */}
-        <CuttingBoardBackground tone="dark" />
         <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 pt-20 pb-10 md:pt-28 md:pb-14">
           <nav
             className="flex items-center gap-1.5 text-[12px] text-orange-soft mb-6 flex-wrap"
@@ -205,10 +204,10 @@ export default async function BeritaDetailPage({ params }: PageProps) {
             <span>{article.read_minutes} menit baca</span>
           </div>
         </div>
-      </BoardSection>
+      </Band>
 
       {/* ══ ISI ══ */}
-      <BoardSection id="isi-artikel" as="article" panelClassName="panel-top-pad">
+      <Band id="isi-artikel" as="article">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 pb-10 md:pb-16">
           {/* Gambar utama: hanya kalau artikel punya foto. Tanpa foto, blok
               ini tidak ditampilkan sama sekali, bukan diisi gambar contoh. */}
@@ -229,7 +228,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
               {article.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1 rounded-lg bg-white border border-ice-line text-[11px] font-medium text-slate-brand"
+                  className="px-3 py-1 rounded-lg bg-panel border border-ice-line text-[11px] font-medium text-slate-brand"
                 >
                   #{tag}
                 </span>
@@ -238,7 +237,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
           )}
 
           {/* Ajakan */}
-          <div className="mt-9 rounded-2xl bg-navy p-6 md:p-8">
+          <div className="kaca-gelap mt-9 rounded-2xl p-6 md:p-8">
             <h2 className="text-[17px] md:text-[20px] font-bold text-ice mb-2">
               Ada pekerjaan teknis yang sedang direncanakan?
             </h2>
@@ -250,12 +249,12 @@ export default async function BeritaDetailPage({ params }: PageProps) {
             </Link>
           </div>
         </div>
-      </BoardSection>
+      </Band>
 
       {/* ══ ARTIKEL LAIN ══ */}
       {related.length > 0 && (
-        <BoardSection id="artikel-lain" panelClassName="panel-top-pad">
-          <div className="panel-pad">
+        <Band id="artikel-lain">
+          <div className="band-isi">
             <div className="flex items-baseline justify-between gap-3 mb-5">
               <h2 className="text-[18px] md:text-2xl font-bold text-navy">Artikel Lainnya</h2>
               <Link
@@ -294,7 +293,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
               ))}
             </div>
           </div>
-        </BoardSection>
+        </Band>
       )}
 
       <div className="h-4 md:h-6" aria-hidden="true" />

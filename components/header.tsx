@@ -55,11 +55,8 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
           @layer, yang presedennya mengalahkan utility Tailwind. */}
       <div className="max-w-6xl mx-auto px-3 sm:px-5 pt-4 md:pt-6">
         <div
-          className={`pointer-events-auto rounded-2xl md:rounded-full border transition-all duration-300 ${
-            scrolled
-              ? "bg-navy/95 backdrop-blur-xl border-ice/15 shadow-[0_8px_30px_rgba(17,42,70,0.28)]"
-              : "bg-navy/90 backdrop-blur-lg border-ice/10 shadow-[0_4px_20px_rgba(17,42,70,0.20)]"
-          }`}
+          data-tebal={scrolled ? "" : undefined}
+          className={`kaca-header pointer-events-auto rounded-2xl md:rounded-full border transition-all duration-300`}
         >
           <div className="flex justify-between items-center h-14 pl-3.5 pr-2.5 md:pl-5 md:pr-2.5">
             {/* Logo: nama brand selalu tampil */}
@@ -87,7 +84,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={`text-[13.5px] font-medium transition-colors duration-200 relative group ${
-                    isActive(item.href) ? "text-ice" : "text-ice/70 hover:text-ice"
+                    isActive(item.href) ? "text-ice" : "text-ice/75 hover:text-ice"
                   }`}
                 >
                   {item.label}

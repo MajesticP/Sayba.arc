@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowUp, ChevronRight, Clock, FileText, Mail, MessageSquare } from "lucide-react"
 import PageTransition from "@/components/page-transition"
-import { BoardSection } from "@/components/cutting-board-bg"
+import { Band } from "@/components/band"
 import { renderSebaris } from "@/lib/markdown"
 import { siteConfig } from "@/lib/data"
 import type { LegalBlok, LegalDokumen } from "@/lib/legal-data"
@@ -76,7 +76,7 @@ function Blok({ blok, aksen }: { blok: LegalBlok; aksen: string }) {
   // terpotong di layar ponsel sempit.
   return (
     <div className="my-6">
-      <p className="sm:hidden text-[11px] mb-2" style={{ color: "#8a8d94" }}>
+      <p className="sm:hidden text-[11px] mb-2" style={{ color: "var(--slate)" }}>
         Geser tabel ke samping untuk melihat semua kolom →
       </p>
       <div className="-mx-1 px-1 overflow-x-auto">
@@ -144,8 +144,8 @@ export default function LegalDokumenView({ dok, semua }: Props) {
   }, [dok.slug])
 
   return (
-    <BoardSection id="isi-legal" panelClassName="panel-top-pad">
-      <div className="panel-pad">
+    <Band id="isi-legal">
+      <div className="band-isi">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
 
           {/* ── Isi dokumen ── */}
@@ -173,7 +173,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                         aria-hidden="true"
                       />
                       <span>
-                        <span className="tabular-nums mr-1.5" style={{ color: "#b45610" }}>
+                        <span className="tabular-nums mr-1.5" style={{ color: "var(--orange-text)" }}>
                           {i + 1}.
                         </span>
                         {bagian.judul}
@@ -215,7 +215,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
               {/* Daftar isi */}
               <nav
                 aria-label="Daftar isi dokumen"
-                className="kartu-putih p-5"
+                className="kaca-kartu p-5"
               >
                 <h2 className="text-[11px] font-bold uppercase tracking-wider mb-3" style={{ color: SLATE }}>
                   Daftar Isi
@@ -227,7 +227,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                 <details className="lg:hidden">
                   <summary
                     className="cursor-pointer text-[13px] font-semibold py-1.5 select-none"
-                    style={{ color: "#b45610" }}
+                    style={{ color: "var(--orange-text)" }}
                   >
                     Lihat daftar isi
                   </summary>
@@ -259,7 +259,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                           className={`flex items-start gap-2 py-1.5 text-[13px] leading-snug transition-colors ${
                             sedang ? "font-semibold" : ""
                           }`}
-                          style={{ color: sedang ? "#b45610" : SLATE }}
+                          style={{ color: sedang ? "var(--orange-text)" : SLATE }}
                         >
                           <span className="tabular-nums shrink-0 opacity-60">{i + 1}.</span>
                           <span>{bagian.judul}</span>
@@ -271,7 +271,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
               </nav>
 
               {/* Tautan dokumen legal lain */}
-              <div className="kartu-putih p-5">
+              <div className="kaca-kartu p-5">
                 <h2 className="text-[11px] font-bold uppercase tracking-wider mb-3" style={{ color: SLATE }}>
                   Dokumen Lain
                 </h2>
@@ -336,7 +336,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
           </aside>
         </div>
       </div>
-    </BoardSection>
+    </Band>
   )
 }
 

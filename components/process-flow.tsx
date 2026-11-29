@@ -205,7 +205,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                       className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-[13px] font-bold tabular-nums transition-all ease-out ${durasi} ${
                         ini || lewat
                           ? "border-orange bg-orange text-white"
-                          : "border-ice-line bg-white text-slate-brand hover:border-orange/50 hover:text-orange-text"
+                          : "border-ice-line bg-panel text-slate-brand hover:border-orange/50 hover:text-orange-text"
                       }`}
                     >
                       {/* Isi lingkaran mengikuti keadaan: centang (sudah lewat),
@@ -214,7 +214,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                       {lewat ? (
                         <Check className="w-4 h-4" aria-hidden="true" />
                       ) : ini ? (
-                        <span className="block h-2.5 w-2.5 rounded-full bg-white" aria-hidden="true" />
+                        <span className="block h-2.5 w-2.5 rounded-full bg-panel" aria-hidden="true" />
                       ) : (
                         i + 1
                       )}
@@ -241,11 +241,11 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
               Latarnya sengaja lebih gelap dari panel putih. Sebagai bidang yang
               sama-sama terang, kotak ini dulu menyatu dengan panelnya sehingga
               batasnya tidak terbaca. */}
-          <div className="mt-6 md:mt-7 rounded-xl border border-[#c3cfe0] bg-ice-sunken overflow-hidden">
+          <div className="mt-6 md:mt-7 rounded-xl border border-navy/10 bg-ice-sunken overflow-hidden">
             <div className="flex items-center gap-3 px-4 md:px-5 py-2.5 border-b border-ice-line">
               <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-orange-text min-w-0">
                 <span
-                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-orange text-white text-[10.5px] tabular-nums"
+                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-orange text-white text-[11px] tabular-nums"
                   aria-hidden="true"
                 >
                   {aktif + 1}
@@ -259,7 +259,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                   onClick={() => pindah(aktif - 1)}
                   disabled={aktif === 0}
                   aria-label="Tahap sebelumnya"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-ice-line bg-white text-slate-brand transition-colors hover:border-orange hover:text-orange-text disabled:opacity-30 disabled:hover:border-ice-line disabled:hover:text-slate-brand"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-ice-line bg-panel text-slate-brand transition-colors hover:border-orange hover:text-orange-text disabled:opacity-30 disabled:hover:border-ice-line disabled:hover:text-slate-brand"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -268,7 +268,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                   onClick={() => pindah(aktif + 1)}
                   disabled={!maju}
                   aria-label="Tahap berikutnya"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-ice-line bg-white text-slate-brand transition-colors hover:border-orange hover:text-orange-text disabled:opacity-30 disabled:hover:border-ice-line disabled:hover:text-slate-brand"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-ice-line bg-panel text-slate-brand transition-colors hover:border-orange hover:text-orange-text disabled:opacity-30 disabled:hover:border-ice-line disabled:hover:text-slate-brand"
                 >
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>

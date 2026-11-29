@@ -29,7 +29,7 @@ export default function FeatureTabs({ features, techStack, accent }: Props) {
 
   if (tabs.length === 0) return null
 
-  const ikonWarna = accent === "#f07a26" ? "#b45610" : accent
+  const ikonWarna = accent === "#f07a26" ? "#a34b09" : accent
 
   return (
     <div>

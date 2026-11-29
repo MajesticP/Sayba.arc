@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { BoardSection } from "@/components/cutting-board-bg"
+import { Band, SectionHead } from "@/components/band"
 import ServiceCard from "@/components/service-card"
 import CarouselGulir from "@/components/carousel-gulir"
 import { findDeptColor, findDeptLabel, type LayananDept } from "@/lib/layanan-config"
@@ -41,34 +41,28 @@ export default function Services({
   const items = unggulan.length > 0 ? unggulan : allLayanan
 
   return (
-    <BoardSection id="layanan" labelledBy="layanan-heading" panelClassName="panel-top-pad">
-      <div className="panel-pad">
-
-        <div className="mb-6 md:mb-9">
-          <p className="text-[12px] font-bold text-orange-text mb-2">Layanan</p>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <div>
-              <h2 id="layanan-heading" className="text-[22px] leading-tight md:text-[34px] font-bold text-navy">
-                Yang Bisa Kami Kerjakan
-              </h2>
-              <p className="text-slate-brand text-[13.5px] md:text-[15px] mt-2 max-w-xl leading-relaxed">
-                Setiap pekerjaan disusun per proyek: lingkup, jadwal, dan biaya
-                disepakati tertulis sebelum mulai.
-              </p>
-            </div>
+    <Band id="layanan" labelledBy="layanan-heading">
+      <div className="band-isi">
+        <SectionHead
+          nomor="01"
+          label="Layanan"
+          judul="Yang Bisa Kami Kerjakan"
+          keterangan="Setiap pekerjaan disusun per proyek: lingkup, jadwal, dan biaya disepakati tertulis sebelum mulai."
+          id="layanan-heading"
+          aksi={
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-slate-brand hover:text-navy transition-colors group self-start md:self-auto shrink-0"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-brand hover:text-navy transition-colors group shrink-0"
             >
               Lihat semua layanan
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </Link>
-          </div>
-        </div>
+          }
+        />
 
         <CarouselLayanan items={items} depts={depts} />
 
-        <div className="mt-7 md:mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ice-line">
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ice-line">
           <p className="text-slate-brand text-[13.5px] text-center sm:text-left max-w-lg leading-relaxed">
             Belum yakin lingkupnya? Kirim kebutuhan Anda, kami susun Kerangka Acuan Kerja
             beserta rincian biaya.
@@ -79,7 +73,7 @@ export default function Services({
           </Link>
         </div>
       </div>
-    </BoardSection>
+    </Band>
   )
 }
 

@@ -3,21 +3,24 @@
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { ArrowRight, Mail } from "lucide-react"
-import { BoardSection } from "@/components/cutting-board-bg"
+import { Band } from "@/components/band"
 
 interface CTAData { title: string; subtitle: string; buttonText: string; buttonHref: string }
 
 /**
- * CTA: ajakan terakhir sebelum footer.
+ * CTA v3.0 — penutup halaman, asimetris.
  *
- * Panelnya sengaja TERANG, bukan navy. Footer tepat di bawahnya bernyawa navy,
- * dan dua bidang navy yang berdampingan membuat keduanya menyatu sehingga
- * footer tampak lebih tinggi daripada yang sebenarnya. Permukaan terang di
- * antara keduanya memberi batas yang jelas dan menjaga tinggi footer terbaca
- * apa adanya.
+ * v2.0  teks dan tombol rata TENGAH di dalam panel terang.
+ * v3.0  judul di kolom kiri, tombol di kolom kanan, dipisah ruang kosong.
+ *       Tidak ada garis hias di tengah, tidak ada teks rata tengah.
  *
- * Aksen orange dipakai pada garis dan tombol saja, tidak pada teks di atas
- * latar terang, karena orange mentah gagal kontras bila dipakai menulis.
+ * Alasan: seluruh halaman v3.0 memakai satu sumbu kiri. Penutup yang rata
+ * tengah memaksa mata berpindah sumbu di bagian terakhir halaman — tepat di
+ * titik pembaca memutuskan menghubungi atau tidak.
+ *
+ * Pita ini bernada gelap, bukan terang. Footer di bawahnya juga gelap, jadi
+ * pemisahnya adalah garis rambut pita, bukan selisih warna. Itu konsisten
+ * dengan cara seluruh halaman v3.0 memisahkan bagian.
  */
 export default function CTA({ data }: { data: CTAData }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -29,48 +32,43 @@ export default function CTA({ data }: { data: CTAData }) {
   }, [])
 
   return (
-    <BoardSection id="cta" aria-labelledby="cta-heading" panelClassName="panel-top-pad">
-      <div ref={ref} className="panel-pad">
-        <div className="text-center max-w-2xl mx-auto">
-
-          {/* Garis ukur sebagai penanda mulai, bukan dekorasi: menandai bahwa
-              bagian ini adalah penutup halaman. */}
-          <div className="flex items-center justify-center gap-2 max-w-[200px] mx-auto mb-6 md:mb-7" aria-hidden="true">
-            <span className="h-px flex-1 bg-orange/45" />
-            <span className="w-1.5 h-1.5 rounded-full bg-orange" />
-            <span className="h-px flex-1 bg-orange/45" />
+    <Band id="cta" nada="gelap" aria-labelledby="cta-heading">
+      <div ref={ref} className="band-isi">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+          <div>
+            <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-orange-soft">
+              Mulai dari sini
+            </p>
+            <h2
+              id="cta-heading"
+              className={`max-w-[24ch] text-[25px] font-bold leading-[1.12] tracking-[-0.025em] text-ice transition-all duration-700 md:text-[40px] ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+              style={{ transitionDelay: "120ms" }}
+            >
+              {data.title}
+            </h2>
+            <p
+              className={`mt-5 max-w-[52ch] text-[13.5px] leading-relaxed text-ice/65 transition-all duration-700 md:text-[15.5px] ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+              style={{ transitionDelay: "240ms" }}
+            >
+              {data.subtitle}
+            </p>
           </div>
 
-          <h2
-            id="cta-heading"
-            className={`text-[23px] md:text-[38px] font-bold text-navy mb-3 leading-tight transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
-            style={{ transitionDelay: "120ms" }}
-          >
-            {data.title}
-          </h2>
-
-          <p
-            className={`text-slate-brand text-[14px] md:text-[16px] leading-relaxed mb-7 md:mb-9 transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
-            style={{ transitionDelay: "240ms" }}
-          >
-            {data.subtitle}
-          </p>
-
           <div
-            className={`btn-row justify-center transition-all duration-700 ${inView ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}
+            className={`flex flex-col gap-2.5 transition-all duration-700 sm:flex-row lg:flex-col lg:items-stretch ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
             style={{ transitionDelay: "360ms" }}
           >
-            <Link href={data.buttonHref} className="btn-solid">
+            <Link href={data.buttonHref} className="btn-solid justify-center">
               {data.buttonText}
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
-            <Link href="/contact" className="btn-quiet">
-              <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <Link href="/contact" className="btn-quiet justify-center">
+              <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
               Kirim email
             </Link>
           </div>
         </div>
       </div>
-    </BoardSection>
+    </Band>
   )
 }

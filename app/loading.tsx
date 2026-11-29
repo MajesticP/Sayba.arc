@@ -15,7 +15,7 @@ export default function Loading() {
       role="status"
       aria-live="polite"
       aria-label="Memuat halaman"
-      className="fixed inset-0 z-[100] bg-navy flex flex-col items-center justify-center gap-5 opacity-0 animate-[loaderIn_.25s_ease-out_.15s_forwards]"
+      className="fixed inset-0 z-[100] bg-mat flex flex-col items-center justify-center gap-5 opacity-0 animate-[loaderIn_.25s_ease-out_.15s_forwards]"
     >
       {/* Kisi meja potong: motif ruang kerja teknis, menggantikan orb oranye */}
       <div className="absolute inset-0 cutting-grid-dark pointer-events-none" aria-hidden="true" />

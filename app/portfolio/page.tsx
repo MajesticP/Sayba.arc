@@ -10,7 +10,7 @@ import { supabase } from "@/lib/supabase"
 import type { Portfolio } from "@/lib/database.types"
 import { ArrowRight } from "lucide-react"
 import { getDepts } from "@/lib/layanan-config"
-import { BoardSection } from "@/components/cutting-board-bg"
+import { Band } from "@/components/band"
 import TiltCard from "@/components/tilt-card"
 
 export const metadata: Metadata = {
@@ -65,7 +65,7 @@ export default async function PortfolioPage() {
   const fallback: DeptConfig = { value: "unknown", label: "DEPT", color: "#000000" }
 
   return (
-    <main className="board-area min-h-screen flex flex-col">
+    <main className="min-h-screen flex flex-col">
       <Header navItems={navItems} />
 
       {/* Hero */}
@@ -76,9 +76,9 @@ export default async function PortfolioPage() {
       />
 
       {/* Grid */}
-      <BoardSection id="portofolio" panelClassName="panel-top-pad">
+      <Band id="portofolio">
         <PageTransition delay={100}>
-          <div className="panel-pad">
+          <div className="band-isi">
             {items.length === 0 ? (
               /* Keadaan kosong yang jujur: sebutkan sebabnya dan beri satu
                  tindakan, bukan sekadar "belum ada data". */
@@ -124,7 +124,7 @@ export default async function PortfolioPage() {
             </div>
           </div>
         </PageTransition>
-      </BoardSection>
+      </Band>
 
       <div className="h-4 md:h-6" aria-hidden="true" />
       <Footer footerLinks={footerLinks} socialLinks={socialLinks} />
@@ -146,7 +146,7 @@ function PortfolioCard({ item, thumbnail, dept, hexToRgba }: {
     <TiltCard max={4} lift={3} className="w-full">
       <Link
         href={`/portfolio/${item.slug}`}
-        className="portfolio-card kartu-sorot kartu-angkat kartu-putih group transition-all duration-300 overflow-hidden w-full flex flex-col"
+        className="portfolio-card kartu-sorot kartu-angkat kaca-kartu group transition-all duration-300 overflow-hidden w-full flex flex-col"
         style={{
           "--dept-color": color,
           "--dept-color-30": hexToRgba(color, 0.3),
@@ -155,7 +155,7 @@ function PortfolioCard({ item, thumbnail, dept, hexToRgba }: {
       >
         {/* Thumbnail: hard-capped height */}
         <div
-          className="relative w-full bg-black/5 overflow-hidden leading-[0]" style={{ height: "180px" }}
+          className="relative w-full bg-navy/5 overflow-hidden leading-[0]" style={{ height: "180px" }}
         >
           {thumbnail ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -182,8 +182,8 @@ function PortfolioCard({ item, thumbnail, dept, hexToRgba }: {
                 di atas bidang putih supaya selalu lolos kontras apa pun warna
                 departemennya. */}
             <span
-              className="inline-flex items-center text-[10.5px] font-bold px-2.5 py-1 rounded-full text-navy"
-              style={{ backgroundColor: "rgba(255,255,255,0.94)", boxShadow: `inset 0 0 0 1.5px ${color}` }}
+              className="inline-flex items-center text-[11px] font-bold px-2.5 py-1 rounded-full text-navy"
+              style={{ backgroundColor: "var(--kaca-panel)", boxShadow: `inset 0 0 0 1.5px ${color}` }}
             >
               {dept.label}
             </span>
@@ -199,7 +199,7 @@ function PortfolioCard({ item, thumbnail, dept, hexToRgba }: {
         >
           {item.category && (
             <span
-              className="inline-flex text-[10.5px] font-bold px-2.5 py-1 rounded-full w-fit mb-2 flex-shrink-0 text-navy"
+              className="inline-flex text-[11px] font-bold px-2.5 py-1 rounded-full w-fit mb-2 flex-shrink-0 text-navy"
               style={{ backgroundColor: hexToRgba(color, 0.14) }}
             >
               {item.category}

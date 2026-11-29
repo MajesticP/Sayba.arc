@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { isGambarContoh } from "@/lib/image-path"
-import { BoardSection } from "@/components/cutting-board-bg"
+import { Band } from "@/components/band"
 import type { PromoBanner } from "@/lib/database.types"
 
 interface PromoCarouselProps {
@@ -333,19 +333,19 @@ export default function PromoCarousel({ slides, interval = JEDA_MS }: PromoCarou
   const tampil = count > 1 ? [sah[count - 1], ...sah, sah[0]] : sah
 
   return (
-    <BoardSection id="promo" labelledBy="promo-heading" panelClassName="panel-top-pad">
+    <Band id="promo" labelledBy="promo-heading">
       <h2 id="promo-heading" className="sr-only">
         Promosi SAYBA ARC
       </h2>
 
-      <div className="panel-pad pt-0">
+      <div className="band-isi">
         <div
           ref={wrapRef}
           role="region"
           aria-roledescription="carousel"
           aria-label="Promosi SAYBA ARC"
           aria-live={berhenti ? "polite" : "off"}
-          className="promo-view group relative aspect-[3/1] w-full overflow-hidden rounded-2xl border border-ice-line bg-ice-dim"
+          className="promo-view group relative aspect-[3/1] w-full overflow-hidden rounded-xl border border-ice-line bg-ice-dim"
           data-seret={count > 1 ? "true" : "false"}
           data-drag={drag ? "true" : "false"}
           data-lompat={lompat ? "true" : "false"}
@@ -428,7 +428,7 @@ export default function PromoCarousel({ slides, interval = JEDA_MS }: PromoCarou
                 type="button"
                 onClick={mundur}
                 aria-label="Banner sebelumnya"
-                className="pointer-events-auto absolute left-2 top-1/2 inline-flex h-9 w-9 min-h-0 -translate-y-1/2 items-center justify-center rounded-full border border-ice/20 bg-navy/55 text-ice/90 backdrop-blur-sm transition-all duration-200 hover:border-orange hover:bg-orange hover:text-navy focus-visible:opacity-100 md:left-4 md:h-11 md:w-11 md:border-ice/25 md:bg-navy/45 md:opacity-70 md:group-hover:opacity-100 md:hover:bg-orange"
+                className="pointer-events-auto absolute left-2 top-1/2 inline-flex h-11 w-11 min-h-0 -translate-y-1/2 items-center justify-center rounded-full border border-ice/20 bg-navy/55 text-ice transition-all duration-200 hover:border-orange hover:bg-orange hover:text-navy focus-visible:opacity-100 md:left-4 md:h-11 md:w-11 md:border-ice/25 md:bg-navy/45 md:opacity-70 md:group-hover:opacity-100 md:hover:bg-orange"
               >
                 <svg className="h-4 w-4 md:h-5 md:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
@@ -439,7 +439,7 @@ export default function PromoCarousel({ slides, interval = JEDA_MS }: PromoCarou
                 type="button"
                 onClick={maju}
                 aria-label="Banner berikutnya"
-                className="pointer-events-auto absolute right-2 top-1/2 inline-flex h-9 w-9 min-h-0 -translate-y-1/2 items-center justify-center rounded-full border border-ice/20 bg-navy/55 text-ice/90 backdrop-blur-sm transition-all duration-200 hover:border-orange hover:bg-orange hover:text-navy focus-visible:opacity-100 md:right-4 md:h-11 md:w-11 md:border-ice/25 md:bg-navy/45 md:opacity-70 md:group-hover:opacity-100 md:hover:bg-orange"
+                className="pointer-events-auto absolute right-2 top-1/2 inline-flex h-11 w-11 min-h-0 -translate-y-1/2 items-center justify-center rounded-full border border-ice/20 bg-navy/55 text-ice transition-all duration-200 hover:border-orange hover:bg-orange hover:text-navy focus-visible:opacity-100 md:right-4 md:h-11 md:w-11 md:border-ice/25 md:bg-navy/45 md:opacity-70 md:group-hover:opacity-100 md:hover:bg-orange"
               >
                 <svg className="h-4 w-4 md:h-5 md:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
@@ -469,6 +469,6 @@ export default function PromoCarousel({ slides, interval = JEDA_MS }: PromoCarou
           )}
         </div>
       </div>
-    </BoardSection>
+    </Band>
   )
 }

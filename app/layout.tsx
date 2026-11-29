@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next"
 import { Geist } from "next/font/google"
 import { headers } from "next/headers"
 import { ogImage } from "@/lib/data"
-import CuttingBoardBackground from "@/components/cutting-board-bg"
+import CuttingBoardBackground from "@/components/band"
 import KartuSorot from "@/components/kartu-sorot"
 import "./globals.css"
 
@@ -86,7 +86,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             dan fonts.gstatic.com hanya membuka koneksi TLS yang tak pernah
             dipakai, dan itu mengambil jatah koneksi di jalur kritis. */}
       </head>
-      <body className={`${geist.className} antialiased bg-ice text-ink`}>
+      {/* Latar body = nada meja. Kalau body memakai ice, tepi layar dan area
+          di luar `.board-page` (mis. saat tinggi halaman sangat pendek) akan
+          berkedip putih di atas meja navy. */}
+      <body className={`${geist.className} antialiased bg-mat text-ink`}>
         <KartuSorot />
         {/* Motif meja potong sebagai latar halaman penuh. Elemen ini fixed di
             belakang konten, jadi terlihat konsisten dari atas sampai bawah

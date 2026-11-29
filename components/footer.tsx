@@ -20,7 +20,14 @@ function SocialIcon({ icon, className }: { icon: string; className: string }) {
 
 export default function Footer({ footerLinks, socialLinks }: FooterProps) {
   return (
-    <footer className="bg-navy text-ice/70">
+    <footer className="relative bg-mat-kaki text-ice/70 border-t border-white/10">
+      {/* Garis cahaya di tepi atas footer: memisahkan kaki halaman dari meja
+          navy. Tanpa ini, footer dan meja menyatu karena warnanya sekeluarga. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px"
+        style={{ background: "linear-gradient(to right, transparent, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.22) 70%, transparent)" }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 gap-y-6 md:gap-10 mb-5 md:mb-12">
 
@@ -32,7 +39,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
               <span className="font-bold text-ice text-[15px]">{siteConfig.name}</span>
             </div>
             <p className="text-[12.5px] leading-relaxed mb-1 max-w-sm text-ice/70">Konsultan IT dan engineering dari Pontianak. Melayani pengembangan perangkat lunak, sistem informasi, pemetaan spasial, dan dokumen rancang bangun.</p>
-            <p className="text-[11.5px] text-ice/50">{siteConfig.address}</p>
+            <p className="text-[11.5px] text-ice/65">{siteConfig.address}</p>
             <div className="flex flex-wrap gap-1.5 mt-3">
               <span className="text-[11px] px-2 py-0.5 rounded-full border border-orange/40 text-orange-soft">IT Consultant</span>
               <span className="text-[11px] px-2 py-0.5 rounded-full border border-ice/20 text-ice/70">Engineering Consultant</span>
@@ -64,25 +71,25 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
             <p className="text-[12.5px] text-ice/85 font-semibold">
               {legalitas.namaUsaha}
               {legalitas.bentukUsaha && (
-                <span className="text-ice/50 font-normal"> · {legalitas.bentukUsaha}</span>
+                <span className="text-ice/65 font-normal"> · {legalitas.bentukUsaha}</span>
               )}
             </p>
 
             {/* Nomor ditulis dengan angka tabular agar deretnya rata */}
-            <dl className="mt-1.5 space-y-0.5 text-[11.5px] text-ice/60 tabular-nums">
+            <dl className="mt-1.5 space-y-0.5 text-[11.5px] text-ice/65 tabular-nums">
               {legalitas.nib && (
                 <div className="flex gap-1.5">
-                  <dt className="text-ice/50">NIB</dt>
+                  <dt className="text-ice/65">NIB</dt>
                   <dd className="tracking-wide">{legalitas.nib}</dd>
                 </div>
               )}
               {legalitas.kbli && (
                 <div className="flex gap-1.5">
-                  <dt className="text-ice/50">KBLI</dt>
+                  <dt className="text-ice/65">KBLI</dt>
                   <dd className="tracking-wide">
                     {legalitas.kbli}
                     {legalitas.kbliVersi && (
-                      <span className="text-ice/40"> · {legalitas.kbliVersi}</span>
+                      <span className="text-ice/65"> · {legalitas.kbliVersi}</span>
                     )}
                   </dd>
                 </div>
@@ -110,7 +117,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[11.5px] text-ice/60 hover:text-orange-soft transition-colors duration-200 underline decoration-ice/25 underline-offset-2 hover:decoration-orange-soft"
+                    className="text-[11.5px] text-ice/65 hover:text-orange-soft transition-colors duration-200 underline decoration-ice/30 underline-offset-2 hover:decoration-orange-soft"
                   >
                     {link.label}
                   </Link>
@@ -143,7 +150,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
           </div>
         </div>
 
-        <div className="border-t border-ice/12 pt-4 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11.5px] text-ice/55">
+        <div className="border-t border-ice/12 pt-4 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11.5px] text-ice/65">
           <span>© {new Date().getFullYear()} {siteConfig.name}. Hak cipta dilindungi.</span>
           <span className="hidden sm:block">Konsultan IT &amp; Engineering · Pontianak</span>
         </div>

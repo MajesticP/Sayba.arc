@@ -10,7 +10,7 @@ import {
   ChevronRight,
   MessageSquare,
 } from "lucide-react"
-import CuttingBoardBackground, { BoardSection } from "@/components/cutting-board-bg"
+import { Band } from "@/components/band"
 import ProcessFlow from "@/components/process-flow"
 import type { ContentBlock, Layanan } from "@/lib/database.types"
 
@@ -43,8 +43,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
   return (
     <>
       {/* ══ HERO ══ */}
-      <BoardSection dark id="service-hero" panelClassName="relative overflow-hidden">
-        <CuttingBoardBackground tone="dark" />
+      <Band nada="gelap" id="service-hero">
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-[96px] pb-12 md:pt-32 md:pb-16">
           <nav className="flex items-center gap-1.5 text-[12px] text-ice/70 mb-6 flex-wrap" aria-label="Breadcrumb">
@@ -59,7 +58,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
             <p className="text-[12px] font-bold text-orange-soft">{deptLabel}</p>
             {categoryLabel && (
               <>
-                <span aria-hidden="true" className="text-ice/60">·</span>
+                <span aria-hidden="true" className="text-ice/75">·</span>
                 <p className="text-[12px] text-ice/75">{categoryLabel}</p>
               </>
             )}
@@ -93,10 +92,10 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
             </Link>
           </div>
         </div>
-      </BoardSection>
+      </Band>
 
       {/* ══ ISI ══ */}
-      <BoardSection id="service-body" panelClassName="panel-top-pad">
+      <Band id="service-body">
         {/* Padding bawah WAJIB ada: tanpa ini, kartu terakhir (ajakan
             WhatsApp, atau daftar layanan lain) menempel ke tepi bawah panel.
             Halaman Informasi, Berita, dan Portofolio semuanya memakai
@@ -140,7 +139,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
                 {gallery.map((url, i) => (
                   <figure
                     key={i}
-                    className="relative aspect-square rounded-xl overflow-hidden border border-ice-line bg-white"
+                    className="relative aspect-square rounded-xl overflow-hidden border border-ice-line bg-panel"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -176,7 +175,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
                       // yang dibaca, dan kartu yang bergerak saat kursor lewat
                       // justru mengganggu.
                       className={`kartu-sorot rounded-xl border transition-colors ${
-                        isOpen ? "border-orange bg-white" : "border-ice-line bg-white"
+                        isOpen ? "border-orange bg-panel" : "border-ice-line bg-panel"
                       }`}
                     >
                       <button
@@ -208,8 +207,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
           )}
 
           {/* ── Ajakan ── */}
-          <div className="mt-12 md:mt-16 relative bg-navy rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-9">
-            <CuttingBoardBackground tone="dark" />
+          <div className="kaca-gelap mt-12 md:mt-16 relative rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-9">
             <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
               <div className="max-w-xl">
                 <h2 className="text-[18px] md:text-2xl font-bold text-ice mb-2">
@@ -276,7 +274,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
             </section>
           )}
         </div>
-      </BoardSection>
+      </Band>
     </>
   )
 }
@@ -296,7 +294,7 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
     if (!src) return null
     return (
       <figure className="my-7">
-        <span className="relative block w-full aspect-[16/9] rounded-xl overflow-hidden border border-ice-line bg-white">
+        <span className="relative block w-full aspect-[16/9] rounded-xl overflow-hidden border border-ice-line bg-panel">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt={block.caption ?? ""} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
         </span>

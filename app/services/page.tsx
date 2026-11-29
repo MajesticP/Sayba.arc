@@ -49,7 +49,7 @@ export default async function ServicesPage() {
       : kategoriDariDokumen(allLayanan.map((l) => l.category ?? "").filter(Boolean))
 
   return (
-    <main className="board-area min-h-screen flex flex-col">
+    <main className="min-h-screen flex flex-col">
       <Header navItems={navItems} />
       <ServicesClient allLayanan={allLayanan} depts={depts} kategori={kategori} />
       <Footer footerLinks={footerLinks} socialLinks={socialLinks} />
