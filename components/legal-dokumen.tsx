@@ -215,7 +215,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
               {/* Daftar isi */}
               <nav
                 aria-label="Daftar isi dokumen"
-                className="kaca-kartu p-5"
+                className="kartu p-5"
               >
                 <h2 className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider mb-3" style={{ color: SLATE }}>
                   Daftar Isi
@@ -271,7 +271,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
               </nav>
 
               {/* Tautan dokumen legal lain */}
-              <div className="kaca-kartu p-5">
+              <div className="kartu p-5">
                 <h2 className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider mb-3" style={{ color: SLATE }}>
                   Dokumen Lain
                 </h2>

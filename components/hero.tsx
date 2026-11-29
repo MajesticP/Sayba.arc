@@ -1,6 +1,7 @@
 import Link from "next/link"
-import { ArrowRight, MapPin } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Band } from "@/components/band"
+import BangunanIsometrik from "@/components/bangunan-isometrik"
 
 interface HeroData {
   title: string
@@ -11,103 +12,119 @@ interface HeroData {
 }
 
 /**
- * Tiga fakta yang bisa diverifikasi. Tidak ada angka pemasaran di sini:
- * jumlah departemen dan tahun berdiri bisa dicek, dan klaim "100% berkas
- * sumber" adalah janji kerja yang tertulis di setiap KAK.
+ * Empat fakta yang bisa diverifikasi. Tidak ada angka pemasaran: jumlah
+ * departemen, tahun berdiri, dan janji berkas sumber semuanya bisa dicek.
+ * Yang keempat (Lead Engineer) adalah janji kerja, bukan statistik.
  */
-const FACTS = [
-  { value: "02", label: "Departemen" },
-  { value: "2025", label: "Berdiri sejak" },
-  { value: "100%", label: "Berkas sumber" },
+const FAKTA = [
+  {
+    nilai: "02",
+    label: "Departemen Teknis",
+    ket: "Software Architecture & Engineering Consulting",
+  },
+  {
+    nilai: "2025",
+    label: "Tahun Berdiri",
+    ket: "Legalitas resmi terdaftar OSS & standar KAK",
+  },
+  {
+    nilai: "100%",
+    label: "Berkas Sumber",
+    ket: "Akses penuh kode program & file mentah CAD/GIS",
+    aksen: true,
+  },
+  {
+    nilai: "01",
+    label: "Lead Engineer",
+    ket: "Satu penanggung jawab teknis tiap proyek",
+  },
 ]
 
 /**
- * Hero v4.0 — asimetris, tipografi fluid, tanpa globe.
+ * Hero v5.0 — Tectonic Precision.
  *
- * Bentuk asimetris (teks kiri, spesifikasi kanan) dipertahankan dari v3.0:
- * itu yang membedakannya dari hero rata tengah yang generik. Yang berubah:
+ * Struktur mengikuti referensi: kolom teks 7/12 di kiri, visual 5/12 di
+ * kanan, lalu bilah empat fakta di bawah yang dipisah garis atas.
  *
- *   1. Judul memakai `--teks-judul-1` (clamp 28→54px), bukan tiga nilai
- *      `text-[Npx]` bertingkat media query. Ukurannya berubah mulus.
- *   2. Keterangan memakai `--teks-badan` (clamp 14→16px).
- *   3. Badge lokasi memakai `--teks-mikro`, jadi tidak ada `text-[length:var(--teks-kecil)]`.
- *
- * Bola dunia yang dulu berputar di belakang judul sudah dihapus di v3.0:
- * ia melanggar larangan orb dan tidak membawa keterangan yang tidak sudah
- * ada di badge lokasi.
+ * Yang berubah dari v4.0:
+ *   - Latar kaca diganti nada graphite. Tidak ada blur, tidak ada bayangan.
+ *   - Eyebrow jadi mono huruf besar dengan titik copper, bukan badge pill.
+ *   - Visual: gambar statis diganti bangunan isometrik yang digambar dari
+ *     geometri Rust/WASM, jadi tajam di semua ukuran dan ikut tema.
+ *   - Fakta disusun sebagai empat kartu bergaris, bukan tabel spesifikasi.
  */
 export default function Hero({ data }: { data: HeroData }) {
   return (
-    <Band id="beranda" nada="gelap" garisAtas={false} className="pt-28 md:pt-36">
+    <Band id="beranda" nada="gelap" garisAtas={false} className="pt-24 md:pt-28">
       <div className="band-isi">
         <div className="hero-grid">
-          {/* ── Kolom kiri: judul dan aksi ── */}
-          <div>
-            {data.badge && (
-              <p
-                className="animate-fade-in stagger-1 mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 font-medium text-ice/85"
-                style={{ fontSize: "var(--teks-mikro)" }}
-              >
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-orange-soft" aria-hidden="true" />
-                {data.badge}
-              </p>
-            )}
-
-            <h1 className="hero-judul animate-blur-in stagger-2 text-ice">
-              {data.title}
-            </h1>
-
-            <p className="hero-ket animate-fade-in-up stagger-3 mt-6 text-ice/70">
-              {data.subtitle}
+          {/* ── Kolom teks ── */}
+          <div className="flex flex-col gap-5">
+            <p className="eyebrow animate-fade-in stagger-1">
+              {data.badge ?? "IT Engineering & Geospatial Solutions"}
             </p>
 
-            <div className="animate-fade-in-up stagger-4 btn-row mt-9 max-w-md sm:max-w-none">
-              <Link href={data.primaryButton.href} className="btn-solid">
+            <h1 className="hero-judul animate-blur-in stagger-2">{data.title}</h1>
+
+            <p className="hero-ket animate-fade-in-up stagger-3">{data.subtitle}</p>
+
+            <div className="animate-fade-in-up stagger-4 flex flex-wrap items-center gap-3 pt-1">
+              <Link href={data.primaryButton.href} className="btn-utama">
                 {data.primaryButton.text}
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
-              <Link href={data.secondaryButton.href} className="btn-quiet">
+              <Link href={data.secondaryButton.href} className="btn-sekunder">
                 {data.secondaryButton.text}
               </Link>
             </div>
-
-            {/* Garis ukur: penanda bahwa bagian judul selesai dan
-                spesifikasi dimulai. Bukan dekorasi. */}
-            <div className="hero-rule mt-10 md:mt-14" aria-hidden="true" />
           </div>
 
-          {/* ── Kolom kanan: tabel spesifikasi ──
-              Disusun seperti tabel spesifikasi gambar teknik: label di kiri,
-              angka di kanan, garis rambut sebagai baris. */}
-          <div className="animate-fade-in stagger-5 lg:pt-14">
-            <p
-              className="mb-4 font-bold uppercase tracking-[0.16em] text-orange-soft"
-              style={{ fontSize: "var(--teks-mikro)" }}
+          {/* ── Kolom visual ── */}
+          <div className="animate-fade-in stagger-5">
+            <div className="overflow-hidden rounded-[var(--r-besar)] border border-[var(--garis)] bg-[var(--panel)]">
+              <BangunanIsometrik />
+            </div>
+          </div>
+        </div>
+
+        {/* ── Bilah fakta ── */}
+        <div className="stat-grid animate-fade-in stagger-6">
+          {FAKTA.map((f) => (
+            <div
+              key={f.label}
+              className="kartu flex flex-col justify-between gap-2 p-4 md:p-5"
             >
-              Spesifikasi
-            </p>
-            <dl className="border-t border-white/12">
-              {FACTS.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="flex items-baseline justify-between gap-4 border-b border-white/12 py-3.5"
+              <div className="flex flex-col gap-1">
+                <span
+                  className="angka text-[var(--teks-judul-besar)] font-semibold leading-none"
+                  style={{ color: f.aksen ? "var(--copper-teks)" : "var(--tinta)" }}
                 >
-                  <dt
-                    className="font-bold uppercase tracking-[0.12em] text-ice/70"
-                    style={{ fontSize: "var(--teks-mikro)" }}
-                  >
-                    {fact.label}
-                  </dt>
-                  <dd
-                    className="font-bold leading-none tracking-tight text-ice tabular-nums"
-                    style={{ fontSize: "var(--teks-judul-kartu)" }}
-                  >
-                    {fact.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+                  {f.nilai}
+                </span>
+                <span
+                  className="label-mono"
+                  style={{ color: f.aksen ? "var(--copper-teks)" : "var(--tinta-redup)" }}
+                >
+                  {f.label}
+                </span>
+              </div>
+              <p className="text-[var(--teks-mikro)] leading-relaxed text-[var(--tinta-redup)]">
+                {f.ket}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Tautan sekunder: satu-satunya tempat panah diagonal dipakai,
+            meniru pola referensi. */}
+        <div className="mt-6 flex justify-end">
+          <Link
+            href="/portfolio"
+            className="label-mono inline-flex items-center gap-1.5 transition-colors hover:text-[var(--tinta)]"
+          >
+            Lihat pekerjaan
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </Band>

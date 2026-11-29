@@ -94,7 +94,7 @@ const STATUS_CLASS: Record<Status, string> = {
 
 function StatusBadge({ status }: { status: Status }) {
   return (
-    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1", STATUS_CLASS[status])}>
+    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-semibold ring-1", STATUS_CLASS[status])}>
       {STATUS_LABEL[status]}
     </span>
   )
@@ -103,13 +103,13 @@ function StatusBadge({ status }: { status: Status }) {
 function DeptBadge({ dept, depts }: { dept: string; depts: LayananDept[] }) {
   const cfg = depts.find(d => d.value === dept)
   if (!cfg) return (
-    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-bold bg-white/5 text-white/70 ring-1 ring-white/10">{dept}</span>
+    <span className="inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-bold bg-white/5 text-white/70 ring-1 ring-white/10">{dept}</span>
   )
   // Warna aksen diambil dari data departemen (kolom `color`), bukan kelas Tailwind,
   // supaya badge tetap benar walau warna dept diubah tanpa deploy.
   return (
     <span
-      className="inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-bold"
+      className="inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-bold"
       style={{ color: cfg.color, backgroundColor: `${cfg.color}1a`, boxShadow: `inset 0 0 0 1px ${cfg.color}33` }}
     >
       {cfg.label}
@@ -457,7 +457,7 @@ export default function AdminDashboard() {
 
         <div className="px-3 pb-4">
           <div className="bg-navy-700 border border-white/[0.06] rounded-lg px-3 py-2 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-sukses flex-shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-[var(--r-kecil)] bg-sukses flex-shrink-0" />
             <div>
               <p className="text-[length:var(--teks-mikro)] font-medium text-white/75">Supabase</p>
               <p className="text-[length:var(--teks-mikro)] text-white/75">Connected</p>
@@ -590,7 +590,7 @@ export default function AdminDashboard() {
 
 
           {/* Table card */}
-          <div className="admin-kaca border border-white/[0.09] rounded-xl overflow-hidden">
+          <div className="admin-kaca border border-white/[0.09] rounded-[var(--r-sedang)] overflow-hidden">
             <div className="flex items-center gap-2 px-4 py-3 border-b border-white/[0.07]">
               <p className="font-bold text-[length:var(--teks-meta)] flex-1 truncate">
                 {tab === "portfolio" ? "Daftar Portofolio"
@@ -737,7 +737,7 @@ export default function AdminDashboard() {
       <div className="fixed bottom-16 lg:bottom-5 right-3 flex flex-col gap-2 z-[999] max-w-[calc(100vw-24px)]">
         {toasts.map(t => (
           <div key={t.id} className={cn(
-            "flex items-center gap-2 px-3 py-2.5 rounded-xl border text-[length:var(--teks-kecil)] font-medium shadow-xl bg-navy-700",
+            "flex items-center gap-2 px-3 py-2.5 rounded-[var(--r-sedang)] border text-[length:var(--teks-kecil)] font-medium shadow-xl bg-navy-700",
             t.type === "success" ? "border-sukses-terang/45" : "border-bahaya-garis/45"
           )}>
             {t.type === "success"
@@ -754,7 +754,7 @@ export default function AdminDashboard() {
 // ── Stat Card ──────────────────────────────────────────────────────────────
 function StatCard({ label, value, color }: { label: string; value: number; color: string }) {
   return (
-    <div className="admin-kaca border border-white/[0.09] rounded-xl p-2.5 sm:p-3 relative overflow-hidden hover:border-white/10 transition-colors min-w-[122px] flex-shrink-0 sm:min-w-0 sm:flex-shrink">
+    <div className="admin-kaca border border-white/[0.09] rounded-[var(--r-sedang)] p-2.5 sm:p-3 relative overflow-hidden hover:border-white/10 transition-colors min-w-[122px] flex-shrink-0 sm:min-w-0 sm:flex-shrink">
       <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ backgroundColor: color }} />
       <p className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-white/75 mb-1 sm:mb-1.5 leading-tight truncate">{label}</p>
  <p className=" text-[length:var(--teks-judul-2)] font-extrabold leading-none tracking-tight" style={{ color }}>{value}</p>
@@ -1396,7 +1396,7 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
         />
 
         {/* ── Layanan Unggulan ─────────────────────────── */}
-        <div className="rounded-xl border border-ice/15 bg-ice/5 p-4 space-y-2.5">
+        <div className="rounded-[var(--r-sedang)] border border-ice/15 bg-ice/5 p-4 space-y-2.5">
           <div className="flex items-center gap-2">
             <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-ice">Layanan Unggulan</span>
             <span className="text-[length:var(--teks-mikro)] text-white/65">, tampil di beranda (maks 3 posisi)</span>
@@ -1725,7 +1725,7 @@ function InformasiModal({ open, initial, kategori, onClose, onSaved, onError }: 
         <button
           type="button"
           onClick={() => set("featured", !form.featured)}
-          className={cn("w-full flex items-start gap-2.5 rounded-xl border p-3 text-left transition-all",
+          className={cn("w-full flex items-start gap-2.5 rounded-[var(--r-sedang)] border p-3 text-left transition-all",
             form.featured ? "border-ice/40 bg-ice/[0.07]" : "border-white/[0.08] bg-white/[0.02] hover:border-white/20")}
         >
           <span className={cn("mt-0.5 w-4 h-4 rounded-md border flex items-center justify-center flex-shrink-0 transition-all",
@@ -1769,7 +1769,7 @@ function Modal({ open, onClose, maxW = "max-w-lg", children }: { open: boolean; 
   if (!open) return null
   return (
     <div className="fixed inset-0 bg-topeng z-50 flex items-end sm:items-center justify-center sm:p-4" onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className={cn("admin-kaca border border-white/[0.09] w-full sm:rounded-2xl rounded-t-2xl overflow-hidden shadow-2xl", maxW)}>{children}</div>
+      <div className={cn("admin-kaca border border-white/[0.09] w-full sm:rounded-[var(--r-besar)] rounded-t-2xl overflow-hidden shadow-2xl", maxW)}>{children}</div>
     </div>
   )
 }
@@ -1777,7 +1777,7 @@ function Modal({ open, onClose, maxW = "max-w-lg", children }: { open: boolean; 
 function ModalHeader({ icon, iconBg, title, onClose }: { icon: React.ReactNode; iconBg: string; title: string; onClose: () => void }) {
   return (
     <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/[0.07]">
-      <div className={cn("w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0", iconBg)}>{icon}</div>
+      <div className={cn("w-8 h-8 rounded-[var(--r-sedang)] flex items-center justify-center flex-shrink-0", iconBg)}>{icon}</div>
       <h2 className="font-bold text-[length:var(--teks-meta)] flex-1">{title}</h2>
       <button onClick={onClose} className="text-white/65 hover:text-white/95 transition-colors p-1 rounded-lg hover:bg-white/[0.06]"><X size={16} /></button>
     </div>
@@ -1945,7 +1945,7 @@ function SeoFields({
   const adaIsi = Boolean(metaTitle || metaDescription || metaKeywords || canonicalUrl || ogImage)
 
   return (
-    <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] overflow-hidden">
+    <div className="rounded-[var(--r-sedang)] border border-white/[0.08] bg-white/[0.02] overflow-hidden">
       <button
         type="button"
         onClick={() => setBuka((v) => !v)}
@@ -2062,13 +2062,13 @@ function KategoriTable({ data, loading, onEdit, onDelete, scopeLabel }: {
                 <td className="px-4 py-3"><code className="text-[length:var(--teks-mikro)] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">{k.slug}</code></td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-4 rounded-full border border-white/15 flex-shrink-0" style={{ backgroundColor: k.color }} />
+                    <span className="w-4 h-4 rounded-[var(--r-kecil)] border border-white/15 flex-shrink-0" style={{ backgroundColor: k.color }} />
                     <code className="text-[length:var(--teks-mikro)] text-white/65">{k.color}</code>
                   </div>
                 </td>
                 <td className="px-4 py-3"><span className="text-[length:var(--teks-kecil)] text-white/70 font-mono">{k.sort_order}</span></td>
                 <td className="px-4 py-3">
-                  <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1",
+                  <span className={cn("inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-semibold ring-1",
                     k.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
                     {k.status === "active" ? "Aktif" : "Nonaktif"}
                   </span>
@@ -2088,14 +2088,14 @@ function KategoriTable({ data, loading, onEdit, onDelete, scopeLabel }: {
         {data.map(k => (
           <CardRow key={k.slug} actions={<><button onClick={() => onEdit(k)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(k)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
             <div className="flex items-center gap-2">
-              <span className="w-3.5 h-3.5 rounded-full border border-white/15 flex-shrink-0" style={{ backgroundColor: k.color }} />
+              <span className="w-3.5 h-3.5 rounded-[var(--r-kecil)] border border-white/15 flex-shrink-0" style={{ backgroundColor: k.color }} />
               <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{k.label}</p>
             </div>
             {k.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 line-clamp-1">{k.description}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
               <code className="text-[length:var(--teks-mikro)] text-white/75">{k.slug}</code>
               <span className="text-[length:var(--teks-mikro)] text-white/70">Urutan {k.sort_order}</span>
-              <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1",
+              <span className={cn("inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-semibold ring-1",
                 k.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
                 {k.status === "active" ? "Aktif" : "Nonaktif"}
               </span>
@@ -2253,13 +2253,13 @@ function KategoriModal({ open, initial, defaultScope, onClose, onSaved, onError 
           <div className="flex flex-wrap gap-2 mt-1">
             {KATEGORI_COLORS.map(c => (
               <button key={c.color} type="button" onClick={() => set("color", c.color)} title={c.label}
-                className={cn("w-7 h-7 rounded-full border-2 transition-all", form.color === c.color ? "border-white scale-110" : "border-transparent hover:scale-105")}
+                className={cn("w-7 h-7 rounded-[var(--r-kecil)] border-2 transition-all", form.color === c.color ? "border-white scale-110" : "border-transparent hover:scale-105")}
                 style={{ backgroundColor: c.color }} />
             ))}
           </div>
           <div className="mt-2 flex items-center gap-2">
-            <span className="w-4 h-4 rounded-full border border-white/15 flex-shrink-0" style={{ backgroundColor: form.color }} />
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-bold" style={{ color: form.color, backgroundColor: `${form.color}1a`, boxShadow: `inset 0 0 0 1px ${form.color}33` }}>
+            <span className="w-4 h-4 rounded-[var(--r-kecil)] border border-white/15 flex-shrink-0" style={{ backgroundColor: form.color }} />
+            <span className="inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-bold" style={{ color: form.color, backgroundColor: `${form.color}1a`, boxShadow: `inset 0 0 0 1px ${form.color}33` }}>
               {form.label || "Preview Kategori"}
             </span>
           </div>
@@ -2349,14 +2349,14 @@ function DepartemenTable({ data, loading, jumlahLayanan, onEdit, onDelete }: {
                     <span className="text-[length:var(--teks-kecil)] text-white/70">{d.scope?.length ?? 0} butir</span>
                   </td>
                   <td className="px-4 py-3">
-                    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1",
+                    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-semibold ring-1",
                       dipakai > 0 ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-white/[0.04] text-white/65 ring-white/[0.06]")}>
                       {dipakai} layanan
                     </span>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
-                      <span className="w-4 h-4 rounded-full border border-white/15 flex-shrink-0" style={{ backgroundColor: d.color }} />
+                      <span className="w-4 h-4 rounded-[var(--r-kecil)] border border-white/15 flex-shrink-0" style={{ backgroundColor: d.color }} />
                       <code className="text-[length:var(--teks-mikro)] text-white/65">{d.color}</code>
                     </div>
                   </td>
@@ -2386,7 +2386,7 @@ function DepartemenTable({ data, loading, jumlahLayanan, onEdit, onDelete }: {
                   <code className="text-[length:var(--teks-mikro)] text-white/65">{d.value}</code>
                   {d.description && <p className="text-[length:var(--teks-kecil)] text-white/65 mt-1 line-clamp-2">{d.description}</p>}
                   <div className="flex items-center gap-2 mt-2">
-                    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1",
+                    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-semibold ring-1",
                       dipakai > 0 ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-white/[0.04] text-white/65 ring-white/[0.06]")}>
                       {dipakai} layanan
                     </span>
@@ -2504,7 +2504,7 @@ function DepartemenModal({ open, initial, onClose, onSaved, onError }: {
           <div className="flex flex-wrap gap-2 mt-1">
             {KATEGORI_COLORS.map(c => (
               <button key={c.color} type="button" onClick={() => setColor(c.color)} title={c.label}
-                className={cn("w-7 h-7 rounded-full border-2 transition-all", color === c.color ? "border-white scale-110" : "border-transparent hover:scale-105")}
+                className={cn("w-7 h-7 rounded-[var(--r-kecil)] border-2 transition-all", color === c.color ? "border-white scale-110" : "border-transparent hover:scale-105")}
                 style={{ backgroundColor: c.color }} />
             ))}
           </div>
@@ -2552,7 +2552,7 @@ function TimTable({ data, loading, onEdit, onDelete }: {
                 <tr key={m.id} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-xl overflow-hidden bg-navy-700 border border-white/[0.07] flex-shrink-0 flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-[var(--r-sedang)] overflow-hidden bg-navy-700 border border-white/[0.07] flex-shrink-0 flex items-center justify-center">
                         {photoSrc
                           // eslint-disable-next-line @next/next/no-img-element
                           ? <img src={photoSrc} alt={m.name} className="w-full object-cover" style={{ height: "100%" }} onError={e => { (e.target as HTMLImageElement).style.display = "none" }} />
@@ -2565,7 +2565,7 @@ function TimTable({ data, loading, onEdit, onDelete }: {
                   <td className="px-4 py-3 max-w-[200px]"><p className="text-[length:var(--teks-mikro)] text-white/65 line-clamp-2">{m.bio ?? ", "}</p></td>
                   <td className="px-4 py-3"><span className="text-[length:var(--teks-kecil)] text-white/70 font-mono">{m.order_num}</span></td>
                   <td className="px-4 py-3">
-                    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1", m.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
+                    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-semibold ring-1", m.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
                       {m.status === "active" ? "Active" : "Draft"}
                     </span>
                   </td>
@@ -2587,7 +2587,7 @@ function TimTable({ data, loading, onEdit, onDelete }: {
           return (
             <CardRow key={m.id} actions={<><button onClick={() => onEdit(m)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(m)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl overflow-hidden bg-navy-700 border border-white/[0.07] flex-shrink-0 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-[var(--r-sedang)] overflow-hidden bg-navy-700 border border-white/[0.07] flex-shrink-0 flex items-center justify-center">
                   {photoSrc
                     // eslint-disable-next-line @next/next/no-img-element
                     ? <img src={photoSrc} alt={m.name} className="w-full object-cover" style={{ height: "100%" }} onError={e => { (e.target as HTMLImageElement).style.display = "none" }} />
@@ -2599,7 +2599,7 @@ function TimTable({ data, loading, onEdit, onDelete }: {
                 </div>
               </div>
               <div className="flex items-center gap-2 mt-1.5">
-                <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1", m.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
+                <span className={cn("inline-flex items-center px-2 py-0.5 rounded-[var(--r-kecil)] text-[length:var(--teks-mikro)] font-semibold ring-1", m.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
                   {m.status === "active" ? "Active" : "Draft"}
                 </span>
                 <span className="text-[length:var(--teks-mikro)] text-white/65">#{m.order_num}</span>
@@ -2971,7 +2971,7 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
             Nomor 1 tampil sebagai kartu besar paling atas di halaman /berita
             dan ikut muncul di beranda; nomor 2 dan 3 jadi kartu kecil di
             bawahnya. Angka kecil tampil lebih dulu. */}
-        <div className="rounded-xl border border-ice/15 bg-ice/5 p-4 space-y-2.5">
+        <div className="rounded-[var(--r-sedang)] border border-ice/15 bg-ice/5 p-4 space-y-2.5">
           <div className="flex items-center gap-2">
             <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-ice">Sorotan Berita</span>
             <span className="text-[length:var(--teks-mikro)] text-white/65">, tampil di beranda &amp; atas halaman berita (maks 3 posisi)</span>

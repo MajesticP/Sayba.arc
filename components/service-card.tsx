@@ -59,7 +59,7 @@ export default function ServiceCard({
     <TiltCard max={4} lift={3}>
       <Link
         href={`/services/${item.slug}`}
-        className="kartu-sorot kartu-angkat kaca-kartu group flex flex-row items-stretch overflow-hidden hover:border-orange transition-all duration-200"
+        className="kartu-sorot kartu-angkat kartu group flex flex-row items-stretch overflow-hidden hover:border-orange transition-all duration-200"
         style={{ height: "var(--kartu-h)" }}
       >
         {/* Garis aksen departemen di tepi kiri. Tipis saja: penanda, bukan hiasan. */}

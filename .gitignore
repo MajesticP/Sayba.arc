@@ -15,3 +15,6 @@ _*.json
 # Berkas sementara & artefak CLI Supabase
 supabase/.temp/
 _probe*.ts
+
+# Artefak build Rust/WASM — hasil kompilasi, bukan sumber
+rust/target/

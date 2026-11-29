@@ -23,44 +23,28 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 PROJ = pathlib.Path(__file__).resolve().parents[1]
 css = (PROJ / "app" / "globals.css").read_text(encoding="utf-8")
+tema = (PROJ / "app" / "tema.css").read_text(encoding="utf-8")
+css = css + chr(10) + tema
 doc = (PROJ / "DESIGN.md").read_text(encoding="utf-8")
 
 # ── A. nilai token: (nama, nilai wajib di CSS, marker yang harus ada di dokumen)
 CHECKS = [
-    ("--mat", "#0e1c2e", "`#0e1c2e`"),
-    ("--navy", "#112a46", "`#112a46`"),
-    ("--orange", "#f07a26", "`#f07a26`"),
-    ("--orange-text", "#a34b09", "`#a34b09`"),
-    ("--orange-soft", "#f8b27c", "`#f8b27c`"),
-    ("--kaca-panel", "rgba(255, 255, 255, 0.94)", "rgba(255,255,255,.94)"),
-    ("--kaca-panel-berat", "rgba(255, 255, 255, 0.88)", "rgba(255,255,255,.88)"),
-    ("--kaca-panel-gelap", "rgba(17, 42, 70, 0.72)", "rgba(17,42,70,.72)"),
-    ("--kaca-panel-gelap-berat", "rgba(17, 42, 70, 0.62)", "rgba(17,42,70,.62)"),
-    ("--kaca-kartu", "rgba(255, 255, 255, 0.55)", "rgba(255,255,255,.55)"),
-    ("--kaca-kartu-hover", "rgba(255, 255, 255, 0.82)", "rgba(255,255,255,.82)"),
-    ("--kaca-garis", "rgba(17, 42, 70, 0.10)", "rgba(17,42,70,.10)"),
-    ("--kaca-garis-gelap", "rgba(255, 255, 255, 0.12)", "rgba(255,255,255,.12)"),
-    ("--kaca-sorot", "inset 0 1px 0 rgba(255, 255, 255, 0.95)", "rgba(255,255,255,.95)"),
-    ("--kaca-blur", "blur(20px) saturate(150%)", "blur(20px) saturate(150%)"),
-    ("--kaca-header", "rgba(17, 42, 70, 0.86)", "rgba(17,42,70,.86)"),
-    ("--kaca-header-tebal", "rgba(17, 42, 70, 0.92)", "rgba(17,42,70,.92)"),
-    ("--kaca-admin", "rgba(22, 52, 90, 0.82)", "rgba(22,52,90,.82)"),
-    ("--kaca-admin-tipis", "rgba(22, 52, 90, 0.72)", "rgba(22,52,90,.72)"),
-    ("--kaca-admin-dalam", "rgba(27, 62, 107, 0.62)", "rgba(27,62,107,.62)"),
-    ("--kaca-admin-blur", "blur(14px) saturate(130%)", "blur(14px) saturate(130%)"),
-    ("--kaca-admin-garis", "rgba(255, 255, 255, 0.09)", "rgba(255,255,255,.09)"),
-    ("--mat-kaki", "#081420", "`#081420`"),
-    ("--sukses", "#0d6b38", "`#0d6b38`"),
-    ("--sukses-tebal", "#0a5c30", "`#0a5c30`"),
-    ("--sukses-terang", "#7fd4a8", "`#7fd4a8`"),
-    ("--bahaya", "#b3261e", "`#b3261e`"),
-    ("--bahaya-terang", "#f0b3af", "`#f0b3af`"),
-    ("--bahaya-garis", "#d4756f", "`#d4756f`"),
-    ("--peringatan", "#8a5a00", "`#8a5a00`"),
-    ("--peringatan-terang", "#e8c07a", "`#e8c07a`"),
-    ("--topeng", "rgba(3, 10, 20, 0.66)", "rgba(3,10,20,.66)"),
-    ("--topeng-tipis", "rgba(3, 10, 20, 0.22)", "rgba(3,10,20,.22)"),
+    # Token tema v5.0 (app/tema.css). Marker harus muncul di DESIGN.md.
+    ("--kanvas", "#0b0f15", "`#0b0f15`"),
+    ("--panel", "#111823", "`#111823`"),
+    ("--naik", "#182232", "`#182232`"),
+    ("--tinggi", "#222f42", "`#222f42`"),
+    ("--garis", "#222f42", "`#222f42`"),
+    ("--garis-terang", "#33445c", "`#33445c`"),
+    ("--copper", "#e06a26", "`#e06a26`"),
+    ("--copper-hover", "#ea580c", "`#ea580c`"),
+    ("--copper-teks", "#ffb693", "`#ffb693`"),
+    ("--tinta", "#f3f4f6", "`#f3f4f6`"),
+    ("--tinta-redup", "#9ca3af", "`#9ca3af`"),
+    ("--tinta-hantu", "#4b5563", "`#4b5563`"),
+    ("--status-ok", "#10b981", "`#10b981`"),
 ]
+
 
 
 def strip_comments(t):

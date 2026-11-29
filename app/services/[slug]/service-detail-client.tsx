@@ -207,7 +207,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
           )}
 
           {/* ── Ajakan ── */}
-          <div className="kaca-kartu-gelap mt-12 md:mt-16 relative rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-9">
+          <div className="kartu kartu-padat mt-12 md:mt-16 relative rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-9">
             <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
               <div className="max-w-xl">
                 <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-ice mb-2">
@@ -245,7 +245,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
                     <Link
                       key={o.id}
                       href={`/services/${o.slug}`}
-                      className="kaca-kartu group flex items-center gap-4 p-4 hover:border-orange transition-colors"
+                      className="kartu group flex items-center gap-4 p-4 hover:border-orange transition-colors"
                     >
                       <span className="relative w-14 h-14 rounded-lg overflow-hidden bg-ice-dim shrink-0">
                         {img ? (

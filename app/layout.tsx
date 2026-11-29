@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Geist } from "next/font/google"
+import { Geist, JetBrains_Mono } from "next/font/google"
 import { headers } from "next/headers"
 import { ogImage } from "@/lib/data"
 import CuttingBoardBackground from "@/components/band"
@@ -14,7 +14,8 @@ export const viewport: Viewport = {
   userScalable: true,
 }
 
-const geist = Geist({ subsets: ["latin"] })
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", weight: ["400", "500", "600"] })
 
 export const metadata: Metadata = {
   title: "SAYBA ARC: Konsultan IT & Engineering Pontianak",
@@ -89,7 +90,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       {/* Latar body = nada meja. Kalau body memakai ice, tepi layar dan area
           di luar `.board-page` (mis. saat tinggi halaman sangat pendek) akan
           berkedip putih di atas meja navy. */}
-      <body className={`${geist.className} antialiased bg-mat text-ink`}>
+      <body className={`${geist.variable} ${mono.variable} ${geist.className} antialiased bg-mat text-ink`}>
         <KartuSorot />
         {/* Motif meja potong sebagai latar halaman penuh. Elemen ini fixed di
             belakang konten, jadi terlihat konsisten dari atas sampai bawah

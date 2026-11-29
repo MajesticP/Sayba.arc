@@ -34,7 +34,7 @@ function StatCard({ value, label, active, delay }: { value: string; label: strin
     // Kartu statistik: efek sorot kursor disamakan dengan kartu konten lain.
     // Kemiringannya tidak dipakai di sini karena kartunya kecil dan angkanya
     // dibaca sekilas — memiringkannya justru menyulitkan.
-    <div className={`kartu-sorot kaca-kartu-gelap rounded-xl p-3 md:p-5 hover:-translate-y-1 transition-all duration-500 ${active ? "animate-fade-in-up" : "opacity-0"}`} style={{ animationDelay: `${delay}ms` }}>
+    <div className={`kartu-sorot kartu kartu-padat rounded-xl p-3 md:p-5 hover:-translate-y-1 transition-all duration-500 ${active ? "animate-fade-in-up" : "opacity-0"}`} style={{ animationDelay: `${delay}ms` }}>
       <div className="text-[length:var(--teks-pimpin)] md:text-3xl font-bold text-ice mb-1 tabular-nums leading-none">{value}</div>
  <div className="text-orange-soft text-[length:var(--teks-meta)] leading-snug">{label}</div>
     </div>
@@ -66,14 +66,14 @@ export default function About({ data }: { data: AboutData }) {
 
           {/* Kartu statistik: satu-satunya bidang navy di section ini. */}
           <div ref={left.ref} className={`transition-all duration-700 ease-out ${left.inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}>
-            <div className="kaca-kartu-gelap rounded-xl p-5 md:p-8 h-full">
+            <div className="kartu kartu-padat rounded-xl p-5 md:p-8 h-full">
               <div className="grid grid-cols-2 gap-2.5 md:gap-4">
                 {data.stats.map((stat, index) => (
                   <StatCard key={index} value={stat.value} label={stat.label} active={left.inView} delay={index * 100} />
                 ))}
               </div>
               {/* Peta ringkas: memperlihatkan lokasi kerja, bukan hiasan. */}
-              <div className="kaca-kartu-gelap mt-4 rounded-lg p-3 relative overflow-hidden">
+              <div className="kartu kartu-padat mt-4 rounded-lg p-3 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-15" style={{ backgroundImage: "linear-gradient(rgba(244,246,249,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(244,246,249,0.4) 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
                 <svg className="w-full h-20 relative z-10 opacity-90" viewBox="0 0 300 100" role="img" aria-label="Peta ringkas wilayah kerja di Kalimantan Barat">
                   <polygon points="30,20 100,10 150,40 120,80 20,70" fill="rgba(244,246,249,0.20)" stroke="rgba(244,246,249,0.55)" strokeWidth="1" />
@@ -92,7 +92,7 @@ export default function About({ data }: { data: AboutData }) {
             className={`transition-all duration-700 ease-out ${right.inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"}`}
             style={{ transitionDelay: "150ms" }}
           >
-            <div className="kaca-kartu p-5 md:p-8 h-full flex flex-col">
+            <div className="kartu p-5 md:p-8 h-full flex flex-col">
  <p className="text-slate-brand text-[length:var(--teks-badan)] leading-relaxed">{data.description}</p>
               <div className="btn-row mt-6 md:mt-auto md:pt-7">
                 <Link href={data.buttonHref} className="btn-solid">

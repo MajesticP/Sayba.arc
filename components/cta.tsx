@@ -36,18 +36,16 @@ export default function CTA({ data }: { data: CTAData }) {
       <div ref={ref} className="band-isi">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
           <div>
-            <p className="mb-4 text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.18em] text-orange-soft">
-              Mulai dari sini
-            </p>
+            <p className="eyebrow mb-4">Mulai dari sini</p>
             <h2
               id="cta-heading"
- className={`max-w-[24ch] font-bold leading-[1.12] tracking-[-0.025em] text-ice transition-all duration-700 text-[length:var(--teks-judul-1)] ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+ className={`max-w-[24ch] text-[var(--teks-judul-besar)] font-semibold leading-[1.15] tracking-[-0.015em] text-[var(--tinta)] transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
               style={{ transitionDelay: "120ms" }}
             >
               {data.title}
             </h2>
             <p
- className={`mt-5 max-w-[52ch] leading-relaxed text-ice/65 transition-all duration-700 text-[length:var(--teks-badan)] ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+ className={`mt-5 max-w-[52ch] text-[var(--teks-badan)] leading-relaxed text-[var(--tinta-redup)] transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
               style={{ transitionDelay: "240ms" }}
             >
               {data.subtitle}

@@ -5,6 +5,48 @@ situs publik **dan panel admin**. Setiap keputusan warna harus bisa dijelaskan
 dalam satu baris, dan setiap angka di dokumen ini harus bisa diproduksi ulang
 oleh salah satu skrip di bagian Verifikasi.
 
+**Versi 5.0 (Tectonic Precision).** Menggantikan v4.0, v3.0, v2.1, v2.0, dan
+v1.1. Fitur, konten, struktur data, dan kontrak API **tidak berubah**.
+
+Sumber arah: `stitch_sayba_id_website_redesign/DESIGN.md` ("Tectonic
+Precision"). Yang diambil adalah SISTEM-nya — palet, tipografi, skala radius,
+larangan — bukan markup-nya. Markup referensi memakai Tailwind CDN + Google
+Material Symbols; proyek ini sudah punya pipeline Tailwind v4 sendiri dan set
+ikon lucide, jadi keduanya tidak dipakai.
+
+Amendemen v5.0 — kaca dihapus, bukan dikurangi:
+
+1. **Glassmorphism diganti nada struktural.** v4.0 memakai panel tembus
+   pandang + blur + rim gradien + bayangan. Referensi melarang ketiganya:
+   "blurred drop shadows, colored ambient glows, diffuse ambient occlusions
+   are completely prohibited". Kedalaman sekarang datang dari TANGGA NADA
+   (`--kanvas` → `--panel` → `--naik` → `--tinggi`) dan garis 1px.
+   Konsekuensi terukur: nol `backdrop-filter` di seluruh situs, jadi biaya
+   komposit GPU yang dulu jadi risiko performa hilang seluruhnya.
+2. **Palet pindah ke graphite + copper.** Navy/orange v1-v4 diganti
+   `#0b0f15`/`#111823`/`#182232`/`#222f42` dengan aksen `#e06a26`. Rasio
+   pemakaian copper 1-3%: hanya tombol utama, penanda nav aktif, dan titik
+   status. Tidak pernah latar bidang besar, tidak pernah teks paragraf.
+3. **JetBrains Mono masuk.** Dua keluarga, dua tugas: Geist untuk teks dan
+   judul, JetBrains Mono untuk label huruf besar, koordinat, satuan, dan
+   angka tabular. Semua angka teknis memakai `font-feature-settings: "tnum"`.
+4. **Pill dihapus.** Referensi: "Pill shapes are prohibited for interactive
+   buttons and containers". Semua `rounded-full` pada kontrol dan wadah
+   diganti radius 4-8px. Sisa `rounded-full` hanya pada titik status 6px dan
+   avatar, di mana bentuk lingkaran memang bentuk bendanya.
+5. **Header jadi bar penuh.** Kapsul melayang + blur diganti bar selebar
+   layar dengan garis bawah 1px. Saat menggulir, latar naik satu tingkat nada
+   dan garis menguat — "elevation via edge contrast".
+6. **Hero 3D dari Rust/WASM.** Visual hero bukan gambar statis: bangunan
+   isometrik digambar sebagai SVG dari geometri yang dihitung modul
+   Rust/WASM 1,2 KB (`rust/src/lib.rs`), dengan fallback JavaScript yang
+   menghasilkan angka identik (`lib/geo.ts`). Responsif lewat ResizeObserver:
+   skala proyeksi diturunkan dari lebar kolom, bukan gambar yang diskalakan.
+7. **Loading screen dan panel admin ikut tema.** Loading: bidang kanvas,
+   tanda sudut, label mono, empat kotak menyala berurutan (bukan spinner).
+   Admin: `.admin-board` polos tanpa kisi/medan, `.admin-kaca` jadi panel
+   solid bergaris, login memakai radius 4-8px dan tanpa bayangan.
+
 **Versi 4.0 (Editorial Bands + Kaca Berim).** Menggantikan v3.0, v2.1, v2.0,
 dan v1.1. Fitur, konten, struktur data, dan kontrak API **tidak berubah**.
 
@@ -83,6 +125,32 @@ Amendemen v2.1 atas v2.0, semuanya hasil audit independen + pengukuran ulang:
 5. **Lantai 11px ditegakkan** (13 pelanggaran di situs publik, terkecil 9,5px).
 6. **Angka kontras dokumen diperbaiki** dan metode ukurnya diperbaiki lebih
    dulu — lihat Verifikasi.
+
+### Token permukaan dan tinta (v5.0)
+
+Satu sumber: `app/tema.css`. Semua komponen membaca token ini; tidak ada
+heks yang ditulis langsung di TSX.
+
+| Token | Nilai | Peran |
+|---|---|---|
+| `--kanvas` | `#0b0f15` | latar halaman, tempat semua pita duduk |
+| `--panel` | `#111823` | modul, section, kartu |
+| `--naik` | `#182232` | kartu di dalam panel, hover, drawer |
+| `--tinggi` | `#222f42` | header, dialog, elemen paling menonjol |
+| `--garis` | `#222f42` | garis 1px, satu-satunya pembuat batas |
+| `--garis-terang` | `#33445c` | garis saat hover/fokus |
+| `--copper` | `#e06a26` | latar tombol utama. Teks di atasnya `--tinta-invers` |
+| `--copper-hover` | `#ea580c` | hover tombol utama |
+| `--copper-teks` | `#ffb693` | copper sebagai TEKS dan penanda aktif |
+| `--tinta` | `#f3f4f6` | teks utama |
+| `--tinta-redup` | `#9ca3af` | label, metadata, teks sekunder |
+| `--tinta-hantu` | `#4b5563` | nonaktif dan garis bantu. **Bukan untuk teks** (2,54:1) |
+| `--tinta-invers` | `#0b0f15` | teks di atas copper |
+| `--status-ok` | `#10b981` | titik status terverifikasi |
+
+Kontras terukur (dari `tools/contrast-check.py`, 18 pasangan, semua LULUS):
+`--tinta` di kanvas 17,45:1 · `--tinta-redup` di kanvas 7,57:1 · `--copper-teks`
+di kanvas 11,31:1 · `--tinta-invers` di copper 5,72:1.
 
 ## Arah
 

@@ -237,7 +237,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
           )}
 
           {/* Ajakan */}
-          <div className="kaca-kartu-gelap mt-9 rounded-2xl p-6 md:p-8">
+          <div className="kartu kartu-padat mt-9 rounded-2xl p-6 md:p-8">
  <h2 className=" text-[length:var(--teks-pimpin)] font-bold text-ice mb-2">
               Ada pekerjaan teknis yang sedang direncanakan?
             </h2>
@@ -270,7 +270,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
                 <Link
                   key={item.id}
                   href={`/berita/${item.slug}`}
-                  className="kaca-kartu group flex flex-col overflow-hidden hover:border-orange transition-all duration-200"
+                  className="kartu group flex flex-col overflow-hidden hover:border-orange transition-all duration-200"
                 >
                   <div className="relative w-full aspect-[16/10] overflow-hidden bg-ice-dim">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

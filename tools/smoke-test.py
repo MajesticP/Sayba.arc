@@ -59,8 +59,10 @@ DILARANG = [
 ]
 
 HARUS_ADA = [
-    ("motif meja publik", "board-page"),
-    ("token kaca di CSS ter-link", "--kaca-panel"),
+    # Tema v5: yang harus ada adalah kanvas dan tokennya, bukan kaca.
+    ("token kanvas di HTML", "--kanvas"),
+    ("token copper di CSS ter-link", "--copper"),
+    ("kelas kartu tema", "kartu"),
 ]
 
 

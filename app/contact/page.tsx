@@ -48,7 +48,7 @@ export default function ContactPage() {
                     <a href={item.href}
                       target={item.href.startsWith("http") ? "_blank" : undefined}
                       rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="kartu-sorot kaca-kartu flex items-center justify-start gap-3.5 p-4 md:p-5 hover:border-orange/45 transition-all duration-300 group">
+                      className="kartu-sorot kartu flex items-center justify-start gap-3.5 p-4 md:p-5 hover:border-orange/45 transition-all duration-300 group">
                       <div className="w-8 h-8 md:w-11 md:h-11 rounded-lg md:rounded-xl bg-ice-dim flex items-center justify-center flex-shrink-0 group-hover:bg-orange/20 transition-colors">
                         <DynamicIcon name={item.icon} color="#f07a26" size={16} />
                       </div>
@@ -60,7 +60,7 @@ export default function ContactPage() {
                   </TiltCard>
                 ))}
 
-                <div className="kaca-kartu-gelap p-4 md:p-6 rounded-2xl relative overflow-hidden">
+                <div className="kartu kartu-padat p-4 md:p-6 rounded-2xl relative overflow-hidden">
                   <div className="absolute top-0 left-0 w-1 h-full bg-orange" />
                   <p className="text-orange-soft text-[length:var(--teks-kecil)] md:text-sm leading-relaxed pl-3">
                     Kami membalas pada hari kerja, lewat WhatsApp atau email. Untuk kebutuhan mendesak, WhatsApp adalah jalur tercepat.

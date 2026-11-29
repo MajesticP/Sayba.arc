@@ -63,17 +63,17 @@ export default function AdminLoginPage() {
 
       <div className="relative z-10 w-full max-w-[420px]">
         <div
-          className="admin-kaca rounded-2xl border p-7 shadow-[0_28px_64px_-28px_rgba(3,10,20,0.8)] md:p-9"
+          className="admin-kaca rounded-[var(--r-besar)] border p-7 md:p-9"
           style={{ animation: "loginCardIn 0.5s cubic-bezier(0.22,1,0.36,1) both" }}
         >
           {/* Kop: logo + nama. Titik orange menggantikan titik teal yang
               berdenyut; sekarang statis, sesuai larangan animasi berjalan. */}
           <div className="mb-7 flex items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-256.png" alt="" width={26} height={26} className="h-[26px] w-[26px] rounded-md object-contain" />
+            <img src="/logo-256.png" alt="" width={26} height={26} className="h-[26px] w-[26px] rounded-[var(--r-kecil)] object-contain" />
             <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.16em] text-ice/85">SAYBA ARC</span>
-            <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-orange/35 px-2 py-0.5 text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-orange-soft">
-              <span className="h-1.5 w-1.5 rounded-full bg-orange" aria-hidden="true" />
+            <span className="ml-auto inline-flex items-center gap-1.5 rounded-[var(--r-kecil)] border border-orange/35 px-2 py-0.5 text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-orange-soft">
+              <span className="h-1.5 w-1.5 rounded-[var(--r-kecil)] bg-orange" aria-hidden="true" />
               Admin
             </span>
           </div>
@@ -81,7 +81,7 @@ export default function AdminLoginPage() {
  <h1 className=" font-bold leading-tight tracking-tight text-ice text-[length:var(--teks-judul-2)]">Admin Panel</h1>
           <p className="mt-1.5 text-[length:var(--teks-meta)] leading-relaxed text-ice/65">Masuk dengan akun Supabase Anda.</p>
 
-          <div className="my-6 h-px w-full bg-gradient-to-r from-orange/45 via-white/12 to-transparent" aria-hidden="true" />
+          <div className="my-6 h-px w-full " aria-hidden="true" />
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
@@ -100,7 +100,7 @@ export default function AdminLoginPage() {
                 autoComplete="email"
                 autoFocus
                 required
-                className="w-full rounded-lg border border-white/12 bg-white/[0.06] px-3.5 py-2.5 text-[length:var(--teks-meta)] text-ice outline-none transition-colors placeholder:text-ice/65 focus:border-orange/60 focus:bg-white/[0.09] focus:ring-2 focus:ring-orange/25"
+                className="w-full rounded-[var(--r-kecil)] border border-white/12 bg-white/[0.06] px-3.5 py-2.5 text-[length:var(--teks-meta)] text-ice outline-none transition-colors placeholder:text-ice/65 focus:border-orange/60 focus:bg-white/[0.09] focus:ring-2 focus:ring-orange/25"
               />
             </div>
 
@@ -119,14 +119,14 @@ export default function AdminLoginPage() {
                 placeholder="••••••••••••"
                 autoComplete="current-password"
                 required
-                className="w-full rounded-lg border border-white/12 bg-white/[0.06] px-3.5 py-2.5 text-[length:var(--teks-meta)] text-ice outline-none transition-colors placeholder:text-ice/65 focus:border-orange/60 focus:bg-white/[0.09] focus:ring-2 focus:ring-orange/25"
+                className="w-full rounded-[var(--r-kecil)] border border-white/12 bg-white/[0.06] px-3.5 py-2.5 text-[length:var(--teks-meta)] text-ice outline-none transition-colors placeholder:text-ice/65 focus:border-orange/60 focus:bg-white/[0.09] focus:ring-2 focus:ring-orange/25"
               />
             </div>
 
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-lg border-bahaya-garis/30 bg-bahaya-garis/10 px-3 py-2.5 text-[length:var(--teks-kecil)] leading-relaxed text-bahaya-terang"
+                className="flex items-start gap-2 rounded-[var(--r-kecil)] border-bahaya-garis/30 bg-bahaya-garis/10 px-3 py-2.5 text-[length:var(--teks-kecil)] leading-relaxed text-bahaya-terang"
               >
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="mt-0.5 shrink-0" aria-hidden="true">
                   <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
@@ -139,12 +139,12 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-1 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-orange/40 bg-orange px-4 text-[length:var(--teks-meta)] font-bold text-navy shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_20px_-12px_rgba(240,122,38,0.6)] transition-colors hover:bg-orange-soft disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-1 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[var(--r-kecil)] border border-orange/40 bg-orange px-4 text-[length:var(--teks-meta)] font-bold text-navy shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_20px_-12px_rgba(240,122,38,0.6)] transition-colors hover:bg-orange-soft disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading && (
                 <span
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-navy/30 border-t-navy"
+                  className="h-3.5 w-3.5 animate-spin rounded-[var(--r-kecil)] border-2 border-navy/30 border-t-navy"
                 />
               )}
               {loading ? "Memverifikasi..." : "Masuk ke Dashboard"}

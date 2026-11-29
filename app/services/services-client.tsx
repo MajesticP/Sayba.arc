@@ -197,7 +197,7 @@ export default function ServicesClient({ allLayanan, depts, kategori }: Props) {
 
           {/* ── Ajakan ── */}
           <div className="mt-14 md:mt-20">
-            <div className="kaca-kartu-gelap relative rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-10">
+            <div className="kartu kartu-padat relative rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-10">
               <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
                 <div className="max-w-xl">
                   <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-ice mb-2">

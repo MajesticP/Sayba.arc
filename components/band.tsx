@@ -1,38 +1,27 @@
 /**
- * Pita dan kepala section — primitif wajah baru (v3.0, "Editorial Bands").
+ * Pita dan kepala section — primitif wajah SAYBA ARC v5.0
+ * (Tectonic Precision).
  *
- * Menggantikan wajah v2.0 (panel melayang + titik jendela + bilah judul).
- * Yang berubah adalah ARSITEKTUR halaman, bukan warnanya:
+ * Menggantikan primitif kaca v4.0. Bentuk pitanya SAMA (section selebar
+ * layar, dipisah garis), karena referensi Tectonic Precision juga memakai
+ * pola itu. Yang berubah adalah bahannya: graphite bertingkat, garis 1px,
+ * tanpa blur, tanpa bayangan.
  *
- *   v2.0  tiap section = lembar kerja yang mengambang di atas meja, punya
- *         celah kiri-kanan, sudut membulat, titik jendela, dan bilah judul.
- *         Akibatnya tiap section terbaca sebagai kartu terpisah.
- *
- *   v3.0  section = PITA selebar layar yang menempel ke tepi kiri-kanan.
- *         Tidak ada celah, tidak ada titik jendela, tidak ada bilah judul.
- *         Section dipisahkan GARIS RAMBUT, bukan jarak dan bayangan.
- *         Akibatnya halaman terbaca sebagai satu dokumen panjang, seperti
- *         laporan teknik — bukan tumpukan kartu.
- *
- * Kenapa ini wajah baru dan bukan poles: bentuk, irama jarak, dan penanda
- * navigasi berubah. Yang dipertahankan hanya palet dan kaca, karena itu
- * identitas merek yang sudah disetujui.
- *
- * Kaca tetap dipakai, tapi perannya berubah: bukan lagi wadah section,
- * melainkan latar pita tipis yang membiarkan meja terlihat menembusnya.
+ * Nama prop dipertahankan (`nada`, `garisAtas`, `nomor`) supaya 18 call site
+ * tidak perlu disunting. Arti `terang` bergeser: dulu "kertas putih", kini
+ * "permukaan panel" — satu tingkat di atas kanvas. Tidak ada permukaan putih
+ * di tema ini.
  */
 
 import type React from "react"
 
-/** Nada pita. */
 type Nada = "terang" | "gelap" | "kaca"
 
 /**
  * Band: satu pita penuh selebar layar.
  *
- * Tidak ada celah kiri-kanan, tidak ada bayangan melayang: pita menempel ke
- * tepi. Pemisah antar pita adalah garis rambut 1px, sama seperti garis pada
- * gambar teknik.
+ * `bertanda` menambah garis atas DAN bawah, pola section referensi untuk
+ * bagian yang perlu dipisahkan dari tetangganya tanpa mengubah nada.
  */
 export function Band({
   children,
@@ -42,6 +31,7 @@ export function Band({
   labelledBy,
   as: Tag = "section",
   garisAtas = true,
+  bertanda = false,
 }: {
   children: React.ReactNode
   className?: string
@@ -49,15 +39,15 @@ export function Band({
   nada?: Nada
   labelledBy?: string
   as?: "section" | "div" | "article"
-  /** Garis rambut di tepi atas pita. Matikan untuk pita pertama. */
   garisAtas?: boolean
+  bertanda?: boolean
 }) {
   return (
     <Tag
       id={id}
       aria-labelledby={labelledBy}
       data-nada={nada}
-      className={`band ${garisAtas ? "band-garis" : ""} ${className}`}
+      className={`band ${garisAtas ? "band-garis" : ""} ${bertanda ? "band-bertanda" : ""} ${className}`}
     >
       {children}
     </Tag>
@@ -65,15 +55,15 @@ export function Band({
 }
 
 /**
- * SectionHead: kepala section bernomor.
+ * SectionHead: kepala section.
  *
- * Nomor besar di kiri (01, 02, ...) adalah penanda posisi pembaca — pola
- * yang dipakai laporan teknik dan majalah, dan yang paling membedakan wajah
- * ini dari versi panel. Nomornya dekoratif (aria-hidden), tapi teksnya
- * memberi urutan visual yang jelas tanpa perlu ikon.
+ * Bentuknya mengikuti referensi: eyebrow mono huruf besar (dengan nomor
+ * di dalamnya, mis. "01 — LAYANAN"), judul Geist, keterangan redup, aksi di
+ * kanan, dan garis 1px selebar pita di bawahnya.
  *
- * Garis rambut di bawah kepala section memisahkan judul dari isinya, seperti
- * garis di bawah kepala bab.
+ * Nomor TIDAK lagi berupa angka raksasa di kolom sendiri. Di referensi,
+ * nomor hidup di dalam eyebrow sebagai penanda urutan — lebih tenang, dan
+ * tidak memakan satu kolom grid yang bisa dipakai isi.
  */
 export function SectionHead({
   nomor,
@@ -84,42 +74,28 @@ export function SectionHead({
   id,
   terang = false,
 }: {
-  /** Nomor urut section, mis. "01". */
   nomor: string
-  /** Label kecil di atas judul, mis. "Layanan". */
   label: string
-  /** Judul section. */
   judul: string
-  /** Satu kalimat penjelas. */
   keterangan?: string
-  /** Tautan atau tombol di kanan. */
   aksi?: React.ReactNode
-  /** id untuk elemen judul, dipakai aria-labelledby. */
   id?: string
-  /** Teks terang untuk pita gelap. */
+  /** Dipertahankan untuk kompatibilitas; tema ini tidak punya varian terang. */
   terang?: boolean
 }) {
   return (
     <div className="section-head">
-      <div className="section-head-nomor" aria-hidden="true">
-        {nomor}
-      </div>
-      <div className="section-head-isi">
-        <p className={`section-head-label ${terang ? "text-orange-soft" : "text-orange-text"}`}>{label}</p>
-        <div className="section-head-baris">
-          <div className="min-w-0">
-            <h2
-              id={id}
-              className={`section-head-judul ${terang ? "text-ice" : "text-navy"}`}
-            >
-              {judul}
-            </h2>
-            {keterangan && (
-              <p className={`section-head-ket ${terang ? "text-ice/70" : "text-slate-brand"}`}>{keterangan}</p>
-            )}
-          </div>
-          {aksi && <div className="section-head-aksi">{aksi}</div>}
+      <p className="section-head-label">
+        {nomor} — {label}
+      </p>
+      <div className="section-head-baris">
+        <div className="min-w-0">
+          <h2 id={id} className="section-head-judul">
+            {judul}
+          </h2>
+          {keterangan && <p className="section-head-ket">{keterangan}</p>}
         </div>
+        {aksi && <div className="section-head-aksi">{aksi}</div>}
       </div>
     </div>
   )
@@ -128,13 +104,12 @@ export function SectionHead({
 /**
  * Latar meja halaman.
  *
- * Dipertahankan dari v2.0 karena ia sumber tekstur yang dibiaskan kaca.
- * Yang dihapus: tanda registrasi sudut layar — itu milik bahasa "lembar
- * kertas di atas meja" yang sudah tidak dipakai.
+ * Di tema ini tidak ada tekstur meja: latar halaman adalah kanvas graphite
+ * polos. Komponen dipertahankan sebagai no-op supaya layout tidak perlu
+ * diubah, dan supaya kalau nanti tekstur dibutuhkan lagi, tempatnya jelas.
  */
 export default function CuttingBoardBackground({
   variant = "section",
-  tone = "dark",
   className = "",
 }: {
   variant?: "page" | "section"
@@ -142,26 +117,7 @@ export default function CuttingBoardBackground({
   className?: string
 }) {
   if (variant === "page") {
-    return <div aria-hidden="true" className={`board-page ${className}`} />
+    return <div aria-hidden="true" className={`fixed inset-0 z-0 bg-[var(--kanvas)] ${className}`} />
   }
-
-  const lineColor = tone === "dark" ? "rgba(244,246,249,0.30)" : "rgba(17,42,70,0.30)"
-
-  return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
-    >
-      <div className={`absolute inset-0 ${tone === "dark" ? "cutting-grid-dark" : "cutting-grid"}`} />
-      <div className="absolute inset-x-0 top-1/3 h-px overflow-hidden">
-        <div
-          className="h-full w-1/3 animate-sweep"
-          style={{
-            background: `linear-gradient(90deg, transparent, ${lineColor}, transparent)`,
-            opacity: 0.35,
-          }}
-        />
-      </div>
-    </div>
-  )
+  return null
 }
