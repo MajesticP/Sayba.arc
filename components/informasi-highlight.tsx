@@ -50,7 +50,7 @@ export default function InformasiHighlight({
               key={article.id}
               href={`/informasi/${article.slug}`}
               className="group flex flex-col justify-between gap-4 rounded-[var(--r-besar)] border p-6 transition-colors"
-              style={{ borderColor: "var(--garis)", backgroundColor: "var(--panel)" }}
+              style={{ borderColor: "var(--garis)", backgroundColor: "var(--kertas-kartu)" }}
             >
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-3">

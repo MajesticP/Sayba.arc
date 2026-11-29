@@ -1,29 +1,19 @@
-"""Kontras WCAG untuk tema Tectonic Precision (v5.0).
+"""Kontras WCAG untuk kedua mode — tema Architectural Editorial (v7.0).
 
-Setiap pasangan dihitung dari token yang benar-benar ada di app/tema.css.
-Kalau token berubah, angka di sini berubah — dan kalau ada yang gagal, skrip
-keluar dengan kode 1.
+Menghitung pasangan teks/latar di KEDUA mode. Angka diambil dari app/tema.css;
+kalau token berubah, skrip ini yang menentukan lulus/gagal.
 
-Dua kelas kasus:
-  A. Teks di atas permukaan (kanvas, panel, naik) — wajib 4.5:1.
-  B. Teks di atas copper — wajib 4.5:1.
-
-Catatan terukur (dikoreksi): copper #e06a26 di atas kanvas ternyata 5,72:1,
-BUKAN 3,1:1 seperti dugaan awal. Jadi copper boleh dipakai sebagai teks di
-latar gelap dari sisi kontras. Larangan pemakaiannya di tema ini bersifat
-GAYA, bukan kontras: copper adalah warna aksi, dan memakainya untuk teks
-paragraf membuat aksi kehilangan bobot. Yang tetap dilarang karena kontras
-adalah --tinta-hantu #4b5563 (2,54:1).
+Kenapa dua mode diperiksa terpisah:
+  Mode gelap bukan inversi mode terang. Copper dinaikkan kecerlangannya, dan
+  teks di atas tombol primer berubah dari putih menjadi arang. Pasangan yang
+  lolos di terang bisa gagal di gelap — itu yang terjadi pada v5.0 (copper +
+  teks putih = 2,9:1 di mode gelap).
 """
 import sys
 
 def hx(h):
     h = h.lstrip("#")
-    return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
-
-def over(fg, bg):
-    r, g, b, a = fg
-    return tuple(round(f * a + bg[i] * (1 - a)) for i, f in enumerate((r, g, b)))
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 def lum(c):
     def f(v):
@@ -37,63 +27,61 @@ def ratio(a, b):
     hi, lo = max(la, lb), min(la, lb)
     return (hi + 0.05) / (lo + 0.05)
 
-# ── Token permukaan (app/tema.css) ──
-KANVAS = hx("#0b0f15")
-PANEL = hx("#111823")
-NAIK = hx("#182232")
-TINGGI = hx("#222f42")
+# ── Token per mode (app/tema.css) ──
+TERANG = {
+    "kertas": hx("#faf9f6"),
+    "kertas_naik": hx("#f2f0ea"),
+    "kertas_kartu": hx("#ffffff"),
+    "tinta": hx("#14130f"),
+    "tinta_redup": hx("#5c584f"),
+    "tinta_hantu": hx("#8d887d"),
+    "copper": hx("#a84e1f"),
+    "copper_teks": hx("#a84e1f"),
+    "primer_teks": hx("#ffffff"),
+}
 
-# ── Token tinta ──
-TINTA = hx("#f3f4f6")
-TINTA_REDUP = hx("#9ca3af")
-TINTA_HANTU = hx("#4b5563")
-TINTA_INVERS = hx("#0b0f15")
+GELAP = {
+    "kertas": hx("#12110e"),
+    "kertas_naik": hx("#1a1915"),
+    "kertas_kartu": hx("#1f1e19"),
+    "tinta": hx("#f5f3ec"),
+    "tinta_redup": hx("#a8a49a"),
+    "tinta_hantu": hx("#6f6b62"),
+    "copper": hx("#e08a5c"),
+    "copper_teks": hx("#e08a5c"),
+    "primer_teks": hx("#14130f"),
+}
 
-# ── Copper ──
-COPPER = hx("#e06a26")
-COPPER_HOVER = hx("#ea580c")
-COPPER_TEKS = hx("#ffb693")
-
-# ── Status ──
-OK = hx("#10b981")
-
-SURFACES = [("kanvas", KANVAS), ("panel", PANEL), ("naik", NAIK), ("tinggi", TINGGI)]
-
-CASES = []
-
-# A. Teks di atas setiap permukaan.
-for nama, bg in SURFACES:
-    CASES += [
-        (f"tinta di {nama}", TINTA, bg, 4.5),
-        (f"tinta-redup di {nama}", TINTA_REDUP, bg, 4.5),
-        (f"copper-teks di {nama}", COPPER_TEKS, bg, 4.5),
-        (f"status-ok di {nama}", OK, bg, 4.5),
-    ]
-
-# B. Teks di atas copper (tombol utama).
-CASES += [
-    ("tinta-invers di copper", TINTA_INVERS, COPPER, 4.5),
-    ("tinta-invers di copper-hover", TINTA_INVERS, COPPER_HOVER, 4.5),
-]
-
-# C. Kasus yang HARUS gagal — didokumentasikan sebagai larangan.
-LARANGAN = [
-    ("copper di kanvas (boleh kontras, dibatasi gaya)", COPPER, KANVAS),
-    ("tinta-hantu di kanvas (DILARANG jadi teks)", TINTA_HANTU, KANVAS),
-    ("tinta di naik", TINTA, NAIK),
+CASES = [
+    ("tinta di kertas", "tinta", "kertas", 4.5),
+    ("tinta di kertas-naik", "tinta", "kertas_naik", 4.5),
+    ("tinta di kertas-kartu", "tinta", "kertas_kartu", 4.5),
+    ("tinta-redup di kertas", "tinta_redup", "kertas", 4.5),
+    ("tinta-redup di kertas-naik", "tinta_redup", "kertas_naik", 4.5),
+    ("tinta-redup di kertas-kartu", "tinta_redup", "kertas_kartu", 4.5),
+    ("copper-teks di kertas", "copper_teks", "kertas", 4.5),
+    ("copper-teks di kertas-naik", "copper_teks", "kertas_naik", 4.5),
+    ("copper-teks di kertas-kartu", "copper_teks", "kertas_kartu", 4.5),
+    ("teks tombol di copper", "primer_teks", "copper", 4.5),
 ]
 
 fail = 0
-print(f"{'pasangan':44} {'rasio':>6}  ambang  status")
-for name, fg, bg, need in CASES:
-    r = ratio(fg, bg)
-    ok = r >= need
-    fail += 0 if ok else 1
-    print(f"{name:44} {r:6.2f}  {need:5.1f}   {'LULUS' if ok else 'GAGAL'}")
+for nama_mode, token in [("TERANG", TERANG), ("GELAP", GELAP)]:
+    print(f"\n── mode {nama_mode} ──")
+    print(f"{'pasangan':34} {'rasio':>6}  ambang  status")
+    for nama, fg, bg, need in CASES:
+        r = ratio(token[fg], token[bg])
+        ok = r >= need
+        fail += 0 if ok else 1
+        print(f"{nama:34} {r:6.2f}  {need:5.1f}   {'LULUS' if ok else 'GAGAL'}")
 
-print("\nlarangan (dicek, bukan dipakai):")
-for name, fg, bg in LARANGAN:
-    print(f"  {name:44} {ratio(fg, bg):6.2f}")
+    print("  larangan (bukan teks badan):")
+    for nama, fg, bg in [
+        ("tinta-hantu di kertas", "tinta_hantu", "kertas"),
+        ("tinta-hantu di kertas-kartu", "tinta_hantu", "kertas_kartu"),
+    ]:
+        print(f"    {nama:32} {ratio(token[fg], token[bg]):6.2f}")
 
-print(f"\n{len(CASES) - fail}/{len(CASES)} LULUS")
+total = len(CASES) * 2
+print(f"\n{total - fail}/{total} LULUS (dua mode)")
 sys.exit(1 if fail else 0)

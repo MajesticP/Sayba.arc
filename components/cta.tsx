@@ -23,7 +23,7 @@ export default function CTA({ data }: { data: CTAData }) {
         {/* ── Kiri: 7 kolom ── */}
         <div
           className="flex flex-col justify-between gap-6 rounded-[var(--r-besar)] border p-6 lg:col-span-7 lg:p-10"
-          style={{ borderColor: "var(--garis)", backgroundColor: "var(--naik)" }}
+          style={{ borderColor: "var(--garis)", backgroundColor: "var(--kertas-naik)" }}
         >
           <div className="flex flex-col gap-4">
             <span className="label-mono uppercase" style={{ color: "var(--copper-teks)" }}>
@@ -70,17 +70,17 @@ export default function CTA({ data }: { data: CTAData }) {
         {/* ── Kanan: 5 kolom ── */}
         <div
           className="flex flex-col justify-between gap-4 rounded-[var(--r-besar)] border p-6 lg:col-span-5"
-          style={{ borderColor: "var(--garis)", backgroundColor: "var(--panel)" }}
+          style={{ borderColor: "var(--garis)", backgroundColor: "var(--kertas-kartu)" }}
         >
           <div
             className="relative h-52 w-full overflow-hidden rounded-[var(--r-besar)] border"
-            style={{ borderColor: "var(--garis)", backgroundColor: "var(--kanvas)" }}
+            style={{ borderColor: "var(--garis)", backgroundColor: "var(--kertas)" }}
           >
             <PetaRingkas />
             <span
               className="label-mono absolute right-2 top-2 px-2 py-0.5 uppercase"
               style={{
-                backgroundColor: "color-mix(in srgb, var(--kanvas) 85%, transparent)",
+                backgroundColor: "color-mix(in srgb, var(--kertas) 85%, transparent)",
                 color: "var(--copper-teks)",
                 border: "1px solid var(--garis)",
                 borderRadius: "var(--r-kecil)",

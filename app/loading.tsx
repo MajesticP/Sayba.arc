@@ -20,7 +20,7 @@ export default function Loading() {
       role="status"
       aria-live="polite"
       aria-label="Memuat halaman"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-6 bg-[var(--kanvas)] opacity-0 animate-[loaderIn_.2s_ease-out_.15s_forwards]"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-6 bg-[var(--kertas)] opacity-0 animate-[loaderIn_.2s_ease-out_.15s_forwards]"
     >
       {/* Bingkai teknis: empat tanda sudut, bukan kisi penuh. Lebih tenang,
           dan hanya di layar lebar supaya tidak berdesakan di ponsel. */}

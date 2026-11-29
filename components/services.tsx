@@ -62,12 +62,12 @@ export default function Services({
               key={item.id}
               href={`/services/${item.slug}`}
               className="group grid grid-cols-1 overflow-hidden rounded-[var(--r-besar)] border transition-colors md:grid-cols-12"
-              style={{ borderColor: "var(--garis)", backgroundColor: "var(--naik)" }}
+              style={{ borderColor: "var(--garis)", backgroundColor: "var(--kertas-naik)" }}
             >
               {/* Visual 5 kolom kiri. */}
               <div
-                className="relative min-h-[220px] overflow-hidden md:col-span-5 md:min-h-[260px]"
-                style={{ backgroundColor: "var(--kanvas)" }}
+                className="service-visual relative min-h-[220px] overflow-hidden border-b md:col-span-5 md:min-h-[260px] md:border-b-0 md:border-r"
+                style={{ backgroundColor: "var(--kertas-kartu)", borderColor: "var(--garis)" }}
               >
                 <ServiceVisual item={item} accent={accent} />
               </div>
@@ -101,7 +101,7 @@ export default function Services({
                           {ti > 0 && <span className="text-[0.75rem] text-[var(--tinta-hantu)]" aria-hidden="true">·</span>}
                           <span
                             className="rounded-[var(--r-kecil)] border px-2 py-0.5 text-[0.75rem] text-[var(--tinta)]"
-                            style={{ borderColor: "var(--garis)", backgroundColor: "var(--panel)" }}
+                            style={{ borderColor: "var(--garis)", backgroundColor: "var(--kertas-kartu)" }}
                           >
                             {tag}
                           </span>
@@ -131,7 +131,7 @@ export default function Services({
         <div className="mt-8">
           <div className="mb-3 flex items-center gap-2.5">
             <h3 className="text-[0.9375rem] font-semibold text-[var(--tinta)]">Layanan lainnya</h3>
-            <span className="label-mono angka rounded-[var(--r-kecil)] px-2 py-0.5" style={{ backgroundColor: "var(--naik)" }}>
+            <span className="label-mono angka rounded-[var(--r-kecil)] px-2 py-0.5" style={{ backgroundColor: "var(--kertas-naik)" }}>
               {sisa.length}
             </span>
           </div>
@@ -167,19 +167,51 @@ export default function Services({
  * Visual kartu layanan. Kalau layanan punya gambar, pakai gambarnya.
  * Kalau tidak, pakai pola garis teknik — bukan kotak kosong bertuliskan "img".
  */
+/**
+ * Pasangan gambar per mode.
+ *
+ * Aset gelap dipakai di mode gelap; aset terang (gambar garis di atas kertas)
+ * di mode terang. Satu aset gelap di kedua mode membuat kartu terbaca sebagai
+ * lubang hitam di tengah halaman terang — terlihat pada render v7.0 pertama.
+ *
+ * Pemetaan lewat nama berkas, bukan kolom baru di basis data: menambah kolom
+ * `image_url_light` berarti migrasi skema untuk hasil yang bisa dicapai
+ * dengan konvensi nama.
+ */
+const PASANGAN_TERANG: Record<string, string> = {
+  "/layanan-it-bim.webp": "/layanan-it-bim-light.webp",
+  "/layanan-eng-survey.webp": "/layanan-eng-light.webp",
+}
+
 function ServiceVisual({ item, accent }: { item: Layanan; accent?: string }) {
   // Lewat modul bersama: URL Drive/Google → proxy same-origin, dan path
   // gambar contoh lama dianggap "belum ada gambar".
   const src = gdriveToImg(item.image_url)
+  const terang = src ? PASANGAN_TERANG[src] : undefined
+
   if (src) {
+    // Dua <img>, satu disembunyikan per mode lewat CSS. Mengganti `src`
+    // dengan JavaScript akan berkedip saat tema berganti dan menyebabkan
+    // ketidakcocokan hidrasi.
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={src}
-        alt=""
-        loading="lazy"
-        className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
-      />
+      <>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          alt=""
+          loading="lazy"
+          className="service-img-gelap h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        {terang && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={terang}
+            alt=""
+            loading="lazy"
+            className="service-img-terang absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        )}
+      </>
     )
   }
   return (

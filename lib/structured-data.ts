@@ -21,8 +21,10 @@ export function generateOrganizationSchema() {
     url: BASE_URL,
     logo: LOGO_URL,
     image: OG_FALLBACK,
+    // Deskripsi disamakan dengan meta description: kalau berbeda, Google
+    // menerima dua sinyal yang bersaing untuk entitas yang sama.
     description:
-      "SAYBA ARC adalah konsultan IT dan engineering dari Pontianak. Melayani pengembangan perangkat lunak, sistem informasi, pemetaan spasial, dan dokumen rancang bangun untuk bisnis dan instansi.",
+      "Konsultan IT dan engineering di Pontianak. Membangun aplikasi, sistem informasi, peta spasial, dan gambar kerja CAD untuk instansi dan perusahaan di Kalimantan Barat.",
     sameAs: [
       "https://instagram.com/sayba.arc",
       "https://linkedin.com/company/sayba-arc",

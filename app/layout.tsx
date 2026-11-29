@@ -1,9 +1,10 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Geist, JetBrains_Mono } from "next/font/google"
+import { Geist, JetBrains_Mono, Instrument_Serif } from "next/font/google"
 import { headers } from "next/headers"
 import { ogImage } from "@/lib/data"
 import KartuSorot from "@/components/kartu-sorot"
+import Providers from "@/components/providers"
 import "./globals.css"
 
 export const viewport: Viewport = {
@@ -15,11 +16,23 @@ export const viewport: Viewport = {
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", weight: ["400", "500", "600"] })
+// Instrument Serif: satu bobot (400), memang begitu desainnya. Dipakai hanya
+// untuk judul; memaksanya tebal akan merusak bentuk hurufnya.
+const serif = Instrument_Serif({ subsets: ["latin"], variable: "--font-instrument", weight: ["400"] })
 
 export const metadata: Metadata = {
-  title: "SAYBA ARC: Konsultan IT & Engineering Pontianak",
+  // Template judul: setiap halaman hanya perlu menulis judulnya sendiri,
+  // akhiran merek ditambahkan otomatis. Tanpa ini, judul halaman dalam
+  // kehilangan konteks saat muncul di hasil pencarian.
+  title: {
+    default: "SAYBA ARC — Konsultan IT & Engineering Pontianak",
+    template: "%s — SAYBA ARC",
+  },
+  // Deskripsi: menyebut JENIS pekerjaan dan WILAYAH, dua hal yang benar-benar
+  // dicari calon klien. Panjang dijaga di bawah 160 karakter supaya tidak
+  // terpotong di hasil pencarian.
   description:
-    "SAYBA ARC adalah konsultan IT dan engineering dari Pontianak. Melayani pengembangan perangkat lunak, sistem informasi, pemetaan spasial, dan dokumen rancang bangun untuk bisnis dan instansi di Kalimantan Barat.",
+    "Konsultan IT dan engineering di Pontianak. Membangun aplikasi, sistem informasi, peta spasial, dan gambar kerja CAD untuk instansi dan perusahaan di Kalimantan Barat.",
   applicationName: "SAYBA ARC",
   keywords: [
     "konsultan IT Pontianak",
@@ -47,22 +60,31 @@ export const metadata: Metadata = {
     locale: "id_ID",
     url: "https://sayba.id",
     siteName: "SAYBA ARC",
-    title: "SAYBA ARC: Konsultan IT & Engineering Pontianak",
+    title: "SAYBA ARC — Konsultan IT & Engineering Pontianak",
     description:
-      "Pengembangan perangkat lunak, sistem informasi, pemetaan spasial, dan dokumen rancang bangun untuk bisnis dan instansi di Kalimantan Barat.",
-    images: [ogImage],
+      "Membangun aplikasi, sistem informasi, peta spasial, dan gambar kerja CAD untuk instansi dan perusahaan di Kalimantan Barat.",
+    images: [{ ...ogImage, alt: "SAYBA ARC — konsultan IT dan engineering Pontianak" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SAYBA ARC: Konsultan IT & Engineering Pontianak",
+    title: "SAYBA ARC — Konsultan IT & Engineering Pontianak",
     description:
-      "Pengembangan perangkat lunak, sistem informasi, pemetaan spasial, dan dokumen rancang bangun.",
+      "Aplikasi, sistem informasi, peta spasial, dan gambar kerja CAD untuk instansi di Kalimantan Barat.",
     images: [ogImage.url],
   },
+  // Alternate bahasa tidak ditambahkan: situs ini satu bahasa. Menambah
+  // hreflang palsu justru menurunkan kualitas sinyal.
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
+  category: "technology",
   other: {
     "facebook-domain-verification": "marr0bprnwfpm0mlot2sixgg29lv36",
   },
@@ -75,7 +97,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const nonce = (await headers()).get("x-nonce") ?? undefined
 
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning className={`${geist.variable} ${mono.variable} ${serif.variable}`}>
       <head>
         {/* Exposes nonce to Next.js runtime so it stamps all its inline scripts */}
         {nonce && <meta property="csp-nonce" content={nonce} />}
@@ -89,12 +111,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       {/* Latar body = nada meja. Kalau body memakai ice, tepi layar dan area
           di luar `.board-page` (mis. saat tinggi halaman sangat pendek) akan
           berkedip putih di atas meja navy. */}
-      <body className={`${geist.variable} ${mono.variable} ${geist.className} antialiased bg-mat text-ink`}>
-        <KartuSorot />
-        {/* Motif meja potong sebagai latar halaman penuh. Elemen ini fixed di
-            belakang konten, jadi terlihat konsisten dari atas sampai bawah
-            halaman, termasuk di sela-sela section yang mengambang di atasnya. */}
-        <div className="relative z-10">{children}</div>
+      <body className={`${geist.className} antialiased`} style={{ backgroundColor: "var(--kertas)", color: "var(--tinta)" }}>
+        <Providers nonce={nonce}>
+          <KartuSorot />
+          <div className="relative z-10">{children}</div>
+        </Providers>
       </body>
     </html>
   )

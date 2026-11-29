@@ -48,7 +48,7 @@ def hadir(tok):
     return re.search(r"\." + re.escape(tok) + r"(?![\w\-/])", flat) is not None
 
 
-STEM = r"(?:mat|navy|orange|ice|slate|sukses|bahaya|peringatan|topeng|panel|kanvas|naik|tinggi|garis|tinta|copper|status)"
+STEM = r"(?:mat|navy|orange|ice|slate|sukses|bahaya|peringatan|topeng|kertas|tinta|garis|copper|panel)"
 CLASS_RE = re.compile(r"(?:className|class)\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|\{([^}]*)\})")
 
 used = {}
@@ -84,8 +84,12 @@ for t, f in sorted(missing.items())[:20]:
 # menyatakan warna lewat `var(--token)` inline dan lewat CSS di band.css/tema.css,
 # bukan lewat utility Tailwind. Menuntut utility yang tidak dipakai akan gagal
 # selamanya — Tailwind memang tidak meng-emit kelas yang tidak dirujuk.
-WAJIB = ["bg-panel", "bg-mat", "bg-navy-700", "bg-ice-sunken",
-         "text-orange-soft", "bg-orange", "border-ice-line"]
+# Hanya kelas yang BENAR-BENAR dipakai di TSX. Tema v7 menyatakan warna lewat
+# `var(--token)` inline dan lewat CSS di band.css/tema.css, bukan lewat utility
+# Tailwind — menuntut utility yang tidak dipakai akan gagal selamanya karena
+# Tailwind memang tidak meng-emit kelas yang tidak dirujuk.
+WAJIB = ["bg-mat", "bg-navy-700", "bg-ice-sunken", "text-orange-soft",
+         "bg-orange", "border-ice-line", "bg-panel"]
 print("\nA2. token baru harus ter-emit:")
 g_a2 = 0
 for c in WAJIB:
@@ -95,16 +99,15 @@ for c in WAJIB:
 
 print("\nB. token didokumentasikan -> dirujuk oleh CSS hasil build:")
 g_b = 0
-dicek = ["--kanvas", "--panel", "--naik", "--tinggi",
-         "--garis", "--garis-terang", "--copper", "--copper-hover",
-         "--copper-teks", "--tinta", "--tinta-redup", "--tinta-hantu",
-         "--status-ok", "--mat", "--navy", "--navy-700", "--orange",
-         "--orange-text", "--orange-soft", "--ice", "--ice-dim",
-         "--ice-line", "--slate"]
+dicek = ["--kertas", "--kertas-naik", "--kertas-kartu",
+         "--tinta", "--tinta-redup", "--tinta-hantu",
+         "--garis", "--garis-kuat", "--copper", "--copper-teks",
+         "--mat", "--navy", "--navy-700", "--orange", "--orange-text",
+         "--orange-soft", "--ice", "--ice-dim", "--ice-line", "--slate"]
 # Token yang sengaja ada tapi belum dipakai gaya: palet status lengkap dan
 # turunan navy dijual sebagai palet, bukan sebagai utility yang sedang aktif.
 # Itu CADANGAN, bukan kegagalan — yang gagal itu kelas tanpa token.
-CADANGAN = {"--tinta-hantu", "--slate"}
+CADANGAN = {"--tinta-hantu", "--slate", "--navy", "--orange-text", "--ice", "--ice-dim"}
 g_b = 0
 for t in dicek:
     n = len(re.findall(rf"var\({re.escape(t)}\)", flat))

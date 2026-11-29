@@ -56,10 +56,10 @@ export default function NewsHighlight({
               key={article.id}
               href={`/berita/${article.slug}`}
               className="group flex h-full flex-col justify-between overflow-hidden rounded-[var(--r-besar)] border transition-colors"
-              style={{ borderColor: "var(--garis)", backgroundColor: "var(--naik)" }}
+              style={{ borderColor: "var(--garis)", backgroundColor: "var(--kertas-naik)" }}
             >
               <div className="flex flex-col">
-                <div className="h-44 w-full overflow-hidden" style={{ backgroundColor: "var(--kanvas)" }}>
+                <div className="h-44 w-full overflow-hidden" style={{ backgroundColor: "var(--kertas)" }}>
                   {img ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -89,7 +89,7 @@ export default function NewsHighlight({
                   <div className="flex items-center justify-between gap-3">
                     <span
                       className="label-mono uppercase tracking-wider"
-                      style={{ backgroundColor: "var(--tinggi)", color: "var(--copper-teks)", padding: "0.125rem 0.5rem", borderRadius: "var(--r-kecil)" }}
+                      style={{ backgroundColor: "var(--garis-kuat)", color: "var(--copper-teks)", padding: "0.125rem 0.5rem", borderRadius: "var(--r-kecil)" }}
                     >
                       {labelOf(article.category)}
                     </span>

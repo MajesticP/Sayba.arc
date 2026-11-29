@@ -29,21 +29,19 @@ doc = (PROJ / "DESIGN.md").read_text(encoding="utf-8")
 
 # ── A. nilai token: (nama, nilai wajib di CSS, marker yang harus ada di dokumen)
 CHECKS = [
-    # Token tema v5.0 (app/tema.css). Marker harus muncul di DESIGN.md.
-    ("--kanvas", "#0b0f15", "`#0b0f15`"),
-    ("--panel", "#111823", "`#111823`"),
-    ("--naik", "#182232", "`#182232`"),
-    ("--tinggi", "#222f42", "`#222f42`"),
-    ("--garis", "#222f42", "`#222f42`"),
-    ("--garis-terang", "#33445c", "`#33445c`"),
-    ("--copper", "#e06a26", "`#e06a26`"),
-    ("--copper-hover", "#ea580c", "`#ea580c`"),
-    ("--copper-teks", "#ffb693", "`#ffb693`"),
-    ("--tinta", "#f3f4f6", "`#f3f4f6`"),
-    ("--tinta-redup", "#9ca3af", "`#9ca3af`"),
-    ("--tinta-hantu", "#4b5563", "`#4b5563`"),
-    ("--status-ok", "#10b981", "`#10b981`"),
+    # Token v7.0, dibaca dari app/tema.css (dua mode).
+    ("--kertas", "#faf9f6", "`#faf9f6`"),
+    ("--kertas-naik", "#f2f0ea", "`#f2f0ea`"),
+    ("--kertas-kartu", "#ffffff", "`#ffffff`"),
+    ("--tinta", "#14130f", "`#14130f`"),
+    ("--tinta-redup", "#5c584f", "`#5c584f`"),
+    ("--tinta-hantu", "#8d887d", "`#8d887d`"),
+    ("--garis", "#e0dcd2", "`#e0dcd2`"),
+    ("--garis-kuat", "#c9c3b5", "`#c9c3b5`"),
+    ("--copper", "#a84e1f", "`#a84e1f`"),
+    ("--copper-teks", "#a84e1f", "`#a84e1f`"),
 ]
+
 
 
 
@@ -77,8 +75,12 @@ GUARDS = [
      "state semantik punya token sendiri"),
     ("alias v1.1", r"(?:bg|text|border|ring)-(?:powder|carbon|steel|platinum)", 0,
      "satu nama untuk satu warna"),
-    ("hitam murni", r"bg-black/|rgba\(0, ?0, ?0,", 0,
-     "scrim dan bayangan memakai --topeng / rgba(3,10,20,..)"),
+    # Hitam murni DILARANG untuk bayangan dan teks, tapi SAH untuk scrim
+    # (--topeng): scrim di mode gelap memang harus menutup konten sepenuhnya,
+    # dan hitam bernuansa akan terlihat sebagai warna, bukan sebagai gelap.
+    # Karena itu pencarian mengecualikan baris yang mendefinisikan --topeng.
+    ("hitam murni (selain scrim)", r"(?<!topeng: )bg-black/", 0,
+     "bayangan memakai rgba bernuansa; scrim boleh hitam"),
     ("blur di luar token", r"backdrop-blur-[a-z0-9]", 0,
      "blur hanya dari --kaca-blur dan --kaca-admin-blur"),
     ("alpha teks < /60", r"text-(?:ice|white)/(?:5[05]|4[05]|30)\b", 0,

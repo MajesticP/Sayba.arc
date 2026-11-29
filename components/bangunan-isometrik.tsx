@@ -152,7 +152,7 @@ export default function BangunanIsometrik({ className = "" }: { className?: stri
           className="block h-auto w-full"
         >
           {/* Latar: bidang panel + garis bantu, bukan gradien. */}
-          <rect x="0" y="0" width={vbW} height={vbH} fill="var(--panel)" />
+          <rect x="0" y="0" width={vbW} height={vbH} fill="var(--kertas-kartu)" />
           <g opacity="0.28">
             {Array.from({ length: Math.ceil(vbW / 24) }).map((_, i) => (
               <line
@@ -182,16 +182,16 @@ export default function BangunanIsometrik({ className = "" }: { className?: stri
                 const atas = si === 1
                 const samping = si === 3 || si === 2
                 const isi = atas
-                  ? "color-mix(in srgb, var(--tinggi) 70%, var(--panel))"
+                  ? "color-mix(in srgb, var(--copper) 14%, var(--kertas-kartu))"
                   : samping
-                    ? "var(--naik)"
-                    : "color-mix(in srgb, var(--panel) 60%, var(--kanvas))"
+                    ? "var(--kertas-naik)"
+                    : "color-mix(in srgb, var(--tinta) 8%, var(--kertas-kartu))"
                 return (
                   <polygon
                     key={si}
                     points={d}
                     fill={isi}
-                    stroke="var(--garis-terang)"
+                    stroke="var(--garis-kuat)"
                     strokeWidth="1"
                     strokeLinejoin="miter"
                   />
@@ -213,7 +213,7 @@ export default function BangunanIsometrik({ className = "" }: { className?: stri
         // saat geometri siap. Tidak ada spinner — memuat 1,2 KB tidak butuh
         // indikator.
         <div
-          className="w-full rounded-[var(--r-besar)] border border-[var(--garis)] bg-[var(--panel)]"
+          className="w-full rounded-[var(--r-besar)] border border-[var(--garis)] bg-[var(--kertas-kartu)]"
           style={{ aspectRatio: "4 / 3" }}
           aria-hidden="true"
         />

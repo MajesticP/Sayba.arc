@@ -12,145 +12,100 @@ interface HeroData {
 }
 
 /**
- * Empat fakta. Susunan dan teks mengikuti referensi persis: dua departemen,
- * tahun berdiri, berkas sumber, satu lead engineer.
+ * Empat fakta. Angka dan teks mengikuti referensi; yang berubah hanya
+ * penyajiannya — kini sel tabel, bukan kartu terpisah.
  */
 const FAKTA = [
-  {
-    nilai: "02",
-    label: "Departemen Teknis",
-    ket: "Software Architecture & Engineering Consulting",
-  },
-  {
-    nilai: "2025",
-    label: "Tahun Berdiri",
-    ket: "Legalitas resmi terdaftar OSS & standar KAK",
-  },
-  {
-    nilai: "100%",
-    label: "Berkas Sumber",
-    ket: "Akses penuh kode program & file mentah CAD/GIS",
-    aksen: true,
-  },
-  {
-    nilai: "01",
-    label: "Lead Engineer",
-    ket: "Satu penanggung jawab teknis tiap proyek",
-  },
+  { nilai: "02", label: "Departemen teknis", ket: "Perangkat lunak & rekayasa" },
+  { nilai: "2025", label: "Tahun berdiri", ket: "Terdaftar OSS, standar KAK" },
+  { nilai: "100%", label: "Berkas sumber", ket: "Kode & berkas CAD/GIS" },
+  { nilai: "01", label: "Lead engineer", ket: "Satu penanggung jawab" },
 ]
 
 /**
- * Hero — struktur persis referensi (code.html baris 48-125):
+ * Hero — Architectural Editorial.
  *
- *   grid 12 kolom, teks 7 kolom kiri / visual 5 kolom kanan, items-center.
- *   Di dalam visual: gambar + overlay gradien dari bawah + chip koordinat
- *   kanan-atas + label kiri-bawah + grafik garis kanan-bawah.
- *   Di bawah grid: bilah empat kartu, dipisah garis atas.
+ * Perbedaan dari versi sebelumnya:
  *
- * Yang berbeda dari referensi hanya isi: gambarnya bangunan isometrik yang
- * digambar dari geometri Rust/WASM (bukan foto), supaya tajam di semua ukuran
- * dan ikut tema tanpa aset biner.
+ *   - Judul memakai serif display, bukan sans tebal. Serif besar dengan
+ *     tracking rapat adalah tanda tangan bahasa editorial arsitektural;
+ *     sans tebal terbaca seperti judul iklan.
+ *   - Teks memakai `text-wrap: balance` supaya baris terakhir tidak
+ *     menggantung satu kata.
+ *   - Visual 3D di kanan dengan bingkai tipis — bukan kartu berbayang.
+ *   - Bilah fakta berupa SEL TABEL dengan garis pemisah 1px, bukan empat
+ *     kartu terpisah. Lebih tenang, dan tidak mengulang bentuk kartu yang
+ *     sudah dipakai di section lain.
  */
 export default function Hero({ data }: { data: HeroData }) {
   return (
-    <Section id="beranda" className="pt-24 md:pt-28">
-      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-        {/* ── Teks: 7 kolom ── */}
-        <div className="flex flex-col gap-6 lg:col-span-7">
-          <div className="flex items-center gap-2">
-            <span
-              className="h-2 w-2 shrink-0"
-              style={{ backgroundColor: "var(--copper)", borderRadius: "var(--r-mikro)" }}
-              aria-hidden="true"
-            />
-            <span className="label-mono uppercase tracking-wider" style={{ color: "var(--copper-teks)" }}>
-              {data.badge ?? "IT Engineering & Geospatial Solutions"}
-            </span>
-          </div>
+    <Section id="beranda" className="pt-28 md:pt-32">
+      <div className="hero-grid">
+        {/* ── Teks ── */}
+        <div className="flex flex-col gap-6">
+          <p className="eyebrow">{data.badge ?? "IT Engineering & Geospatial"}</p>
 
-          <h1 className="max-w-[20ch] text-[length:var(--teks-judul-raksasa)] font-semibold leading-[1.1] tracking-[-0.02em] text-[var(--tinta)]">
-            {data.title}
-          </h1>
+          <h1 className="hero-judul">{data.title}</h1>
 
-          <p className="max-w-2xl text-[length:var(--teks-badan-besar)] leading-relaxed text-[var(--tinta-redup)]">
-            {data.subtitle}
-          </p>
+          <p className="hero-ket">{data.subtitle}</p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link href={data.primaryButton.href} className="btn-utama">
               {data.primaryButton.text}
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
-            <Link href={data.secondaryButton.href} className="btn-sekunder">
+            <Link href={data.secondaryButton.href} className="btn-garis">
               {data.secondaryButton.text}
             </Link>
           </div>
         </div>
 
-        {/* ── Visual: 5 kolom ── */}
-        <div className="lg:col-span-5">
+        {/* ── Visual ── */}
+        <div>
           <div
-            className="relative overflow-hidden rounded-[var(--r-besar)] border"
-            style={{ borderColor: "var(--garis)", backgroundColor: "var(--naik)" }}
+            className="relative overflow-hidden rounded-[var(--r-panel)] border"
+            style={{ borderColor: "var(--garis)", backgroundColor: "var(--kertas-kartu)" }}
           >
             <BangunanIsometrik />
 
-            {/* Chip koordinat kanan-atas, persis referensi. */}
-            <div className="pointer-events-none absolute right-3 top-3">
-              <span
-                className="label-mono inline-flex items-center px-2 py-1"
-                style={{
-                  backgroundColor: "color-mix(in srgb, var(--kanvas) 80%, transparent)",
-                  border: "1px solid var(--garis)",
-                  borderRadius: "var(--r-kecil)",
-                }}
-              >
-                0°01′S, 109°20′E
-              </span>
-            </div>
-
-            {/* Label kiri-bawah + grafik garis kanan-bawah, persis referensi. */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
-              <div className="flex flex-col gap-1">
-                <span className="label-mono uppercase" style={{ color: "var(--copper-teks)" }}>
-                  Sistem &amp; Geospasial Terintegrasi
-                </span>
-                <span className="label-mono" style={{ color: "var(--tinta)" }}>
-                  IT Systems · Spatial GIS · CAD/BIM
-                </span>
-              </div>
-              <svg width="64" height="32" viewBox="0 0 64 32" fill="none" aria-hidden="true" style={{ color: "var(--copper)" }}>
-                <path d="M2 28L18 14L30 20L46 6L62 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
-                <circle cx="18" cy="14" r="2" fill="currentColor" />
-                <circle cx="46" cy="6" r="2" fill="currentColor" />
-              </svg>
+            {/* Keterangan visual: satu baris, di bawah gambar. */}
+            <div
+              className="flex items-center justify-between gap-3 border-t px-4 py-3"
+              style={{ borderColor: "var(--garis)" }}
+            >
+              <span className="label-mono">Sistem · Spasial · CAD/BIM</span>
+              <span className="label-mono angka">0°01′S 109°20′E</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ── Bilah fakta: 4 kartu, dipisah garis atas ── */}
-      <div className="mt-12 grid grid-cols-2 gap-4 border-t pt-10 lg:grid-cols-4" style={{ borderColor: "var(--garis)" }}>
+      {/* ── Bilah fakta: sel tabel ── */}
+      <dl className="stat-grid">
         {FAKTA.map((f) => (
-          <div
-            key={f.label}
-            className="flex flex-col justify-between gap-2 rounded-[var(--r-besar)] border p-5"
-            style={{ borderColor: "var(--garis)", backgroundColor: "var(--naik)" }}
-          >
-            <div className="flex flex-col gap-1">
-              <span
-                className="angka text-[length:var(--teks-judul-besar)] font-semibold leading-none"
-                style={{ color: f.aksen ? "var(--copper-teks)" : "var(--tinta)" }}
-              >
-                {f.nilai}
-              </span>
-              <span className="label-mono uppercase" style={{ color: f.aksen ? "var(--copper-teks)" : "var(--tinta-redup)" }}>
-                {f.label}
-              </span>
-            </div>
-            <p className="text-[0.75rem] leading-relaxed text-[var(--tinta-redup)]">{f.ket}</p>
+          <div key={f.label} className="stat-sel">
+            <dt className="label-mono order-2">{f.label}</dt>
+            <dd
+              className="angka order-1 text-[var(--teks-judul-kecil)] leading-none"
+              style={{ fontFamily: "var(--font-judul)", color: "var(--tinta)" }}
+            >
+              {f.nilai}
+            </dd>
+            <p className="order-3 mt-1 text-[var(--teks-mikro)] leading-relaxed" style={{ color: "var(--tinta-hantu)" }}>
+              {f.ket}
+            </p>
           </div>
         ))}
+      </dl>
+
+      <div className="mt-6 flex justify-end">
+        <Link
+          href="/portfolio"
+          className="label-mono inline-flex items-center gap-1.5 transition-colors hover:text-[var(--copper-teks)]"
+        >
+          Lihat pekerjaan kami
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </div>
     </Section>
   )

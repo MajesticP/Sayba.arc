@@ -59,12 +59,18 @@ export const navItems = [
 ]
 
 export const hero = {
-  title: "Konsultan IT & Engineering untuk Kebutuhan Teknis Anda",
+  // Judul: menyebut apa yang dibeli klien, bukan siapa kami.
+  // "Konsultan IT & Engineering untuk Kebutuhan Teknis Anda" adalah kalimat
+  // yang bisa dipakai perusahaan mana pun — tidak memilih siapa pun.
+  // Kata terpanjang sengaja dijaga <= 12 huruf. "dipertanggungjawabkan" (21)
+  // lebih lebar dari kolom hero di 375px, dan apa pun yang dipaksakan akan
+  // terpotong di tengah kata — cacat yang terlihat, bukan masalah teoretis.
+  title: "Sistem yang bekerja, dokumen yang bisa diperiksa.",
   subtitle:
-    "Dua bidang, satu tim. Kami mengerjakan pengembangan perangkat lunak dan sistem informasi, sekaligus pemetaan spasial dan dokumen rancang bangun. Dikerjakan langsung oleh tim kami di Pontianak.",
-  primaryButton: { text: "Lihat Layanan", href: "/services" },
-  secondaryButton: { text: "Diskusikan Kebutuhan", href: "/contact" },
-  badge: "Pontianak, Kalimantan Barat",
+    "Kami membangun perangkat lunak, sistem informasi, dan peta spasial untuk instansi dan perusahaan di Kalimantan Barat — lalu menyerahkan seluruh berkas sumbernya. Tidak ada yang tertahan di tangan kami.",
+  primaryButton: { text: "Lihat lingkup kerja", href: "/services" },
+  secondaryButton: { text: "Bicarakan proyek Anda", href: "/contact" },
+  badge: "Pontianak · melayani Kalimantan Barat",
 }
 
 // Keunggulan ini harus bisa dibuktikan. Jangan tambah klaim tanpa bukti.
@@ -122,10 +128,10 @@ export const about = {
 }
 
 export const cta = {
-  title: "Ada Pekerjaan Teknis yang Sedang Direncanakan?",
+  title: "Punya pekerjaan yang belum jelas harus mulai dari mana?",
   subtitle:
-    "Ceritakan lingkupnya lewat WhatsApp atau email. Kami akan bantu petakan kebutuhan datanya dan langkah pertama yang perlu disiapkan.",
-  buttonText: "Mulai Diskusi",
+    "Kirim satu paragraf tentang masalahnya. Kami balas dengan lingkup awal, perkiraan waktu, dan dokumen apa yang perlu Anda siapkan — tanpa biaya dan tanpa komitmen.",
+  buttonText: "Kirim ringkasan masalah",
   buttonHref: "/contact",
 }
 

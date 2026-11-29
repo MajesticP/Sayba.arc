@@ -84,42 +84,56 @@
   --radius-lg: var(--r-sedang);
   --radius-xl: var(--r-besar);
 
-  /* Palet tema sebagai utility: bg-kanvas, text-tinta, border-garis, dst. */
-  --color-kanvas: var(--kanvas);
-  --color-panel: var(--panel);
-  --color-naik: var(--naik);
-  --color-tinggi: var(--tinggi);
-  --color-garis: var(--garis);
-  --color-garis-terang: var(--garis-terang);
+  /* Palet tema v7 sebagai utility. */
+  --color-kertas: var(--kertas);
+  --color-kertas-naik: var(--kertas-naik);
+  --color-kertas-kartu: var(--kertas-kartu);
   --color-tinta: var(--tinta);
   --color-tinta-redup: var(--tinta-redup);
   --color-tinta-hantu: var(--tinta-hantu);
+  --color-garis: var(--garis);
+  --color-garis-kuat: var(--garis-kuat);
   --color-copper: var(--copper);
+  --color-copper-lembut: var(--copper-lembut);
   --color-copper-teks: var(--copper-teks);
-
-  /* Alias lama, supaya kelas lama di komponen tidak pecah. */
-  --color-navy: var(--navy);
-  --color-navy-800: var(--navy-800);
-  --color-navy-700: var(--navy-700);
-  --color-navy-600: var(--navy-600);
-  --color-orange: var(--orange);
-  --color-orange-soft: var(--orange-soft);
-  --color-orange-text: var(--orange-text);
-  --color-ink: var(--ink);
-  --color-ice: var(--ice);
-  --color-ice-dim: var(--ice-dim);
-  --color-ice-line: var(--ice-line);
-  --color-ice-sunken: var(--naik);
-  --color-slate-brand: var(--slate-brand);
-  --color-carbon: var(--navy);
-  --color-carbon-800: var(--navy-800);
-  --color-carbon-700: var(--navy-700);
-  --color-steel: var(--orange);
-  --color-powder: var(--ice);
-  --color-platinum: var(--ice);
-  --color-platinum-dim: var(--ice-dim);
-  --color-platinum-line: var(--ice-line);
   --color-mat: var(--mat);
+  --color-panel: var(--kertas-kartu);
+  /* Alias lama: nama v1-v6 masih dipakai di banyak komponen. Dipetakan ke
+     token v7 supaya kelas seperti bg-navy, text-ice, bg-ice-dim tetap
+     menghasilkan CSS — dan otomatis ikut mode terang/gelap. */
+  --color-navy: var(--tinta);
+  --color-navy-800: var(--kertas-naik);
+  --color-navy-700: var(--kertas-naik);
+  --color-navy-600: var(--garis-kuat);
+  --color-ice: var(--tinta);
+  --color-ice-dim: var(--kertas-naik);
+  --color-ice-line: var(--garis);
+  --color-ice-sunken: var(--kertas-naik);
+  --color-orange: var(--copper);
+  --color-orange-soft: var(--copper-teks);
+  --color-orange-text: var(--copper-teks);
+  --color-slate-brand: var(--tinta-redup);
+  --color-carbon: var(--tinta);
+  --color-carbon-800: var(--kertas-naik);
+  --color-carbon-700: var(--kertas-naik);
+  --color-steel: var(--copper);
+  --color-powder: var(--tinta);
+  --color-platinum: var(--kertas);
+  --color-platinum-dim: var(--kertas-naik);
+  --color-platinum-line: var(--garis);
+  --color-ink: var(--tinta);
+  --color-sukses: var(--sukses);
+  --color-sukses-tebal: var(--sukses);
+  --color-sukses-terang: var(--sukses);
+  --color-bahaya: var(--bahaya);
+  --color-bahaya-terang: var(--bahaya);
+  --color-bahaya-garis: var(--bahaya);
+  --color-peringatan: var(--copper);
+  --color-peringatan-terang: var(--copper-teks);
+  --color-topeng: var(--topeng);
+  --color-topeng-tipis: var(--topeng);
+  --color-mat-kaki: var(--kertas);
+
   --color-sukses: var(--sukses);
   --color-sukses-tebal: var(--sukses-tebal);
   --color-sukses-terang: var(--sukses-terang);
@@ -489,28 +503,27 @@
    membuat baris tabel bertabrakan dengan kisi meja di belakangnya. 72%
    mempertahankan kesan kaca tanpa mengorbankan keterbacaan tabel.
    ════════════════════════════════════════════════════════════════════════ */
-/* Kelas panel admin: nama lama dipertahankan (dipakai 9x di dashboard),
-   gaya baru mengikuti tangga nada tema. Bukan kaca: solid, garis 1px. */
+/* Kelas panel admin: nama lama dipertahankan (dipakai 9x di dashboard).
+   Di v7 panel admin memakai token yang sama dengan situs publik, jadi kedua
+   mode berlaku otomatis tanpa penyesuaian terpisah. */
 .admin-kaca {
-  background-color: var(--panel);
+  background-color: var(--kertas-kartu);
   border-color: var(--garis);
 }
 .admin-kaca-tipis {
-  background-color: var(--kanvas);
+  background-color: var(--kertas-naik);
   border-color: var(--garis);
 }
 .admin-kaca-dalam {
-  background-color: var(--naik);
-  border-color: var(--garis-terang);
+  background-color: var(--kertas-naik);
+  border-color: var(--garis-kuat);
 }
 
 .admin-board {
-  /* Panel admin memakai kanvas yang sama dengan situs publik. TIDAK ada
-     kisi dan tidak ada medan cahaya: tema Tectonic Precision melarang
-     tekstur dekoratif, dan tabel padat butuh latar yang tenang. */
-  background-color: var(--kanvas);
+  /* Panel admin memakai latar yang sama dengan situs publik. Tidak ada
+     tekstur dekoratif: tabel padat butuh latar tenang. */
+  background-color: var(--kertas);
 }
-
 
 
 
@@ -745,7 +758,11 @@
   button, a { -webkit-tap-highlight-color: rgba(240, 122, 38, 0.15); }
 }
 
-p, h1, h2, h3, h4, h5 { overflow-wrap: break-word; word-break: break-word; }
+/* Kata dipatahkan HANYA kalau benar-benar tidak muat. `word-break: break-word`
+   memotong kata di tengah meskipun masih ada ruang — itu yang membuat judul
+   hero terbelah "dipertanggungjawabk/an". `overflow-wrap: anywhere` hanya
+   mematahkan kata yang lebih panjang dari barisnya. */
+p, h1, h2, h3, h4, h5 { overflow-wrap: anywhere; word-break: normal; hyphens: none; }
 
 /* Warna seleksi teks. Bawaannya biru sistem, yang di atas palet ini terlihat
    seperti warna dari situs lain. Dipakai orange dengan teks navy: itu pasangan
@@ -1101,15 +1118,21 @@ header { padding-top: env(safe-area-inset-top); }
    dan melebar penuh di ponsel supaya mudah ditekan dengan jempol.
    ════════════════════════════════════════════════════════════════════════ */
 /* ════════════════════════════════════════════════════════════════════════
-   Tombol — Tectonic Precision
+   Tombol — Architectural Editorial
 
-   Tiga peran, satu geometri: radius 4px (bukan pill), tinggi 44px, label
-   memakai Geist 500 (bukan mono — mono dipakai untuk label teknis, bukan
-   aksi). Nama lama dipertahankan sebagai alias supaya 30+ call site tidak
-   perlu disunting; yang berubah adalah gayanya.
+   Dua peran saja di situs publik:
+     btn-utama  bidang copper, teks kontras (putih di terang, arang di gelap)
+     btn-garis  garis 1px, tanpa latar, teks tinta
+
+   Nama lama (btn-solid, btn-outline, btn-quiet, btn-sekunder) dipertahankan
+   sebagai alias supaya puluhan call site tidak perlu disunting sekaligus.
+
+   Radius 4px, tinggi 44px (target sentuh), tanpa bayangan. Di atas kertas,
+   bayangan pada tombol terbaca sebagai kotoran, bukan kedalaman.
    ════════════════════════════════════════════════════════════════════════ */
 .btn-utama,
 .btn-solid,
+.btn-garis,
 .btn-sekunder,
 .btn-outline,
 .btn-ghost,
@@ -1121,40 +1144,50 @@ header { padding-top: env(safe-area-inset-top); }
   min-height: 44px;
   padding: 0.625rem 1.125rem;
   border-radius: var(--r-kecil);
+  font-family: var(--font-badan);
   font-size: var(--teks-badan);
   font-weight: 500;
   line-height: 1.2;
   text-align: center;
   white-space: nowrap;
   border: 1px solid transparent;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  cursor: pointer;
+  transition: background-color var(--gerak-cepat) var(--ease),
+              border-color var(--gerak-cepat) var(--ease),
+              color var(--gerak-cepat) var(--ease);
 }
 
-/* Primer: copper. Satu-satunya bidang copper di halaman. Teks kanvas,
-   kontras 6,2:1. Tidak ada bayangan: tema ini melarangnya. */
+/* Primer */
 .btn-utama,
 .btn-solid {
   background-color: var(--copper);
-  color: var(--tinta-invers);
+  color: var(--primary-foreground);
   border-color: var(--copper);
 }
 .btn-utama:hover,
-.btn-solid:hover { background-color: var(--copper-hover); border-color: var(--copper-hover); }
-.btn-utama:active,
-.btn-solid:active { background-color: var(--copper-redup); border-color: var(--copper-redup); }
+.btn-solid:hover {
+  /* Di terang: menggelap. Di gelap: mengcerah. Dihitung agar teks tetap
+     4.5:1 di kedua arah. */
+  background-color: color-mix(in oklab, var(--copper) 88%, var(--tinta));
+  border-color: color-mix(in oklab, var(--copper) 88%, var(--tinta));
+}
 
-/* Sekunder: nada naik + garis. Hover menaikkan GARIS, bukan mengangkat
-   tombol — aturan "elevation via edge contrast". */
+/* Garis */
+.btn-garis,
 .btn-sekunder,
 .btn-outline {
-  background-color: var(--naik);
+  background-color: transparent;
   color: var(--tinta);
-  border-color: var(--garis);
+  border-color: var(--garis-kuat);
 }
+.btn-garis:hover,
 .btn-sekunder:hover,
-.btn-outline:hover { background-color: var(--tinggi); border-color: var(--garis-terang); }
+.btn-outline:hover {
+  background-color: var(--kertas-naik);
+  border-color: var(--tinta-redup);
+}
 
-/* Tersier: tanpa latar, teks redup. */
+/* Tanpa garis */
 .btn-ghost,
 .btn-quiet {
   background-color: transparent;
@@ -1162,11 +1195,23 @@ header { padding-top: env(safe-area-inset-top); }
   border-color: transparent;
 }
 .btn-ghost:hover,
-.btn-quiet:hover { background-color: var(--panel); color: var(--tinta); }
+.btn-quiet:hover {
+  background-color: var(--kertas-naik);
+  color: var(--tinta);
+}
 
-/* Di atas permukaan bertanda (band gelap), sekunder tetap sama — tema ini
-   tidak punya varian terang/gelap untuk tombol, karena semua permukaan
-   berada di keluarga nada yang sama. */
+/* Fokus: cincin copper 2px + offset. Terlihat di kedua mode karena copper
+   selalu kontras dengan latarnya. */
+.btn-utama:focus-visible,
+.btn-solid:focus-visible,
+.btn-garis:focus-visible,
+.btn-sekunder:focus-visible,
+.btn-outline:focus-visible,
+.btn-ghost:focus-visible,
+.btn-quiet:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 2px;
+}
 
 .btn-row { display: flex; flex-direction: column; gap: 0.625rem; }
 @media (min-width: 640px) {
@@ -1174,20 +1219,19 @@ header { padding-top: env(safe-area-inset-top); }
 }
 .btn-row > .btn-utama,
 .btn-row > .btn-solid,
+.btn-row > .btn-garis,
 .btn-row > .btn-sekunder,
 .btn-row > .btn-outline,
 .btn-row > .btn-quiet { width: 100%; }
 @media (min-width: 640px) {
   .btn-row > .btn-utama,
   .btn-row > .btn-solid,
+  .btn-row > .btn-garis,
   .btn-row > .btn-sekunder,
   .btn-row > .btn-outline,
   .btn-row > .btn-quiet { width: auto; }
 }
 
-/* ── Tombol admin ──
-   Panel admin memakai keluarga tombol yang sama, dengan ukuran lebih rapat
-   karena hidup di dalam tabel. */
 .btn-primary { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.875rem; border-radius: 0.5rem; font-size: 0.8rem; font-weight: 600; background-color: var(--orange); color: var(--navy); transition: background-color 0.15s; white-space: nowrap; }
 .btn-primary:hover { background-color: var(--orange-soft); }
 .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }

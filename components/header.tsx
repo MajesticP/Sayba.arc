@@ -5,29 +5,24 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X, ArrowUpRight } from "lucide-react"
 import { siteConfig } from "@/lib/data"
+import ThemeToggle from "@/components/theme-toggle"
 
 interface NavItem { label: string; href: string }
 interface HeaderProps { navItems: NavItem[]; ctaText?: string; ctaHref?: string }
 
 /**
- * Header — Tectonic Precision.
+ * Header — Architectural Editorial.
  *
- * Perubahan dari v4.0:
+ * Bentuk: bar tunggal tanpa kapsul, tanpa sudut membulat, tanpa bayangan.
+ * Di atas kertas, header yang "melayang" selalu terasa seperti tempelan;
+ * bar yang menempel ke tepi atas terbaca sebagai bagian dari halaman.
  *
- *   v4.0  kapsul melayang, sudut penuh (pill), latar kaca navy 86%,
- *         `backdrop-filter`, bayangan kabut.
- *   v5.0  bar penuh selebar layar, menempel ke tepi atas, radius 0, latar
- *         panel solid, garis bawah 1px. Tidak ada blur, tidak ada bayangan.
+ * Dua keadaan, dan hanya itu:
+ *   - di puncak halaman: latar transparan, garis bawah transparan
+ *   - setelah digulir: latar kertas + garis bawah
  *
- * Alasan bentuk bar, bukan kapsul: referensi melarang pill untuk kontrol
- * dan melarang bayangan kabut. Bar penuh juga menyelesaikan masalah lama
- * dengan cara yang lebih jujur — kapsul melayang di atas konten yang
- * menggulir selalu punya risiko teks tenggelam; bar solid dengan garis
- * bawah tidak.
- *
- * Tinggi 64px di semua layar. Saat menggulir, latar naik satu tingkat nada
- * (kanvas → panel) dan garis bawah menguat. Itu satu-satunya perubahan
- * visual saat menggulir: aturan "elevation via edge contrast".
+ * Tidak ada blur, tidak ada perubahan tinggi. Tinggi tetap 64px di semua
+ * layar supaya tidak ada pergeseran tata letak saat status berubah.
  */
 export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false)
@@ -56,32 +51,35 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 border-b transition-colors duration-150"
+      className="fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200"
       style={{
-        backgroundColor: scrolled ? "var(--panel)" : "var(--kanvas)",
-        borderBottomColor: scrolled ? "var(--garis-terang)" : "var(--garis)",
+        backgroundColor: scrolled ? "var(--kertas)" : "transparent",
+        borderBottomColor: scrolled ? "var(--garis)" : "transparent",
       }}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[var(--lebar-isi)] items-center gap-4 px-[var(--margin-sisi)]">
-        {/* Logo + nama */}
+      <div className="mx-auto flex h-16 w-full max-w-[var(--lebar-isi)] items-center gap-3 px-[var(--margin-sisi)]">
+        {/* Logo + nama. Nama memakai serif: itu suara merek, bukan label UI. */}
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo-256.png"
-            alt={siteConfig.name}
+            alt=""
             width={28}
             height={28}
             fetchPriority="high"
             decoding="async"
             className="h-7 w-7 rounded-[var(--r-kecil)] object-contain"
           />
-          <span className="text-[length:var(--teks-judul-kecil)] font-semibold tracking-tight text-[var(--tinta)]">
+          <span
+            className="text-[1.0625rem] tracking-tight"
+            style={{ fontFamily: "var(--font-judul)", color: "var(--tinta)" }}
+          >
             {siteConfig.name}
           </span>
         </Link>
 
         {/* Navigasi desktop */}
-        <nav className="ml-auto hidden items-center gap-6 md:flex" aria-label="Navigasi utama">
+        <nav className="ml-auto hidden items-center gap-7 md:flex" aria-label="Navigasi utama">
           {navItems.map((item) => {
             const aktif = isActive(item.href)
             return (
@@ -89,16 +87,14 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 aria-current={aktif ? "page" : undefined}
-                className="relative py-1 text-[length:var(--teks-badan)] transition-colors"
-                style={{ color: aktif ? "var(--copper-teks)" : "var(--tinta-redup)" }}
+                className="relative py-2 text-[var(--teks-badan)] transition-colors"
+                style={{ color: aktif ? "var(--tinta)" : "var(--tinta-redup)" }}
               >
                 {item.label}
-                {/* Penanda aktif: garis copper 1px di bawah label. Satu-satunya
-                    copper di header selain tombol utama. */}
                 {aktif && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-0.5 h-px"
+                    className="absolute inset-x-0 -bottom-px h-px"
                     style={{ backgroundColor: "var(--copper)" }}
                   />
                 )}
@@ -107,38 +103,39 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
           })}
         </nav>
 
-        {ctaText && ctaHref ? (
-          <Link
-            href={ctaHref}
-            className="ml-auto hidden shrink-0 items-center gap-1.5 rounded-[var(--r-kecil)] px-3.5 py-2 text-[length:var(--teks-badan)] font-medium transition-colors md:ml-0 md:inline-flex"
-            style={{ backgroundColor: "var(--copper)", color: "var(--tinta-invers)" }}
-          >
-            {ctaText}
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        ) : (
-          <span className="hidden w-8 md:block" aria-hidden="true" />
-        )}
+        <div className="ml-auto flex items-center gap-2 md:ml-4">
+          <ThemeToggle />
 
-        {/* Tombol menu mobile */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="ml-auto flex h-10 w-10 items-center justify-center rounded-[var(--r-kecil)] transition-colors md:hidden"
-          style={{ color: "var(--tinta)" }}
-          aria-label={isOpen ? "Tutup menu" : "Buka menu"}
-          aria-expanded={isOpen}
-          aria-controls="menu-mobile"
-        >
-          {isOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-        </button>
+          {ctaText && ctaHref && (
+            <Link
+              href={ctaHref}
+              className="hidden shrink-0 items-center gap-1.5 rounded-[var(--r-kecil)] px-3.5 py-2.5 text-[var(--teks-badan)] font-medium transition-colors md:inline-flex"
+              style={{ backgroundColor: "var(--copper)", color: "var(--primary-foreground)" }}
+            >
+              {ctaText}
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          )}
+
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="flex h-11 w-11 items-center justify-center rounded-[var(--r-kecil)] border transition-colors md:hidden"
+            style={{ borderColor: "var(--garis)", color: "var(--tinta)" }}
+            aria-label={isOpen ? "Tutup menu" : "Buka menu"}
+            aria-expanded={isOpen}
+            aria-controls="menu-mobile"
+          >
+            {isOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          </button>
+        </div>
       </div>
 
-      {/* Menu mobile: panel penuh, garis atas, tanpa animasi slide. */}
+      {/* Menu mobile */}
       {isOpen && (
         <div
           id="menu-mobile"
           className="border-t md:hidden"
-          style={{ borderColor: "var(--garis)", backgroundColor: "var(--panel)" }}
+          style={{ borderColor: "var(--garis)", backgroundColor: "var(--kertas)" }}
         >
           <nav className="mx-auto flex w-full max-w-[var(--lebar-isi)] flex-col px-[var(--margin-sisi)] py-2" aria-label="Navigasi mobile">
             {navItems.map((item) => {
@@ -149,9 +146,10 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
                   href={item.href}
                   onClick={() => setIsOpen(false)}
                   aria-current={aktif ? "page" : undefined}
-                  className="flex min-h-[44px] items-center border-b py-2.5 text-[length:var(--teks-badan-besar)] transition-colors last:border-b-0"
+                  className="flex min-h-[44px] items-center border-b py-3 text-[var(--teks-pimpin)] transition-colors last:border-b-0"
                   style={{
-                    borderColor: "var(--garis-redup)",
+                    borderColor: "var(--garis)",
+                    fontFamily: "var(--font-judul)",
                     color: aktif ? "var(--copper-teks)" : "var(--tinta)",
                   }}
                 >
@@ -163,8 +161,8 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
               <Link
                 href={ctaHref}
                 onClick={() => setIsOpen(false)}
-                className="mt-3 mb-2 flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-kecil)] text-[length:var(--teks-badan)] font-medium"
-                style={{ backgroundColor: "var(--copper)", color: "var(--tinta-invers)" }}
+                className="mt-3 mb-2 flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-kecil)] text-[var(--teks-badan)] font-medium"
+                style={{ backgroundColor: "var(--copper)", color: "var(--primary-foreground)" }}
               >
                 {ctaText}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

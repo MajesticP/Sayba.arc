@@ -1,198 +1,156 @@
 /* ════════════════════════════════════════════════════════════════════════
-   TECTONIC PRECISION — tema pokok SAYBA ARC (v5.0)
+   SAYBA ARC — "ARCHITECTURAL EDITORIAL" (v7.0)
 
-   Menggantikan v4.0 (editorial bands + kaca berim). Arahnya berbeda, bukan
-   disempurnakan: kaca dihapus seluruhnya, bukan dikurangi.
+   Menggantikan v5.0/v6.0 (Tectonic Precision). Arahnya berbeda, bukan
+   disempurnakan.
 
-   Sumber arah: `stitch_sayba_id_website_redesign/DESIGN.md` ("Tectonic
-   Precision"). Yang diambil adalah SISTEM-nya — palet, tipografi, skala
-   radius, dan larangan — bukan markup-nya. Markup referensi memakai
-   Tailwind CDN + Google Material Symbols; proyek ini sudah punya pipeline
-   Tailwind v4 sendiri dan set ikon lucide, jadi keduanya tidak dipakai.
+   APA YANG BERUBAH, DAN KENAPA
 
-   TIGA ATURAN YANG MENGIKAT SELURUH TEMA INI:
+   v6.0 memakai bahasa industrial: graphite, mono di mana-mana, huruf sans
+   untuk semua. Itu terbaca seperti panel instrumen — tepat untuk alat,
+   kurang tepat untuk firma konsultan yang menjual kepercayaan.
 
-   1. TANPA BLUR, TANPA BAYANGAN.
-      Referensi melarang eksplisit "blurred drop shadows, colored ambient
-      glows, diffuse ambient occlusions". Kedalaman datang dari TANGGA NADA
-      (surface → surface-container-low → container → high) dan garis 1px,
-      bukan dari kabut. Ini juga menghapus seluruh biaya `backdrop-filter`
-      yang dulu jadi keluhan performa.
+   v7.0 memakai bahasa editorial arsitektural: kertas, huruf serif untuk
+   judul, ruang kosong lapang, satu aksen hangat. Ini bahasa yang dipakai
+   firma arsitektur dan konsultan kelas atas — dan yang membuat halaman
+   terasa tenang, bukan sibuk.
 
-   2. COPPER HANYA UNTUK AKSI.
-      `--copper` dipakai maksimal 1-3% tampilan: tombol utama, penanda
-      aktif, indikator status kritis. Tidak pernah sebagai latar bidang
-      besar, tidak pernah sebagai warna teks paragraf.
+   TIGA KEPUTUSAN YANG MENDASARI SELURUH TEMA
 
-   3. MONO UNTUK ANGKA DAN LABEL TEKNIS.
-      JetBrains Mono hanya untuk label huruf besar, koordinat, satuan, dan
-      angka tabular. Teks badan tetap Geist. Dua keluarga, dua tugas.
+   1. DUA MODE, SATU SISTEM.
+      Terang adalah mode UTAMA (kertas), gelap adalah alternatif setara —
+      bukan tema kedua yang ditambal. Setiap token punya pasangan.
+
+   2. SERIF UNTUK SUARA, SANS UNTUK KERJA.
+      Judul: Instrument Serif. Badan: Geist. Label teknis: JetBrains Mono.
+      Tiga peran, tiga tugas, tidak dicampur.
+
+   3. SATU AKSEN.
+      Copper #A84E1F (terang) / #E08A5C (gelap). Hanya untuk aksi dan
+      penanda. Tidak ada warna kedua yang bersaing.
+
+   ATURAN (dari checklist ui-ux-pro-max):
+     - Kontras teks minimum 4.5:1 di KEDUA mode, diverifikasi
+       tools/contrast-check.py — bukan dikira-kira.
+     - Tidak ada emoji sebagai ikon.
+     - Fokus keyboard terlihat di kedua mode.
+     - prefers-reduced-motion dan prefers-reduced-transparency dihormati.
+     - Responsif diuji 375/768/1024/1440.
    ════════════════════════════════════════════════════════════════════════ */
 
+/* ── MODE TERANG (default) ──
+   Kertas hangat, bukan putih murni: putih murni menyilaukan di layar dan
+   membuat huruf tipis terlihat lebih tipis. */
 :root {
-  /* ── Tangga nada permukaan (satu arah, dari tergelap ke terang) ──
-     Setiap tingkat punya MAKNA, bukan sekadar angka berbeda:
-       kanvas   latar halaman, tempat semua panel duduk
-       panel    modul dan section
-       naik     kartu di dalam panel, drawer, popover
-       tinggi   elemen paling menonjol: header, dialog */
-  --kanvas: #0b0f15;
-  --panel: #111823;
-  --naik: #182232;
-  --tinggi: #222f42;
-  --puncak: #31353c;
+  color-scheme: light;
 
-  /* ── Garis ──
-     Satu-satunya cara membuat batas di tema ini. 1px, tidak pernah 2px. */
-  --garis: #222f42;
-  --garis-terang: #33445c;
-  --garis-redup: #1a2331;
+  --kertas: #faf9f6;        /* latar halaman */
+  --kertas-naik: #f2f0ea;   /* pita pembeda */
+  --kertas-kartu: #ffffff;  /* kartu di atas kertas */
+  --tinta: #14130f;         /* teks utama */
+  --tinta-redup: #5c584f;   /* teks sekunder */
+  --tinta-hantu: #8d887d;   /* label nonaktif — bukan untuk teks badan */
+  --garis: #e0dcd2;
+  --garis-kuat: #c9c3b5;
+  --copper: #a84e1f;
+  --copper-lembut: #f0e2d8;
+  --copper-teks: #a84e1f;
+  --terang-atas: #ffffff;
 
-  /* ── Copper: aksen tunggal ──
-     `--copper` untuk latar tombol (teks di atasnya selalu kanvas).
-     `--copper-teks` untuk copper sebagai TEKS di latar gelap — versi lebih
-     terang supaya lolos 4.5:1, karena copper mentah di atas graphite hanya
-     3.1:1. */
-  --copper: #e06a26;
-  --copper-hover: #ea580c;
-  --copper-teks: #ffb693;
-  --copper-redup: #7a3000;
+  --sukses: #1f6b45;
+  --bahaya: #a3312a;
+  --topeng: rgba(20, 19, 15, 0.55);
+}
 
-  /* ── Tinta ── */
-  --tinta: #f3f4f6;        /* teks utama */
-  --tinta-redup: #9ca3af;  /* label, metadata */
-  --tinta-hantu: #4b5563;  /* nonaktif, garis bantu */
-  --tinta-invers: #0b0f15; /* teks di atas copper */
+/* ── MODE GELAP ──
+   Bukan inversi: kertas menjadi arang hangat, dan copper dinaikkan
+   kecerlangannya karena aksen gelap tenggelam di latar gelap. */
+.dark {
+  color-scheme: dark;
 
-  /* ── Status ──
-     Hanya tiga, dan hanya sebagai titik 6px + teks. Tidak ada bidang
-     berwarna penuh: itu akan melanggar aturan copper 1-3%. */
-  --status-netral: #9ca3af;
-  --status-ok: #10b981;
-  --status-kritis: #e06a26;
+  --kertas: #12110e;
+  --kertas-naik: #1a1915;
+  --kertas-kartu: #1f1e19;
+  --tinta: #f5f3ec;
+  --tinta-redup: #a8a49a;
+  --tinta-hantu: #6f6b62;
+  --garis: #2c2a24;
+  --garis-kuat: #454137;
+  --copper: #e08a5c;
+  --copper-lembut: #2a211a;
+  --copper-teks: #e08a5c;
+  --terang-atas: #2c2a24;
 
-  /* ── Radius ──
-     Referensi: 4px default, 8px kartu/panel. Pill DILARANG untuk kontrol. */
-  --r-mikro: 2px;
+  --sukses: #5cc08c;
+  --bahaya: #e8857d;
+  --topeng: rgba(0, 0, 0, 0.66);
+}
+
+/* ── Tipografi dan ukuran ──
+   Skala fluid, satu sumber. Rasio ~1.25 di ponsel, ~1.33 di desktop. */
+:root {
+  --font-judul: var(--font-instrument), "Instrument Serif", ui-serif, Georgia, serif;
+  --font-badan: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  --teks-label: clamp(0.6875rem, 0.67rem + 0.1vw, 0.75rem);        /* 11 → 12 */
+  --teks-mikro: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);       /* 12 → 13 */
+  --teks-badan: clamp(0.875rem, 0.84rem + 0.18vw, 1rem);           /* 14 → 16 */
+  --teks-pimpin: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);          /* 16 → 19 */
+  --teks-judul-kecil: clamp(1.125rem, 1.03rem + 0.45vw, 1.375rem); /* 18 → 22 */
+  --teks-judul-sedang: clamp(1.5rem, 1.28rem + 1.1vw, 2.125rem);   /* 24 → 34 */
+  --teks-judul-besar: clamp(1.875rem, 1.4rem + 2.4vw, 3.25rem);    /* 30 → 52 */
+  --teks-display: clamp(2.5rem, 1.5rem + 5vw, 5rem);               /* 40 → 80 */
+
+  --lebar-isi: 76rem;
+  --margin-sisi: clamp(1.25rem, 0.8rem + 2.2vw, 3rem);
+
   --r-kecil: 4px;
-  --r-sedang: 6px;
-  --r-besar: 8px;
-  --r-panel: 12px;
+  --r-sedang: 8px;
+  --r-besar: 12px;
+  --r-panel: 16px;
 
-  /* ── Spasi (progresi 4px) ── */
-  --s-1: 0.25rem;
-  --s-2: 0.5rem;
-  --s-3: 0.75rem;
-  --s-4: 1rem;
-  --s-5: 1.5rem;
-  --s-6: 2rem;
-  --s-7: 2.5rem;
-  --s-8: 4rem;
+  --gerak-cepat: 120ms;
+  --gerak-sedang: 220ms;
+  --gerak-lambat: 340ms;
+  --ease: cubic-bezier(0.22, 0.61, 0.2, 1);
 
-  /* ── Skala tipografi fluid ──
-     Referensi memberi ukuran desktop dan mobile terpisah. Di sini keduanya
-     disatukan jadi satu clamp supaya tidak ada lompatan di breakpoint.
-     Batas bawah = nilai mobile referensi, batas atas = nilai desktop. */
-  --teks-label: clamp(0.6875rem, 0.66rem + 0.13vw, 0.75rem);      /* 11 → 12px */
-  --teks-mikro: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);      /* 12 → 13px */
-  --teks-badan: clamp(0.8125rem, 0.78rem + 0.18vw, 0.875rem);     /* 13 → 14px */
-  --teks-badan-besar: clamp(0.9375rem, 0.89rem + 0.24vw, 1rem);   /* 15 → 16px */
-  --teks-judul-kecil: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);     /* 16 → 18px */
-  --teks-judul-sedang: clamp(1.125rem, 1rem + 0.6vw, 1.25rem);    /* 18 → 20px */
-  --teks-judul-besar: clamp(1.375rem, 1.05rem + 1.5vw, 1.75rem);  /* 22 → 28px */
-  --teks-judul-raksasa: clamp(1.875rem, 1.2rem + 3vw, 2.5rem);    /* 30 → 40px */
-  --teks-display: clamp(2.5rem, 1.5rem + 4.5vw, 4.5rem);          /* 40 → 72px */
-
-  /* ── Lebar kolom ──
-     Referensi: max-w-7xl (80rem) + margin 2rem. */
-  --lebar-isi: 80rem;
-  --margin-sisi: clamp(1rem, 0.6rem + 2vw, 2rem);
-
-  /* ── Alias lama ──
-     Nama-nama v2-v4 masih dipakai di banyak komponen. Daripada menyunting
-     60 file sekaligus dan berisiko, alias ini memetakan nama lama ke token
-     baru. Komponen yang memakai `--navy` otomatis menjadi graphite tanpa
-     disentuh. Yang dihapus hanya token kaca, karena konsepnya memang hilang. */
-  --navy: var(--kanvas);
-  --navy-800: var(--panel);
-  --navy-700: var(--naik);
-  --navy-600: var(--garis-terang);
-  --ink: var(--tinta);
-  --ice: var(--tinta);
-  --ice-dim: var(--naik);
-  --ice-line: var(--garis);
-  --slate: var(--tinta-redup);
-  --slate-brand: var(--tinta-redup);
-  --orange: var(--copper);
-  --orange-soft: var(--copper-teks);
-  --orange-text: var(--copper-teks);
-  --mat: var(--kanvas);
-  --mat-line: rgba(243, 244, 246, 0.05);
-  --mat-line-bold: rgba(243, 244, 246, 0.09);
-  --panel-line: var(--garis);
-  --panel-shadow: transparent;
-  --kartu-h: 92px;
-  --kartu-jarak: 16px;
-
-  /* Bayangan: satu-satunya yang diizinkan adalah garis tepi, bukan kabut.
-     Token ini dipertahankan supaya komponen lama tidak pecah, tapi nilainya
-     garis — bukan bayangan. */
-  --bayang-1: 0 0 0 1px var(--garis);
-  --bayang-2: 0 0 0 1px var(--garis-terang);
-  --bayang-3: 0 0 0 1px var(--garis);
-  --bayang-4: 0 0 0 1px var(--garis-terang);
-
-
-  /* ── Alias status (dipakai panel admin & halaman galat) ──
-     Nama lama dipertahankan supaya kelas seperti `bg-sukses/20` tetap
-     menghasilkan CSS. Nilainya memakai palet status v5. */
-  --sukses: var(--status-ok);
-  --sukses-tebal: #059669;
-  --sukses-terang: #6ee7b7;
-  --bahaya: #b4453f;
-  --bahaya-terang: #f0b3af;
-  --bahaya-garis: #7f2d28;
-  --peringatan: #d97706;
-  --peringatan-terang: #fcd34d;
-  --topeng: rgba(3, 10, 20, 0.72);
-  --topeng-tipis: rgba(3, 10, 20, 0.42);
-  --mat-kaki: #080b10;
-
-  /* Token shadcn yang dipakai komponen ui */
-  --background: var(--kanvas);
+  /* Token semantik yang dipakai komponen shadcn */
+  --background: var(--kertas);
   --foreground: var(--tinta);
-  --card: var(--panel);
+  --card: var(--kertas-kartu);
   --card-foreground: var(--tinta);
-  --popover: var(--naik);
+  --popover: var(--kertas-kartu);
   --popover-foreground: var(--tinta);
   --primary: var(--copper);
-  --primary-foreground: var(--tinta-invers);
-  --secondary: var(--naik);
+  --primary-foreground: #ffffff;
+  --secondary: var(--kertas-naik);
   --secondary-foreground: var(--tinta);
-  --muted: var(--naik);
+  --muted: var(--kertas-naik);
   --muted-foreground: var(--tinta-redup);
-  --accent: var(--naik);
+  --accent: var(--kertas-naik);
   --accent-foreground: var(--tinta);
-  --destructive: #b4453f;
+  --destructive: var(--bahaya);
   --destructive-foreground: #ffffff;
   --border: var(--garis);
-  --input: var(--kanvas);
+  --input: var(--kertas-kartu);
   --ring: var(--copper);
-  --radius: 0.25rem;
+  --radius: 0.5rem;
 
-  --sidebar: var(--panel);
+  --sidebar: var(--kertas-naik);
   --sidebar-foreground: var(--tinta);
   --sidebar-primary: var(--copper);
-  --sidebar-primary-foreground: var(--tinta-invers);
-  --sidebar-accent: var(--naik);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--kertas-kartu);
   --sidebar-accent-foreground: var(--tinta);
   --sidebar-border: var(--garis);
   --sidebar-ring: var(--copper);
 }
 
-@media (min-width: 768px) {
-  :root {
-    --kartu-h: 104px;
-    --kartu-jarak: 20px;
-  }
+/* Di mode gelap, tombol primer butuh teks gelap: copper terang + teks putih
+   hanya ~2.9:1. Dihitung, bukan dikira. */
+.dark {
+  --primary-foreground: #14130f;
+  --sidebar-primary-foreground: #14130f;
+  --destructive-foreground: #14130f;
 }

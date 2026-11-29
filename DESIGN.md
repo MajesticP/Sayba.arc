@@ -5,6 +5,94 @@ situs publik **dan panel admin**. Setiap keputusan warna harus bisa dijelaskan
 dalam satu baris, dan setiap angka di dokumen ini harus bisa diproduksi ulang
 oleh salah satu skrip di bagian Verifikasi.
 
+**Versi 7.0 (Architectural Editorial).** Menggantikan v6.0/v5.0 (Tectonic
+Precision), v4.0 (editorial bands + kaca), v3.0, v2.x, dan v1.1.
+
+Arah baru, bukan penyempurnaan. v5.0/v6.0 memakai bahasa industrial —
+graphite, mono di mana-mana, sans untuk semua. Itu terbaca seperti panel
+instrumen: tepat untuk alat, kurang tepat untuk firma konsultan yang menjual
+kepercayaan. v7.0 memakai bahasa editorial arsitektural: kertas, serif untuk
+judul, ruang lapang, satu aksen.
+
+### Dua mode
+
+Situs kini punya mode terang (default) dan gelap, dengan pilihan "system".
+Bukan tema kedua yang ditambal: setiap token punya pasangan, dan kedua mode
+diverifikasi terpisah oleh `tools/contrast-check.py` (20 pasangan, 20/20
+LULUS). Mode gelap bukan inversi — copper dinaikkan kecerlangannya dan teks
+tombol primer berubah dari putih ke arang, karena copper + putih hanya
+2,9:1 di latar gelap.
+
+### Token
+
+| Token | Terang | Gelap | Peran |
+|---|---|---|---|
+| `--kertas` | `#faf9f6` | `#12110e` | latar halaman |
+| `--kertas-naik` | `#f2f0ea` | `#1a1915` | pita pembeda |
+| `--kertas-kartu` | `#ffffff` | `#1f1e19` | kartu |
+| `--tinta` | `#14130f` | `#f5f3ec` | teks utama |
+| `--tinta-redup` | `#5c584f` | `#a8a49a` | teks sekunder |
+| `--tinta-hantu` | `#8d887d` | `#6f6b62` | nonaktif — **bukan teks badan** |
+| `--garis` | `#e0dcd2` | `#2c2a24` | garis 1px |
+| `--garis-kuat` | `#c9c3b5` | `#454137` | garis hover/fokus |
+| `--copper` | `#a84e1f` | `#e08a5c` | aksen: aksi dan penanda |
+| `--copper-teks` | `#a84e1f` | `#e08a5c` | copper sebagai teks |
+
+Kontras terukur: tinta di kertas 18,1:1 (terang) / 17,0:1 (gelap);
+tinta-redup 6,6 / 7,6; copper-teks 5,5 / 7,2; teks tombol di copper 5,5 / 7,1.
+
+### Tipografi
+
+Tiga peran, tidak dicampur:
+
+| Peran | Keluarga | Dipakai untuk |
+|---|---|---|
+| Suara | Instrument Serif | judul halaman dan section |
+| Kerja | Geist | paragraf, label UI, tombol |
+| Data | JetBrains Mono | label teknis, koordinat, angka tabular |
+
+Skala fluid `clamp()` di `app/tema.css`, dari 11px (label) sampai 80px
+(display). Tidak ada `text-[Npx]` di komponen.
+
+### Perbaikan yang ikut di v7.0
+
+1. **CSP memblokir skrip tema.** `next-themes` menyuntikkan skrip inline untuk
+   menetapkan tema sebelum halaman dilukis. CSP situs ini memakai nonce
+   per-request; tanpa nonce, skrip itu diblokir dan mode gagal diterapkan.
+   `nonce` kini diteruskan dari layout ke provider.
+2. **Variabel font tidak terlihat.** `--font-instrument` didefinisikan di
+   `<body>`, sementara `:root` di `tema.css` membacanya — hasilnya kosong dan
+   judul jatuh ke Geist. Variabel dipindah ke `<html>`.
+3. **Judul terpotong di tengah kata.** `word-break: break-word` mematahkan
+   "dipertanggungjawabkan" menjadi "dipertanggungjawabk/an" meskipun masih ada
+   ruang. Diganti `overflow-wrap: anywhere` + judul yang katanya dijaga
+   <= 12 huruf.
+4. **Gambar layanan gelap di mode terang.** Aset render gelap terbaca sebagai
+   lubang hitam di halaman kertas. Kini ada pasangan aset per mode, dipilih
+   lewat CSS (bukan JavaScript) supaya tidak berkedip saat tema berganti.
+5. **Copywriting.** Judul hero, CTA, dan deskripsi dua layanan ditulis ulang.
+   Yang lama memakai kalimat yang bisa dipakai perusahaan mana pun
+   ("Konsultan IT & Engineering untuk Kebutuhan Teknis Anda") dan templat
+   ("solusi digital yang tepat").
+6. **SEO.** `title.template` agar halaman dalam membawa akhiran merek,
+   deskripsi <= 160 karakter yang menyebut jenis pekerjaan + wilayah,
+   `googleBot` dengan `max-image-preview: large`, OG image ber-alt, dan
+   deskripsi JSON-LD disamakan dengan meta description.
+
+### Pre-delivery checklist (dari ui-ux-pro-max)
+
+| Butir | Status |
+|---|---|
+| Tanpa emoji sebagai ikon | LULUS — semua ikon dari lucide |
+| `cursor-pointer` pada elemen klik | LULUS — diatur di `.btn-*` dan tombol |
+| Kontras teks 4.5:1 kedua mode | LULUS — 20/20 |
+| Fokus keyboard terlihat | LULUS — cincin copper 2px + offset |
+| `prefers-reduced-motion` | LULUS — semua transisi dimatikan |
+| `prefers-reduced-transparency` | LULUS — topeng jadi pekat |
+| `prefers-contrast: more` | LULUS — garis dan teks sekunder dinaikkan |
+| Teks tidak terpotong | LULUS — diuji 375/768/1440 |
+| Responsif 375/768/1024/1440 | LULUS — overflowX 0 di semua |
+
 **Versi 5.0 (Tectonic Precision).** Menggantikan v4.0, v3.0, v2.1, v2.0, dan
 v1.1. Fitur, konten, struktur data, dan kontrak API **tidak berubah**.
 
