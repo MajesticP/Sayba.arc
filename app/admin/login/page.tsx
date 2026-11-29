@@ -71,15 +71,15 @@ export default function AdminLoginPage() {
           <div className="mb-7 flex items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-256.png" alt="" width={26} height={26} className="h-[26px] w-[26px] rounded-md object-contain" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-ice/85">SAYBA ARC</span>
-            <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-orange/35 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-orange-soft">
+            <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.16em] text-ice/85">SAYBA ARC</span>
+            <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-orange/35 px-2 py-0.5 text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-orange-soft">
               <span className="h-1.5 w-1.5 rounded-full bg-orange" aria-hidden="true" />
               Admin
             </span>
           </div>
 
-          <h1 className="text-[24px] font-bold leading-tight tracking-tight text-ice md:text-[27px]">Admin Panel</h1>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-ice/65">Masuk dengan akun Supabase Anda.</p>
+ <h1 className=" font-bold leading-tight tracking-tight text-ice text-[length:var(--teks-judul-2)]">Admin Panel</h1>
+          <p className="mt-1.5 text-[length:var(--teks-meta)] leading-relaxed text-ice/65">Masuk dengan akun Supabase Anda.</p>
 
           <div className="my-6 h-px w-full bg-gradient-to-r from-orange/45 via-white/12 to-transparent" aria-hidden="true" />
 
@@ -87,7 +87,7 @@ export default function AdminLoginPage() {
             <div>
               <label
                 htmlFor="email"
-                className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-orange-soft"
+                className="mb-1.5 block text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.12em] text-orange-soft"
               >
                 Email
               </label>
@@ -100,14 +100,14 @@ export default function AdminLoginPage() {
                 autoComplete="email"
                 autoFocus
                 required
-                className="w-full rounded-lg border border-white/12 bg-white/[0.06] px-3.5 py-2.5 text-[14px] text-ice outline-none transition-colors placeholder:text-ice/65 focus:border-orange/60 focus:bg-white/[0.09] focus:ring-2 focus:ring-orange/25"
+                className="w-full rounded-lg border border-white/12 bg-white/[0.06] px-3.5 py-2.5 text-[length:var(--teks-meta)] text-ice outline-none transition-colors placeholder:text-ice/65 focus:border-orange/60 focus:bg-white/[0.09] focus:ring-2 focus:ring-orange/25"
               />
             </div>
 
             <div>
               <label
                 htmlFor="password"
-                className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-orange-soft"
+                className="mb-1.5 block text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.12em] text-orange-soft"
               >
                 Password
               </label>
@@ -119,14 +119,14 @@ export default function AdminLoginPage() {
                 placeholder="••••••••••••"
                 autoComplete="current-password"
                 required
-                className="w-full rounded-lg border border-white/12 bg-white/[0.06] px-3.5 py-2.5 text-[14px] text-ice outline-none transition-colors placeholder:text-ice/65 focus:border-orange/60 focus:bg-white/[0.09] focus:ring-2 focus:ring-orange/25"
+                className="w-full rounded-lg border border-white/12 bg-white/[0.06] px-3.5 py-2.5 text-[length:var(--teks-meta)] text-ice outline-none transition-colors placeholder:text-ice/65 focus:border-orange/60 focus:bg-white/[0.09] focus:ring-2 focus:ring-orange/25"
               />
             </div>
 
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-lg border-bahaya-garis/30 bg-bahaya-garis/10 px-3 py-2.5 text-[12.5px] leading-relaxed text-bahaya-terang"
+                className="flex items-start gap-2 rounded-lg border-bahaya-garis/30 bg-bahaya-garis/10 px-3 py-2.5 text-[length:var(--teks-kecil)] leading-relaxed text-bahaya-terang"
               >
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="mt-0.5 shrink-0" aria-hidden="true">
                   <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
@@ -139,7 +139,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-1 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-orange/40 bg-orange px-4 text-[13px] font-bold text-navy shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_20px_-12px_rgba(240,122,38,0.6)] transition-colors hover:bg-orange-soft disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-1 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-orange/40 bg-orange px-4 text-[length:var(--teks-meta)] font-bold text-navy shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_20px_-12px_rgba(240,122,38,0.6)] transition-colors hover:bg-orange-soft disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading && (
                 <span
@@ -151,7 +151,7 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          <p className="mt-6 text-center text-[11px] font-bold uppercase tracking-[0.14em] text-ice/65">
+          <p className="mt-6 text-center text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.14em] text-ice/65">
             SAYBA ARC · Admin System
           </p>
         </div>

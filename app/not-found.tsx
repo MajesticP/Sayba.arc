@@ -27,19 +27,19 @@ export default function NotFound() {
       <Band nada="gelap" id="not-found" className="flex-1">
 
         <div className="relative z-10 w-full max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24 text-center">
-          <p className="text-[12px] font-bold uppercase tracking-widest text-orange-soft mb-4">
+          <p className="text-[length:var(--teks-kecil)] font-bold uppercase tracking-widest text-orange-soft mb-4">
             Kesalahan 404
           </p>
 
-          <h1 className="text-[56px] sm:text-[80px] md:text-[104px] font-bold leading-none text-ice tracking-tight mb-4 tabular-nums">
+ <h1 className=" text-[length:var(--teks-display)] font-bold leading-none text-ice tracking-tight mb-4 tabular-nums">
             404
           </h1>
 
-          <h2 className="text-[20px] md:text-[28px] font-bold text-ice mb-3">
+ <h2 className=" text-[length:var(--teks-judul-2)] font-bold text-ice mb-3">
             Halaman tidak ditemukan
           </h2>
 
-          <p className="text-[14px] md:text-[16px] text-ice/85 leading-relaxed max-w-xl mx-auto mb-9">
+ <p className=" text-[length:var(--teks-badan)] text-ice/85 leading-relaxed max-w-xl mx-auto mb-9">
             Alamat yang Anda buka tidak ada atau sudah dipindahkan. Periksa kembali
             tautannya, atau mulai lagi dari salah satu bagian di bawah ini.
           </p>

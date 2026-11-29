@@ -83,10 +83,10 @@ export default async function PortfolioPage() {
               /* Keadaan kosong yang jujur: sebutkan sebabnya dan beri satu
                  tindakan, bukan sekadar "belum ada data". */
               <div className="text-center py-14 md:py-20 max-w-md mx-auto">
-                <p className="text-navy font-bold text-[16px] md:text-[18px] mb-2">
+ <p className="text-navy font-bold text-[length:var(--teks-pimpin)] mb-2">
                   Portofolio sedang disiapkan
                 </p>
-                <p className="text-slate-brand text-[13.5px] leading-relaxed mb-6">
+                <p className="text-slate-brand text-[length:var(--teks-meta)] leading-relaxed mb-6">
                   Katalog proyek belum kami tampilkan di sini. Sementara itu, Anda bisa
                   melihat lingkup pekerjaan kami atau langsung menanyakan proyek serupa.
                 </p>
@@ -114,7 +114,7 @@ export default async function PortfolioPage() {
             )}
 
             <div className="mt-8 md:mt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ice-line">
-              <p className="text-slate-brand text-[13.5px] text-center sm:text-left leading-relaxed">
+              <p className="text-slate-brand text-[length:var(--teks-meta)] text-center sm:text-left leading-relaxed">
                 Tertarik dengan proyek serupa?
               </p>
               <Link href="/contact" className="btn-solid w-full sm:w-auto shrink-0">
@@ -170,7 +170,7 @@ function PortfolioCard({ item, thumbnail, dept, hexToRgba }: {
               className="w-full h-full flex items-center justify-center"
               style={{ backgroundColor: hexToRgba(color, 0.08) }}
             >
-              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-brand">
+              <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-slate-brand">
                 {dept.label}
               </span>
             </div>
@@ -182,7 +182,7 @@ function PortfolioCard({ item, thumbnail, dept, hexToRgba }: {
                 di atas bidang putih supaya selalu lolos kontras apa pun warna
                 departemennya. */}
             <span
-              className="inline-flex items-center text-[11px] font-bold px-2.5 py-1 rounded-full text-navy"
+              className="inline-flex items-center text-[length:var(--teks-mikro)] font-bold px-2.5 py-1 rounded-full text-navy"
               style={{ backgroundColor: "var(--kaca-panel)", boxShadow: `inset 0 0 0 1.5px ${color}` }}
             >
               {dept.label}
@@ -199,25 +199,25 @@ function PortfolioCard({ item, thumbnail, dept, hexToRgba }: {
         >
           {item.category && (
             <span
-              className="inline-flex text-[11px] font-bold px-2.5 py-1 rounded-full w-fit mb-2 flex-shrink-0 text-navy"
+              className="inline-flex text-[length:var(--teks-mikro)] font-bold px-2.5 py-1 rounded-full w-fit mb-2 flex-shrink-0 text-navy"
               style={{ backgroundColor: hexToRgba(color, 0.14) }}
             >
               {item.category}
             </span>
           )}
 
-          <h3 className="text-[14.5px] font-bold text-navy mb-1.5 leading-snug line-clamp-2 flex-shrink-0">
+          <h3 className="text-[length:var(--teks-badan)] font-bold text-navy mb-1.5 leading-snug line-clamp-2 flex-shrink-0">
             {item.title}
           </h3>
 
           {item.description && (
-            <p className="text-slate-brand text-[12.5px] leading-relaxed line-clamp-3">
+            <p className="text-slate-brand text-[length:var(--teks-kecil)] leading-relaxed line-clamp-3">
               {item.description}
             </p>
           )}
 
           {/* Tautan detail: teks selalu navy, warna dept hanya pada ikon. */}
-          <div className="mt-auto flex items-center gap-1 text-[11.5px] font-bold text-navy flex-shrink-0 pt-3">
+          <div className="mt-auto flex items-center gap-1 text-[length:var(--teks-kecil)] font-bold text-navy flex-shrink-0 pt-3">
             Lihat Detail
             <ArrowRight size={12} className="transition-transform duration-200 group-hover:translate-x-1" style={{ color }} />
           </div>

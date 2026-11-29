@@ -94,7 +94,7 @@ const STATUS_CLASS: Record<Status, string> = {
 
 function StatusBadge({ status }: { status: Status }) {
   return (
-    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1", STATUS_CLASS[status])}>
+    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1", STATUS_CLASS[status])}>
       {STATUS_LABEL[status]}
     </span>
   )
@@ -103,13 +103,13 @@ function StatusBadge({ status }: { status: Status }) {
 function DeptBadge({ dept, depts }: { dept: string; depts: LayananDept[] }) {
   const cfg = depts.find(d => d.value === dept)
   if (!cfg) return (
-    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/5 text-white/70 ring-1 ring-white/10">{dept}</span>
+    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-bold bg-white/5 text-white/70 ring-1 ring-white/10">{dept}</span>
   )
   // Warna aksen diambil dari data departemen (kolom `color`), bukan kelas Tailwind,
   // supaya badge tetap benar walau warna dept diubah tanpa deploy.
   return (
     <span
-      className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold"
+      className="inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-bold"
       style={{ color: cfg.color, backgroundColor: `${cfg.color}1a`, boxShadow: `inset 0 0 0 1px ${cfg.color}33` }}
     >
       {cfg.label}
@@ -399,8 +399,8 @@ export default function AdminDashboard() {
             <Map size={13} className="text-navy" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-extrabold text-[12.5px] tracking-tight leading-none">SAYBA ARC</p>
-            <p className="text-[11px] text-white/65 mt-0.5">Admin Panel</p>
+            <p className="font-extrabold text-[length:var(--teks-kecil)] tracking-tight leading-none">SAYBA ARC</p>
+            <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5">Admin Panel</p>
           </div>
           <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-white/65 hover:text-white/95 p-1">
             <X size={15} />
@@ -409,19 +409,19 @@ export default function AdminDashboard() {
 
         {/* Nav */}
         <nav className="flex-1 py-3 px-2.5 space-y-0.5 overflow-y-auto">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-white/75 px-2 mb-2">Menu</p>
+          <p className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/75 px-2 mb-2">Menu</p>
           {(["portfolio", "layanan", "informasi", "kategori", "berita", "promo", "tim"] as Tab[]).map(t => (
             <button
               key={t}
               onClick={() => switchTab(t)}
               className={cn(
-                "w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[12.5px] font-medium transition-all",
+                "w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-medium transition-all",
                 tab === t ? "bg-ice/10 text-ice" : "text-white/70 hover:text-white/95 hover:bg-white/[0.04]"
               )}
             >
               {tabIcon(t, 13)}
               {tabLabel(t)}
-              <span className={cn("ml-auto text-[11px] font-bold px-1.5 py-0.5 rounded-md", tab === t ? "bg-ice/20 text-ice" : "bg-white/[0.06] text-white/65")}>
+              <span className={cn("ml-auto text-[length:var(--teks-mikro)] font-bold px-1.5 py-0.5 rounded-md", tab === t ? "bg-ice/20 text-ice" : "bg-white/[0.06] text-white/65")}>
                 {t === "portfolio" ? portfolioData.length : t === "layanan" ? layananData.length : t === "informasi" ? informasiData.length : t === "kategori" ? kategoriData.length : t === "berita" ? beritaData.length : t === "promo" ? promoData.length : timData.length}
               </span>
             </button>
@@ -429,11 +429,11 @@ export default function AdminDashboard() {
 
           {tab === "layanan" && (
             <div className="pt-2 border-t border-white/[0.05] mt-2">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-white/75 px-2 mb-1.5 mt-2">Per Departemen</p>
+              <p className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/75 px-2 mb-1.5 mt-2">Per Departemen</p>
               {depts.map(d => (
                 <div key={d.value} className="flex items-center justify-between px-2.5 py-0.5">
-                  <span className="text-[11px] text-white/65 truncate">{d.label}</span>
-                  <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-white/[0.04] text-white/75 ml-2 flex-shrink-0">
+                  <span className="text-[length:var(--teks-mikro)] text-white/65 truncate">{d.label}</span>
+                  <span className="text-[length:var(--teks-mikro)] font-bold px-1.5 py-0.5 rounded-md bg-white/[0.04] text-white/75 ml-2 flex-shrink-0">
                     {layananData.filter(l => l.dept === d.value).length}
                   </span>
                 </div>
@@ -442,12 +442,12 @@ export default function AdminDashboard() {
           )}
 
           <div className="pt-3">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-white/75 px-2 mb-2">Info</p>
+            <p className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/75 px-2 mb-2">Info</p>
             <a
               href="https://supabase.com/dashboard"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[12.5px] font-medium text-white/70 hover:text-white/95 hover:bg-white/[0.04] transition-all"
+              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-medium text-white/70 hover:text-white/95 hover:bg-white/[0.04] transition-all"
             >
               <Settings size={13} />Supabase
               <ExternalLink size={10} className="ml-auto opacity-50" />
@@ -459,8 +459,8 @@ export default function AdminDashboard() {
           <div className="bg-navy-700 border border-white/[0.06] rounded-lg px-3 py-2 flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-sukses flex-shrink-0" />
             <div>
-              <p className="text-[11px] font-medium text-white/75">Supabase</p>
-              <p className="text-[11px] text-white/75">Connected</p>
+              <p className="text-[length:var(--teks-mikro)] font-medium text-white/75">Supabase</p>
+              <p className="text-[length:var(--teks-mikro)] text-white/75">Connected</p>
             </div>
           </div>
         </div>
@@ -478,7 +478,7 @@ export default function AdminDashboard() {
             <Menu size={18} />
           </button>
 
-          <h1 className="font-bold text-[14px] flex-1 truncate">{tabLabel(tab)}</h1>
+          <h1 className="font-bold text-[length:var(--teks-meta)] flex-1 truncate">{tabLabel(tab)}</h1>
 
           {(tab === "portfolio" || tab === "layanan" || tab === "informasi" || tab === "kategori" || tab === "berita") && (
             <button
@@ -498,7 +498,7 @@ export default function AdminDashboard() {
 
           <button
             onClick={handleAdd}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] font-semibold bg-orange text-navy border border-orange/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-orange-soft transition-all flex-shrink-0"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-orange text-navy border border-orange/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-orange-soft transition-all flex-shrink-0"
           >
             <Plus size={13} />
             <span className="hidden sm:inline">
@@ -518,7 +518,7 @@ export default function AdminDashboard() {
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder={`Cari ${tab}…`}
-              className="flex-1 bg-transparent text-[13px] text-white placeholder:text-white/75 outline-none"
+              className="flex-1 bg-transparent text-[length:var(--teks-meta)] text-white placeholder:text-white/75 outline-none"
             />
             {search && <button onClick={() => setSearch("")} className="text-white/65 hover:text-white/95"><X size={12} /></button>}
           </div>
@@ -532,7 +532,7 @@ export default function AdminDashboard() {
                 key={d}
                 onClick={() => setDeptFilter(d)}
                 className={cn(
-                  "px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap flex-shrink-0 transition-all",
+                  "px-2.5 py-1 rounded-lg text-[length:var(--teks-mikro)] font-semibold whitespace-nowrap flex-shrink-0 transition-all",
                   deptFilter === d
                     ? "bg-ice/10 text-ice ring-1 ring-ice/20"
                     : "text-white/65 bg-white/[0.03] hover:text-white/95 hover:bg-white/[0.05]"
@@ -559,14 +559,14 @@ export default function AdminDashboard() {
                   onClick={() => setKatScope(sc.value)}
                   title={sc.hint}
                   className={cn(
-                    "px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap flex-shrink-0 transition-all inline-flex items-center gap-1.5",
+                    "px-2.5 py-1 rounded-lg text-[length:var(--teks-mikro)] font-semibold whitespace-nowrap flex-shrink-0 transition-all inline-flex items-center gap-1.5",
                     aktif
                       ? "bg-ice/10 text-ice ring-1 ring-ice/20"
                       : "text-white/65 bg-white/[0.03] hover:text-white/95 hover:bg-white/[0.05]"
                   )}
                 >
                   {sc.label}
-                  <span className={cn("text-[11px] font-bold px-1 py-0.5 rounded", aktif ? "bg-ice/20" : "bg-white/[0.06]")}>
+                  <span className={cn("text-[length:var(--teks-mikro)] font-bold px-1 py-0.5 rounded", aktif ? "bg-ice/20" : "bg-white/[0.06]")}>
                     {jumlah}
                   </span>
                 </button>
@@ -592,7 +592,7 @@ export default function AdminDashboard() {
           {/* Table card */}
           <div className="admin-kaca border border-white/[0.09] rounded-xl overflow-hidden">
             <div className="flex items-center gap-2 px-4 py-3 border-b border-white/[0.07]">
-              <p className="font-bold text-[13px] flex-1 truncate">
+              <p className="font-bold text-[length:var(--teks-meta)] flex-1 truncate">
                 {tab === "portfolio" ? "Daftar Portofolio"
                   : tab === "layanan" ? "Daftar Layanan"
                   : tab === "informasi" ? "Daftar Informasi"
@@ -604,7 +604,7 @@ export default function AdminDashboard() {
                   : tab === "promo" ? "Banner Carousel Beranda"
                   : "Daftar Anggota Tim"}
               </p>
-              <span className="text-[11px] text-white/75 flex-shrink-0">
+              <span className="text-[length:var(--teks-mikro)] text-white/75 flex-shrink-0">
                 {tab === "portfolio" ? filteredPortfolio.length : tab === "layanan" ? filteredLayanan.length : tab === "informasi" ? filteredInformasi.length : tab === "kategori" ? filteredKategori.length : tab === "berita" ? filteredBerita.length : tab === "promo" ? promoData.length : timData.length} item
               </span>
             </div>
@@ -683,7 +683,7 @@ export default function AdminDashboard() {
             )}
           >
             {tabIcon(t, 16)}
-            <span className="text-[11px] font-semibold">{tabLabel(t)}</span>
+            <span className="text-[length:var(--teks-mikro)] font-semibold">{tabLabel(t)}</span>
           </button>
         ))}
       </nav>
@@ -720,13 +720,13 @@ export default function AdminDashboard() {
       <Modal open={!!deleteTarget} onClose={() => { deleteRef.current = null; setDeleteTarget(null) }} maxW="max-w-sm">
         <ModalHeader icon={<Trash2 size={15} className="text-bahaya-terang" />} iconBg="bg-bahaya/20" title="Konfirmasi Hapus" onClose={() => { deleteRef.current = null; setDeleteTarget(null) }} />
         <div className="px-4 py-4">
-          <p className="text-[13px] text-white/75 leading-relaxed">
+          <p className="text-[length:var(--teks-meta)] text-white/75 leading-relaxed">
             Yakin hapus <span className="text-white font-semibold">"{deleteTarget?.name}"</span>? Tindakan ini tidak dapat dibatalkan.
           </p>
         </div>
         <ModalFooter>
-          <button onClick={() => { deleteRef.current = null; setDeleteTarget(null) }} disabled={deleting} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-          <button onClick={handleDelete} disabled={deleting} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-bahaya/20 text-bahaya-terang border border-bahaya-garis/40 hover:bg-bahaya/30 transition-all disabled:opacity-50">
+          <button onClick={() => { deleteRef.current = null; setDeleteTarget(null) }} disabled={deleting} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+          <button onClick={handleDelete} disabled={deleting} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-bahaya/20 text-bahaya-terang border border-bahaya-garis/40 hover:bg-bahaya/30 transition-all disabled:opacity-50">
             {deleting ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
             {deleting ? "Menghapus…" : "Ya, Hapus"}
           </button>
@@ -737,7 +737,7 @@ export default function AdminDashboard() {
       <div className="fixed bottom-16 lg:bottom-5 right-3 flex flex-col gap-2 z-[999] max-w-[calc(100vw-24px)]">
         {toasts.map(t => (
           <div key={t.id} className={cn(
-            "flex items-center gap-2 px-3 py-2.5 rounded-xl border text-[12px] font-medium shadow-xl bg-navy-700",
+            "flex items-center gap-2 px-3 py-2.5 rounded-xl border text-[length:var(--teks-kecil)] font-medium shadow-xl bg-navy-700",
             t.type === "success" ? "border-sukses-terang/45" : "border-bahaya-garis/45"
           )}>
             {t.type === "success"
@@ -756,8 +756,8 @@ function StatCard({ label, value, color }: { label: string; value: number; color
   return (
     <div className="admin-kaca border border-white/[0.09] rounded-xl p-2.5 sm:p-3 relative overflow-hidden hover:border-white/10 transition-colors min-w-[122px] flex-shrink-0 sm:min-w-0 sm:flex-shrink">
       <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ backgroundColor: color }} />
-      <p className="text-[11px] font-bold uppercase tracking-wider text-white/75 mb-1 sm:mb-1.5 leading-tight truncate">{label}</p>
-      <p className="text-[21px] sm:text-[26px] font-extrabold leading-none tracking-tight" style={{ color }}>{value}</p>
+      <p className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-white/75 mb-1 sm:mb-1.5 leading-tight truncate">{label}</p>
+ <p className=" text-[length:var(--teks-judul-2)] font-extrabold leading-none tracking-tight" style={{ color }}>{value}</p>
     </div>
   )
 }
@@ -786,7 +786,7 @@ function PortfolioTable({ data, loading, onEdit, onDelete, depts }: {
           <thead>
             <tr className="border-b border-white/[0.05]">
               {["Judul & Deskripsi", "Dept", "Slug", "Status", "Aksi"].map(h => (
-                <th key={h} className="text-left text-[11px] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
+                <th key={h} className="text-left text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
               ))}
             </tr>
           </thead>
@@ -794,11 +794,11 @@ function PortfolioTable({ data, loading, onEdit, onDelete, depts }: {
             {data.map(p => (
               <tr key={p.id} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group">
                 <td className="px-4 py-3">
-                  <p className="text-[13px] font-medium text-white">{p.title}</p>
-                  {p.description && <p className="text-[11px] text-white/65 mt-0.5 max-w-[240px] truncate">{p.description}</p>}
+                  <p className="text-[length:var(--teks-meta)] font-medium text-white">{p.title}</p>
+                  {p.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 max-w-[240px] truncate">{p.description}</p>}
                 </td>
                 <td className="px-4 py-3"><DeptBadge dept={p.dept} depts={depts} /></td>
-                <td className="px-4 py-3"><code className="text-[11px] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">{p.slug}</code></td>
+                <td className="px-4 py-3"><code className="text-[length:var(--teks-mikro)] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">{p.slug}</code></td>
                 <td className="px-4 py-3"><StatusBadge status={p.status} /></td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -814,12 +814,12 @@ function PortfolioTable({ data, loading, onEdit, onDelete, depts }: {
       <div className="lg:hidden">
         {data.map(p => (
           <CardRow key={p.id} actions={<><button onClick={() => onEdit(p)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(p)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
-            <p className="text-[13px] font-medium text-white truncate">{p.title}</p>
-            {p.description && <p className="text-[11px] text-white/65 mt-0.5 line-clamp-1">{p.description}</p>}
+            <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{p.title}</p>
+            {p.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 line-clamp-1">{p.description}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
               <DeptBadge dept={p.dept} depts={depts} />
               <StatusBadge status={p.status} />
-              <code className="text-[11px] text-white/75">{p.slug}</code>
+              <code className="text-[length:var(--teks-mikro)] text-white/75">{p.slug}</code>
             </div>
           </CardRow>
         ))}
@@ -842,7 +842,7 @@ function LayananTable({ data, loading, onEdit, onDelete, depts }: {
           <thead>
             <tr className="border-b border-white/[0.05]">
               {["Judul & Deskripsi", "Tipe / Sub-Kategori", "Slug", "Gambar / Icon", "Harga", "Status", "Aksi"].map(h => (
-                <th key={h} className="text-left text-[11px] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
+                <th key={h} className="text-left text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
               ))}
             </tr>
           </thead>
@@ -851,20 +851,20 @@ function LayananTable({ data, loading, onEdit, onDelete, depts }: {
               <tr key={l.id} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group">
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-1.5">
-                    <p className="text-[13px] font-medium text-white">{l.title}</p>
+                    <p className="text-[length:var(--teks-meta)] font-medium text-white">{l.title}</p>
                     {l.featured_order !== null && l.featured_order !== undefined && (
-                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-ice/15 text-ice text-[11px] font-bold"><Star size={9} className="inline -mt-px" aria-hidden="true" /> #{l.featured_order}</span>
+                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-ice/15 text-ice text-[length:var(--teks-mikro)] font-bold"><Star size={9} className="inline -mt-px" aria-hidden="true" /> #{l.featured_order}</span>
                     )}
                   </div>
-                  {l.description && <p className="text-[11px] text-white/65 mt-0.5 max-w-[200px] truncate">{l.description}</p>}
+                  {l.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 max-w-[200px] truncate">{l.description}</p>}
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex flex-col gap-1">
                     <DeptBadge dept={l.dept} depts={depts} />
-                    {l.category && <span className="inline-flex items-center gap-1 text-[11px] text-white/65"><Tag size={8} />{l.category}</span>}
+                    {l.category && <span className="inline-flex items-center gap-1 text-[length:var(--teks-mikro)] text-white/65"><Tag size={8} />{l.category}</span>}
                   </div>
                 </td>
-                <td className="px-4 py-3"><code className="text-[11px] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">/services/{l.slug}</code></td>
+                <td className="px-4 py-3"><code className="text-[length:var(--teks-mikro)] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">/services/{l.slug}</code></td>
                 <td className="px-4 py-3">
                   {(l as any).image_url ? (
                     <div className="w-14 h-10 rounded-lg overflow-hidden border border-white/[0.07] bg-navy-700 flex-shrink-0">
@@ -878,11 +878,11 @@ function LayananTable({ data, loading, onEdit, onDelete, depts }: {
                       />
                     </div>
                   ) : (
-                    <code className="text-[11px] bg-ice/10 text-ice px-1.5 py-0.5 rounded-md">{l.icon || ", "}</code>
+                    <code className="text-[length:var(--teks-mikro)] bg-ice/10 text-ice px-1.5 py-0.5 rounded-md">{l.icon || ", "}</code>
                   )}
                 </td>
                 <td className="px-4 py-3">
-                  <span className="text-[11px] text-white/70">
+                  <span className="text-[length:var(--teks-mikro)] text-white/70">
                     {l.featured_order ? `Unggulan #${l.featured_order}` : "Reguler"}
                   </span>
                 </td>
@@ -902,16 +902,16 @@ function LayananTable({ data, loading, onEdit, onDelete, depts }: {
         {data.map(l => (
           <CardRow key={l.id} actions={<><button onClick={() => onEdit(l)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(l)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
             <div className="flex items-center gap-1.5 truncate">
-              <p className="text-[13px] font-medium text-white truncate">{l.title}</p>
+              <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{l.title}</p>
               {l.featured_order !== null && l.featured_order !== undefined && (
-                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-ice/15 text-ice text-[11px] font-bold flex-shrink-0"> #{l.featured_order}</span>
+                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-ice/15 text-ice text-[length:var(--teks-mikro)] font-bold flex-shrink-0"> #{l.featured_order}</span>
               )}
             </div>
-            {l.description && <p className="text-[11px] text-white/65 mt-0.5 line-clamp-1">{l.description}</p>}
+            {l.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 line-clamp-1">{l.description}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
               <DeptBadge dept={l.dept} depts={depts} />
               <StatusBadge status={l.status} />
-              {l.icon && !((l as any).image_url) && <code className="text-[11px] bg-ice/10 text-ice px-1.5 py-0.5 rounded-md">{l.icon}</code>}
+              {l.icon && !((l as any).image_url) && <code className="text-[length:var(--teks-mikro)] bg-ice/10 text-ice px-1.5 py-0.5 rounded-md">{l.icon}</code>}
               {(l as any).image_url && (
                 <div className="w-10 h-7 rounded-md overflow-hidden border border-white/[0.07] bg-navy-700 flex-shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1034,8 +1034,8 @@ function PortfolioModal({ open, initial, onClose, onSaved, onError, depts }: {
 
       </div>
       <ModalFooter>
-        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -1084,18 +1084,18 @@ function GalleryEditor({ items, onChange, onTrackChange }: {
       <input id={inputId} type="file" multiple accept={IMAGE_ACCEPT} className="hidden"
         onChange={e => { handleFiles(e.target.files); e.target.value = "" }} />
       <label htmlFor={inputId} aria-disabled={uploading}
-        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[12px] font-semibold bg-navy-700 border border-white/[0.07] text-white/75 hover:text-white hover:border-white/20 transition-all cursor-pointer aria-disabled:opacity-50 aria-disabled:pointer-events-none">
+        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-navy-700 border border-white/[0.07] text-white/75 hover:text-white hover:border-white/20 transition-all cursor-pointer aria-disabled:opacity-50 aria-disabled:pointer-events-none">
         {uploading ? <Loader2 size={13} className="animate-spin" /> : <ImagePlus size={13} />}
         {uploading ? "Mengunggah…" : "Tambah Foto"}
       </label>
-      {err && <p className="text-[11px] text-bahaya-terang mt-1">{err}</p>}
+      {err && <p className="text-[length:var(--teks-mikro)] text-bahaya-terang mt-1">{err}</p>}
       {items.length > 0 && (
         <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-2">
           {items.map((url, i) => (
             <div key={`${url}-${i}`} className="relative group aspect-square rounded-lg overflow-hidden border border-white/[0.07] bg-navy-700">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={url} alt={`Galeri ${i + 1}`} className="w-full h-full object-cover" onError={e => { (e.target as HTMLImageElement).style.opacity = "0.25" }} />
-              <span className="absolute top-1 left-1 text-[11px] font-bold text-white/80 bg-topeng px-1 rounded">{i + 1}</span>
+              <span className="absolute top-1 left-1 text-[length:var(--teks-mikro)] font-bold text-white/80 bg-topeng px-1 rounded">{i + 1}</span>
               <button type="button" onClick={() => remove(i)} className="absolute top-1 right-1 w-5 h-5 rounded-md bg-topeng text-white/70 hover:text-bahaya-terang flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"><X size={11} /></button>
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-1.5 py-1 bg-topeng opacity-0 group-hover:opacity-100 transition-opacity">
                 <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="text-white/70 hover:text-white disabled:opacity-25"><ChevronUp size={12} /></button>
@@ -1133,7 +1133,7 @@ function ContentBlocksEditor({ blocks, onChange, onTrackChange }: {
         {blocks.map((b, i) => (
           <div key={i} className="rounded-lg border border-white/[0.07] bg-navy-700 p-2.5 space-y-2">
             <div className="flex items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-ice bg-ice/10 px-1.5 py-0.5 rounded">
+              <span className="inline-flex items-center gap-1 text-[length:var(--teks-mikro)] font-bold uppercase tracking-wide text-ice bg-ice/10 px-1.5 py-0.5 rounded">
                 {meta(b.type)?.icon}{meta(b.type)?.label ?? b.type}
               </span>
               <div className="ml-auto flex items-center gap-1.5">
@@ -1147,7 +1147,7 @@ function ContentBlocksEditor({ blocks, onChange, onTrackChange }: {
             {b.type === "list" && (
               <>
                 <Textarea value={b.text ?? ""} onChange={v => update(i, { text: v })} placeholder={"Butir pertama\nButir kedua\nButir ketiga"} />
-                <p className="text-[11px] text-white/75">Tulis satu butir per baris.</p>
+                <p className="text-[length:var(--teks-mikro)] text-white/75">Tulis satu butir per baris.</p>
               </>
             )}
             {b.type === "image" && (
@@ -1162,7 +1162,7 @@ function ContentBlocksEditor({ blocks, onChange, onTrackChange }: {
       <div className="flex flex-wrap gap-1.5 mt-2">
         {BLOCK_TYPES.map(t => (
           <button key={t.type} type="button" onClick={() => add(t.type)}
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-navy-700 border border-white/[0.07] text-white/70 hover:text-ice hover:border-ice/30 transition-all">
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[length:var(--teks-mikro)] font-medium bg-navy-700 border border-white/[0.07] text-white/70 hover:text-ice hover:border-ice/30 transition-all">
             <Plus size={11} />{t.label}
           </button>
         ))}
@@ -1181,7 +1181,7 @@ function FaqEditor({ items, onChange }: { items: LayananFAQ[]; onChange: (v: Lay
         {items.map((f, i) => (
           <div key={i} className="rounded-lg border border-white/[0.07] bg-navy-700 p-2.5 space-y-2">
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-white/65">#{i + 1}</span>
+              <span className="text-[length:var(--teks-mikro)] font-bold text-white/65">#{i + 1}</span>
               <div className="ml-auto flex items-center gap-1.5">
                 <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="text-white/65 hover:text-white disabled:opacity-20"><ChevronUp size={12} /></button>
                 <button type="button" onClick={() => move(i, 1)} disabled={i === items.length - 1} className="text-white/65 hover:text-white disabled:opacity-20"><ChevronDown size={12} /></button>
@@ -1194,7 +1194,7 @@ function FaqEditor({ items, onChange }: { items: LayananFAQ[]; onChange: (v: Lay
         ))}
       </div>
       <button type="button" onClick={() => onChange([...items, { question: "", answer: "" }])}
-        className="mt-2 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-navy-700 border border-white/[0.07] text-white/70 hover:text-ice hover:border-ice/30 transition-all">
+        className="mt-2 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[length:var(--teks-mikro)] font-medium bg-navy-700 border border-white/[0.07] text-white/70 hover:text-ice hover:border-ice/30 transition-all">
         <Plus size={11} />Tambah FAQ
       </button>
     </Field>
@@ -1211,7 +1211,7 @@ function ProcessStepsEditor({ steps, onChange }: { steps: ProcessStep[]; onChang
         {steps.map((s, i) => (
           <div key={i} className="rounded-lg border border-white/[0.07] bg-navy-700 p-2.5 space-y-2">
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-white/65">Tahap {i + 1}</span>
+              <span className="text-[length:var(--teks-mikro)] font-bold text-white/65">Tahap {i + 1}</span>
               <div className="ml-auto flex items-center gap-1.5">
                 <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="text-white/65 hover:text-white disabled:opacity-20"><ChevronUp size={12} /></button>
                 <button type="button" onClick={() => move(i, 1)} disabled={i === steps.length - 1} className="text-white/65 hover:text-white disabled:opacity-20"><ChevronDown size={12} /></button>
@@ -1224,7 +1224,7 @@ function ProcessStepsEditor({ steps, onChange }: { steps: ProcessStep[]; onChang
         ))}
       </div>
       <button type="button" onClick={() => onChange([...steps, { title: "", description: "" }])}
-        className="mt-2 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-navy-700 border border-white/[0.07] text-white/70 hover:text-ice hover:border-ice/30 transition-all">
+        className="mt-2 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[length:var(--teks-mikro)] font-medium bg-navy-700 border border-white/[0.07] text-white/70 hover:text-ice hover:border-ice/30 transition-all">
         <Plus size={11} />Tambah Tahap
       </button>
     </Field>
@@ -1358,7 +1358,7 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
             <div className="flex flex-wrap gap-1.5 mt-2">
               {iconOptions.map(ic => (
                 <button key={ic} type="button" onClick={() => set("icon", ic)}
-                  className={cn("px-2 py-0.5 rounded-lg text-[11px] font-mono border transition-all",
+                  className={cn("px-2 py-0.5 rounded-lg text-[length:var(--teks-mikro)] font-mono border transition-all",
                     form.icon === ic ? "bg-ice/10 text-ice border-ice/30" : "bg-navy-700 text-white/65 border-white/[0.06] hover:text-white/95")}>
                   {ic}
                 </button>
@@ -1376,7 +1376,7 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
           </div>
 
           <ImageUploadField value={form.image_url} onChange={v => set("image_url", v)} onTrackChange={trackImageChange} folder="layanan" label="Gambar Utama" />
-          <p className="text-[11px] text-white/75 leading-relaxed -mt-1.5">
+          <p className="text-[length:var(--teks-mikro)] text-white/75 leading-relaxed -mt-1.5">
             Bila kolom gambar pratinjau sosial (og:image) di bagian SEO dikosongkan, gambar inilah yang dipakai
             saat tautan dibagikan.
           </p>
@@ -1398,8 +1398,8 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
         {/* ── Layanan Unggulan ─────────────────────────── */}
         <div className="rounded-xl border border-ice/15 bg-ice/5 p-4 space-y-2.5">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-ice">Layanan Unggulan</span>
-            <span className="text-[11px] text-white/65">, tampil di beranda (maks 3 posisi)</span>
+            <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-ice">Layanan Unggulan</span>
+            <span className="text-[length:var(--teks-mikro)] text-white/65">, tampil di beranda (maks 3 posisi)</span>
           </div>
           <div className="flex gap-2 flex-wrap">
             {([null, 1, 2, 3] as (number | null)[]).map(v => {
@@ -1412,7 +1412,7 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
                   type="button"
                   onClick={() => set("featured_order", v)}
                   className={cn(
-                    "relative px-3 py-1.5 rounded-lg text-[11.5px] font-semibold border transition-all text-left",
+                    "relative px-3 py-1.5 rounded-lg text-[length:var(--teks-kecil)] font-semibold border transition-all text-left",
                     isSelected
                       ? "bg-ice text-navy border-ice"
                       : isTaken
@@ -1422,10 +1422,10 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
                 >
                   <span>{v === null ? "Tidak Unggulan" : `Posisi #${v}`}</span>
                   {isTaken && !isSelected && (
-                    <span className="block text-[11px] font-normal opacity-70 truncate max-w-[100px]">{takenBy!.title}</span>
+                    <span className="block text-[length:var(--teks-mikro)] font-normal opacity-70 truncate max-w-[100px]">{takenBy!.title}</span>
                   )}
                   {isTaken && isSelected && (
-                    <span className="block text-[11px] font-normal opacity-80 truncate max-w-[100px]">akan geser: {takenBy!.title}</span>
+                    <span className="block text-[length:var(--teks-mikro)] font-normal opacity-80 truncate max-w-[100px]">akan geser: {takenBy!.title}</span>
                   )}
                 </button>
               )
@@ -1438,12 +1438,12 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
                 return conflict ? (
                   <div className="flex items-start gap-2 bg-yellow-500/10 border border-yellow-500/20 rounded-lg px-3 py-2">
                     <AlertTriangle size={12} className="text-yellow-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
-                    <p className="text-[11px] text-yellow-400/90 leading-relaxed">
+                    <p className="text-[length:var(--teks-mikro)] text-yellow-400/90 leading-relaxed">
                       Posisi #{form.featured_order} sudah dipakai oleh <span className="font-bold">"{conflict.title}"</span>. Menyimpan akan memindahkan layanan tersebut keluar dari unggulan.
                     </p>
                   </div>
                 ) : (
-                  <p className="text-[11px] text-ice/70">
+                  <p className="text-[length:var(--teks-mikro)] text-ice/70">
                     Layanan ini akan tampil di posisi #{form.featured_order} pada bagian Layanan Unggulan di beranda.
                   </p>
                 )
@@ -1475,8 +1475,8 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
         </BagianLipat>
       </div>
       <ModalFooter>
-        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -1504,7 +1504,7 @@ function InformasiTable({ data, loading, kategori, onEdit, onDelete }: {
           <thead>
             <tr className="border-b border-white/[0.05]">
               {["Judul & Ringkasan", "Kategori", "Slug", "Gambar", "Tanggal", "Status", "Aksi"].map(h => (
-                <th key={h} className="text-left text-[11px] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
+                <th key={h} className="text-left text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
               ))}
             </tr>
           </thead>
@@ -1513,26 +1513,26 @@ function InformasiTable({ data, loading, kategori, onEdit, onDelete }: {
               <tr key={b.id} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group">
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-1.5">
-                    {b.featured && <span className="text-[11px] font-black uppercase tracking-widest text-ice bg-ice/10 border border-ice/25 px-1.5 py-0.5 rounded-md flex-shrink-0">Sorotan</span>}
-                    <p className="text-[13px] font-medium text-white truncate max-w-[260px]">{b.title}</p>
+                    {b.featured && <span className="text-[length:var(--teks-mikro)] font-black uppercase tracking-widest text-ice bg-ice/10 border border-ice/25 px-1.5 py-0.5 rounded-md flex-shrink-0">Sorotan</span>}
+                    <p className="text-[length:var(--teks-meta)] font-medium text-white truncate max-w-[260px]">{b.title}</p>
                   </div>
-                  {b.excerpt && <p className="text-[11px] text-white/65 mt-0.5 max-w-[260px] truncate">{b.excerpt}</p>}
+                  {b.excerpt && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 max-w-[260px] truncate">{b.excerpt}</p>}
                 </td>
                 <td className="px-4 py-3">
-                  <span className="inline-flex items-center gap-1 text-[11px] text-white/65"><Tag size={8} />{kategoriLabel(kategori, b.category)}</span>
+                  <span className="inline-flex items-center gap-1 text-[length:var(--teks-mikro)] text-white/65"><Tag size={8} />{kategoriLabel(kategori, b.category)}</span>
                 </td>
-                <td className="px-4 py-3"><code className="text-[11px] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">/informasi/{b.slug}</code></td>
+                <td className="px-4 py-3"><code className="text-[length:var(--teks-mikro)] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">/informasi/{b.slug}</code></td>
                 <td className="px-4 py-3">
                   {b.image_url ? (
                     <div className="w-14 h-10 rounded-lg overflow-hidden border border-white/[0.07] bg-navy-700 flex-shrink-0">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={gdriveToImg(b.image_url)} alt={b.title} className="w-full object-cover" style={{ height: "100%" }} onError={e => { (e.target as HTMLImageElement).style.display = "none" }} />
                     </div>
-                  ) : <span className="text-[11px] text-white/75 italic">, </span>}
+                  ) : <span className="text-[length:var(--teks-mikro)] text-white/75 italic">, </span>}
                 </td>
                 <td className="px-4 py-3">
-                  <span className="text-[11.5px] text-white/70">{beritaDateLabel(b.published_at)}</span>
-                  <span className="block text-[11px] text-white/75">{b.read_minutes} mnt · {b.views.toLocaleString("id-ID")} dibaca</span>
+                  <span className="text-[length:var(--teks-kecil)] text-white/70">{beritaDateLabel(b.published_at)}</span>
+                  <span className="block text-[length:var(--teks-mikro)] text-white/75">{b.read_minutes} mnt · {b.views.toLocaleString("id-ID")} dibaca</span>
                 </td>
                 <td className="px-4 py-3"><StatusBadge status={b.status} /></td>
                 <td className="px-4 py-3">
@@ -1550,13 +1550,13 @@ function InformasiTable({ data, loading, kategori, onEdit, onDelete }: {
       <div className="lg:hidden">
         {data.map(b => (
           <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
-            <p className="text-[13px] font-medium text-white truncate">{b.title}</p>
-            {b.excerpt && <p className="text-[11px] text-white/65 mt-0.5 line-clamp-1">{b.excerpt}</p>}
+            <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{b.title}</p>
+            {b.excerpt && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 line-clamp-1">{b.excerpt}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
-              {b.featured && <span className="text-[11px] font-black uppercase tracking-widest text-ice bg-ice/10 border border-ice/25 px-1.5 py-0.5 rounded-md">Sorotan</span>}
-              <span className="text-[11px] text-white/65">{kategoriLabel(kategori, b.category)}</span>
+              {b.featured && <span className="text-[length:var(--teks-mikro)] font-black uppercase tracking-widest text-ice bg-ice/10 border border-ice/25 px-1.5 py-0.5 rounded-md">Sorotan</span>}
+              <span className="text-[length:var(--teks-mikro)] text-white/65">{kategoriLabel(kategori, b.category)}</span>
               <StatusBadge status={b.status} />
-              <span className="text-[11px] text-white/70">{beritaDateLabel(b.published_at)}</span>
+              <span className="text-[length:var(--teks-mikro)] text-white/70">{beritaDateLabel(b.published_at)}</span>
             </div>
           </CardRow>
         ))}
@@ -1669,7 +1669,7 @@ function InformasiModal({ open, initial, kategori, onClose, onSaved, onError }: 
             <button
               type="button"
               onClick={() => set("excerpt", ringkasDariIsi(form.body))}
-              className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-ice/70 hover:text-ice transition-colors"
+              className="mt-1.5 inline-flex items-center gap-1 text-[length:var(--teks-mikro)] font-medium text-ice/70 hover:text-ice transition-colors"
             >
               <Wand2 size={11} />
               Ambil dari isi artikel
@@ -1699,18 +1699,18 @@ function InformasiModal({ open, initial, kategori, onClose, onSaved, onError }: 
             <Field label="Penulis" hint="Nama yang tampil sebagai penulis artikel."><Input value={form.author} onChange={v => set("author", v)} placeholder="Tim GIS SAYBA ARC" /></Field>
             <Field label="Tanggal Terbit" hint="Tanggal resmi artikel dipublikasikan.">
               <input type="date" value={form.published_at} onChange={e => set("published_at", e.target.value)}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <Field label="Waktu Baca (mnt)" hint="Tombol di editor isi mengisi ini otomatis.">
               <input type="number" min={1} value={form.read_minutes} onChange={e => set("read_minutes", e.target.value)}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
             <Field label="Jumlah Dibaca" hint="Hitungan tampilan awal.">
               <input type="number" min={0} value={form.views} onChange={e => set("views", e.target.value)}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
             <Field label="Status" hint="Draft disembunyikan dari publik.">
               <Select value={form.status} onChange={v => set("status", v)} options={[{ value: "active", label: "Active: tampil" }, { value: "draft", label: "Draft: tersembunyi" }, { value: "archived", label: "Archived: arsip" }]} />
@@ -1733,8 +1733,8 @@ function InformasiModal({ open, initial, kategori, onClose, onSaved, onError }: 
             {form.featured && <CheckCircle size={11} className="text-navy" />}
           </span>
           <span>
-            <span className={cn("block text-[12.5px] font-semibold", form.featured ? "text-ice" : "text-white/70")}>Jadikan artikel Sorotan</span>
-            <span className="block text-[11px] text-white/65 mt-0.5">Tampil sebagai kartu besar di atas halaman /informasi. Hanya satu artikel yang bisa jadi Sorotan: menandai ini otomatis melepas tanda dari artikel lain.</span>
+            <span className={cn("block text-[length:var(--teks-kecil)] font-semibold", form.featured ? "text-ice" : "text-white/70")}>Jadikan artikel Sorotan</span>
+            <span className="block text-[length:var(--teks-mikro)] text-white/65 mt-0.5">Tampil sebagai kartu besar di atas halaman /informasi. Hanya satu artikel yang bisa jadi Sorotan: menandai ini otomatis melepas tanda dari artikel lain.</span>
           </span>
         </button>
 
@@ -1752,8 +1752,8 @@ function InformasiModal({ open, initial, kategori, onClose, onSaved, onError }: 
         />
       </div>
       <ModalFooter>
-        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -1778,7 +1778,7 @@ function ModalHeader({ icon, iconBg, title, onClose }: { icon: React.ReactNode; 
   return (
     <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/[0.07]">
       <div className={cn("w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0", iconBg)}>{icon}</div>
-      <h2 className="font-bold text-[14px] flex-1">{title}</h2>
+      <h2 className="font-bold text-[length:var(--teks-meta)] flex-1">{title}</h2>
       <button onClick={onClose} className="text-white/65 hover:text-white/95 transition-colors p-1 rounded-lg hover:bg-white/[0.06]"><X size={16} /></button>
     </div>
   )
@@ -1791,25 +1791,25 @@ function ModalFooter({ children }: { children: React.ReactNode }) {
 function Field({ label, required, hint, children }: { label: string; required?: boolean; hint?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="block text-[11px] font-semibold text-white/70 mb-1.5">{label}{required && <span className="text-ice ml-0.5">*</span>}</label>
+      <label className="block text-[length:var(--teks-mikro)] font-semibold text-white/70 mb-1.5">{label}{required && <span className="text-ice ml-0.5">*</span>}</label>
       {children}
-      {hint && <p className="text-[11px] text-white/75 mt-1">{hint}</p>}
+      {hint && <p className="text-[length:var(--teks-mikro)] text-white/75 mt-1">{hint}</p>}
     </div>
   )
 }
 
 function Input({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
-  return <input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors" />
+  return <input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors" />
 }
 
 function Textarea({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
-  return <textarea value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} rows={3} className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors resize-y" />
+  return <textarea value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} rows={3} className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors resize-y" />
 }
 
 function Select({ value, onChange, options }: { value: string; onChange: (v: string) => void; options: { value: string; label: string }[] }) {
   return (
     <div className="relative">
-      <select value={value} onChange={e => onChange(e.target.value)} className="w-full appearance-none bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-ice/40 transition-colors pr-8">
+      <select value={value} onChange={e => onChange(e.target.value)} className="w-full appearance-none bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors pr-8">
         {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
       <ChevronDown size={12} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/65 pointer-events-none" />
@@ -1876,15 +1876,15 @@ function ImageUploadField({ value, onChange, folder, label = "Gambar (JPG/PNG/We
         onChange={e => { handleFile(e.target.files?.[0]); e.target.value = "" }} />
       <div className="flex items-center gap-2">
         <label htmlFor={inputId} aria-disabled={uploading}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[12px] font-semibold bg-navy-700 border border-white/[0.07] text-white/75 hover:text-white hover:border-white/20 transition-all cursor-pointer aria-disabled:opacity-50 aria-disabled:pointer-events-none">
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-navy-700 border border-white/[0.07] text-white/75 hover:text-white hover:border-white/20 transition-all cursor-pointer aria-disabled:opacity-50 aria-disabled:pointer-events-none">
           {uploading ? <Loader2 size={13} className="animate-spin" /> : <ImageIcon size={13} />}
           {uploading ? "Mengunggah…" : "Upload Gambar"}
         </label>
         {value && (
-          <button type="button" onClick={handleClear} className="text-[11px] text-white/65 hover:text-bahaya-terang transition-colors">Hapus</button>
+          <button type="button" onClick={handleClear} className="text-[length:var(--teks-mikro)] text-white/65 hover:text-bahaya-terang transition-colors">Hapus</button>
         )}
       </div>
-      {err && <p className="text-[11px] text-bahaya-terang mt-1">{err}</p>}
+      {err && <p className="text-[length:var(--teks-mikro)] text-bahaya-terang mt-1">{err}</p>}
       {value && (
         <div className="mt-2 h-24 rounded-lg overflow-hidden border border-white/[0.07] bg-navy-700 relative">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1896,11 +1896,11 @@ function ImageUploadField({ value, onChange, folder, label = "Gambar (JPG/PNG/We
 }
 
 function TableLoading() {
-  return <div className="flex items-center justify-center gap-2 py-10 text-white/65 text-[13px]"><Loader2 size={15} className="animate-spin" /> Memuat data…</div>
+  return <div className="flex items-center justify-center gap-2 py-10 text-white/65 text-[length:var(--teks-meta)]"><Loader2 size={15} className="animate-spin" /> Memuat data…</div>
 }
 
 function TableEmpty({ label }: { label: string }) {
-  return <div className="py-10 text-center text-white/75 text-[13px]"><LayoutGrid size={22} className="mx-auto mb-3 opacity-20" />Belum ada data {label}</div>
+  return <div className="py-10 text-center text-white/75 text-[length:var(--teks-meta)]"><LayoutGrid size={22} className="mx-auto mb-3 opacity-20" />Belum ada data {label}</div>
 }
 
 // ── SEO & Meta Tag (dipakai ulang oleh semua modal) ─────────────────────────
@@ -1912,7 +1912,7 @@ function CharCount({ value, ideal }: { value: string; ideal: number }) {
   const over = n > ideal
   const near = !over && n > ideal * 0.9
   return (
-    <span className={cn("text-[11px] font-medium tabular-nums", over ? "text-bahaya-terang" : near ? "text-peringatan-terang" : "text-white/65")}>
+    <span className={cn("text-[length:var(--teks-mikro)] font-medium tabular-nums", over ? "text-bahaya-terang" : near ? "text-peringatan-terang" : "text-white/65")}>
       {n}/{ideal}
     </span>
   )
@@ -1953,17 +1953,17 @@ function SeoFields({
         className="w-full flex items-center gap-2 px-4 py-3 text-left hover:bg-white/[0.03] transition-colors"
       >
         <Info size={12} className="text-ice flex-shrink-0" />
-        <span className="text-[11px] font-bold uppercase tracking-widest text-white/70">SEO & Meta Tag</span>
+        <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/70">SEO & Meta Tag</span>
         {adaIsi && !buka && (
-          <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-ice/15 text-ice">terisi</span>
+          <span className="text-[length:var(--teks-mikro)] font-semibold px-1.5 py-0.5 rounded bg-ice/15 text-ice">terisi</span>
         )}
-        <span className="ml-auto text-[11px] text-white/65">{buka ? "Sembunyikan" : "Atur manual"}</span>
+        <span className="ml-auto text-[length:var(--teks-mikro)] text-white/65">{buka ? "Sembunyikan" : "Atur manual"}</span>
         {buka ? <ChevronUp size={13} className="text-white/65" /> : <ChevronDown size={13} className="text-white/65" />}
       </button>
 
       {buka && (
       <div className="px-4 pb-4 space-y-3.5 border-t border-white/[0.06] pt-3.5">
-      <p className="text-[11px] text-white/65 leading-relaxed">
+      <p className="text-[length:var(--teks-mikro)] text-white/65 leading-relaxed">
         <span className="text-white/70">SEO halaman ini sudah terisi otomatis</span> dari judul, deskripsi,
         dan gambar konten di atas: judul pencarian, cuplikan deskripsi, kata kunci, gambar pratinjau
         sosial, dan alamat kanonik semuanya diambil dari data itu. Panel ini hanya untuk
@@ -1973,11 +1973,11 @@ function SeoFields({
 
       <div className="space-y-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold text-white/70">Meta Title</span>
+          <span className="text-[length:var(--teks-mikro)] font-semibold text-white/70">Meta Title</span>
           <CharCount value={metaTitle} ideal={60} />
         </div>
         <Input value={metaTitle} onChange={onMetaTitle} placeholder="Kosongkan = pakai judul konten + SAYBA ARC" />
-        <p className="text-[11px] text-white/75 leading-relaxed">
+        <p className="text-[length:var(--teks-mikro)] text-white/75 leading-relaxed">
           Judul biru yang tampil di Google. Kosongkan untuk memakai {titleFallback} + “SAYBA ARC”.
           Idealnya 50–60 karakter; lebih panjang akan dipotong dengan “…”.
         </p>
@@ -1985,29 +1985,29 @@ function SeoFields({
 
       <div className="space-y-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold text-white/70">Meta Description</span>
+          <span className="text-[length:var(--teks-mikro)] font-semibold text-white/70">Meta Description</span>
           <CharCount value={metaDescription} ideal={160} />
         </div>
         <Textarea value={metaDescription} onChange={onMetaDescription} placeholder="Kosongkan = pakai ringkasan/deskripsi konten" />
-        <p className="text-[11px] text-white/75 leading-relaxed">
+        <p className="text-[length:var(--teks-mikro)] text-white/75 leading-relaxed">
           Cuplikan abu-abu di bawah judul Google. Kosongkan untuk memakai {descFallback}.
           Idealnya 150–160 karakter; terlalu panjang akan terpotong.
         </p>
       </div>
 
       <div className="space-y-1">
-        <span className="text-[11px] font-semibold text-white/70">Meta Keywords (1 per baris)</span>
+        <span className="text-[length:var(--teks-mikro)] font-semibold text-white/70">Meta Keywords (1 per baris)</span>
         <Textarea value={metaKeywords} onChange={onMetaKeywords} placeholder={"Kosongkan = kata kunci disusun otomatis\ndari kategori, departemen, dan judul"} />
-        <p className="text-[11px] text-white/75 leading-relaxed">
+        <p className="text-[length:var(--teks-mikro)] text-white/75 leading-relaxed">
           Daftar kata kunci yang relevan, satu per baris. Google tidak lagi memakai ini untuk
           peringkat, tetapi berguna untuk pencarian internal dan konsistensi topik.
         </p>
       </div>
 
       <div className="space-y-1">
-        <span className="text-[11px] font-semibold text-white/70">Canonical URL</span>
+        <span className="text-[length:var(--teks-mikro)] font-semibold text-white/70">Canonical URL</span>
         <Input value={canonicalUrl} onChange={onCanonicalUrl} placeholder={slugPlaceholder} />
-        <p className="text-[11px] text-white/75 leading-relaxed">
+        <p className="text-[length:var(--teks-mikro)] text-white/75 leading-relaxed">
           Alamat asli halaman ini. <span className="text-white/70">Kosongkan pada kondisi normal.</span> Isi
           hanya bila isi halaman ini sama persis dengan halaman lain, supaya Google tidak dianggap
           menemukan konten ganda.
@@ -2021,7 +2021,7 @@ function SeoFields({
         folder={ogFolder}
         label="Gambar Pratinjau Sosial (og:image)"
       />
-      <p className="text-[11px] text-white/75 leading-relaxed -mt-1.5">
+      <p className="text-[length:var(--teks-mikro)] text-white/75 leading-relaxed -mt-1.5">
         Gambar yang muncul saat tautan dibagikan ke WhatsApp, Facebook, atau X.
         <span className="text-white/70"> Kosongkan untuk memakai gambar utama halaman ini.</span> Rasio
         disarankan 1200 × 630 px.
@@ -2048,7 +2048,7 @@ function KategoriTable({ data, loading, onEdit, onDelete, scopeLabel }: {
           <thead>
             <tr className="border-b border-white/[0.05]">
               {["Nama & Deskripsi", "Slug", "Warna", "Urutan", "Status", "Aksi"].map(h => (
-                <th key={h} className="text-left text-[11px] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
+                <th key={h} className="text-left text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
               ))}
             </tr>
           </thead>
@@ -2056,19 +2056,19 @@ function KategoriTable({ data, loading, onEdit, onDelete, scopeLabel }: {
             {data.map(k => (
               <tr key={k.slug} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group">
                 <td className="px-4 py-3">
-                  <p className="text-[13px] font-medium text-white">{k.label}</p>
-                  {k.description && <p className="text-[11px] text-white/65 mt-0.5 max-w-[260px] truncate">{k.description}</p>}
+                  <p className="text-[length:var(--teks-meta)] font-medium text-white">{k.label}</p>
+                  {k.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 max-w-[260px] truncate">{k.description}</p>}
                 </td>
-                <td className="px-4 py-3"><code className="text-[11px] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">{k.slug}</code></td>
+                <td className="px-4 py-3"><code className="text-[length:var(--teks-mikro)] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">{k.slug}</code></td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2">
                     <span className="w-4 h-4 rounded-full border border-white/15 flex-shrink-0" style={{ backgroundColor: k.color }} />
-                    <code className="text-[11px] text-white/65">{k.color}</code>
+                    <code className="text-[length:var(--teks-mikro)] text-white/65">{k.color}</code>
                   </div>
                 </td>
-                <td className="px-4 py-3"><span className="text-[12px] text-white/70 font-mono">{k.sort_order}</span></td>
+                <td className="px-4 py-3"><span className="text-[length:var(--teks-kecil)] text-white/70 font-mono">{k.sort_order}</span></td>
                 <td className="px-4 py-3">
-                  <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1",
+                  <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1",
                     k.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
                     {k.status === "active" ? "Aktif" : "Nonaktif"}
                   </span>
@@ -2089,13 +2089,13 @@ function KategoriTable({ data, loading, onEdit, onDelete, scopeLabel }: {
           <CardRow key={k.slug} actions={<><button onClick={() => onEdit(k)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(k)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
             <div className="flex items-center gap-2">
               <span className="w-3.5 h-3.5 rounded-full border border-white/15 flex-shrink-0" style={{ backgroundColor: k.color }} />
-              <p className="text-[13px] font-medium text-white truncate">{k.label}</p>
+              <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{k.label}</p>
             </div>
-            {k.description && <p className="text-[11px] text-white/65 mt-0.5 line-clamp-1">{k.description}</p>}
+            {k.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 line-clamp-1">{k.description}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
-              <code className="text-[11px] text-white/75">{k.slug}</code>
-              <span className="text-[11px] text-white/70">Urutan {k.sort_order}</span>
-              <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1",
+              <code className="text-[length:var(--teks-mikro)] text-white/75">{k.slug}</code>
+              <span className="text-[length:var(--teks-mikro)] text-white/70">Urutan {k.sort_order}</span>
+              <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1",
                 k.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
                 {k.status === "active" ? "Aktif" : "Nonaktif"}
               </span>
@@ -2212,7 +2212,7 @@ function KategoriModal({ open, initial, defaultScope, onClose, onSaved, onError 
           {initial ? (
             <div className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-navy-700 border border-white/[0.07]">
               <Tag size={12} className="text-ice" />
-              <span className="text-[12.5px] text-white/70">
+              <span className="text-[length:var(--teks-kecil)] text-white/70">
                 {KATEGORI_SCOPES.find(x => x.value === initial.scope)?.label ?? initial.scope}
               </span>
             </div>
@@ -2227,7 +2227,7 @@ function KategoriModal({ open, initial, defaultScope, onClose, onSaved, onError 
                   onClick={() => set("scope", sc.value as KategoriScope)}
                   title={sc.hint}
                   className={cn(
-                    "px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold border transition-all",
+                    "px-2.5 py-1.5 rounded-lg text-[length:var(--teks-kecil)] font-semibold border transition-all",
                     form.scope === sc.value
                       ? "bg-ice/10 text-ice border-ice/30"
                       : "bg-navy-700 text-white/70 border-white/[0.07] hover:text-white/95 hover:border-white/20"
@@ -2259,25 +2259,25 @@ function KategoriModal({ open, initial, defaultScope, onClose, onSaved, onError 
           </div>
           <div className="mt-2 flex items-center gap-2">
             <span className="w-4 h-4 rounded-full border border-white/15 flex-shrink-0" style={{ backgroundColor: form.color }} />
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold" style={{ color: form.color, backgroundColor: `${form.color}1a`, boxShadow: `inset 0 0 0 1px ${form.color}33` }}>
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-bold" style={{ color: form.color, backgroundColor: `${form.color}1a`, boxShadow: `inset 0 0 0 1px ${form.color}33` }}>
               {form.label || "Preview Kategori"}
             </span>
           </div>
           <div className="mt-2 flex items-center gap-2">
-            <span className="text-[11px] text-white/65">Hex</span>
+            <span className="text-[length:var(--teks-mikro)] text-white/65">Hex</span>
             <input
               value={form.color}
               onChange={e => set("color", e.target.value)}
               onBlur={e => { const v = e.target.value.trim(); if (!/^#[0-9a-fA-F]{6}$/.test(v)) set("color", "#5a5c62") }}
               placeholder="#5a5c62"
-              className="w-28 bg-navy-700 border border-white/[0.07] rounded-lg px-2 py-1 text-[12px] font-mono text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors"
+              className="w-28 bg-navy-700 border border-white/[0.07] rounded-lg px-2 py-1 text-[length:var(--teks-kecil)] font-mono text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors"
             />
           </div>
         </Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Urutan Tampil" hint="Angka kecil tampil lebih dulu.">
             <input type="number" value={form.sort_order} onChange={e => set("sort_order", Number(e.target.value))}
-              className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-ice/40 transition-colors" />
+              className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
           </Field>
           <Field label="Status" hint="Nonaktif menyembunyikan kategori dari pilihan.">
             <Select value={form.status} onChange={v => set("status", v as "active" | "draft")} options={[{ value: "active", label: "Aktif" }, { value: "draft", label: "Nonaktif" }]} />
@@ -2285,8 +2285,8 @@ function KategoriModal({ open, initial, defaultScope, onClose, onSaved, onError 
         </div>
       </div>
       <ModalFooter>
-        <button onClick={onClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={onClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -2316,8 +2316,8 @@ function DepartemenTable({ data, loading, jumlahLayanan, onEdit, onDelete }: {
   if (!data.length) {
     return (
       <div className="text-center py-12 px-4">
-        <p className="text-white/70 text-[13px] font-medium mb-1.5">Belum ada departemen</p>
-        <p className="text-white/75 text-[11.5px] max-w-sm mx-auto leading-relaxed">
+        <p className="text-white/70 text-[length:var(--teks-meta)] font-medium mb-1.5">Belum ada departemen</p>
+        <p className="text-white/75 text-[length:var(--teks-kecil)] max-w-sm mx-auto leading-relaxed">
           Tekan tombol Tambah Departemen untuk membuat yang pertama. Departemen dipakai
           untuk mengelompokkan layanan dan portofolio.
         </p>
@@ -2331,7 +2331,7 @@ function DepartemenTable({ data, loading, jumlahLayanan, onEdit, onDelete }: {
           <thead>
             <tr className="border-b border-white/[0.05]">
               {["Departemen", "Kode", "Lingkup Kerja", "Dipakai", "Warna", "Aksi"].map(h => (
-                <th key={h} className="text-left text-[11px] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
+                <th key={h} className="text-left text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
               ))}
             </tr>
           </thead>
@@ -2341,15 +2341,15 @@ function DepartemenTable({ data, loading, jumlahLayanan, onEdit, onDelete }: {
               return (
                 <tr key={d.value} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group">
                   <td className="px-4 py-3">
-                    <p className="text-[13px] font-medium text-white">{d.label}</p>
-                    {d.description && <p className="text-[11px] text-white/65 mt-0.5 max-w-[300px] truncate">{d.description}</p>}
+                    <p className="text-[length:var(--teks-meta)] font-medium text-white">{d.label}</p>
+                    {d.description && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 max-w-[300px] truncate">{d.description}</p>}
                   </td>
-                  <td className="px-4 py-3"><code className="text-[11px] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">{d.value}</code></td>
+                  <td className="px-4 py-3"><code className="text-[length:var(--teks-mikro)] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">{d.value}</code></td>
                   <td className="px-4 py-3">
-                    <span className="text-[12px] text-white/70">{d.scope?.length ?? 0} butir</span>
+                    <span className="text-[length:var(--teks-kecil)] text-white/70">{d.scope?.length ?? 0} butir</span>
                   </td>
                   <td className="px-4 py-3">
-                    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1",
+                    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1",
                       dipakai > 0 ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-white/[0.04] text-white/65 ring-white/[0.06]")}>
                       {dipakai} layanan
                     </span>
@@ -2357,7 +2357,7 @@ function DepartemenTable({ data, loading, jumlahLayanan, onEdit, onDelete }: {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <span className="w-4 h-4 rounded-full border border-white/15 flex-shrink-0" style={{ backgroundColor: d.color }} />
-                      <code className="text-[11px] text-white/65">{d.color}</code>
+                      <code className="text-[length:var(--teks-mikro)] text-white/65">{d.color}</code>
                     </div>
                   </td>
                   <td className="px-4 py-3">
@@ -2382,15 +2382,15 @@ function DepartemenTable({ data, loading, jumlahLayanan, onEdit, onDelete }: {
               <div className="flex items-start gap-3">
                 <span className="w-8 h-8 rounded-lg flex-shrink-0 mt-0.5" style={{ backgroundColor: `${d.color}22`, boxShadow: `inset 0 0 0 1.5px ${d.color}` }} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[13.5px] font-medium text-white truncate">{d.label}</p>
-                  <code className="text-[11px] text-white/65">{d.value}</code>
-                  {d.description && <p className="text-[11.5px] text-white/65 mt-1 line-clamp-2">{d.description}</p>}
+                  <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{d.label}</p>
+                  <code className="text-[length:var(--teks-mikro)] text-white/65">{d.value}</code>
+                  {d.description && <p className="text-[length:var(--teks-kecil)] text-white/65 mt-1 line-clamp-2">{d.description}</p>}
                   <div className="flex items-center gap-2 mt-2">
-                    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1",
+                    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1",
                       dipakai > 0 ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-white/[0.04] text-white/65 ring-white/[0.06]")}>
                       {dipakai} layanan
                     </span>
-                    <span className="text-[11px] text-white/75">{d.scope?.length ?? 0} lingkup</span>
+                    <span className="text-[length:var(--teks-mikro)] text-white/75">{d.scope?.length ?? 0} lingkup</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 flex-shrink-0">
@@ -2496,7 +2496,7 @@ function DepartemenModal({ open, initial, onClose, onSaved, onError }: {
             onChange={e => setScope(e.target.value)}
             rows={5}
             placeholder={"Website & aplikasi web\nAplikasi mobile & desktop\nBackend, API, dan basis data"}
-            className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[12.5px] text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors resize-y leading-relaxed"
+            className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-kecil)] text-white placeholder:text-white/75 outline-none focus:border-ice/40 transition-colors resize-y leading-relaxed"
           />
         </Field>
 
@@ -2512,12 +2512,12 @@ function DepartemenModal({ open, initial, onClose, onSaved, onError }: {
 
         <Field label="Urutan Tampil" hint="Angka kecil tampil lebih dulu di halaman Layanan.">
           <input type="number" value={sortOrder} onChange={e => setSortOrder(Number(e.target.value))}
-            className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-ice/40 transition-colors" />
+            className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
         </Field>
       </div>
       <ModalFooter>
-        <button onClick={onClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={onClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -2541,7 +2541,7 @@ function TimTable({ data, loading, onEdit, onDelete }: {
           <thead>
             <tr className="border-b border-white/[0.05]">
               {["Foto & Nama", "Jabatan", "Bio", "Urutan", "Status", "Aksi"].map(h => (
-                <th key={h} className="text-left text-[11px] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
+                <th key={h} className="text-left text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
               ))}
             </tr>
           </thead>
@@ -2558,14 +2558,14 @@ function TimTable({ data, loading, onEdit, onDelete }: {
                           ? <img src={photoSrc} alt={m.name} className="w-full object-cover" style={{ height: "100%" }} onError={e => { (e.target as HTMLImageElement).style.display = "none" }} />
                           : <span className="text-sm font-bold text-ice">{m.name.charAt(0)}</span>}
                       </div>
-                      <p className="text-[13px] font-medium text-white">{m.name}</p>
+                      <p className="text-[length:var(--teks-meta)] font-medium text-white">{m.name}</p>
                     </div>
                   </td>
-                  <td className="px-4 py-3"><p className="text-[12px] text-ice font-medium">{m.role}</p></td>
-                  <td className="px-4 py-3 max-w-[200px]"><p className="text-[11px] text-white/65 line-clamp-2">{m.bio ?? ", "}</p></td>
-                  <td className="px-4 py-3"><span className="text-[12px] text-white/70 font-mono">{m.order_num}</span></td>
+                  <td className="px-4 py-3"><p className="text-[length:var(--teks-kecil)] text-ice font-medium">{m.role}</p></td>
+                  <td className="px-4 py-3 max-w-[200px]"><p className="text-[length:var(--teks-mikro)] text-white/65 line-clamp-2">{m.bio ?? ", "}</p></td>
+                  <td className="px-4 py-3"><span className="text-[length:var(--teks-kecil)] text-white/70 font-mono">{m.order_num}</span></td>
                   <td className="px-4 py-3">
-                    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1", m.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
+                    <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1", m.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
                       {m.status === "active" ? "Active" : "Draft"}
                     </span>
                   </td>
@@ -2594,17 +2594,17 @@ function TimTable({ data, loading, onEdit, onDelete }: {
                     : <span className="font-bold text-ice">{m.name.charAt(0)}</span>}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[13px] font-medium text-white truncate">{m.name}</p>
-                  <p className="text-[11px] text-ice">{m.role}</p>
+                  <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{m.name}</p>
+                  <p className="text-[length:var(--teks-mikro)] text-ice">{m.role}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 mt-1.5">
-                <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1", m.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
+                <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--teks-mikro)] font-semibold ring-1", m.status === "active" ? "bg-sukses/20 text-sukses-terang ring-sukses/30" : "bg-yellow-500/10 text-yellow-400 ring-yellow-500/20")}>
                   {m.status === "active" ? "Active" : "Draft"}
                 </span>
-                <span className="text-[11px] text-white/65">#{m.order_num}</span>
+                <span className="text-[length:var(--teks-mikro)] text-white/65">#{m.order_num}</span>
               </div>
-              {m.bio && <p className="text-[11px] text-white/65 mt-1 line-clamp-1">{m.bio}</p>}
+              {m.bio && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-1 line-clamp-1">{m.bio}</p>}
             </CardRow>
           )
         })}
@@ -2689,7 +2689,7 @@ function TimModal({ open, initial, onClose, onSaved, onError }: {
           <ImageUploadField value={form.photo_url} onChange={v => set("photo_url", v)} onTrackChange={trackImageChange} folder="tim" label="Foto Profil (JPG/PNG/WebP/GIF/SVG)" />
 
           <div className="space-y-3">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-white/75">Tautan Sosial (opsional)</p>
+            <p className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/75">Tautan Sosial (opsional)</p>
             <Field label="GitHub URL"><Input value={form.github_url} onChange={v => set("github_url", v)} placeholder="https://github.com/username" /></Field>
             <Field label="LinkedIn URL"><Input value={form.linkedin_url} onChange={v => set("linkedin_url", v)} placeholder="https://linkedin.com/in/username" /></Field>
             <Field label="Instagram URL"><Input value={form.instagram_url} onChange={v => set("instagram_url", v)} placeholder="https://instagram.com/username" /></Field>
@@ -2698,7 +2698,7 @@ function TimModal({ open, initial, onClose, onSaved, onError }: {
           <div className="grid grid-cols-2 gap-3">
             <Field label="Hierarki / Urutan Tampil" hint="Angka 1 = posisi teratas (pemimpin), angka lebih besar di bawahnya">
               <input type="number" value={form.order_num} onChange={e => set("order_num", Number(e.target.value))}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
             <Field label="Status" hint="Draft disembunyikan dari halaman tim.">
               <Select value={form.status} onChange={v => set("status", v)} options={[{ value: "active", label: "Active: tampil" }, { value: "draft", label: "Draft: tersembunyi" }]} />
@@ -2707,8 +2707,8 @@ function TimModal({ open, initial, onClose, onSaved, onError }: {
         </BagianLipat>
       </div>
       <ModalFooter>
-        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -2738,7 +2738,7 @@ function BeritaTable({ data, loading, labelKategori, onEdit, onDelete }: {
           <thead>
             <tr className="border-b border-white/[0.05]">
               {["Judul & Ringkasan", "Kategori", "Slug", "Gambar", "Tanggal", "Status", "Aksi"].map(h => (
-                <th key={h} className="text-left text-[11px] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
+                <th key={h} className="text-left text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
               ))}
             </tr>
           </thead>
@@ -2747,26 +2747,26 @@ function BeritaTable({ data, loading, labelKategori, onEdit, onDelete }: {
               <tr key={b.id} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group">
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-1.5">
-                    {b.featured && <span className="text-[11px] font-black uppercase tracking-widest text-ice bg-ice/10 border border-ice/25 px-1.5 py-0.5 rounded-md flex-shrink-0">Sorotan</span>}
-                    <p className="text-[13px] font-medium text-white truncate max-w-[260px]">{b.title}</p>
+                    {b.featured && <span className="text-[length:var(--teks-mikro)] font-black uppercase tracking-widest text-ice bg-ice/10 border border-ice/25 px-1.5 py-0.5 rounded-md flex-shrink-0">Sorotan</span>}
+                    <p className="text-[length:var(--teks-meta)] font-medium text-white truncate max-w-[260px]">{b.title}</p>
                   </div>
-                  {b.excerpt && <p className="text-[11px] text-white/65 mt-0.5 max-w-[260px] truncate">{b.excerpt}</p>}
+                  {b.excerpt && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 max-w-[260px] truncate">{b.excerpt}</p>}
                 </td>
                 <td className="px-4 py-3">
-                  <span className="inline-flex items-center gap-1 text-[11px] text-white/65"><Tag size={8} />{labelKategori(b.category)}</span>
+                  <span className="inline-flex items-center gap-1 text-[length:var(--teks-mikro)] text-white/65"><Tag size={8} />{labelKategori(b.category)}</span>
                 </td>
-                <td className="px-4 py-3"><code className="text-[11px] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">/berita/{b.slug}</code></td>
+                <td className="px-4 py-3"><code className="text-[length:var(--teks-mikro)] bg-navy-700 text-white/70 px-1.5 py-0.5 rounded-md">/berita/{b.slug}</code></td>
                 <td className="px-4 py-3">
                   {b.image_url ? (
                     <div className="w-14 h-10 rounded-lg overflow-hidden border border-white/[0.07] bg-navy-700 flex-shrink-0">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={gdriveToImg(b.image_url)} alt={b.title} className="w-full object-cover" style={{ height: "100%" }} onError={e => { (e.target as HTMLImageElement).style.display = "none" }} />
                     </div>
-                  ) : <span className="text-[11px] text-white/75 italic">, </span>}
+                  ) : <span className="text-[length:var(--teks-mikro)] text-white/75 italic">, </span>}
                 </td>
                 <td className="px-4 py-3">
-                  <span className="text-[11.5px] text-white/70">{beritaDateLabel(b.published_at)}</span>
-                  <span className="block text-[11px] text-white/75">{b.read_minutes} mnt · {b.views.toLocaleString("id-ID")} dibaca</span>
+                  <span className="text-[length:var(--teks-kecil)] text-white/70">{beritaDateLabel(b.published_at)}</span>
+                  <span className="block text-[length:var(--teks-mikro)] text-white/75">{b.read_minutes} mnt · {b.views.toLocaleString("id-ID")} dibaca</span>
                 </td>
                 <td className="px-4 py-3"><StatusBadge status={b.status} /></td>
                 <td className="px-4 py-3">
@@ -2784,13 +2784,13 @@ function BeritaTable({ data, loading, labelKategori, onEdit, onDelete }: {
       <div className="lg:hidden">
         {data.map(b => (
           <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
-            <p className="text-[13px] font-medium text-white truncate">{b.title}</p>
-            {b.excerpt && <p className="text-[11px] text-white/65 mt-0.5 line-clamp-1">{b.excerpt}</p>}
+            <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{b.title}</p>
+            {b.excerpt && <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 line-clamp-1">{b.excerpt}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
-              {b.featured && <span className="text-[11px] font-black uppercase tracking-widest text-ice bg-ice/10 border border-ice/25 px-1.5 py-0.5 rounded-md">Sorotan</span>}
-              <span className="text-[11px] text-white/65">{labelKategori(b.category)}</span>
+              {b.featured && <span className="text-[length:var(--teks-mikro)] font-black uppercase tracking-widest text-ice bg-ice/10 border border-ice/25 px-1.5 py-0.5 rounded-md">Sorotan</span>}
+              <span className="text-[length:var(--teks-mikro)] text-white/65">{labelKategori(b.category)}</span>
               <StatusBadge status={b.status} />
-              <span className="text-[11px] text-white/70">{beritaDateLabel(b.published_at)}</span>
+              <span className="text-[length:var(--teks-mikro)] text-white/70">{beritaDateLabel(b.published_at)}</span>
             </div>
           </CardRow>
         ))}
@@ -2913,7 +2913,7 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
             <button
               type="button"
               onClick={() => set("excerpt", ringkasDariIsi(form.body))}
-              className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-ice/70 hover:text-ice transition-colors"
+              className="mt-1.5 inline-flex items-center gap-1 text-[length:var(--teks-mikro)] font-medium text-ice/70 hover:text-ice transition-colors"
             >
               <Wand2 size={11} />
               Ambil dari isi artikel
@@ -2944,18 +2944,18 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
             <Field label="Penulis"><Input value={form.author} onChange={v => set("author", v)} placeholder="Tim GIS SAYBA ARC" /></Field>
             <Field label="Tanggal Terbit">
               <input type="date" value={form.published_at} onChange={e => set("published_at", e.target.value)}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <Field label="Waktu Baca (mnt)" hint="Tombol di editor isi mengisi ini otomatis.">
               <input type="number" min={1} value={form.read_minutes} onChange={e => set("read_minutes", e.target.value)}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
             <Field label="Jumlah Dibaca">
               <input type="number" min={0} value={form.views} onChange={e => set("views", e.target.value)}
-                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-ice/40 transition-colors" />
+                className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
             </Field>
             <Field label="Status" hint="Draft disembunyikan dari publik.">
               <Select value={form.status} onChange={v => set("status", v)} options={[{ value: "active", label: "Active" }, { value: "draft", label: "Draft" }, { value: "archived", label: "Archived" }]} />
@@ -2973,8 +2973,8 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
             bawahnya. Angka kecil tampil lebih dulu. */}
         <div className="rounded-xl border border-ice/15 bg-ice/5 p-4 space-y-2.5">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-ice">Sorotan Berita</span>
-            <span className="text-[11px] text-white/65">, tampil di beranda &amp; atas halaman berita (maks 3 posisi)</span>
+            <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-ice">Sorotan Berita</span>
+            <span className="text-[length:var(--teks-mikro)] text-white/65">, tampil di beranda &amp; atas halaman berita (maks 3 posisi)</span>
           </div>
           <div className="flex gap-2 flex-wrap">
             {([null, 1, 2, 3] as (number | null)[]).map(v => {
@@ -2987,7 +2987,7 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
                   type="button"
                   onClick={() => set("featured_order", v)}
                   className={cn(
-                    "relative px-3 py-1.5 rounded-lg text-[11.5px] font-semibold border transition-all text-left",
+                    "relative px-3 py-1.5 rounded-lg text-[length:var(--teks-kecil)] font-semibold border transition-all text-left",
                     isSelected
                       ? "bg-ice text-navy border-ice"
                       : isTaken
@@ -2997,10 +2997,10 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
                 >
                   <span>{v === null ? "Bukan Sorotan" : `Sorotan #${v}`}</span>
                   {isTaken && !isSelected && (
-                    <span className="block text-[11px] font-normal opacity-70 truncate max-w-[110px]">{takenBy!.title}</span>
+                    <span className="block text-[length:var(--teks-mikro)] font-normal opacity-70 truncate max-w-[110px]">{takenBy!.title}</span>
                   )}
                   {isTaken && isSelected && (
-                    <span className="block text-[11px] font-normal opacity-80 truncate max-w-[110px]">akan geser: {takenBy!.title}</span>
+                    <span className="block text-[length:var(--teks-mikro)] font-normal opacity-80 truncate max-w-[110px]">akan geser: {takenBy!.title}</span>
                   )}
                 </button>
               )
@@ -3012,12 +3012,12 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
               return conflict ? (
                 <div className="flex items-start gap-2 bg-yellow-500/10 border border-yellow-500/20 rounded-lg px-3 py-2">
                   <AlertTriangle size={12} className="text-yellow-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
-                  <p className="text-[11px] text-yellow-400/90 leading-relaxed">
+                  <p className="text-[length:var(--teks-mikro)] text-yellow-400/90 leading-relaxed">
                     Posisi #{form.featured_order} sudah dipakai oleh <span className="font-bold">"{conflict.title}"</span>. Menyimpan akan memindahkan berita tersebut keluar dari sorotan.
                   </p>
                 </div>
               ) : (
-                <p className="text-[11px] text-ice/70">
+                <p className="text-[length:var(--teks-mikro)] text-ice/70">
                   Berita ini akan tampil di posisi sorotan #{form.featured_order}
                   {form.featured_order === 1 ? " sebagai kartu utama di paling atas halaman berita." : " sebagai kartu pendamping."}
                 </p>
@@ -3040,8 +3040,8 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
         />
       </div>
       <ModalFooter>
-        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -3064,14 +3064,14 @@ function PromoTable({ data, loading, onEdit, onDelete }: {
           <thead>
             <tr className="border-b border-white/[0.05]">
               {["Urutan", "Gambar", "Keterangan", "Link Banner", "Status", "Aksi"].map(h => (
-                <th key={h} className="text-left text-[11px] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
+                <th key={h} className="text-left text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/75 px-4 py-2.5">{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {data.map(b => (
               <tr key={b.id} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group">
-                <td className="px-4 py-3"><span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-navy-700 border border-white/[0.07] text-[11px] font-bold text-white/70">{b.sort_order}</span></td>
+                <td className="px-4 py-3"><span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-navy-700 border border-white/[0.07] text-[length:var(--teks-mikro)] font-bold text-white/70">{b.sort_order}</span></td>
                 <td className="px-4 py-3">
                   <div className="w-20 h-8 rounded-lg overflow-hidden border border-white/[0.07] bg-navy-700 flex-shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -3079,15 +3079,15 @@ function PromoTable({ data, loading, onEdit, onDelete }: {
                   </div>
                 </td>
                 <td className="px-4 py-3">
-                  <p className="text-[13px] font-medium text-white truncate max-w-[220px]">
+                  <p className="text-[length:var(--teks-meta)] font-medium text-white truncate max-w-[220px]">
                     {b.alt || <span className="text-white/75 italic">Tanpa keterangan</span>}
                   </p>
-                  <p className="text-[11px] text-white/65 mt-0.5">Gambar penuh, tanpa teks di atasnya</p>
+                  <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5">Gambar penuh, tanpa teks di atasnya</p>
                 </td>
                 <td className="px-4 py-3">
                   {b.cta_href
-                    ? <code className="block text-[11px] text-white/70 max-w-[200px] truncate">{b.cta_href}</code>
-                    : <span className="text-[11px] text-white/75 italic">Gambar tidak bisa diklik</span>}
+                    ? <code className="block text-[length:var(--teks-mikro)] text-white/70 max-w-[200px] truncate">{b.cta_href}</code>
+                    : <span className="text-[length:var(--teks-mikro)] text-white/75 italic">Gambar tidak bisa diklik</span>}
                 </td>
                 <td className="px-4 py-3"><StatusBadge status={b.status} /></td>
                 <td className="px-4 py-3">
@@ -3104,12 +3104,12 @@ function PromoTable({ data, loading, onEdit, onDelete }: {
       <div className="lg:hidden">
         {data.map(b => (
           <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/65 border border-white/[0.07] hover:text-bahaya-terang hover:bg-bahaya/20 hover:border-bahaya-garis/40 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
-            <p className="text-[13px] font-medium text-white truncate">{b.alt || "Tanpa keterangan"}</p>
-            <p className="text-[11px] text-white/65 mt-0.5 line-clamp-1">
+            <p className="text-[length:var(--teks-meta)] font-medium text-white truncate">{b.alt || "Tanpa keterangan"}</p>
+            <p className="text-[length:var(--teks-mikro)] text-white/65 mt-0.5 line-clamp-1">
               {b.cta_href ? `Link: ${b.cta_href}` : "Gambar tidak bisa diklik"}
             </p>
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
-              <span className="text-[11px] text-white/70">Urutan {b.sort_order}</span>
+              <span className="text-[length:var(--teks-mikro)] text-white/70">Urutan {b.sort_order}</span>
               <StatusBadge status={b.status} />
             </div>
           </CardRow>
@@ -3195,7 +3195,7 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
       <ModalHeader icon={<GalleryHorizontalEnd size={15} className="text-ice" />} iconBg="bg-ice/10" title={initial ? "Edit Banner" : "Tambah Banner"} onClose={handleClose} />
       <div className="px-4 py-4 space-y-3.5 overflow-y-auto max-h-[75vh]">
         <ImageUploadField value={form.image_url} onChange={v => set("image_url", v)} onTrackChange={trackImageChange} folder="promo" label="Gambar Banner (JPG/PNG/WebP/GIF/SVG)" />
-        <p className="text-[11px] text-white/65 -mt-1.5 leading-relaxed">
+        <p className="text-[length:var(--teks-mikro)] text-white/65 -mt-1.5 leading-relaxed">
           Rasio <span className="text-white/70">3 : 1</span> (contoh 2400 × 800 px). Rasio ini dipakai sama persis di ponsel dan desktop, jadi tampilannya tidak berubah. Gambar tampil utuh tanpa lapisan gelap, tanpa teks, dan tanpa tombol di atasnya: pastikan teksnya sudah ada di dalam gambar. Unggah gambar yang rasionya memang 3 : 1 supaya tidak terpotong di bagian tepi.
         </p>
 
@@ -3206,14 +3206,14 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
         <Field label="Link Banner" hint="Boleh dikosongkan. Halaman dalam situs (/services) atau alamat luar (https://...)">
           <Input value={form.href} onChange={v => set("href", v)} placeholder="/services" />
         </Field>
-        <p className="text-[11px] text-white/65 -mt-1.5 leading-relaxed">
+        <p className="text-[length:var(--teks-mikro)] text-white/65 -mt-1.5 leading-relaxed">
           Kalau diisi, <span className="text-white/70">seluruh gambar bisa diklik</span> dan mengarah ke tautan ini. Tautan luar dibuka di tab baru. Kalau dikosongkan, banner tetap tampil sebagai gambar saja.
         </p>
 
         <div className="grid grid-cols-2 gap-3">
           <Field label="Urutan Tampil" hint="Angka kecil tampil lebih dulu">
             <input type="number" min={1} value={form.sort_order} onChange={e => set("sort_order", e.target.value)}
-              className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-ice/40 transition-colors" />
+              className="w-full bg-navy-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[length:var(--teks-meta)] text-white outline-none focus:border-ice/40 transition-colors" />
           </Field>
           <Field label="Status">
             <Select value={form.status} onChange={v => set("status", v)} options={[{ value: "active", label: "Active" }, { value: "draft", label: "Draft" }]} />
@@ -3221,8 +3221,8 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
         </div>
       </div>
       <ModalFooter>
-        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
+        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold text-white/70 border border-white/[0.08] hover:text-white/95 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[length:var(--teks-kecil)] font-semibold bg-ice text-navy hover:bg-orange transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>

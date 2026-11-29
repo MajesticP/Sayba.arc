@@ -41,15 +41,15 @@ export default function PageHero({
         <PageTransition>
           <div className="max-w-3xl">
             {eyebrow && (
-              <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-orange-soft">
+              <p className="mb-4 text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.18em] text-orange-soft">
                 {eyebrow}
               </p>
             )}
-            <h1 className="max-w-[22ch] text-[27px] font-bold leading-[1.1] tracking-[-0.025em] text-ice md:text-[42px]">
+ <h1 className="max-w-[22ch] font-bold leading-[1.1] tracking-[-0.025em] text-ice text-[length:var(--teks-judul-1)]">
               {title}
             </h1>
             {subtitle && (
-              <p className="mt-5 max-w-[54ch] text-[13.5px] leading-relaxed text-ice/70 md:text-[16px]">
+ <p className="mt-5 max-w-[54ch] leading-relaxed text-ice/70 text-[length:var(--teks-badan)]">
                 {subtitle}
               </p>
             )}

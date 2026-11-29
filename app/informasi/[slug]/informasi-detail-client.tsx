@@ -150,7 +150,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
         <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 pt-20 pb-10 md:pt-28 md:pb-14">
           <PageTransition>
             {/* Breadcrumb */}
-            <nav className="flex items-center gap-1.5 text-[11.5px] mb-5 flex-wrap" style={{ color: "rgba(244,246,249,0.65)" }} aria-label="Breadcrumb">
+            <nav className="flex items-center gap-1.5 text-[length:var(--teks-kecil)] mb-5 flex-wrap" style={{ color: "rgba(244,246,249,0.65)" }} aria-label="Breadcrumb">
               <Link href="/" className="hover:text-ice transition-colors">Beranda</Link>
               <ChevronRight className="w-3 h-3 opacity-50" aria-hidden="true" />
               <Link href="/informasi" className="hover:text-ice transition-colors">Informasi</Link>
@@ -165,25 +165,25 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                   Berita: keduanya menandai hal yang sama, jadi tidak ada alasan
                   terlihat berbeda. */}
               <span
-                className="inline-block px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider text-ice"
+                className="inline-block px-3 py-1.5 rounded-lg text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-ice"
                 style={{ boxShadow: `inset 0 0 0 1.5px ${catColor}` }}
               >
                 {catLabel}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[11.5px]" style={{ color: "rgba(244,246,249,0.65)" }}>
+              <span className="inline-flex items-center gap-1.5 text-[length:var(--teks-kecil)]" style={{ color: "rgba(244,246,249,0.65)" }}>
                 <Clock className="w-3 h-3" aria-hidden="true" />
                 {article.read_minutes} menit baca
               </span>
               <span aria-hidden="true" style={{ color: "rgba(244,246,249,0.65)" }} className="opacity-50">·</span>
-              <span className="text-[11.5px]" style={{ color: "rgba(244,246,249,0.65)" }}>{formatInformasiDate(article.published_at)}</span>
+              <span className="text-[length:var(--teks-kecil)]" style={{ color: "rgba(244,246,249,0.65)" }}>{formatInformasiDate(article.published_at)}</span>
             </div>
 
-            <h1 className="text-[24px] md:text-[38px] font-bold leading-tight mb-4" style={{ color: ICE }}>
+ <h1 className=" text-[length:var(--teks-judul-1)] font-bold leading-tight mb-4" style={{ color: ICE }}>
               {article.title}
             </h1>
 
             {article.excerpt && (
-              <p className="text-[14px] md:text-[16px] leading-[1.75] mb-6 max-w-[68ch]" style={{ color: "rgba(244,246,249,0.78)" }}>
+ <p className=" text-[length:var(--teks-badan)] leading-[1.75] mb-6 max-w-[68ch]" style={{ color: "rgba(244,246,249,0.78)" }}>
                 {article.excerpt}
               </p>
             )}
@@ -191,14 +191,14 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t" style={{ borderColor: "rgba(244,246,249,0.18)" }}>
               <div className="flex items-center gap-3">
                 <div
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-black shrink-0"
+                  className="w-9 h-9 rounded-full flex items-center justify-center text-[length:var(--teks-meta)] font-black shrink-0"
                   style={{ backgroundColor: "rgba(244,246,249,0.14)", color: ICE }}
                 >
                   {article.author.charAt(0)}
                 </div>
                 <div>
-                  <div className="text-[13px] font-bold leading-tight" style={{ color: ICE }}>{article.author}</div>
-                  <div className="text-[11px] inline-flex items-center gap-1.5 mt-0.5" style={{ color: "rgba(244,246,249,0.65)" }}>
+                  <div className="text-[length:var(--teks-meta)] font-bold leading-tight" style={{ color: ICE }}>{article.author}</div>
+                  <div className="text-[length:var(--teks-mikro)] inline-flex items-center gap-1.5 mt-0.5" style={{ color: "rgba(244,246,249,0.65)" }}>
                     <Eye className="w-3 h-3" aria-hidden="true" />
                     {article.views.toLocaleString("id-ID")} kali dibaca
                   </div>
@@ -209,7 +209,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                 <button
                   type="button"
                   onClick={copyLink}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12px] font-semibold transition-colors hover:border-orange-soft hover:text-orange-soft"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[length:var(--teks-kecil)] font-semibold transition-colors hover:border-orange-soft hover:text-orange-soft"
                   style={{ borderColor: "rgba(244,246,249,0.25)", color: ICE, backgroundColor: "rgba(244,246,249,0.06)" }}
                 >
                   {copied ? (
@@ -226,7 +226,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                 </button>
                 <Link
                   href="/informasi"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12px] font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[length:var(--teks-kecil)] font-semibold transition-colors"
                   style={{ backgroundColor: ORANGE, color: NAVY }}
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -265,7 +265,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                   {article.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1 rounded-full text-[11px] font-semibold"
+                      className="px-3 py-1 rounded-full text-[length:var(--teks-mikro)] font-semibold"
                       style={{ backgroundColor: ICE, color: SLATE }}
                     >
                       #{tag}
@@ -282,10 +282,10 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                   <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style={{ backgroundColor: "rgba(240,122,38,0.15)", border: "1px solid rgba(240,122,38,0.3)" }}>
                     <MessageSquare className="w-5 h-5" style={{ color: ORANGE }} aria-hidden="true" />
                   </div>
-                  <h3 className="text-[18px] md:text-2xl font-black mb-2" style={{ color: ICE }}>
+                  <h3 className="text-[length:var(--teks-pimpin)] md:text-2xl font-black mb-2" style={{ color: ICE }}>
                     Ada pertanyaan tentang dokumen ini?
                   </h3>
-                  <p className="text-[13px] md:text-[15px] leading-relaxed mb-5 max-w-lg" style={{ color: "rgba(244,246,249,0.75)" }}>
+ <p className=" text-[length:var(--teks-badan)] leading-relaxed mb-5 max-w-lg" style={{ color: "rgba(244,246,249,0.75)" }}>
                     Tim teknis SAYBA ARC siap menjelaskan detail standar, alur kerja, atau kebutuhan khusus
                     instansi Anda.
                   </p>
@@ -304,7 +304,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                     </a>
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[13px] font-semibold transition-colors hover:bg-navy-700"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[length:var(--teks-meta)] font-semibold transition-colors hover:bg-navy-700"
                       style={{ backgroundColor: NAVY_800, color: ICE, border: "1px solid rgba(244,246,249,0.2)" }}
                     >
                       Halaman Kontak
@@ -322,7 +322,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                   <div className="rounded-2xl border p-5" style={{ backgroundColor: ICE, borderColor: ICE_LINE }}>
                     <div className="flex items-center gap-2 mb-3.5">
                       <ListOrdered className="w-4 h-4" style={{ color: SLATE }} aria-hidden="true" />
-                      <h3 className="text-[13px] font-black" style={{ color: NAVY }}>Daftar Isi</h3>
+                      <h3 className="text-[length:var(--teks-meta)] font-black" style={{ color: NAVY }}>Daftar Isi</h3>
                     </div>
                     <nav className="space-y-0.5">
                       {toc.map((h, i) => {
@@ -333,7 +333,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                             type="button"
                             onClick={() => goToHeading(h)}
                             aria-current={active ? "true" : undefined}
-                            className="block w-full text-left text-[12.5px] leading-snug py-1.5 pl-3 border-l-2 transition-colors duration-200"
+                            className="block w-full text-left text-[length:var(--teks-kecil)] leading-snug py-1.5 pl-3 border-l-2 transition-colors duration-200"
                             style={{
                               // Item aktif → WARNA yang berubah (teks navy + penanda
                               // orange + tint kategori). Ukuran & ketebalan huruf tetap
@@ -354,9 +354,9 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                 <div className="rounded-2xl border p-5" style={{ backgroundColor: ICE, borderColor: ICE_LINE }}>
                   <div className="flex items-center gap-2 mb-3.5">
                     <BookOpen className="w-4 h-4" style={{ color: SLATE }} aria-hidden="true" />
-                    <h3 className="text-[13px] font-black" style={{ color: NAVY }}>Detail Dokumen</h3>
+                    <h3 className="text-[length:var(--teks-meta)] font-black" style={{ color: NAVY }}>Detail Dokumen</h3>
                   </div>
-                  <dl className="space-y-2.5 text-[12px]">
+                  <dl className="space-y-2.5 text-[length:var(--teks-kecil)]">
                     {[
                       { k: "Kategori", v: catLabel },
                       { k: "Penulis", v: article.author },
@@ -374,7 +374,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                   <button
                     type="button"
                     onClick={copyLink}
-                    className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-panel border text-[12px] font-semibold transition-colors hover:border-orange hover:text-orange-text"
+                    className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-panel border text-[length:var(--teks-kecil)] font-semibold transition-colors hover:border-orange hover:text-orange-text"
                     style={{ borderColor: ICE_LINE, color: SLATE }}
                   >
                     {copied ? (
@@ -395,7 +395,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                   <div className="rounded-2xl border p-5" style={{ backgroundColor: ICE, borderColor: ICE_LINE }}>
                     <div className="flex items-center gap-2 mb-3.5">
                       <FileText className="w-4 h-4" style={{ color: SLATE }} aria-hidden="true" />
-                      <h3 className="text-[13px] font-black" style={{ color: NAVY }}>Dokumen Terkait</h3>
+                      <h3 className="text-[length:var(--teks-meta)] font-black" style={{ color: NAVY }}>Dokumen Terkait</h3>
                     </div>
                     <div className="space-y-1">
                       {related.map((r) => {
@@ -407,16 +407,16 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                             className="group block p-3 -mx-1 rounded-xl transition-colors hover:bg-navy/[0.04]"
                           >
                             <span
-                              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider mb-1.5"
+                              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider mb-1.5"
                               style={{ backgroundColor: `${rc.color}1f`, color: NAVY }}
                             >
                               <span className="w-1 h-1 rounded-full" style={{ backgroundColor: rc.color }} aria-hidden="true" />
                               {rc.label}
                             </span>
-                            <span className="block text-[12.5px] font-bold leading-snug line-clamp-2 mb-1 text-navy group-hover:text-orange-text transition-colors">
+                            <span className="block text-[length:var(--teks-kecil)] font-bold leading-snug line-clamp-2 mb-1 text-navy group-hover:text-orange-text transition-colors">
                               {r.title}
                             </span>
-                            <span className="text-[11px]" style={{ color: SLATE }}>
+                            <span className="text-[length:var(--teks-mikro)]" style={{ color: SLATE }}>
                               {formatInformasiDate(r.published_at)} · {r.read_minutes} mnt
                             </span>
                           </Link>
@@ -425,7 +425,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                     </div>
                     <Link
                       href="/informasi"
-                      className="mt-3.5 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-[12px] font-bold transition-colors hover:bg-navy-700"
+                      className="mt-3.5 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-[length:var(--teks-kecil)] font-bold transition-colors hover:bg-navy-700"
                       style={{ backgroundColor: NAVY, color: ICE }}
                     >
                       Lihat Semua Informasi

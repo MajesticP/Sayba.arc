@@ -40,7 +40,7 @@ export default function ContactPage() {
 
               {/* Info */}
               <div className="space-y-2.5 md:space-y-5">
-                <h2 className="text-[16px] md:text-2xl font-bold text-navy mb-3 md:mb-6">Informasi Kontak</h2>
+                <h2 className="text-[length:var(--teks-badan)] md:text-2xl font-bold text-navy mb-3 md:mb-6">Informasi Kontak</h2>
                 {contactPage.info.map((item, index) => (
                   /* Efek kartu disamakan dengan kartu di section lain:
                      sorot kursor (.kartu-sorot) plus kemiringan (TiltCard). */
@@ -53,16 +53,16 @@ export default function ContactPage() {
                         <DynamicIcon name={item.icon} color="#f07a26" size={16} />
                       </div>
                       <div>
-                        <div className="text-[11px] font-bold text-slate-brand uppercase tracking-wider">{item.label}</div>
-                        <div className="text-navy font-semibold text-[13.5px] md:text-[15.5px] break-words">{item.value}</div>
+                        <div className="text-[length:var(--teks-mikro)] font-bold text-slate-brand uppercase tracking-wider">{item.label}</div>
+ <div className="text-navy font-semibold text-[length:var(--teks-badan)] break-words">{item.value}</div>
                       </div>
                     </a>
                   </TiltCard>
                 ))}
 
-                <div className="kaca-gelap p-4 md:p-6 rounded-2xl relative overflow-hidden">
+                <div className="kaca-kartu-gelap p-4 md:p-6 rounded-2xl relative overflow-hidden">
                   <div className="absolute top-0 left-0 w-1 h-full bg-orange" />
-                  <p className="text-orange-soft text-[12.5px] md:text-sm leading-relaxed pl-3">
+                  <p className="text-orange-soft text-[length:var(--teks-kecil)] md:text-sm leading-relaxed pl-3">
                     Kami membalas pada hari kerja, lewat WhatsApp atau email. Untuk kebutuhan mendesak, WhatsApp adalah jalur tercepat.
                   </p>
                 </div>
@@ -76,8 +76,8 @@ export default function ContactPage() {
                   </svg>
                 </div>
                 <div>
-                  <h2 className="text-[16px] md:text-xl font-bold text-navy mb-1.5">Chat Langsung via WhatsApp</h2>
-                  <p className="text-slate-brand text-[12px] md:text-sm leading-relaxed max-w-xs">
+                  <h2 className="text-[length:var(--teks-badan)] md:text-xl font-bold text-navy mb-1.5">Chat Langsung via WhatsApp</h2>
+                  <p className="text-slate-brand text-[length:var(--teks-kecil)] md:text-sm leading-relaxed max-w-xs">
                     Cara tercepat menghubungi kami, ceritakan kebutuhan Anda dan tim kami akan merespons pada hari kerja.
                   </p>
                 </div>

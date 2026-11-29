@@ -108,13 +108,13 @@ export default function NewsList({
       <Band nada="gelap" id="berita-hero" garisAtas={false} className="pt-24 pb-10 md:pt-28 md:pb-14">
         <div className="band-isi">
           <div className="max-w-3xl">
-            <p className="animate-fade-in stagger-1 mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-orange-soft">
+            <p className="animate-fade-in stagger-1 mb-4 text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.18em] text-orange-soft">
               Berita
             </p>
-            <h1 className="animate-blur-in stagger-2 max-w-[22ch] text-[27px] font-bold leading-[1.1] tracking-[-0.025em] text-ice md:text-[42px]">
+ <h1 className="animate-blur-in stagger-2 max-w-[22ch] font-bold leading-[1.1] tracking-[-0.025em] text-ice text-[length:var(--teks-judul-1)]">
               Catatan Kerja &amp; Kabar Tim
             </h1>
-            <p className="animate-fade-in-up stagger-3 mt-5 max-w-[54ch] text-[13.5px] leading-relaxed text-ice/70 md:text-[16px]">
+ <p className="animate-fade-in-up stagger-3 mt-5 max-w-[54ch] leading-relaxed text-ice/70 text-[length:var(--teks-badan)]">
               Hal yang kami temui di lapangan, dan hal yang kami pelajari darinya.
             </p>
 
@@ -129,7 +129,7 @@ export default function NewsList({
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari berita atau topik…"
               aria-label="Cari berita"
-              className="search-no-native-clear w-full pl-11 pr-11 py-3.5 rounded-2xl bg-ice text-[14px] text-ink placeholder:text-ink/70 outline-none focus:ring-2 focus:ring-orange transition-all"
+              className="search-no-native-clear w-full pl-11 pr-11 py-3.5 rounded-2xl bg-ice text-[length:var(--teks-meta)] text-ink placeholder:text-ink/70 outline-none focus:ring-2 focus:ring-orange transition-all"
             />
             {search && (
               <button
@@ -153,8 +153,8 @@ export default function NewsList({
           {/* ── Belum ada berita ── */}
           {initialArticles.length === 0 && (
             <div className="py-20 text-center">
-              <h2 className="text-[17px] font-bold text-navy mb-2">Belum ada berita</h2>
-              <p className="text-[13.5px] text-slate-brand max-w-md mx-auto mb-6 leading-relaxed">
+              <h2 className="text-[length:var(--teks-pimpin)] font-bold text-navy mb-2">Belum ada berita</h2>
+              <p className="text-[length:var(--teks-meta)] text-slate-brand max-w-md mx-auto mb-6 leading-relaxed">
                 Kabar dan catatan proyek akan muncul di sini. Sementara itu, Anda bisa
                 membaca panduan kerja kami.
               </p>
@@ -198,7 +198,7 @@ export default function NewsList({
           {showSorotan && (
             <PageTransition>
               <section aria-label="Sorotan" className="mb-10 md:mb-14">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-orange-text mb-3.5">
+                <p className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-orange-text mb-3.5">
                   Sorotan
                 </p>
 
@@ -210,7 +210,7 @@ export default function NewsList({
                   return (
                     <Link
                       href={`/berita/${utama.slug}`}
-                      className="kartu-angkat-gelap kaca-gelap group block rounded-2xl md:rounded-3xl overflow-hidden mb-3.5 transition-all duration-200"
+                      className="kartu-angkat-gelap kaca-kartu-gelap group block rounded-2xl md:rounded-3xl overflow-hidden mb-3.5 transition-all duration-200"
                     >
                       <div className="grid grid-cols-1 md:grid-cols-[1.15fr_1fr]">
                         {img && (
@@ -225,22 +225,22 @@ export default function NewsList({
                         )}
                         <span className="block p-6 md:p-9">
                           <span className="inline-flex items-center gap-2 mb-3">
-                            <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-orange text-navy text-[11px] font-black tabular-nums shrink-0">
+                            <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-orange text-navy text-[length:var(--teks-mikro)] font-black tabular-nums shrink-0">
                               1
                             </span>
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-orange-soft">
+                            <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-orange-soft">
                               Sorotan Utama
                             </span>
                           </span>
-                          <h2 className="block text-[19px] md:text-[26px] font-bold text-ice leading-snug mb-3 group-hover:text-orange-soft transition-colors">
+ <h2 className="block text-[length:var(--teks-judul-2)] font-bold text-ice leading-snug mb-3 group-hover:text-orange-soft transition-colors">
                             {utama.title}
                           </h2>
                           {utama.excerpt && (
-                            <p className="text-ice/75 text-[13.5px] md:text-[15px] leading-relaxed line-clamp-3 mb-5">
+ <p className="text-ice/75 text-[length:var(--teks-badan)] leading-relaxed line-clamp-3 mb-5">
                               {utama.excerpt}
                             </p>
                           )}
-                          <span className="flex items-center flex-wrap gap-x-3 gap-y-1.5 text-[11.5px] text-ice/70">
+                          <span className="flex items-center flex-wrap gap-x-3 gap-y-1.5 text-[length:var(--teks-kecil)] text-ice/70">
                             <span className="text-orange-soft font-semibold">{kat.label}</span>
                             <span aria-hidden="true">·</span>
                             <span>{formatNewsDate(utama.published_at)}</span>
@@ -272,22 +272,22 @@ export default function NewsList({
                             </span>
                           ) : (
                             <span className="relative w-24 sm:w-28 aspect-square rounded-xl overflow-hidden bg-ice-dim shrink-0 flex items-center justify-center">
-                              <span className="text-[28px] font-bold text-navy/25 select-none" aria-hidden="true">
+                              <span className="text-[length:var(--teks-judul-2)] font-bold text-navy/25 select-none" aria-hidden="true">
                                 {item.title.charAt(0)}
                               </span>
                             </span>
                           )}
                           <span className="flex flex-col flex-1 min-w-0 justify-center">
                             <span className="flex items-center gap-2 mb-1.5">
-                              <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-orange/15 text-orange-text text-[11px] font-black tabular-nums shrink-0">
+                              <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-orange/15 text-orange-text text-[length:var(--teks-mikro)] font-black tabular-nums shrink-0">
                                 {i + 2}
                               </span>
-                              <span className="text-[11px] font-bold text-orange-text truncate">{kat.label}</span>
+                              <span className="text-[length:var(--teks-mikro)] font-bold text-orange-text truncate">{kat.label}</span>
                             </span>
-                            <span className="block text-[13.5px] md:text-[14.5px] font-bold text-navy leading-snug line-clamp-2 group-hover:text-orange-text transition-colors">
+ <span className="block text-[length:var(--teks-badan)] font-bold text-navy leading-snug line-clamp-2 group-hover:text-orange-text transition-colors">
                               {item.title}
                             </span>
-                            <span className="text-[11px] text-slate-brand mt-1.5">
+                            <span className="text-[length:var(--teks-mikro)] text-slate-brand mt-1.5">
                               {formatNewsDate(item.published_at)} · {item.read_minutes} mnt
                             </span>
                           </span>
@@ -303,9 +303,9 @@ export default function NewsList({
           {/* ── Toolbar ── */}
           {initialArticles.length > 0 && (
             <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-ice-line">
-              <h2 className="text-[17px] md:text-2xl font-bold text-navy">
+              <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-navy">
                 {activeCategory === "semua" ? "Semua Berita" : catOf(activeCategory).label}
-                <span className="ml-2 text-[12.5px] font-medium text-slate-brand align-middle tabular-nums">
+                <span className="ml-2 text-[length:var(--teks-kecil)] font-medium text-slate-brand align-middle tabular-nums">
                   {filtered.length} artikel
                 </span>
               </h2>
@@ -315,8 +315,8 @@ export default function NewsList({
           {/* ── Kosong karena filter ── */}
           {initialArticles.length > 0 && filtered.length === 0 && (
             <div className="py-16 text-center">
-              <h3 className="text-[15px] font-bold text-navy mb-1.5">Tidak ada berita yang cocok</h3>
-              <p className="text-[13.5px] text-slate-brand max-w-md mx-auto mb-5">
+              <h3 className="text-[length:var(--teks-badan)] font-bold text-navy mb-1.5">Tidak ada berita yang cocok</h3>
+              <p className="text-[length:var(--teks-meta)] text-slate-brand max-w-md mx-auto mb-5">
                 {search
                   ? `Tidak ada hasil untuk "${search}". Coba kata kunci lain.`
                   : "Belum ada berita pada kategori ini."}
@@ -370,18 +370,18 @@ export default function NewsList({
 
                       <span className="flex flex-col flex-1 min-w-0 py-1">
                         <span className="flex items-center gap-2.5 flex-wrap mb-1.5">
-                          <span className="text-[11.5px] font-semibold text-orange-text">
+                          <span className="text-[length:var(--teks-kecil)] font-semibold text-orange-text">
                             {cat.label}
                           </span>
                           <span aria-hidden="true" className="text-slate-brand">·</span>
-                          <span className="inline-flex items-center gap-1 text-[11.5px] text-slate-brand">
+                          <span className="inline-flex items-center gap-1 text-[length:var(--teks-kecil)] text-slate-brand">
                             <Clock className="w-3 h-3" aria-hidden="true" />
                             {article.read_minutes} mnt
                           </span>
                           {article.views > 0 && (
                             <>
                               <span aria-hidden="true" className="text-slate-brand">·</span>
-                              <span className="inline-flex items-center gap-1 text-[11.5px] text-slate-brand">
+                              <span className="inline-flex items-center gap-1 text-[length:var(--teks-kecil)] text-slate-brand">
                                 <Eye className="w-3 h-3" aria-hidden="true" />
                                 {article.views.toLocaleString("id-ID")}
                               </span>
@@ -389,18 +389,18 @@ export default function NewsList({
                           )}
                         </span>
 
-                        <span className="block text-[16px] md:text-[18px] font-bold text-navy leading-snug mb-1.5 line-clamp-2 group-hover:text-orange-text transition-colors">
+ <span className="block text-[length:var(--teks-pimpin)] font-bold text-navy leading-snug mb-1.5 line-clamp-2 group-hover:text-orange-text transition-colors">
                           {article.title}
                         </span>
 
                         {article.excerpt && (
-                          <span className="block text-[13.5px] text-slate-brand leading-relaxed line-clamp-2 mb-3">
+                          <span className="block text-[length:var(--teks-meta)] text-slate-brand leading-relaxed line-clamp-2 mb-3">
                             {article.excerpt}
                           </span>
                         )}
 
                         <span className="mt-auto flex items-center justify-between gap-2 pt-2 border-t border-ice-line">
-                          <span className="text-[11.5px] text-slate-brand">
+                          <span className="text-[length:var(--teks-kecil)] text-slate-brand">
                             {formatNewsDate(article.published_at)}
                           </span>
                           <ArrowRight
@@ -439,14 +439,14 @@ function FilterChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold border transition-colors ${
+      className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[length:var(--teks-meta)] font-semibold border transition-colors ${
         active
           ? "bg-navy text-ice border-navy"
           : "bg-panel text-slate-brand border-ice-line hover:border-orange hover:text-navy"
       }`}
     >
       {label}
-      <span className={`text-[11px] tabular-nums ${active ? "text-ice/70" : "text-slate-brand"}`}>
+      <span className={`text-[length:var(--teks-mikro)] tabular-nums ${active ? "text-ice/70" : "text-slate-brand"}`}>
         {count}
       </span>
     </button>

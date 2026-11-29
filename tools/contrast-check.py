@@ -51,16 +51,21 @@ medan = over((32, 96, 168, 0.45), MAT)
 terang = over((255, 255, 255, 0.16), medan)
 
 # ── Permukaan publik (nilai = token di app/globals.css) ─────────────────────
-panel = over((255, 255, 255, 0.90), terang)          # --kaca-panel-berat
-panel_hp = over((255, 255, 255, 0.94), terang)       # --kaca-panel (ponsel)
-kartu = over((255, 255, 255, 0.62), panel)           # --kaca-kartu
-kartu_hover = over((255, 255, 255, 0.82), panel)     # --kaca-kartu-hover
-# v2.1: panel gelap = isian NAVY, bukan putih. Yang diuji adalah yang PALING
-# tembus (>=768px, alpha .62) di atas latar paling terang: itu kasus terburuk.
-panel_gelap = over((17, 42, 70, 0.72), terang)       # --kaca-panel-gelap (ponsel)
-panel_gelap_berat = over((17, 42, 70, 0.62), terang)  # --...-berat >=768px
-kartu_gelap = over((17, 42, 70, 0.94), panel)        # .kaca-gelap di panel terang
-kartu_gelap_d = over((17, 42, 70, 0.90), panel)      # .kaca-gelap >=768px
+# v4.0: pita terang = KERTAS SOLID #f7f6f3, bukan putih tembus pandang.
+# Diukur: putih tembus di atas meja navy selalu terbaca abu (0.80 -> 207;
+# 0.90 -> 231). Untuk putih butuh 0.97 dan di situ blur tak terlihat.
+PITA = hexrgb("#f7f6f3")                             # .band[data-nada="terang"]
+panel = PITA                                         # alias: pita terang
+panel_hp = PITA
+# Kartu di atas pita: isi putih 0.62 (--kaca-kartu), rim tidak mengubah warna
+# isi, jadi yang diuji tetap komposit isi.
+kartu = over((255, 255, 255, 0.62), PITA)
+kartu_hover = over((255, 255, 255, 0.86), PITA)
+# Pita gelap = navy pekat; kartu gelap di atasnya memakai isi putih 0.07.
+panel_gelap = MAT
+panel_gelap_berat = MAT
+kartu_gelap = over((17, 42, 70, 0.90), PITA)         # di pita TERANG
+kartu_gelap_d = over((255, 255, 255, 0.07), MAT)     # di pita GELAP
 
 # ── Kapsul header: navy 86% (--kaca-header). Diuji di atas DUA latar ────────
 # karena header fixed dan apa pun bisa lewat di bawahnya. Kasus terburuknya
@@ -175,6 +180,19 @@ CASES = [
     ("bahaya-terang on chip bahaya",             hexrgb("#f0b3af"), over((179, 38, 30, 0.20), admin_panel), 4.5),
     ("putih on tombol bahaya",                   (255, 255, 255),   hexrgb("#b3261e"), 4.5),
     ("putih on tombol peringatan",               (255, 255, 255),   hexrgb("#8a5a00"), 4.5),
+    # ── v4.0: pita kertas + kartu gelap di atasnya ──
+    ("navy on pita kertas",                     NAVY,              PITA,              4.5),
+    ("ink on pita kertas",                      hexrgb("#2a2b2e"), PITA,              4.5),
+    ("slate on pita kertas",                    hexrgb("#5a5c62"), PITA,              4.5),
+    ("orange-text on pita kertas",              hexrgb("#a34b09"), PITA,              4.5),
+    ("ice on kartu gelap (pita terang)",        ICE,               kartu_gelap,       4.5),
+    ("ice/85 on kartu gelap (pita terang)",     alpha_ice(.85, kartu_gelap), kartu_gelap, 4.5),
+    ("orange-soft on kartu gelap (pita terang)",hexrgb("#f8b27c"), kartu_gelap,       4.5),
+    ("ice on kartu gelap (pita gelap)",         ICE,               kartu_gelap_d,     4.5),
+    ("orange-soft on kartu gelap (pita gelap)", hexrgb("#f8b27c"), kartu_gelap_d,     4.5),
+    ("navy on kartu kaca",                      NAVY,              kartu,             4.5),
+    ("slate on kartu kaca",                     hexrgb("#5a5c62"), kartu,             4.5),
+    ("orange-text on kartu kaca",               hexrgb("#a34b09"), kartu,             4.5),
     ("ice on well tenggelam admin",              ICE,               over((3, 10, 20, 0.22), admin_panel), 4.5),
     ("ice-65 on well tenggelam admin",           alpha_ice(.65, over((3, 10, 20, 0.22), admin_panel)), over((3, 10, 20, 0.22), admin_panel), 4.5),
 ]

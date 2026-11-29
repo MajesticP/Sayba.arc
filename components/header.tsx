@@ -71,7 +71,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
                 decoding="async"
                 className="h-8 w-8 rounded-md object-contain"
               />
-              <span className="font-bold text-[15px] text-ice tracking-tight group-hover:text-orange-soft transition-colors">
+              <span className="font-bold text-[length:var(--teks-badan)] text-ice tracking-tight group-hover:text-orange-soft transition-colors">
                 {siteConfig.name}
               </span>
             </Link>
@@ -83,7 +83,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`text-[13.5px] font-medium transition-colors duration-200 relative group ${
+                  className={`text-[length:var(--teks-meta)] font-medium transition-colors duration-200 relative group ${
                     isActive(item.href) ? "text-ice" : "text-ice/75 hover:text-ice"
                   }`}
                 >
@@ -103,7 +103,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
             {ctaText && ctaHref ? (
               <Link
                 href={ctaHref}
-                className="hidden md:inline-flex items-center px-4 py-2 rounded-full text-[13.5px] font-bold text-navy bg-orange hover:bg-orange-soft transition-colors"
+                className="hidden md:inline-flex items-center px-4 py-2 rounded-full text-[length:var(--teks-meta)] font-bold text-navy bg-orange hover:bg-orange-soft transition-colors"
               >
                 {ctaText}
               </Link>
@@ -137,7 +137,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
                     href={item.href}
                     onClick={() => setIsOpen(false)}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`py-2.5 px-3 rounded-xl text-[13.5px] font-medium transition-colors ${
+                    className={`py-2.5 px-3 rounded-xl text-[length:var(--teks-meta)] font-medium transition-colors ${
                       isActive(item.href)
                         ? "text-ice bg-ice/12"
                         : "text-ice/75 hover:text-ice hover:bg-ice/8"
@@ -150,7 +150,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
                   <Link
                     href={ctaHref}
                     onClick={() => setIsOpen(false)}
-                    className="mt-1.5 py-2.5 px-3 rounded-xl text-[13.5px] font-bold text-navy bg-orange hover:bg-orange-soft transition-colors text-center"
+                    className="mt-1.5 py-2.5 px-3 rounded-xl text-[length:var(--teks-meta)] font-bold text-navy bg-orange hover:bg-orange-soft transition-colors text-center"
                   >
                     {ctaText}
                   </Link>

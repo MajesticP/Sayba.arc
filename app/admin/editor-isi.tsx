@@ -203,7 +203,7 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
       onClick={onClick}
       title={label}
       aria-label={label}
-      className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-medium text-white/75 hover:text-white hover:bg-white/[0.08] transition-colors"
+      className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[length:var(--teks-mikro)] font-medium text-white/75 hover:text-white hover:bg-white/[0.08] transition-colors"
     >
       {ikon}
       <span className="hidden sm:inline whitespace-nowrap">{label}</span>
@@ -221,7 +221,7 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
               type="button"
               onClick={() => gantiMode(m)}
               className={cn(
-                "flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors",
+                "flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[length:var(--teks-mikro)] font-semibold transition-colors",
                 mode === m ? "bg-ice/15 text-ice" : "text-white/70 hover:text-white/95"
               )}
             >
@@ -231,7 +231,7 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
           ))}
         </div>
 
-        <span className="text-[11px] text-white/65 ml-auto whitespace-nowrap">
+        <span className="text-[length:var(--teks-mikro)] text-white/65 ml-auto whitespace-nowrap">
           {jumlahKata > 0 ? `${jumlahKata.toLocaleString("id-ID")} kata` : "belum ada isi"}
         </span>
 
@@ -240,7 +240,7 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
             type="button"
             onClick={() => onUsulWaktuBaca(perkiraanMenit)}
             title={`Isi kolom Waktu Baca dengan ${perkiraanMenit} menit`}
-            className="flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold text-ice bg-ice/10 hover:bg-ice/20 transition-colors whitespace-nowrap"
+            className="flex items-center gap-1 px-2 py-1 rounded-md text-[length:var(--teks-mikro)] font-semibold text-ice bg-ice/10 hover:bg-ice/20 transition-colors whitespace-nowrap"
           >
             <Wand2 size={11} />
             {perkiraanMenit} mnt
@@ -287,36 +287,36 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
       {/* ── Dialog tabel: muncul tepat di bawah tombolnya, bukan modal baru ── */}
       {mode === "tulis" && dialogTabel && (
         <div className="flex flex-wrap items-center gap-2 px-3 py-2.5 border-b border-white/[0.07] bg-ice/[0.06]">
-          <span className="text-[11px] font-semibold text-ice">Sisipkan tabel</span>
-          <label className="flex items-center gap-1.5 text-[11px] text-white/70">
+          <span className="text-[length:var(--teks-mikro)] font-semibold text-ice">Sisipkan tabel</span>
+          <label className="flex items-center gap-1.5 text-[length:var(--teks-mikro)] text-white/70">
             Kolom
             <input
               type="number" min={2} max={8} value={kolomTabel}
               onChange={(e) => setKolomTabel(Number(e.target.value))}
-              className="w-12 bg-topeng-tipis border border-white/[0.08] rounded-md px-1.5 py-0.5 text-[11px] text-white outline-none focus:border-ice/40"
+              className="w-12 bg-topeng-tipis border border-white/[0.08] rounded-md px-1.5 py-0.5 text-[length:var(--teks-mikro)] text-white outline-none focus:border-ice/40"
             />
           </label>
-          <label className="flex items-center gap-1.5 text-[11px] text-white/70">
+          <label className="flex items-center gap-1.5 text-[length:var(--teks-mikro)] text-white/70">
             Baris isi
             <input
               type="number" min={1} max={20} value={barisTabel}
               onChange={(e) => setBarisTabel(Number(e.target.value))}
-              className="w-12 bg-topeng-tipis border border-white/[0.08] rounded-md px-1.5 py-0.5 text-[11px] text-white outline-none focus:border-ice/40"
+              className="w-12 bg-topeng-tipis border border-white/[0.08] rounded-md px-1.5 py-0.5 text-[length:var(--teks-mikro)] text-white outline-none focus:border-ice/40"
             />
           </label>
           <button
             type="button" onClick={sisipTabel}
-            className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-ice text-navy hover:bg-ice/90 transition-colors"
+            className="px-2.5 py-1 rounded-md text-[length:var(--teks-mikro)] font-semibold bg-ice text-navy hover:bg-ice/90 transition-colors"
           >
             Sisipkan
           </button>
           <button
             type="button" onClick={() => setDialogTabel(false)}
-            className="px-2 py-1 rounded-md text-[11px] text-white/70 hover:text-white/95 transition-colors"
+            className="px-2 py-1 rounded-md text-[length:var(--teks-mikro)] text-white/70 hover:text-white/95 transition-colors"
           >
             Batal
           </button>
-          <span className="text-[11px] text-white/65 w-full">
+          <span className="text-[length:var(--teks-mikro)] text-white/65 w-full">
             Kerangka tabel disisipkan siap diisi. Ganti tulisan &quot;Kolom 1&quot; dan &quot;Isi&quot; dengan isi sebenarnya.
           </span>
         </div>
@@ -326,7 +326,7 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
       {mode === "tulis" && dialogGambar && (
         <div className="px-3 py-2.5 border-b border-white/[0.07] bg-ice/[0.06] space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-semibold text-ice">Sisipkan gambar</span>
+            <span className="text-[length:var(--teks-mikro)] font-semibold text-ice">Sisipkan gambar</span>
             <input
               type="url"
               value={tautanGambar}
@@ -334,29 +334,29 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
               onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); sisipGambar() } }}
               placeholder="Tempel tautan gambar di sini, lalu tekan Enter"
               autoFocus
-              className="flex-1 min-w-[200px] bg-topeng-tipis border border-white/[0.08] rounded-md px-2 py-1 text-[11.5px] text-white placeholder:text-white/75 outline-none focus:border-ice/40"
+              className="flex-1 min-w-[200px] bg-topeng-tipis border border-white/[0.08] rounded-md px-2 py-1 text-[length:var(--teks-kecil)] text-white placeholder:text-white/75 outline-none focus:border-ice/40"
             />
             <input
               type="text"
               value={keteranganGambar}
               onChange={(e) => setKeteranganGambar(e.target.value)}
               placeholder="Keterangan (opsional)"
-              className="w-[170px] bg-topeng-tipis border border-white/[0.08] rounded-md px-2 py-1 text-[11.5px] text-white placeholder:text-white/75 outline-none focus:border-ice/40"
+              className="w-[170px] bg-topeng-tipis border border-white/[0.08] rounded-md px-2 py-1 text-[length:var(--teks-kecil)] text-white placeholder:text-white/75 outline-none focus:border-ice/40"
             />
             <button
               type="button" onClick={sisipGambar} disabled={!tautanGambar.trim()}
-              className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-ice text-navy hover:bg-ice/90 transition-colors disabled:opacity-40"
+              className="px-2.5 py-1 rounded-md text-[length:var(--teks-mikro)] font-semibold bg-ice text-navy hover:bg-ice/90 transition-colors disabled:opacity-40"
             >
               Sisipkan
             </button>
             <button
               type="button" onClick={() => { setDialogGambar(false); setTautanGambar(""); setKeteranganGambar("") }}
-              className="px-2 py-1 rounded-md text-[11px] text-white/70 hover:text-white/95 transition-colors"
+              className="px-2 py-1 rounded-md text-[length:var(--teks-mikro)] text-white/70 hover:text-white/95 transition-colors"
             >
               Batal
             </button>
           </div>
-          <p className="text-[11px] text-white/65">
+          <p className="text-[length:var(--teks-mikro)] text-white/65">
             Tautan dari mana pun bisa dipakai (Google Drive, galeri, atau tautan gambar lain). Gambarnya
             otomatis disajikan lewat situs ini, jadi tidak akan diblokir kebijakan keamanan.
           </p>
@@ -372,7 +372,7 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
           onKeyDown={papanTunjuk}
           rows={14}
           placeholder={"Tulis isi artikel di sini, lalu pakai tombol di atas untuk mengatur bentuknya.\n\nTidak perlu menulis penanda apa pun secara manual."}
-          className="w-full bg-transparent px-3 py-2.5 text-[13px] leading-relaxed text-white placeholder:text-white/75 outline-none resize-y font-mono"
+          className="w-full bg-transparent px-3 py-2.5 text-[length:var(--teks-meta)] leading-relaxed text-white placeholder:text-white/75 outline-none resize-y font-mono"
         />
       ) : (
         <div className="max-h-[420px] overflow-y-auto bg-panel">
@@ -381,7 +381,7 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
               <IsiArtikel body={value} />
             </div>
           ) : (
-            <p className="px-4 py-8 text-center text-[12.5px] text-white/65">
+            <p className="px-4 py-8 text-center text-[length:var(--teks-kecil)] text-white/65">
               Belum ada isi untuk dipratinjau.
             </p>
           )}
@@ -399,21 +399,21 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
             size={12}
             className={cn("text-white/65 transition-transform", panduanBuka && "rotate-180")}
           />
-          <span className="text-[11px] font-semibold text-white/70">
+          <span className="text-[length:var(--teks-mikro)] font-semibold text-white/70">
             Panduan penulisan &amp; pintasan papan tunjuk
           </span>
         </button>
 
         {panduanBuka && (
           <div className="px-3 pb-3 space-y-2.5">
-            <p className="text-[11px] text-white/65 leading-relaxed">
+            <p className="text-[length:var(--teks-mikro)] text-white/65 leading-relaxed">
               Semua tombol di atas bekerja pada teks yang sedang disorot. Kalau tidak ada yang disorot,
               penanda disisipkan beserta contoh isi yang sudah tersorot — tinggal diketik penggantinya.
               Menekan tombol yang sama dua kali akan melepas penandanya.
             </p>
             <div className="flex flex-wrap gap-1.5">
               {[["Ctrl+B", "Tebal"], ["Ctrl+I", "Miring"], ["Ctrl+E", "Kode"], ["Ctrl+K", "Tautan"]].map(([kunci, arti]) => (
-                <span key={kunci} className="flex items-center gap-1.5 text-[11px] text-white/65">
+                <span key={kunci} className="flex items-center gap-1.5 text-[length:var(--teks-mikro)] text-white/65">
                   <code className="font-mono font-bold text-white/75 bg-topeng-tipis px-1.5 py-0.5 rounded">{kunci}</code>
                   {arti}
                 </span>
@@ -422,10 +422,10 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 pt-1 border-t border-white/[0.06]">
               {PANDUAN_TULIS.map((t) => (
                 <div key={t.sintaks} className="flex items-baseline gap-2.5">
-                  <code className="text-[11px] font-mono font-bold text-ice/70 bg-ice/10 px-1.5 py-0.5 rounded shrink-0 min-w-[6.5rem]">
+                  <code className="text-[length:var(--teks-mikro)] font-mono font-bold text-ice/70 bg-ice/10 px-1.5 py-0.5 rounded shrink-0 min-w-[6.5rem]">
                     {t.sintaks}
                   </code>
-                  <span className="text-[11px] text-white/65 leading-snug">{t.arti}</span>
+                  <span className="text-[length:var(--teks-mikro)] text-white/65 leading-snug">{t.arti}</span>
                 </div>
               ))}
             </div>

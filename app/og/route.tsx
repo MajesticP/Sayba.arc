@@ -33,7 +33,7 @@ export async function GET() {
             fontSize: '80px',
             fontWeight: 'bold',
             color: 'white',
-            backdropFilter: 'blur(10px)',
+            backdropFilter: "blur(16px)",
           }}
         >
           SA

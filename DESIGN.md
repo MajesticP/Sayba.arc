@@ -5,6 +5,34 @@ situs publik **dan panel admin**. Setiap keputusan warna harus bisa dijelaskan
 dalam satu baris, dan setiap angka di dokumen ini harus bisa diproduksi ulang
 oleh salah satu skrip di bagian Verifikasi.
 
+**Versi 4.0 (Editorial Bands + Kaca Berim).** Menggantikan v3.0, v2.1, v2.0,
+dan v1.1. Fitur, konten, struktur data, dan kontrak API **tidak berubah**.
+
+Amendemen v4.0 atas v3.0 — tiga mekanisme yang diambil dari repo referensi
+terverifikasi, dengan warna dan isi tetap milik SAYBA ARC:
+
+1. **Rim kaca (mekanisme dari `crenspire/glass-ui`, MIT).**
+   v3.0 menulis garis tepi satu warna + `inset` highlight. Hasilnya kaca
+   pekat terbaca sebagai kotak: tepinya rata di semua sisi. v4.0 memakai
+   `background` dua lapis — lapisan isi di `padding-box`, lapisan tepi di
+   `border-box` — dengan gradien 135° dari putih 92% → 30% → 92%. Tepi
+   menangkap cahaya di kiri-atas dan kanan-bawah sekaligus, searah lampu
+   meja situs ini. Tanpa pseudo-element, jadi tidak berebut dengan `::before`
+   yang sudah dipakai garis pita. `border: 1px solid transparent` wajib ada:
+   `border-box` background hanya terlihat di area border.
+2. **Skala tipografi fluid (mekanisme dari `sahiltolani30/interior-design-
+   template`, MIT).** v3.0 memakai 462 pemakaian `text-[Npx]` dengan 35 nilai
+   berbeda dan tanpa skala. v4.0 memakai 10 token `clamp()` dengan satu rasio;
+   ukuran berubah mulus tanpa lompatan breakpoint. Prefix `sm:`/`md:`/`lg:`
+   dibuang karena `clamp()` sudah mengurus seluruh rentang.
+3. **`prefers-reduced-transparency`.** Situs sudah menghormati
+   `prefers-reduced-motion`, tapi belum transparansi. Pengguna yang meminta
+   transparansi dikurangi kini mendapat permukaan pekat tanpa blur.
+
+Yang **tidak** diambil dari referensi: palet (tetap navy + orange — identitas
+merek), animasi GSAP/preloader/Ken Burns (MOTION dial tetap 2, nol dependensi
+animasi baru), dan efek lensa WebGL (terlalu berat untuk situs B2B).
+
 **Versi 3.0 (Editorial Bands).** Menggantikan v2.1 (Glass + Admin), v2.0
 (Glass), dan v1.1 (Executive Navy / meja potong terang). Fitur, konten,
 struktur data, dan kontrak API **tidak berubah**; yang berubah adalah
@@ -328,6 +356,40 @@ karena pada ukuran 44px dan 20px tidak ada yang bisa dibiaskan.
 
 Target sentuh ikut dibetulkan di tempat yang sama: panah banner naik dari
 36×36px ke **44×44px**.
+
+### Skala tipografi fluid (v4.0)
+
+Satu sumber: `app/band.css`. Semua ukuran memakai `clamp()` dengan nilai
+bawah 320px dan atas 1440px. Tidak ada `text-[Npx]` di komponen.
+
+| Token | 320px | 1440px | Dipakai di |
+|---|---|---|---|
+| `--teks-mikro` | 11px | 12px | label, badge, eyebrow, meta terkecil |
+| `--teks-kecil` | 12px | 13px | nomor dokumen, tanggal |
+| `--teks-meta` | 13px | 14px | keterangan section, teks sekunder |
+| `--teks-badan` | 14px | 16px | paragraf badan |
+| `--teks-pimpin` | 16px | 19px | angka statistik, judul kartu besar |
+| `--teks-judul-kartu` | 15px | 18px | judul kartu |
+| `--teks-judul-3` | 18px | 24px | sub-judul |
+| `--teks-judul-2` | 23px | 38px | judul section |
+| `--teks-judul-1` | 28px | 54px | judul halaman, hero |
+| `--teks-display` | 40px | 88px | angka 404 |
+
+Lantai 11px tetap berlaku: `--teks-mikro` tidak pernah di bawah 11px.
+Tidak ada pengecualian.
+
+### Kaca berim (v4.0)
+
+| Token | Nilai | Peran |
+|---|---|---|
+| `--kaca-rim-atas` | `rgba(255,255,255,.92)` | ujung terang gradien tepi, permukaan terang |
+| `--kaca-rim-bawah` | `rgba(255,255,255,.30)` | ujung redup gradien tepi |
+| `--kaca-rim-atas-gelap` | `rgba(255,255,255,.22)` | versi permukaan gelap |
+| `--kaca-rim-bawah-gelap` | `rgba(255,255,255,.06)` | versi permukaan gelap |
+
+Kelas: `.kaca-kartu` (isi putih 62% di pita terang), `.kaca-kartu-gelap`
+(isi navy 90% di pita terang; isi putih 7% di pita gelap). Keduanya memakai
+gradien tepi 135° yang sama.
 
 ## Tipografi
 

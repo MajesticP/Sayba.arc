@@ -128,16 +128,16 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
       aria-roledescription="Alur proses kerja"
     >
       <div className="flex items-end justify-between gap-4 mb-1.5">
-        <h2 id="process-flow-title" className="text-[18px] md:text-2xl font-bold text-navy">
+        <h2 id="process-flow-title" className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-navy">
           Proses Kerja Layanan
         </h2>
         {/* "Tahap 3 dari 6" lebih informatif daripada titik polos, dan sekaligus
             memberi tahu bahwa bagian ini memang berganti-ganti. */}
-        <span className="text-[12px] text-slate-brand tabular-nums whitespace-nowrap" aria-live="polite">
+        <span className="text-[length:var(--teks-kecil)] text-slate-brand tabular-nums whitespace-nowrap" aria-live="polite">
           Tahap {aktif + 1} dari {items.length}
         </span>
       </div>
-      <p className="text-[14px] text-slate-brand mb-6 md:mb-8 max-w-2xl">
+      <p className="text-[length:var(--teks-meta)] text-slate-brand mb-6 md:mb-8 max-w-2xl">
         Enam tahap yang kami lalui bersama klien, dari konsultasi awal sampai serah terima berkas.
         Klik salah satu nomor untuk melihat penjelasannya.
       </p>
@@ -202,7 +202,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                       onClick={() => pindah(i)}
                       aria-label={`Tahap ${i + 1}: ${step.title}`}
                       aria-current={ini ? "step" : undefined}
-                      className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-[13px] font-bold tabular-nums transition-all ease-out ${durasi} ${
+                      className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-[length:var(--teks-meta)] font-bold tabular-nums transition-all ease-out ${durasi} ${
                         ini || lewat
                           ? "border-orange bg-orange text-white"
                           : "border-ice-line bg-panel text-slate-brand hover:border-orange/50 hover:text-orange-text"
@@ -225,7 +225,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                         tahap aktif sudah tampil di kotak penjelasan di bawahnya,
                         jadi di sini cukup lingkarannya saja. */}
                     <span
-                      className={`mt-2.5 hidden sm:block text-[12.5px] leading-snug transition-colors ${durasiIsi} ${
+                      className={`mt-2.5 hidden sm:block text-[length:var(--teks-kecil)] leading-snug transition-colors ${durasiIsi} ${
                         ini ? "font-bold text-navy" : "font-medium text-slate-brand"
                       }`}
                     >
@@ -243,9 +243,9 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
               batasnya tidak terbaca. */}
           <div className="mt-6 md:mt-7 rounded-xl border border-navy/10 bg-ice-sunken overflow-hidden">
             <div className="flex items-center gap-3 px-4 md:px-5 py-2.5 border-b border-ice-line">
-              <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-orange-text min-w-0">
+              <span className="flex items-center gap-2 text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-orange-text min-w-0">
                 <span
-                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-orange text-white text-[11px] tabular-nums"
+                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-orange text-white text-[length:var(--teks-mikro)] tabular-nums"
                   aria-hidden="true"
                 >
                   {aktif + 1}
@@ -278,7 +278,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
             {/* Kunci `aktif` pada pembungkus: React memasang ulang isinya tiap
                 tahap berganti, sehingga animasi masuknya berjalan lagi. */}
             <div key={aktif} className={`px-4 md:px-5 py-4 ${kurangiGerak ? "" : "animate-masuk"}`}>
-              <p className="text-[13.5px] md:text-[14.5px] leading-relaxed text-slate-brand max-w-[62ch]">
+ <p className=" text-[length:var(--teks-badan)] leading-relaxed text-slate-brand max-w-[62ch]">
                 {items[aktif].description || "Penjelasan tahap ini belum diisi."}
               </p>
             </div>

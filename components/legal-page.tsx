@@ -71,7 +71,7 @@ export default function LegalPage({ dok }: { dok: LegalDokumen }) {
             terstruktur saja: pembaca perlu tahu posisinya sekarang, dan
             mesin pencari membaca yang sama. */}
         <nav
-          className="flex items-center justify-center gap-1.5 text-[11.5px] mt-5 flex-wrap"
+          className="flex items-center justify-center gap-1.5 text-[length:var(--teks-kecil)] mt-5 flex-wrap"
           style={{ color: "rgba(244,246,249,0.65)" }}
           aria-label="Breadcrumb"
         >

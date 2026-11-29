@@ -106,13 +106,13 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
       <Band nada="gelap" id="informasi-hero" garisAtas={false} className="pt-24 pb-10 md:pt-28 md:pb-14">
         <div className="band-isi">
           <div className="max-w-3xl">
-            <p className="animate-fade-in stagger-1 mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-orange-soft">
+            <p className="animate-fade-in stagger-1 mb-4 text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.18em] text-orange-soft">
               Informasi
             </p>
-            <h1 className="animate-blur-in stagger-2 max-w-[22ch] text-[27px] font-bold leading-[1.1] tracking-[-0.025em] text-ice md:text-[42px]">
+ <h1 className="animate-blur-in stagger-2 max-w-[22ch] font-bold leading-[1.1] tracking-[-0.025em] text-ice text-[length:var(--teks-judul-1)]">
               Panduan, Standar &amp; Pengumuman
             </h1>
-            <p className="animate-fade-in-up stagger-3 mt-5 max-w-[54ch] text-[13.5px] leading-relaxed text-ice/70 md:text-[16px]">
+ <p className="animate-fade-in-up stagger-3 mt-5 max-w-[54ch] leading-relaxed text-ice/70 text-[length:var(--teks-badan)]">
               Acuan kerja, format berkas, dan kabar layanan yang kami pakai sehari-hari.
             </p>
 
@@ -127,7 +127,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari panduan, standar, atau pengumuman…"
               aria-label="Cari informasi"
-              className="search-no-native-clear w-full pl-11 pr-11 py-3.5 rounded-2xl bg-ice text-[14px] text-ink placeholder:text-ink/50 outline-none focus:ring-2 focus:ring-orange transition-all"
+              className="search-no-native-clear w-full pl-11 pr-11 py-3.5 rounded-2xl bg-ice text-[length:var(--teks-meta)] text-ink placeholder:text-ink/50 outline-none focus:ring-2 focus:ring-orange transition-all"
             />
             {search && (
               <button
@@ -154,8 +154,8 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
               <div className="w-14 h-14 rounded-2xl bg-ice-dim border border-ice-line flex items-center justify-center mx-auto mb-5">
                 <FileText className="w-6 h-6 text-slate-brand" aria-hidden="true" />
               </div>
-              <h2 className="text-[17px] font-bold text-navy mb-2">Belum ada dokumen</h2>
-              <p className="text-[14px] text-slate-brand max-w-md mx-auto mb-6 leading-relaxed">
+              <h2 className="text-[length:var(--teks-pimpin)] font-bold text-navy mb-2">Belum ada dokumen</h2>
+              <p className="text-[length:var(--teks-meta)] text-slate-brand max-w-md mx-auto mb-6 leading-relaxed">
                 Panduan dan standar kerja sedang disiapkan. Untuk pertanyaan teknis, hubungi tim kami
                 langsung.
               </p>
@@ -197,20 +197,20 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
             <PageTransition>
               <Link
                 href={`/informasi/${featured.slug}`}
-                className="kartu-angkat-gelap kaca-gelap group block rounded-2xl md:rounded-3xl overflow-hidden mb-10 md:mb-14 p-6 md:p-9 transition-all duration-200"
+                className="kartu-angkat-gelap kaca-kartu-gelap group block rounded-2xl md:rounded-3xl overflow-hidden mb-10 md:mb-14 p-6 md:p-9 transition-all duration-200"
               >
-                <p className="text-[11px] font-bold uppercase tracking-wider text-orange-soft mb-3">
+                <p className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-orange-soft mb-3">
                   Sorotan
                 </p>
-                <h2 className="text-[18px] md:text-[24px] font-bold text-ice leading-snug mb-3 group-hover:text-orange-soft transition-colors max-w-3xl">
+ <h2 className=" text-[length:var(--teks-judul-2)] font-bold text-ice leading-snug mb-3 group-hover:text-orange-soft transition-colors max-w-3xl">
                   {featured.title}
                 </h2>
                 {featured.excerpt && (
-                  <p className="text-ice/75 text-[14px] md:text-[15px] leading-relaxed line-clamp-2 mb-5 max-w-3xl">
+ <p className="text-ice/75 text-[length:var(--teks-badan)] leading-relaxed line-clamp-2 mb-5 max-w-3xl">
                     {featured.excerpt}
                   </p>
                 )}
-                <div className="flex items-center flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-ice/70">
+                <div className="flex items-center flex-wrap gap-x-3 gap-y-1.5 text-[length:var(--teks-mikro)] text-ice/70">
                   <span className="text-orange-soft font-semibold">{catOf(featured.category).label}</span>
                   <span aria-hidden="true">·</span>
                   <span>{formatInformasiDate(featured.published_at)}</span>
@@ -224,11 +224,11 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
           {/* ── Toolbar ── */}
           {initialArticles.length > 0 && (
             <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-ice-line">
-              <h2 className="text-[17px] md:text-2xl font-bold text-navy">
+              <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-navy">
                 {activeCategory === "semua"
                   ? "Semua Dokumen"
                   : catOf(activeCategory).label}
-                <span className="ml-2 text-[13px] font-medium text-slate-brand align-middle tabular-nums">
+                <span className="ml-2 text-[length:var(--teks-meta)] font-medium text-slate-brand align-middle tabular-nums">
                   {filtered.length} dokumen
                 </span>
               </h2>
@@ -269,8 +269,8 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
           {/* ── Kosong karena filter ── */}
           {initialArticles.length > 0 && filtered.length === 0 && (
             <div className="py-16 text-center">
-              <h3 className="text-[15px] font-bold text-navy mb-1.5">Tidak ada dokumen yang cocok</h3>
-              <p className="text-[14px] text-slate-brand max-w-md mx-auto mb-5">
+              <h3 className="text-[length:var(--teks-badan)] font-bold text-navy mb-1.5">Tidak ada dokumen yang cocok</h3>
+              <p className="text-[length:var(--teks-meta)] text-slate-brand max-w-md mx-auto mb-5">
                 {search
                   ? `Tidak ada hasil untuk "${search}". Coba kata kunci lain.`
                   : "Belum ada dokumen pada kategori ini."}
@@ -310,24 +310,24 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                   >
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2.5 flex-wrap mb-1">
-                        <span className="text-[11px] font-semibold text-orange-text">
+                        <span className="text-[length:var(--teks-mikro)] font-semibold text-orange-text">
                           {catOf(article.category).label}
                         </span>
                         <span aria-hidden="true" className="text-slate-brand">·</span>
-                        <span className="text-[11px] text-slate-brand">
+                        <span className="text-[length:var(--teks-mikro)] text-slate-brand">
                           {formatInformasiDate(article.published_at)}
                         </span>
                         <span aria-hidden="true" className="text-slate-brand">·</span>
-                        <span className="inline-flex items-center gap-1 text-[11px] text-slate-brand">
+                        <span className="inline-flex items-center gap-1 text-[length:var(--teks-mikro)] text-slate-brand">
                           <Clock className="w-3 h-3" aria-hidden="true" />
                           {article.read_minutes} mnt
                         </span>
                       </span>
-                      <span className="block text-[14px] font-semibold text-navy leading-snug group-hover:text-orange-text transition-colors line-clamp-2">
+                      <span className="block text-[length:var(--teks-meta)] font-semibold text-navy leading-snug group-hover:text-orange-text transition-colors line-clamp-2">
                         {article.title}
                       </span>
                       {article.excerpt && (
-                        <span className="block text-[13px] text-slate-brand leading-relaxed line-clamp-1 mt-1">
+                        <span className="block text-[length:var(--teks-meta)] text-slate-brand leading-relaxed line-clamp-1 mt-1">
                           {article.excerpt}
                         </span>
                       )}
@@ -346,10 +346,10 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
           {/* ── FAQ ── */}
           {initialArticles.length > 0 && (
             <section className="mt-14 md:mt-20 pt-10 md:pt-14 border-t border-ice-line">
-              <h2 className="text-[18px] md:text-2xl font-bold text-navy mb-2">
+              <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-navy mb-2">
                 Pertanyaan yang Sering Diajukan
               </h2>
-              <p className="text-[14px] text-slate-brand mb-6 max-w-2xl">
+              <p className="text-[length:var(--teks-meta)] text-slate-brand mb-6 max-w-2xl">
                 Seputar alur kerja, penyerahan berkas, dan revisi di SAYBA ARC.
               </p>
 
@@ -373,7 +373,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                         aria-expanded={isOpen}
                         className="search-no-native-clear w-full p-4 text-left flex items-start justify-between gap-4"
                       >
-                        <span className="text-[14px] font-semibold text-navy leading-snug">
+                        <span className="text-[length:var(--teks-meta)] font-semibold text-navy leading-snug">
                           {faq.q}
                         </span>
                         <ChevronDown
@@ -384,7 +384,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                         />
                       </button>
                       {isOpen && (
-                        <div className="px-4 pb-4 -mt-1 text-[14px] text-slate-brand leading-relaxed">
+                        <div className="px-4 pb-4 -mt-1 text-[length:var(--teks-meta)] text-slate-brand leading-relaxed">
                           {faq.a}
                         </div>
                       )}
@@ -441,7 +441,7 @@ function FilterChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[13px] font-semibold border transition-colors ${
+      className={`shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[length:var(--teks-meta)] font-semibold border transition-colors ${
         active
           ? "bg-navy text-ice border-navy"
           : "bg-panel text-slate-brand border-ice-line hover:border-orange hover:text-navy"
@@ -449,7 +449,7 @@ function FilterChip({
     >
       {label}
       <span
-        className={`text-[11px] tabular-nums ${active ? "text-ice/70" : "text-slate-brand"}`}
+        className={`text-[length:var(--teks-mikro)] tabular-nums ${active ? "text-ice/70" : "text-slate-brand"}`}
       >
         {count}
       </span>
@@ -471,32 +471,32 @@ function DocumentCard({ article, cat }: { article: Informasi; cat: KategoriItem 
 
       <span className="flex flex-col flex-1 p-5">
         <span className="flex items-center justify-between gap-2 mb-3">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-orange-text">
+          <span className="inline-flex items-center gap-1.5 text-[length:var(--teks-mikro)] font-semibold text-orange-text">
             <CategoryIcon slug={article.category} className="w-3.5 h-3.5" />
             {cat.label}
           </span>
-          <span className="inline-flex items-center gap-1 text-[11px] text-slate-brand">
+          <span className="inline-flex items-center gap-1 text-[length:var(--teks-mikro)] text-slate-brand">
             <Clock className="w-3 h-3" aria-hidden="true" />
             {article.read_minutes} mnt
           </span>
         </span>
 
-        <span className="block text-[15px] font-bold text-navy leading-snug mb-2 line-clamp-2 group-hover:text-orange-text transition-colors">
+        <span className="block text-[length:var(--teks-badan)] font-bold text-navy leading-snug mb-2 line-clamp-2 group-hover:text-orange-text transition-colors">
           {article.title}
         </span>
 
         {article.excerpt && (
-          <span className="block text-[13px] text-slate-brand leading-relaxed line-clamp-3 flex-1">
+          <span className="block text-[length:var(--teks-meta)] text-slate-brand leading-relaxed line-clamp-3 flex-1">
             {article.excerpt}
           </span>
         )}
 
         <span className="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-ice-line">
-          <span className="text-[11px] text-slate-brand">
+          <span className="text-[length:var(--teks-mikro)] text-slate-brand">
             {formatInformasiDate(article.published_at)}
           </span>
           {article.views > 0 && (
-            <span className="inline-flex items-center gap-1 text-[11px] text-slate-brand">
+            <span className="inline-flex items-center gap-1 text-[length:var(--teks-mikro)] text-slate-brand">
               <Eye className="w-3 h-3" aria-hidden="true" />
               {article.views.toLocaleString("id-ID")}
             </span>

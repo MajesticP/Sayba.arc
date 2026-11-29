@@ -98,7 +98,7 @@ export default async function PortfolioSlugPage({ params }: Props) {
             tumpukan lembar, bukan bilah yang menempel di tepi layar. */}
         <Band id="breadcrumb" className="pb-0">
           <div className="band-isi pt-0">
-            <nav className="flex items-center gap-1.5 text-[12.5px] text-slate-brand flex-wrap" aria-label="Breadcrumb">
+            <nav className="flex items-center gap-1.5 text-[length:var(--teks-kecil)] text-slate-brand flex-wrap" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-navy transition-colors">Beranda</Link>
               <ChevronRight size={13} />
               <Link href="/portfolio" className="hover:text-navy transition-colors">Portofolio</Link>
@@ -126,20 +126,20 @@ export default async function PortfolioSlugPage({ params }: Props) {
                     }
                   </div>
 
-                  <h1 className="text-[24px] md:text-[36px] font-bold text-navy mb-1.5 md:mb-2 leading-tight">
+ <h1 className=" text-[length:var(--teks-judul-1)] font-bold text-navy mb-1.5 md:mb-2 leading-tight">
                     {item.title}
                   </h1>
 
                   {item.category && (
                     <span
-                      className="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full text-navy mb-3 md:mb-5"
+                      className="inline-block text-[length:var(--teks-mikro)] font-bold px-2.5 py-1 rounded-full text-navy mb-3 md:mb-5"
                       style={{ backgroundColor: `${accent}1f`, boxShadow: `inset 0 0 0 1.5px ${accent}` }}
                     >
                       {item.category}
                     </span>
                   )}
 
-                  <p className="text-slate-brand text-[14px] md:text-[15px] leading-relaxed mb-5 md:mb-8">
+ <p className="text-slate-brand text-[length:var(--teks-badan)] leading-relaxed mb-5 md:mb-8">
                     {item.description ?? "Detail proyek tidak tersedia."}
                   </p>
 
@@ -163,7 +163,7 @@ export default async function PortfolioSlugPage({ params }: Props) {
                   <div className="mt-4 md:mt-6">
                     <Link
                       href="/portfolio"
-                      className="inline-flex items-center gap-2 text-[12.5px] text-slate-brand hover:text-navy transition-colors group"
+                      className="inline-flex items-center gap-2 text-[length:var(--teks-kecil)] text-slate-brand hover:text-navy transition-colors group"
                     >
                       <ArrowLeft size={12} className="transition-transform group-hover:-translate-x-1" />
                       Kembali ke Portofolio
@@ -199,7 +199,7 @@ export default async function PortfolioSlugPage({ params }: Props) {
                           ? <Map size={40} style={{ color: "var(--orange-text)", opacity: 0.35 }} />
                           : <Globe size={40} style={{ color: accent, opacity: 0.25 }} />
                         }
-                        <span className="text-[13px] text-slate-brand">Belum ada gambar</span>
+                        <span className="text-[length:var(--teks-meta)] text-slate-brand">Belum ada gambar</span>
                       </div>
                     )}
                   </div>

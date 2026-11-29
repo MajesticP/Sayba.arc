@@ -68,7 +68,7 @@ export default function NewsHighlight({
           aksi={
             <Link
               href="/berita"
-              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-brand hover:text-navy transition-colors group shrink-0"
+              className="inline-flex items-center gap-1.5 text-[length:var(--teks-meta)] font-semibold text-slate-brand hover:text-navy transition-colors group shrink-0"
             >
               Lihat semua berita
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
@@ -115,7 +115,7 @@ export default function NewsHighlight({
                       /* Belum ada foto: bidang garis ukur dengan inisial judul.
                          Bukan foto contoh, supaya tidak menyesatkan pembaca. */
                       <span className="absolute inset-0 flex items-center justify-center cutting-grid">
-                        <span className="text-[34px] font-bold text-navy/25 select-none" aria-hidden="true">
+                        <span className="text-[length:var(--teks-judul-1)] font-bold text-navy/25 select-none" aria-hidden="true">
                           {article.title.charAt(0)}
                         </span>
                       </span>
@@ -123,7 +123,7 @@ export default function NewsHighlight({
                     {/* Label kategori: warna kategori jadi garis + tint tipis,
                         teksnya tetap navy supaya selalu lolos kontras. */}
                     <span
-                      className="absolute top-2.5 left-2.5 inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold text-navy"
+                      className="absolute top-2.5 left-2.5 inline-flex items-center px-2.5 py-1 rounded-full text-[length:var(--teks-mikro)] font-bold text-navy"
                       style={{
                         backgroundColor: "var(--kaca-panel)",
                         boxShadow: `inset 0 0 0 1.5px ${warna}`,
@@ -134,15 +134,15 @@ export default function NewsHighlight({
                   </div>
 
                   <div className="flex flex-col flex-1 p-4 md:p-5">
-                    <h3 className="text-[15px] md:text-[16px] font-bold text-navy leading-snug mb-1.5 line-clamp-2 group-hover:text-orange-text transition-colors duration-200">
+ <h3 className=" text-[length:var(--teks-badan)] font-bold text-navy leading-snug mb-1.5 line-clamp-2 group-hover:text-orange-text transition-colors duration-200">
                       {article.title}
                     </h3>
                     {article.excerpt && (
-                      <p className="text-slate-brand text-[13px] leading-relaxed line-clamp-3 flex-1">
+                      <p className="text-slate-brand text-[length:var(--teks-meta)] leading-relaxed line-clamp-3 flex-1">
                         {article.excerpt}
                       </p>
                     )}
-                    <div className="mt-3 pt-2.5 border-t border-ice-line flex items-center gap-2 text-[11.5px] text-slate-brand">
+                    <div className="mt-3 pt-2.5 border-t border-ice-line flex items-center gap-2 text-[length:var(--teks-kecil)] text-slate-brand">
                       <span>{formatNewsDate(article.published_at)}</span>
                       <span aria-hidden="true">·</span>
                       <span>{article.read_minutes} mnt baca</span>
@@ -161,11 +161,11 @@ export default function NewsHighlight({
               <span className="w-1.5 h-1.5 rounded-full bg-slate-brand/60" />
             </span>
           ))}
-          <span className="text-[11px] text-slate-brand ml-1.5">Geser untuk lihat lainnya</span>
+          <span className="text-[length:var(--teks-mikro)] text-slate-brand ml-1.5">Geser untuk lihat lainnya</span>
         </div>
 
         <div className="mt-6 md:mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ice-line">
-          <p className="text-slate-brand text-[13.5px] text-center sm:text-left leading-relaxed">
+          <p className="text-slate-brand text-[length:var(--teks-meta)] text-center sm:text-left leading-relaxed">
             Ada pertanyaan tentang cara kami bekerja?
           </p>
           <Link href="/contact" className="btn-outline w-full sm:w-auto shrink-0">

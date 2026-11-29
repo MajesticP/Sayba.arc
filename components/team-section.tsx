@@ -62,7 +62,7 @@ function ProfileModal({ member, onClose }: { member: TimMember; onClose: () => v
     <div onClick={onClose} className="pm-overlay" style={{
       position: "fixed", inset: 0, zIndex: 60,
       display: "flex", justifyContent: "center",
-      backgroundColor: "rgba(28,35,33,0.65)", backdropFilter: "blur(10px)",
+      backgroundColor: "rgba(17,42,70,0.90)", backdropFilter: "blur(16px)",
       animation: "mfade .18s ease",
     }}>
       <div onClick={e => e.stopPropagation()} className="pm-card" style={{
@@ -82,7 +82,7 @@ function ProfileModal({ member, onClose }: { member: TimMember; onClose: () => v
         <div style={{ padding: "24px 24px 18px", textAlign: "center", position: "relative" }}>
           <button onClick={onClose} style={{
             position: "absolute", top: 16, right: 16, width: 32, height: 32,
-            borderRadius: "50%", background: "rgba(28,35,33,0.07)", border: "none",
+            borderRadius: "50%", background: "rgba(17,42,70,0.07)", border: "none",
             cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
           }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f07a26" strokeWidth="2.5" strokeLinecap="round">
@@ -142,10 +142,10 @@ function ProfileModal({ member, onClose }: { member: TimMember; onClose: () => v
         @keyframes mfade { from{opacity:0} to{opacity:1} }
         @keyframes mup { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:none} }
         .pm-overlay { align-items: flex-end; }
-        .pm-card { border-radius: 20px 20px 0 0; box-shadow: 0 -8px 40px rgba(28,35,33,0.2); }
+        .pm-card { border-radius: 20px 20px 0 0; box-shadow: 0 -8px 40px rgba(17,42,70,0.2); }
         @media (min-width: 768px) {
           .pm-overlay { align-items: center; }
-          .pm-card { border-radius: 20px !important; box-shadow: 0 8px 48px rgba(28,35,33,0.24) !important; margin: 24px; }
+          .pm-card { border-radius: 20px !important; box-shadow: 0 8px 48px rgba(17,42,70,0.24) !important; margin: 24px; }
           .pm-drag-handle { display: none !important; }
         }
       `}</style>
@@ -160,19 +160,19 @@ function MobileCard({ member, onClick }: { member: TimMember; onClick: () => voi
     <button
       onClick={onClick}
       style={{
-        background: "#fff", border: "1px solid rgba(28,35,33,0.07)",
+        background: "#fff", border: "1px solid rgba(17,42,70,0.07)",
         borderRadius: 16, padding: "14px 10px",
         cursor: "pointer", textAlign: "center",
         display: "flex", flexDirection: "column", alignItems: "center",
-        boxShadow: "0 1px 6px rgba(28,35,33,0.05)",
+        boxShadow: "0 1px 6px rgba(17,42,70,0.05)",
         width: "100%", minHeight: 130,
         WebkitTapHighlightColor: "transparent",
         transition: "transform .12s, box-shadow .12s",
         userSelect: "none",
       }}
       onPointerDown={e => { (e.currentTarget as HTMLElement).style.transform = "scale(0.96)"; (e.currentTarget as HTMLElement).style.boxShadow = "none" }}
-      onPointerUp={e => { (e.currentTarget as HTMLElement).style.transform = ""; (e.currentTarget as HTMLElement).style.boxShadow = "0 1px 6px rgba(28,35,33,0.05)" }}
-      onPointerLeave={e => { (e.currentTarget as HTMLElement).style.transform = ""; (e.currentTarget as HTMLElement).style.boxShadow = "0 1px 6px rgba(28,35,33,0.05)" }}
+      onPointerUp={e => { (e.currentTarget as HTMLElement).style.transform = ""; (e.currentTarget as HTMLElement).style.boxShadow = "0 1px 6px rgba(17,42,70,0.05)" }}
+      onPointerLeave={e => { (e.currentTarget as HTMLElement).style.transform = ""; (e.currentTarget as HTMLElement).style.boxShadow = "0 1px 6px rgba(17,42,70,0.05)" }}
     >
       <div style={{
         width: 54, height: 54, borderRadius: "50%", overflow: "hidden",
@@ -216,23 +216,23 @@ function OrgCard({
       onClick={onClick}
       style={{
         width: cardW, background: "#fff",
-        border: `1px solid rgba(28,35,33,0.08)`,
+        border: `1px solid rgba(17,42,70,0.08)`,
         borderRadius: 16, padding: size === "lg" ? "20px 16px 16px" : "16px 12px 14px",
         cursor: "pointer", textAlign: "center",
         display: "flex", flexDirection: "column", alignItems: "center",
-        boxShadow: "0 2px 12px rgba(28,35,33,0.06)",
+        boxShadow: "0 2px 12px rgba(17,42,70,0.06)",
         transition: "transform .22s cubic-bezier(.16,1,.3,1), box-shadow .22s, border-color .22s",
         flexShrink: 0,
       }}
       onMouseEnter={e => {
         e.currentTarget.style.transform = "translateY(-4px)"
-        e.currentTarget.style.boxShadow = `0 16px 40px rgba(28,35,33,0.1), 0 0 0 1.5px ${BRAND_COLOR}40`
+        e.currentTarget.style.boxShadow = `0 16px 40px rgba(17,42,70,0.1), 0 0 0 1.5px ${BRAND_COLOR}40`
         e.currentTarget.style.borderColor = `${BRAND_COLOR}30`
       }}
       onMouseLeave={e => {
         e.currentTarget.style.transform = "none"
-        e.currentTarget.style.boxShadow = "0 2px 12px rgba(28,35,33,0.06)"
-        e.currentTarget.style.borderColor = "rgba(28,35,33,0.08)"
+        e.currentTarget.style.boxShadow = "0 2px 12px rgba(17,42,70,0.06)"
+        e.currentTarget.style.borderColor = "rgba(17,42,70,0.08)"
       }}
     >
       <div style={{ fontSize: 9.5, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: BRAND_COLOR, marginBottom: 10, lineHeight: 1 }}>

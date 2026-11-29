@@ -50,7 +50,7 @@ export default function InformasiHighlight({
           aksi={
             <Link
               href="/informasi"
-              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-brand hover:text-navy transition-colors group shrink-0"
+              className="inline-flex items-center gap-1.5 text-[length:var(--teks-meta)] font-semibold text-slate-brand hover:text-navy transition-colors group shrink-0"
             >
               Lihat semua informasi
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
@@ -74,24 +74,24 @@ export default function InformasiHighlight({
 
               <span className="min-w-0">
                 <span className="mb-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-orange-text">
+                  <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.1em] text-orange-text">
                     {labelOf(article.category)}
                   </span>
                   <span aria-hidden="true" className="text-slate-brand/60">·</span>
-                  <span className="inline-flex items-center gap-1 text-[11.5px] text-slate-brand">
+                  <span className="inline-flex items-center gap-1 text-[length:var(--teks-kecil)] text-slate-brand">
                     <Clock className="h-3 w-3" aria-hidden="true" />
                     {article.read_minutes} mnt baca
                   </span>
                   <span aria-hidden="true" className="text-slate-brand/60">·</span>
-                  <span className="text-[11.5px] text-slate-brand">
+                  <span className="text-[length:var(--teks-kecil)] text-slate-brand">
                     {formatInformasiDate(article.published_at)}
                   </span>
                 </span>
-                <span className="block text-[15px] font-bold leading-snug text-navy transition-colors group-hover:text-orange-text md:text-[17px]">
+ <span className="block font-bold leading-snug text-navy transition-colors group-hover:text-orange-text text-[length:var(--teks-pimpin)]">
                   {article.title}
                 </span>
                 {article.excerpt && (
-                  <span className="mt-1 block text-[12.5px] leading-relaxed text-slate-brand line-clamp-1 md:text-[13px]">
+ <span className="mt-1 block leading-relaxed text-slate-brand line-clamp-1 text-[length:var(--teks-meta)]">
                     {article.excerpt}
                   </span>
                 )}
@@ -106,7 +106,7 @@ export default function InformasiHighlight({
         </div>
 
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ice-line">
-          <p className="text-slate-brand text-[13.5px] text-center sm:text-left leading-relaxed">
+          <p className="text-slate-brand text-[length:var(--teks-meta)] text-center sm:text-left leading-relaxed">
             Butuh dokumen yang belum ada di daftar?
           </p>
           <Link href="/contact" className="btn-outline w-full sm:w-auto shrink-0">

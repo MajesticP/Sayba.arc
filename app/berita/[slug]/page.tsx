@@ -165,7 +165,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
         {/* Kisi meja potong, sama seperti hero beranda dan halaman lain. */}
         <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 pt-20 pb-10 md:pt-28 md:pb-14">
           <nav
-            className="flex items-center gap-1.5 text-[12px] text-orange-soft mb-6 flex-wrap"
+            className="flex items-center gap-1.5 text-[length:var(--teks-kecil)] text-orange-soft mb-6 flex-wrap"
             aria-label="Breadcrumb"
           >
             <Link href="/" className="hover:text-ice transition-colors">
@@ -182,21 +182,21 @@ export default async function BeritaDetailPage({ params }: PageProps) {
               berapa pun warna kategorinya. Warna kategori mentah tidak bisa
               dipakai sebagai latar berteks terang: sebagian gagal kontras. */}
           <span
-            className="inline-block px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider text-ice mb-4"
+            className="inline-block px-3 py-1.5 rounded-lg text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-ice mb-4"
             style={{ boxShadow: `inset 0 0 0 1.5px ${color}` }}
           >
             {catLabel}
           </span>
 
-          <h1 className="text-[24px] md:text-[38px] font-bold text-ice leading-tight mb-4">
+ <h1 className=" text-[length:var(--teks-judul-1)] font-bold text-ice leading-tight mb-4">
             {article.title}
           </h1>
 
           {article.excerpt && (
-            <p className="text-ice/75 text-[14px] md:text-[16px] leading-relaxed mb-6">{article.excerpt}</p>
+ <p className="text-ice/75 text-[length:var(--teks-badan)] leading-relaxed mb-6">{article.excerpt}</p>
           )}
 
-          <div className="flex items-center flex-wrap gap-x-3 gap-y-2 pt-5 border-t border-white/10 text-[12px] text-ice/70">
+          <div className="flex items-center flex-wrap gap-x-3 gap-y-2 pt-5 border-t border-white/10 text-[length:var(--teks-kecil)] text-ice/70">
             <span className="text-ice font-medium">{article.author}</span>
             <span aria-hidden="true">·</span>
             <span>{formatNewsDate(article.published_at)}</span>
@@ -228,7 +228,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
               {article.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1 rounded-lg bg-panel border border-ice-line text-[11px] font-medium text-slate-brand"
+                  className="px-3 py-1 rounded-lg bg-panel border border-ice-line text-[length:var(--teks-mikro)] font-medium text-slate-brand"
                 >
                   #{tag}
                 </span>
@@ -237,11 +237,11 @@ export default async function BeritaDetailPage({ params }: PageProps) {
           )}
 
           {/* Ajakan */}
-          <div className="kaca-gelap mt-9 rounded-2xl p-6 md:p-8">
-            <h2 className="text-[17px] md:text-[20px] font-bold text-ice mb-2">
+          <div className="kaca-kartu-gelap mt-9 rounded-2xl p-6 md:p-8">
+ <h2 className=" text-[length:var(--teks-pimpin)] font-bold text-ice mb-2">
               Ada pekerjaan teknis yang sedang direncanakan?
             </h2>
-            <p className="text-orange-soft text-[14px] md:text-[15px] leading-relaxed mb-5 max-w-lg">
+ <p className="text-orange-soft text-[length:var(--teks-badan)] leading-relaxed mb-5 max-w-lg">
               Ceritakan lingkupnya. Kami bantu petakan kebutuhan dan langkah pertamanya.
             </p>
             <Link href="/contact" className="btn-solid">
@@ -256,10 +256,10 @@ export default async function BeritaDetailPage({ params }: PageProps) {
         <Band id="artikel-lain">
           <div className="band-isi">
             <div className="flex items-baseline justify-between gap-3 mb-5">
-              <h2 className="text-[18px] md:text-2xl font-bold text-navy">Artikel Lainnya</h2>
+              <h2 className="text-[length:var(--teks-pimpin)] md:text-2xl font-bold text-navy">Artikel Lainnya</h2>
               <Link
                 href="/berita"
-                className="text-[13px] font-semibold text-slate-brand hover:text-navy transition-colors"
+                className="text-[length:var(--teks-meta)] font-semibold text-slate-brand hover:text-navy transition-colors"
               >
                 Lihat semua
               </Link>
@@ -270,7 +270,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
                 <Link
                   key={item.id}
                   href={`/berita/${item.slug}`}
-                  className="kartu-putih group flex flex-col overflow-hidden hover:border-orange transition-all duration-200"
+                  className="kaca-kartu group flex flex-col overflow-hidden hover:border-orange transition-all duration-200"
                 >
                   <div className="relative w-full aspect-[16/10] overflow-hidden bg-ice-dim">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -282,10 +282,10 @@ export default async function BeritaDetailPage({ params }: PageProps) {
                     />
                   </div>
                   <div className="p-4">
-                    <h3 className="text-[14px] font-bold text-navy leading-snug line-clamp-2 mb-2 group-hover:text-slate-brand transition-colors">
+                    <h3 className="text-[length:var(--teks-meta)] font-bold text-navy leading-snug line-clamp-2 mb-2 group-hover:text-slate-brand transition-colors">
                       {item.title}
                     </h3>
-                    <div className="text-[11px] text-slate-brand">
+                    <div className="text-[length:var(--teks-mikro)] text-slate-brand">
                       {formatNewsDate(item.published_at)} · {item.read_minutes} mnt baca
                     </div>
                   </div>

@@ -1,38 +1,78 @@
 /* ════════════════════════════════════════════════════════════════════════
-   PITA EDITORIAL (v3.0) — wajah baru halaman
+   PITA EDITORIAL v4.0 — meja gambar, kaca berim, tipografi fluid
 
-   Menggantikan sistem panel melayang v2.0. Bedanya arsitektural, bukan
-   kosmetik:
+   Riwayat bentuk:
+     v2.x  panel melayang: celah, sudut, bayangan, titik jendela.
+     v3.0  pita penuh: garis rambut, nomor section, hero asimetris.
+     v4.0  pita penuh + RIM KACA + skala tipografi fluid + hormat
+           prefers-reduced-transparency.
 
-   v2.0  tiap section = lembar kertas mengambang: ada celah kiri-kanan,
-         sudut membulat, bayangan, titik jendela, dan bilah judul.
-         Hasilnya halaman terbaca sebagai TUMPUKAN KARTU.
+   Yang baru di v4.0, dan dari mana asalnya:
 
-   v3.0  tiap section = pita selebar layar yang menempel ke tepi. Tidak ada
-         celah, tidak ada bayangan, tidak ada titik jendela. Pemisahnya
-         GARIS RAMBUT 1px, seperti garis pada gambar teknik.
-         Hasilnya halaman terbaca sebagai SATU DOKUMEN PANJANG.
+   1. RIM KACA (mekanisme dari crenspire/glass-ui, MIT).
+      v3.0 memakai garis tepi satu warna. Itu sebabnya kaca pekat terbaca
+      sebagai kotak: tepinya rata. glass-ui memakai trik yang berbeda —
+      `background` dua lapis dengan `padding-box`/`border-box`: lapisan
+      dalam mengisi isi, lapisan luar mengisi garis tepi, dan garis tepi itu
+      gradien 135° dari putih terang ke putih redup lalu kembali terang.
+      Hasilnya tepi yang menangkap cahaya di kiri-atas dan kanan-bawah
+      sekaligus, seperti tepi kaca sungguhan. Tidak butuh pseudo-element,
+      jadi tidak berebut dengan `::before` yang sudah dipakai garis pita.
 
-   Yang dipertahankan: palet, kaca, dan latar meja. Kaca turun peran: bukan
-   lagi wadah section, melainkan latar pita yang membiarkan meja terlihat.
+   2. SKALA TIPOGRAFI FLUID (mekanisme dari sahiltolani30/interior-design-
+      template, MIT). v3.0 memakai `text-[Npx]` bertingkat media query:
+      35 nilai berbeda, tanpa skala. v4.0 memakai `clamp()` dengan satu
+      rasio, jadi ukuran berubah mulus tanpa lompatan di breakpoint.
+
+   3. prefers-reduced-transparency. Situs ini sudah menghormati
+      prefers-reduced-motion, tapi belum prefers-reduced-transparency.
+      Pengguna yang meminta transparansi dikurangi mendapat kaca pekat
+      tanpa blur — tetap satu bahan, tetap terbaca.
+
+   Yang TIDAK diambil dari referensi:
+   - Warna. glass-ui dan editorial template punya palet masing-masing
+     (stone/rust, netral). Palet SAYBA ARC (navy + orange) dipertahankan:
+     itu identitas merek, bukan kulit yang bisa ditukar.
+   - Animasi. Template editorial memakai GSAP + preloader + Ken Burns.
+     Situs ini tetap tanpa dependensi animasi baru; MOTION dial 2.
+   - Efek lensa WebGL. Terlalu berat untuk situs konsultan B2B.
    ════════════════════════════════════════════════════════════════════════ */
+
+/* ── Skala tipografi fluid (satu sumber) ──
+   Rasio 1.25 (mayor third) di layar kecil, melebar ke 1.33 di layar besar.
+   Nilai bawah = 320px, nilai atas = 1440px. Tidak ada lompatan breakpoint. */
+:root {
+  --teks-mikro: clamp(0.6875rem, 0.66rem + 0.14vw, 0.75rem);   /* 11 → 12px */
+  --teks-kecil: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);   /* 12 → 13px */
+  --teks-meta: clamp(0.8125rem, 0.78rem + 0.16vw, 0.875rem);   /* 13 → 14px */
+  --teks-badan: clamp(0.875rem, 0.83rem + 0.22vw, 1rem);       /* 14 → 16px */
+  --teks-pimpin: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);      /* 16 → 19px */
+  --teks-judul-kartu: clamp(0.9375rem, 0.88rem + 0.3vw, 1.125rem); /* 15 → 18px */
+  --teks-judul-3: clamp(1.125rem, 1rem + 0.62vw, 1.5rem);      /* 18 → 24px */
+  --teks-judul-2: clamp(1.4375rem, 1.15rem + 1.4vw, 2.375rem); /* 23 → 38px */
+  --teks-judul-1: clamp(1.75rem, 1.3rem + 2.2vw, 3.375rem);    /* 28 → 54px */
+  --teks-display: clamp(2.5rem, 1.6rem + 4.5vw, 5.5rem);       /* 40 → 88px */
+}
+
+/* ── Rim kaca: mekanisme dari glass-ui, warna dari palet SAYBA ARC ──
+   `--kaca-rim-atas` / `--kaca-rim-bawah` adalah dua ujung gradien tepi.
+   Di permukaan terang: putih 92% → putih 30%. Di gelap: putih 22% → 6%. */
+:root {
+  --kaca-rim-atas: rgba(255, 255, 255, 0.92);
+  --kaca-rim-bawah: rgba(255, 255, 255, 0.30);
+  --kaca-rim-atas-gelap: rgba(255, 255, 255, 0.22);
+  --kaca-rim-bawah-gelap: rgba(255, 255, 255, 0.06);
+}
 
 /* Pita: penuh, tanpa sudut, tanpa bayangan. */
 .band {
   position: relative;
   width: 100%;
-  padding-top: 56px;
-  padding-bottom: 56px;
-}
-@media (min-width: 768px) {
-  .band { padding-top: 88px; padding-bottom: 88px; }
-}
-@media (min-width: 1280px) {
-  .band { padding-top: 104px; padding-bottom: 104px; }
+  padding-top: clamp(3rem, 2rem + 4vw, 6.5rem);
+  padding-bottom: clamp(3rem, 2rem + 4vw, 6.5rem);
 }
 
-/* Garis rambut pemisah pita, di tepi ATAS, supaya pita pertama tidak punya
-   garis menggantung di atasnya. */
+/* Garis rambut pemisah pita, di tepi ATAS. */
 .band-garis::before {
   content: "";
   position: absolute;
@@ -47,20 +87,18 @@
   );
 }
 
-/* Pita terang = KERTAS, bukan kaca.
-   Keputusan ini diambil dari pengukuran, bukan selera: pita putih tembus
-   pandang di atas meja navy selalu terbaca abu. Di alfa 0.80 hasilnya
-   (207,211,216); di 0.90 masih (231,233,236) — keduanya abu, bukan putih.
-   Untuk mencapai putih, alfa harus 0.97, dan di titik itu blur tidak lagi
-   terlihat: kacanya hilang tanpa manfaat.
-
-   Jadi pembagiannya ditegaskan: pita baca = kertas solid (teks tajam,
-   kontras tinggi), pita gelap + kartu = kaca (blur benar-benar terlihat
-   karena latarnya punya medan warna). Ini pembagian yang jujur — kaca
-   dipakai di tempat ia bekerja, kertas di tempat ia dibaca. */
+/* ── Nada pita ──
+   Terang = KERTAS solid. Bukan kaca: diukur, putih tembus pandang di atas
+   meja navy selalu terbaca abu (0.80 → 207; 0.90 → 231). Untuk putih butuh
+   0.97 dan di titik itu blur tak terlihat. Kaca dipakai di tempat ia bekerja. */
 .band[data-nada="terang"] {
   background-color: #f7f6f3;
   color: var(--ink);
+}
+
+.band[data-nada="gelap"] {
+  background-color: #0e1c2e;
+  color: var(--ice);
 }
 @media (min-width: 768px) {
   .band[data-nada="gelap"] {
@@ -68,10 +106,6 @@
     -webkit-backdrop-filter: blur(20px) saturate(140%);
     backdrop-filter: blur(20px) saturate(140%);
   }
-}
-.band[data-nada="gelap"] {
-  background-color: #0e1c2e;
-  color: var(--ice);
 }
 .band[data-nada="gelap"].band-garis::before {
   background: linear-gradient(
@@ -82,6 +116,7 @@
     transparent
   );
 }
+
 .band[data-nada="kaca"] {
   background-color: rgba(255, 255, 255, 0.55);
 }
@@ -93,100 +128,76 @@
   }
 }
 
-/* Kolom isi pita: satu lebar maksimum untuk seluruh situs, jadi tepi kiri
-   semua pita sejajar dan halaman terbaca sebagai satu dokumen. */
+/* Kolom isi pita: satu lebar maksimum untuk seluruh situs. */
 .band-isi {
   width: 100%;
   max-width: 1180px;
   margin-inline: auto;
-  padding-inline: 20px;
+  padding-inline: clamp(1rem, 0.6rem + 2vw, 3rem);
 }
-@media (min-width: 640px) { .band-isi { padding-inline: 32px; } }
-@media (min-width: 1024px) { .band-isi { padding-inline: 48px; } }
 
-/* ── Kepala section bernomor ──
-   Nomor besar di kiri adalah penanda posisi: pembaca tahu ada di bagian mana
-   tanpa membaca judul. Tipis dan besar, bukan tebal — ia latar belakang
-   tipografis, bukan judul kedua. */
+/* ── Kepala section bernomor ── */
 .section-head {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 16px 20px;
+  gap: clamp(0.75rem, 0.5rem + 1vw, 1.75rem) clamp(1rem, 0.6rem + 1.6vw, 2.5rem);
   align-items: start;
-  margin-bottom: 32px;
-  padding-bottom: 22px;
+  margin-bottom: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  padding-bottom: clamp(1.25rem, 1rem + 1vw, 1.75rem);
   border-bottom: 1px solid rgba(17, 42, 70, 0.12);
-}
-@media (min-width: 768px) {
-  .section-head { gap: 24px 40px; margin-bottom: 44px; padding-bottom: 28px; }
 }
 .band[data-nada="gelap"] .section-head {
   border-bottom-color: rgba(255, 255, 255, 0.14);
 }
 
 .section-head-nomor {
-  font-size: 30px;
+  font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.375rem);
   line-height: 0.85;
   font-weight: 700;
   letter-spacing: -0.04em;
-  /* 0.34, bukan 0.20. Di 0.20 nomornya nyaris tidak terlihat di layar biasa
-     (abu 1.6:1) — penanda posisi yang tidak terbaca tidak berguna. Di 0.34
-     ia terbaca sebagai angka latar yang jelas tanpa bersaing dengan judul. */
+  /* 0.34 — nomor ini dekoratif (aria-hidden), jadi tidak tunduk pada 4.5:1.
+     Di 0.34 ia terbaca sebagai angka latar tanpa bersaing dengan judul. */
   color: rgba(17, 42, 70, 0.34);
   font-variant-numeric: tabular-nums;
   padding-top: 2px;
 }
-@media (min-width: 768px) {
-  .section-head-nomor { font-size: 54px; }
-}
 .band[data-nada="gelap"] .section-head-nomor { color: rgba(244, 246, 249, 0.22); }
 
 .section-head-label {
-  font-size: 11px;
+  font-size: var(--teks-mikro);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
 }
 .section-head-baris {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem;
 }
 @media (min-width: 900px) {
   .section-head-baris {
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 32px;
+    gap: 2rem;
   }
 }
 .section-head-judul {
-  font-size: 23px;
-  line-height: 1.14;
+  font-size: var(--teks-judul-2);
+  line-height: 1.12;
   font-weight: 700;
-  letter-spacing: -0.02em;
-}
-@media (min-width: 768px) {
-  .section-head-judul { font-size: 34px; }
-}
-@media (min-width: 1280px) {
-  .section-head-judul { font-size: 40px; }
+  letter-spacing: -0.022em;
 }
 .section-head-ket {
-  margin-top: 10px;
-  font-size: 13.5px;
+  margin-top: 0.625rem;
+  font-size: var(--teks-meta);
   line-height: 1.65;
   max-width: 52ch;
 }
-@media (min-width: 768px) {
-  .section-head-ket { font-size: 15px; }
-}
 .section-head-aksi { flex-shrink: 0; }
 
-/* Rail kiri: garis ukur vertikal di tepi kiri kolom isi. Menggantikan titik
-   jendela v2.0 — menandai bahwa isi pita sejajar pada satu garis ukur,
-   seperti margin pada gambar teknik. */
+/* Rail kiri: garis ukur vertikal. */
 .band-rail {
   position: absolute;
   top: 0;
@@ -204,23 +215,31 @@
   .band-rail { display: none; }
 }
 
-/* ── Hero asimetris ──
-   v2.0: teks tengah, bola dunia di belakangnya.
-   v3.0: teks rata kiri di kolom 7/12, panel data di kolom kanan. Asimetri
-   ini yang paling cepat mengubah wajah: mata membaca kiri ke kanan, bukan
-   tengah ke tepi. */
+/* ── Hero asimetris ── */
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 36px;
+  gap: clamp(2rem, 1.2rem + 3vw, 4rem);
   align-items: end;
 }
 @media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: 64px;
+    gap: clamp(2.5rem, 1rem + 4vw, 4.5rem);
     align-items: start;
   }
+}
+.hero-judul {
+  font-size: var(--teks-judul-1);
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  max-width: 19ch;
+}
+.hero-ket {
+  font-size: var(--teks-badan);
+  line-height: 1.65;
+  max-width: 54ch;
 }
 
 .hero-rule {
@@ -232,49 +251,124 @@
   );
 }
 
-/* ── Daftar dokumen bernomor (Informasi) ──
-   Baris, bukan kartu: nomor di kiri, judul di tengah, panah di kanan.
-   Baris dipisah garis rambut — pola daftar isi laporan. */
+/* ── Daftar dokumen bernomor ── */
 .doc-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 14px 16px;
+  gap: 0.875rem 1rem;
   align-items: baseline;
-  padding: 18px 4px;
+  padding: 1.125rem 0.25rem;
   border-top: 1px solid rgba(17, 42, 70, 0.10);
   transition: background-color 180ms ease, padding-left 180ms ease;
 }
 @media (min-width: 768px) {
-  .doc-row { gap: 18px 24px; padding: 22px 4px; }
+  .doc-row { gap: 1.125rem 1.5rem; padding: 1.375rem 0.25rem; }
 }
 .doc-row:last-child { border-bottom: 1px solid rgba(17, 42, 70, 0.10); }
 @media (hover: hover) and (pointer: fine) {
   .doc-row:hover {
     background-color: rgba(255, 255, 255, 0.55);
-    padding-left: 12px;
+    padding-left: 0.75rem;
   }
 }
 .doc-row-nomor {
-  font-size: 12px;
+  font-size: var(--teks-kecil);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--orange-text);
   padding-top: 2px;
 }
 
-/* ── Kartu kaca v3.0 ──
-   Lebih datar dari v2.0: sudut 12px, bukan 20px, tanpa bayangan melayang.
-   Kartu di wajah editorial menempel pada bidangnya; kedalaman datang dari
-   garis rambut dan tumpukan warna, bukan dari bayangan. */
+/* ══════════════════════════════════════════════════════════════════════
+   KARTU KACA BERIM
+
+   Ini bagian yang berubah paling banyak di v4.0. v3.0 menulis garis tepi
+   satu warna + `inset` highlight. Hasilnya kaca pekat terbaca sebagai
+   kotak: tepinya rata di semua sisi.
+
+   v4.0 memakai mekanisme glass-ui: `background` dua lapis.
+     lapis 1 (padding-box) = isi kartu
+     lapis 2 (border-box)  = gradien tepi 135°
+   Gradien 135° berarti terang di kiri-atas DAN kanan-bawah, redup di
+   tengah sisi. Itu arah cahaya yang sama dengan bayangan situs ini
+   (lampu meja kiri-atas), jadi tepinya konsisten dengan seluruh halaman.
+
+   Catatan teknis: `border: 1px solid transparent` WAJIB ada, karena
+   `border-box` background hanya terlihat di area border. Tanpa border,
+   gradien tepinya tidak muncul sama sekali.
+   ══════════════════════════════════════════════════════════════════════ */
 .kaca-kartu {
-  background-color: rgba(255, 255, 255, 0.62);
-  border: 1px solid rgba(17, 42, 70, 0.10);
+  --kaca-isi: rgba(255, 255, 255, 0.62);
+  border: 1px solid transparent;
   border-radius: 12px;
-  transition: background-color 200ms ease, border-color 200ms ease;
+  background:
+    linear-gradient(var(--kaca-isi), var(--kaca-isi)) padding-box,
+    linear-gradient(
+      135deg,
+      var(--kaca-rim-atas),
+      var(--kaca-rim-bawah) 38%,
+      var(--kaca-rim-bawah) 62%,
+      var(--kaca-rim-atas)
+    ) border-box;
+  box-shadow: 0 1px 2px rgba(17, 42, 70, 0.05);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .kaca-kartu:hover {
-    background-color: rgba(255, 255, 255, 0.85);
-    border-color: rgba(240, 122, 38, 0.45);
+    --kaca-isi: rgba(255, 255, 255, 0.86);
+    box-shadow:
+      0 1px 2px rgba(17, 42, 70, 0.06),
+      0 10px 26px -18px rgba(17, 42, 70, 0.34);
   }
+}
+
+/* Kartu kaca di atas pita TERANG: isi navy pekat, rim putih redup.
+   Alfa 0.90, bukan 0.72. Diukur di atas pita #f7f6f3: pada 0.72 kompositnya
+   (81,99,118) — kartu terbaca abu kebiruan dan `orange-soft` jatuh ke 3,43:1
+   (GAGAL). Di 0.90 kompositnya (38,61,87): ice 9,85:1, orange-soft 5,86:1.
+   Kartu gelap memang harus terbaca GELAP; kalau tembus, ia berhenti menjadi
+   kontras dan berubah jadi kabut. */
+.kaca-kartu-gelap {
+  --kaca-isi: rgba(17, 42, 70, 0.90);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(var(--kaca-isi), var(--kaca-isi)) padding-box,
+    linear-gradient(
+      135deg,
+      var(--kaca-rim-atas-gelap),
+      var(--kaca-rim-bawah-gelap) 38%,
+      var(--kaca-rim-bawah-gelap) 62%,
+      var(--kaca-rim-atas-gelap)
+    ) border-box;
+}
+@media (min-width: 768px) {
+  .kaca-kartu-gelap {
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+}
+
+/* Di dalam pita GELAP, kartu gelap butuh isi lebih terang dari pita —
+   kalau tidak, ia menyatu dan batasnya hilang. */
+.band[data-nada="gelap"] .kaca-kartu-gelap {
+  --kaca-isi: rgba(255, 255, 255, 0.07);
+}
+
+/* ── prefers-reduced-transparency ──
+   Pengguna yang meminta transparansi dikurangi mendapat permukaan pekat
+   tanpa blur. Bukan tema kedua: bahan tetap sama, hanya opasitasnya penuh.
+   Tanpa ini, `backdrop-filter` tetap menyala dan teks di belakangnya tetap
+   tembus — yang justru menyulitkan pembaca yang meminta ini. */
+@media (prefers-reduced-transparency: reduce) {
+  .band[data-nada="gelap"],
+  .band[data-nada="kaca"],
+  .kaca-kartu-gelap {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .band[data-nada="kaca"] { background-color: #ffffff; }
+  .band[data-nada="gelap"] { background-color: #0e1c2e; }
+  .kaca-kartu { --kaca-isi: #ffffff; }
+  .kaca-kartu-gelap { --kaca-isi: #112a46; }
 }

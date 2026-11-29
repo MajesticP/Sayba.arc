@@ -52,7 +52,7 @@ export default function Services({
           aksi={
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-brand hover:text-navy transition-colors group shrink-0"
+              className="inline-flex items-center gap-1.5 text-[length:var(--teks-meta)] font-semibold text-slate-brand hover:text-navy transition-colors group shrink-0"
             >
               Lihat semua layanan
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
@@ -63,7 +63,7 @@ export default function Services({
         <CarouselLayanan items={items} depts={depts} />
 
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ice-line">
-          <p className="text-slate-brand text-[13.5px] text-center sm:text-left max-w-lg leading-relaxed">
+          <p className="text-slate-brand text-[length:var(--teks-meta)] text-center sm:text-left max-w-lg leading-relaxed">
             Belum yakin lingkupnya? Kirim kebutuhan Anda, kami susun Kerangka Acuan Kerja
             beserta rincian biaya.
           </p>
@@ -84,8 +84,8 @@ function CarouselLayanan({ items, depts }: { items: Layanan[]; depts: LayananDep
   return (
     <div>
       <div className="flex items-center gap-2.5 mb-3">
-        <h3 className="text-[15px] md:text-[17px] font-bold text-navy">Layanan unggulan</h3>
-        <span className="text-[11px] font-bold text-slate-brand px-2 py-0.5 rounded-full bg-ice-dim tabular-nums">
+ <h3 className=" text-[length:var(--teks-pimpin)] font-bold text-navy">Layanan unggulan</h3>
+        <span className="text-[length:var(--teks-mikro)] font-bold text-slate-brand px-2 py-0.5 rounded-full bg-ice-dim tabular-nums">
           {items.length}
         </span>
       </div>

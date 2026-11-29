@@ -22,23 +22,19 @@ const FACTS = [
 ]
 
 /**
- * Hero v3.0 — asimetris.
+ * Hero v4.0 — asimetris, tipografi fluid, tanpa globe.
  *
- * Perubahan wajah dari v2.0:
+ * Bentuk asimetris (teks kiri, spesifikasi kanan) dipertahankan dari v3.0:
+ * itu yang membedakannya dari hero rata tengah yang generik. Yang berubah:
  *
- *   v2.0  teks rata TENGAH, bola dunia di belakangnya sebagai latar, strip
- *         fakta di bawah dalam satu baris rata tengah.
- *   v3.0  teks rata KIRI di kolom 7/12, panel data di kolom kanan sebagai
- *         blok terpisah, bola dunia pindah ke sisi kanan sebagai penanda
- *         lokasi yang berdampingan dengan data — bukan latar di belakang teks.
+ *   1. Judul memakai `--teks-judul-1` (clamp 28→54px), bukan tiga nilai
+ *      `text-[Npx]` bertingkat media query. Ukurannya berubah mulus.
+ *   2. Keterangan memakai `--teks-badan` (clamp 14→16px).
+ *   3. Badge lokasi memakai `--teks-mikro`, jadi tidak ada `text-[length:var(--teks-kecil)]`.
  *
- * Alasan: hero rata tengah adalah bentuk paling umum dan paling tidak
- * berkarakter. Rata kiri dengan panel data di kanan membaca seperti halaman
- * judul laporan teknik: judul, keterangan, lalu spesifikasi di kolom kanan.
- *
- * Bola dunia tetap ada (ia membawa keterangan: dari mana kami bekerja), tapi
- * sekarang ia tidak lagi berada di belakang huruf, jadi kontras teks tidak
- * lagi bergantung pada opasitasnya.
+ * Bola dunia yang dulu berputar di belakang judul sudah dihapus di v3.0:
+ * ia melanggar larangan orb dan tidak membawa keterangan yang tidak sudah
+ * ada di badge lokasi.
  */
 export default function Hero({ data }: { data: HeroData }) {
   return (
@@ -48,17 +44,20 @@ export default function Hero({ data }: { data: HeroData }) {
           {/* ── Kolom kiri: judul dan aksi ── */}
           <div>
             {data.badge && (
-              <p className="animate-fade-in stagger-1 mb-6 inline-flex items-center gap-2 rounded-full border border-ice/20 bg-navy/55 px-3 py-1.5 text-[11.5px] font-medium text-ice">
+              <p
+                className="animate-fade-in stagger-1 mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 font-medium text-ice/85"
+                style={{ fontSize: "var(--teks-mikro)" }}
+              >
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-orange-soft" aria-hidden="true" />
                 {data.badge}
               </p>
             )}
 
-            <h1 className="animate-blur-in stagger-2 max-w-[19ch] text-[30px] font-bold leading-[1.1] tracking-[-0.03em] text-ice sm:text-[42px] lg:text-[54px]">
+            <h1 className="hero-judul animate-blur-in stagger-2 text-ice">
               {data.title}
             </h1>
 
-            <p className="animate-fade-in-up stagger-3 mt-6 max-w-[54ch] text-[14px] leading-relaxed text-ice/70 md:text-[16.5px]">
+            <p className="hero-ket animate-fade-in-up stagger-3 mt-6 text-ice/70">
               {data.subtitle}
             </p>
 
@@ -72,22 +71,19 @@ export default function Hero({ data }: { data: HeroData }) {
               </Link>
             </div>
 
-            {/* Garis ukur: penanda bahwa bagian judul selesai dan spesifikasi
-                dimulai. Bukan dekorasi — ia satu-satunya garis di kolom ini. */}
+            {/* Garis ukur: penanda bahwa bagian judul selesai dan
+                spesifikasi dimulai. Bukan dekorasi. */}
             <div className="hero-rule mt-10 md:mt-14" aria-hidden="true" />
           </div>
 
-          {/* ── Kolom kanan: spesifikasi ──
-              Di v2.0 kolom ini berisi bola dunia berputar di belakang judul.
-              Bola itu dihapus: DESIGN.md melarang orb dan lingkaran berputar,
-              dan di wajah editorial ia terbaca sebagai hiasan, bukan
-              keterangan. Yang tersisa hanya data — dan data itu sendiri sudah
-              cukup mengisi kolom kanan.
-
-              Spesifikasi disusun sebagai tabel gambar teknik: label di kiri,
+          {/* ── Kolom kanan: tabel spesifikasi ──
+              Disusun seperti tabel spesifikasi gambar teknik: label di kiri,
               angka di kanan, garis rambut sebagai baris. */}
           <div className="animate-fade-in stagger-5 lg:pt-14">
-            <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-soft">
+            <p
+              className="mb-4 font-bold uppercase tracking-[0.16em] text-orange-soft"
+              style={{ fontSize: "var(--teks-mikro)" }}
+            >
               Spesifikasi
             </p>
             <dl className="border-t border-white/12">
@@ -96,10 +92,16 @@ export default function Hero({ data }: { data: HeroData }) {
                   key={fact.label}
                   className="flex items-baseline justify-between gap-4 border-b border-white/12 py-3.5"
                 >
-                  <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-ice/70">
+                  <dt
+                    className="font-bold uppercase tracking-[0.12em] text-ice/70"
+                    style={{ fontSize: "var(--teks-mikro)" }}
+                  >
                     {fact.label}
                   </dt>
-                  <dd className="text-[20px] font-bold leading-none tracking-tight text-ice tabular-nums md:text-[23px]">
+                  <dd
+                    className="font-bold leading-none tracking-tight text-ice tabular-nums"
+                    style={{ fontSize: "var(--teks-judul-kartu)" }}
+                  >
                     {fact.value}
                   </dd>
                 </div>

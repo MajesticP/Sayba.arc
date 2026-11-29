@@ -46,7 +46,7 @@ export default function FeatureTabs({ features, techStack, accent }: Props) {
               role="tab"
               aria-selected={aktif}
               onClick={() => setActive(tab.id)}
-              className={`relative min-h-[44px] px-5 md:px-7 py-3 font-bold text-[13.5px] md:text-sm transition-colors duration-200 ${
+              className={`relative min-h-[44px] px-5 md:px-7 py-3 font-bold text-[length:var(--teks-meta)] md:text-sm transition-colors duration-200 ${
                 aktif ? "text-navy" : "text-slate-brand hover:text-navy"
               }`}
             >
@@ -84,7 +84,7 @@ export default function FeatureTabs({ features, techStack, accent }: Props) {
                 >
                   <Ikon size={15} style={{ color: ikonWarna }} aria-hidden="true" />
                 </div>
-                <span className="text-ink font-medium text-[13px] md:text-[14.5px] leading-relaxed">{item}</span>
+ <span className="text-ink font-medium text-[length:var(--teks-badan)] leading-relaxed">{item}</span>
               </div>
             ))}
           </div>

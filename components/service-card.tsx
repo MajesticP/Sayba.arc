@@ -92,16 +92,16 @@ export default function ServiceCard({
                 style={{ backgroundColor: accent ?? "#5a5c62" }}
                 aria-hidden="true"
               />
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-brand truncate">
+              <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-slate-brand truncate">
                 {deptLabel}
               </span>
             </span>
           )}
-          <h3 className="text-[14px] md:text-[15.5px] font-bold text-navy leading-snug group-hover:text-orange-text transition-colors line-clamp-1">
+ <h3 className=" text-[length:var(--teks-badan)] font-bold text-navy leading-snug group-hover:text-orange-text transition-colors line-clamp-1">
             {item.title}
           </h3>
           {item.description && (
-            <p className="text-[12px] md:text-[13px] text-slate-brand leading-snug line-clamp-1 mt-0.5">
+ <p className=" text-[length:var(--teks-meta)] text-slate-brand leading-snug line-clamp-1 mt-0.5">
               {item.description}
             </p>
           )}
