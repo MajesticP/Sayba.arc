@@ -334,4 +334,4 @@ posisi gulir nyata.
 | `components/page-hero.tsx` | Kepala halaman generik + `children` (Kontak, halaman legal) |
 | `components/product-collection.tsx` | Koleksi produk: stage pinned, panel penjelasan |
 | `rust-engine/src/lib.rs` | Fungsi gerak dalam Rust (dikompilasi ke WASM) |
-| `api/src/main.rs` | Kerangka API Axum (belum di-deploy) |
+| `rust-api/src/main.rs` | Kerangka API Axum (belum di-deploy) |

@@ -1,6 +1,11 @@
 [workspace]
 resolver = "2"
-members = ["rust-engine", "api"]
+# Crate API sengaja TIDAK diberi nama folder `api/`. Vercel memperlakukan
+# setiap folder `api/` berisi Cargo.toml sebagai Rust serverless function
+# dan mencoba build `--bin main`, sehingga seluruh deploy Next.js gagal.
+# Nama `rust-api/` membuat Vercel mengabaikannya; kerangka ini memang belum
+# di-deploy dan hanya dipakai saat dijalankan manual.
+members = ["rust-engine", "rust-api"]
 
 # Profil rilis untuk WASM dan API. Diletakkan di workspace, bukan di tiap
 # crate, karena Cargo mengabaikan profil yang ditulis di crate anggota.
