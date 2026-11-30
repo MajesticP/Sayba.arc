@@ -9,7 +9,7 @@ import { getKategori, kategoriDariDokumen } from "@/lib/kategori"
 import ServicesClient from "./services-client"
 
 const description =
-  "Dua departemen layanan SAYBA ARC: IT Consultant untuk pengembangan perangkat lunak dan sistem informasi, Engineering Consultant untuk pemetaan spasial dan dokumen rancang bangun."
+  "Dua bidang kerja SAYBA ARC: Sistem Digital untuk perangkat lunak dan sistem informasi, serta Pemetaan & Dokumen Teknik untuk peta spasial dan gambar kerja."
 
 export const metadata: Metadata = {
   title: `Layanan: ${siteConfig.name}`,
@@ -49,7 +49,7 @@ export default async function ServicesPage() {
       : kategoriDariDokumen(allLayanan.map((l) => l.category ?? "").filter(Boolean))
 
   return (
-    <main className="min-h-screen flex flex-col">
+    <main className="board-area min-h-screen flex flex-col">
       <Header navItems={navItems} />
       <ServicesClient allLayanan={allLayanan} depts={depts} kategori={kategori} />
       <Footer footerLinks={footerLinks} socialLinks={socialLinks} />

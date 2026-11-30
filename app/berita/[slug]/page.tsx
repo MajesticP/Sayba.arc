@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
+import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react"
+import Container from "@/components/container"
 import { isGambarContoh } from "@/lib/image-path"
-import { Band } from "@/components/band"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { siteConfig, navItems, footerLinks, socialLinks } from "@/lib/data"
@@ -141,11 +142,11 @@ export default async function BeritaDetailPage({ params }: PageProps) {
     { name: article.title, url: `${siteConfig.url}/berita/${article.slug}` },
   ])
 
-  // Tanpa bg-ice: latar halaman ini harus meja potong dari layout, sama seperti
-  // halaman lain. Dengan bg-ice, permukaan meja tertutup bidang putih sehingga
+  // Tanpa bg-paper: latar halaman ini harus meja potong dari layout, sama seperti
+  // halaman lain. Dengan bg-paper, permukaan meja tertutup bidang putih sehingga
   // halaman ini terbaca berbeda dari yang lain.
   return (
-    <main className="min-h-screen flex flex-col">
+    <main className="board-area min-h-screen flex flex-col">
       {/* Penghitung tampilan: naik saat halaman dibuka atau di-refresh */}
       <ViewCounter table="berita" slug={article.slug} />
 
@@ -160,141 +161,205 @@ export default async function BeritaDetailPage({ params }: PageProps) {
 
       <Header navItems={navItems} />
 
-      {/* ══ JUDUL ARTIKEL ══ */}
-      <Band nada="kanvas" id="judul-artikel">
-        {/* Kisi meja potong, sama seperti hero beranda dan halaman lain. */}
-        <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 pt-20 pb-10 md:pt-28 md:pb-14">
+      {/* ══ KEPALA ARTIKEL ══
+          Terang, bukan panel tinta. Halaman daftar berita sudah memakai kepala
+          terang; kalau halaman detailnya kembali ke blok gelap, membaca satu
+          artikel terasa seperti berpindah situs.
+
+          Kepala memakai kolom selebar halaman (wide), bukan kolom baca.
+          Sebelumnya seluruh kepala dikunci 768px di tengah, jadi di layar
+          lebar ada ~340px kosong di kiri dan kanan sementara teksnya sendiri
+          berdesakan. Sekarang judul memakai lebar yang tersedia; yang dibatasi
+          hanya panjang barisnya lewat max-w-[24ch]. */}
+      <section className="relative border-b border-paper-line bg-paper">
+        <Container size="wide" className="pb-10 pt-8 md:pb-14 md:pt-12">
           <nav
-            className="flex items-center gap-1.5 text-[length:var(--teks-mikro)] text-orange-soft mb-6 flex-wrap"
-            aria-label="Breadcrumb"
+            className="animate-fade-in stagger-1 mb-6 flex flex-wrap items-center gap-1 text-[11.5px] text-muted-brand"
+            aria-label="Remah roti"
           >
-            <Link href="/" className="hover:text-ice transition-colors">
-              Beranda
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/berita" className="hover:text-ice transition-colors">
-              Berita
-            </Link>
+            <Link href="/" className="link-underline transition-colors hover:text-ink">Beranda</Link>
+            <ChevronRight className="h-3 w-3 shrink-0 text-paper-line" aria-hidden="true" />
+            <Link href="/berita" className="link-underline transition-colors hover:text-ink">Berita</Link>
+            <ChevronRight className="h-3 w-3 shrink-0 text-paper-line" aria-hidden="true" />
+            <span aria-current="page" className="line-clamp-1 text-ink">{article.title}</span>
           </nav>
 
-          {/* Badge kategori: warna kategori dipakai sebagai GARIS tepi saja,
-              teksnya ice di atas bidang navy sehingga kontrasnya 13.44:1
-              berapa pun warna kategorinya. Warna kategori mentah tidak bisa
-              dipakai sebagai latar berteks terang: sebagian gagal kontras. */}
-          <span
-            className="inline-block px-3 py-1.5 rounded-lg text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-ice mb-4"
-            style={{ boxShadow: `inset 0 0 0 1.5px ${color}` }}
-          >
-            {catLabel}
-          </span>
-
- <h1 className=" text-[length:var(--teks-judul-raksasa)] font-bold text-ice leading-tight mb-4">
-            {article.title}
-          </h1>
-
-          {article.excerpt && (
- <p className="text-ice/75 text-[length:var(--teks-badan)] leading-relaxed mb-6">{article.excerpt}</p>
-          )}
-
-          <div className="flex items-center flex-wrap gap-x-3 gap-y-2 pt-5 border-t border-white/10 text-[length:var(--teks-mikro)] text-ice/70">
-            <span className="text-ice font-medium">{article.author}</span>
-            <span aria-hidden="true">·</span>
-            <span>{formatNewsDate(article.published_at)}</span>
-            <span aria-hidden="true">·</span>
-            <span>{article.read_minutes} menit baca</span>
-          </div>
-        </div>
-      </Band>
-
-      {/* ══ ISI ══ */}
-      <Band id="isi-artikel" as="article">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 pb-10 md:pb-16">
-          {/* Gambar utama: hanya kalau artikel punya foto. Tanpa foto, blok
-              ini tidak ditampilkan sama sekali, bukan diisi gambar contoh. */}
-          {heroImg && (
-            <figure className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-ice-line bg-ice-dim mb-8 md:mb-10">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={heroImg} alt="" className="absolute inset-0 w-full h-full object-cover" />
-            </figure>
-          )}
-
-          {/* Isi artikel: perender bersama dengan halaman Informasi, jadi
-              aturan penulisannya sama di kedua modul. Panduan penulisan
-              ditampilkan di bawah isi. */}
-          <IsiArtikel body={article.body} warnaTeks="#5a5c62" />
-
-          {article.tags && article.tags.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 mt-9 pt-6 border-t border-ice-line">
-              {article.tags.map((tag) => (
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Judul: 8 kolom, sejajar dengan kolom isi di bawahnya */}
+            <div className="min-w-0 lg:col-span-8">
+              <span
+                className="animate-fade-in stagger-2 inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink"
+                style={{ borderColor: color }}
+              >
                 <span
-                  key={tag}
-                  className="px-3 py-1 rounded-lg bg-panel border border-ice-line text-[length:var(--teks-mikro)] font-medium text-slate-brand"
-                >
-                  #{tag}
-                </span>
-              ))}
+                  className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full"
+                  style={{ backgroundColor: color }}
+                  aria-hidden="true"
+                />
+                {catLabel}
+              </span>
+
+              <h1 className="display animate-mask-in stagger-2 mt-4 max-w-[24ch] t-page text-ink">
+                {article.title}
+              </h1>
+
+              {article.excerpt && (
+                <p className="animate-fade-in-up stagger-3 mt-4 max-w-[60ch] text-[15px] leading-[1.7] text-body md:text-[16.5px]">
+                  {article.excerpt}
+                </p>
+              )}
+
+              <div className="animate-fade-in stagger-4 mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-t border-paper-line pt-4 text-[12px] text-muted-brand tabular-nums">
+                <span className="font-medium text-ink">{article.author}</span>
+                <span aria-hidden="true" className="text-paper-line">·</span>
+                <span>{formatNewsDate(article.published_at)}</span>
+                <span aria-hidden="true" className="text-paper-line">·</span>
+                <span>{article.read_minutes} menit baca</span>
+              </div>
             </div>
-          )}
 
-          {/* Ajakan */}
-          <div className="kartu kartu-padat mt-9 rounded-2xl p-6 md:p-8">
- <h2 className=" text-[length:var(--teks-judul-kecil)] font-bold text-ice mb-2">
-              Ada pekerjaan teknis yang sedang direncanakan?
-            </h2>
- <p className="text-orange-soft text-[length:var(--teks-badan)] leading-relaxed mb-5 max-w-lg">
-              Ceritakan lingkupnya. Kami bantu petakan kebutuhan dan langkah pertamanya.
-            </p>
-            <Link href="/contact" className="btn-solid">
-              Hubungi Kami
-            </Link>
-          </div>
-        </div>
-      </Band>
+            {/* Kolom kanan kepala: diisi fakta ringkas, bukan dibiarkan kosong.
+                Ini yang menghilangkan kesan "terlalu penuh di tengah": ruang
+                kanan sekarang membawa keterangan yang berguna. */}
+            <div className="hidden lg:col-span-4 lg:block">
+              <div className="rounded-xl border border-paper-line bg-white p-4">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-dim">
+                  Tentang artikel ini
+                </span>
+                <dl className="mt-3 space-y-0">
+                  <div className="flex items-baseline justify-between gap-3 border-b border-paper-line py-2">
+                    <dt className="text-[11.5px] text-muted-brand">Kategori</dt>
+                    <dd className="text-[12px] font-medium text-ink">{catLabel}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-paper-line py-2">
+                    <dt className="text-[11.5px] text-muted-brand">Terbit</dt>
+                    <dd className="text-[12px] font-medium text-ink tabular-nums">
+                      {formatNewsDate(article.published_at)}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-paper-line py-2">
+                    <dt className="text-[11.5px] text-muted-brand">Waktu baca</dt>
+                    <dd className="text-[12px] font-medium text-ink tabular-nums">
+                      {article.read_minutes} menit
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 py-2">
+                    <dt className="text-[11.5px] text-muted-brand">Penulis</dt>
+                    <dd className="text-right text-[12px] font-medium text-ink">{article.author}</dd>
+                  </div>
+                </dl>
+              </div>
 
-      {/* ══ ARTIKEL LAIN ══ */}
-      {related.length > 0 && (
-        <Band id="artikel-lain">
-          <div className="band-isi">
-            <div className="flex items-baseline justify-between gap-3 mb-5">
-              <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy">Artikel Lainnya</h2>
               <Link
                 href="/berita"
-                className="text-[length:var(--teks-badan)] font-semibold text-slate-brand hover:text-navy transition-colors"
+                className="group mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink transition-colors hover:text-accent-text"
               >
-                Lihat semua
+                <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+                Semua berita
               </Link>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {related.map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/berita/${item.slug}`}
-                  className="kartu group flex flex-col overflow-hidden hover:border-orange transition-all duration-200"
-                >
-                  <div className="relative w-full aspect-[16/10] overflow-hidden bg-ice-dim">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={gdriveToImg(item.image_url)}
-                      alt=""
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <h3 className="text-[length:var(--teks-badan)] font-bold text-navy leading-snug line-clamp-2 mb-2 group-hover:text-slate-brand transition-colors">
-                      {item.title}
-                    </h3>
-                    <div className="text-[length:var(--teks-mikro)] text-slate-brand">
-                      {formatNewsDate(item.published_at)} · {item.read_minutes} mnt baca
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
           </div>
-        </Band>
-      )}
+        </Container>
+        <div className="rule-ticks absolute inset-x-0 bottom-0" aria-hidden="true" />
+      </section>
+
+      {/* ══ ISI ARTIKEL ══
+          Dua kolom: isi di kiri (8), kolom bantu di kanan (4). Isi dibatasi
+          sendiri ke lebar baca supaya barisnya tidak memanjang, sementara
+          kolom kanan mengisi ruang yang tadinya kosong. */}
+      <article className="bg-white">
+        <Container size="wide" className="py-10 md:py-14">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* ── Kiri: isi ── */}
+            <div className="min-w-0 lg:col-span-8">
+              {heroImg && (
+                <figure className="relative mb-8 w-full overflow-hidden rounded-xl border border-paper-line bg-paper-dim md:mb-10">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={heroImg} alt="" className="block h-auto w-full" />
+                </figure>
+              )}
+
+              <div className="max-w-[70ch]">
+                <IsiArtikel body={article.body} warnaTeks="#45413c" />
+              </div>
+
+              {article.tags && article.tags.length > 0 && (
+                <div className="mt-10 flex max-w-[70ch] flex-wrap items-center gap-2 border-t border-paper-line pt-6">
+                  {article.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-paper-line bg-paper px-2.5 py-1 text-[11px] font-medium text-muted-brand"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* ── Kanan: kolom bantu, menempel saat digulir ── */}
+            <aside className="lg:col-span-4">
+              <div className="space-y-4 lg:sticky lg:top-24">
+                {/* Ajakan singkat: menggantikan ruang kosong dengan satu
+                    tindakan yang jelas. */}
+                <div className="rounded-xl bg-ink p-5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brass-soft">
+                    Butuh bantuan teknis?
+                  </p>
+                  <h2 className="display mt-2.5 text-[20px] leading-[1.15] text-paper">
+                    Kami bantu petakan <span className="display-dim-on-dark">kebutuhannya.</span>
+                  </h2>
+                  <p className="mt-2.5 text-[12.5px] leading-relaxed text-paper/55">
+                    Ceritakan lingkup pekerjaan Anda, kami susun langkah pertamanya.
+                  </p>
+                  <Link
+                    href="/contact"
+                    className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg bg-paper px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-white"
+                  >
+                    Hubungi kami
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+
+                {/* Artikel lain: daftar judul, bukan kartu bergambar. Di kolom
+                    sempit, gambar hanya akan memakan ruang tanpa menambah
+                    keterangan. */}
+                {related.length > 0 && (
+                  <div className="rounded-xl border border-paper-line bg-white p-4">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-dim">
+                      Artikel lainnya
+                    </span>
+                    <ul className="mt-3 space-y-0">
+                      {related.map((item) => (
+                        <li key={item.id} className="border-b border-paper-line last:border-b-0">
+                          <Link
+                            href={`/berita/${item.slug}`}
+                            className="group block py-2.5"
+                          >
+                            <span className="block text-[13px] font-medium leading-snug text-ink transition-colors group-hover:text-accent-text line-clamp-2">
+                              {item.title}
+                            </span>
+                            <span className="mt-1 block text-[10.5px] tabular-nums text-muted-brand">
+                              {formatNewsDate(item.published_at)} · {item.read_minutes} mnt
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href="/berita"
+                      className="group mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold text-ink transition-colors hover:text-accent-text"
+                    >
+                      Lihat semua
+                      <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </aside>
+          </div>
+        </Container>
+      </article>
 
       <div className="h-4 md:h-6" aria-hidden="true" />
       <Footer footerLinks={footerLinks} socialLinks={socialLinks} />

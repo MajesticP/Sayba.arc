@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run build:wasm && next build",
+    "build:wasm": "cargo build --release --target wasm32-unknown-unknown -p sayba-motion && node -e \"require('fs').mkdirSync('public/wasm',{recursive:true});require('fs').copyFileSync('target/wasm32-unknown-unknown/release/sayba_motion.wasm','public/wasm/sayba_motion.wasm')\"",
+    "test:rust": "cargo test -p sayba-motion",
     "start": "next start",
     "lint": "eslint ."
   },

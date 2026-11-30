@@ -8,7 +8,7 @@ import { getKategori, kategoriDariDokumen } from "@/lib/kategori"
 import InformasiClient from "./informasi-client"
 
 const description =
-  "Panduan kerja, standar berkas, dan pengumuman layanan dari SAYBA ARC: konsultan IT dan engineering di Pontianak."
+  "Panduan kerja, standar berkas, dan pengumuman layanan dari SAYBA ARC — studio IT dan engineering di Pontianak."
 
 export const metadata: Metadata = {
   title: `Informasi: ${siteConfig.name}`,
@@ -47,7 +47,7 @@ export default async function InformasiPage() {
     kategoriDb.length > 0 ? kategoriDb : kategoriDariDokumen(articles.map((a) => a.category))
 
   return (
-    <main className="min-h-screen flex flex-col">
+    <main className="board-area min-h-screen flex flex-col">
       <Header navItems={navItems} />
       <InformasiClient initialArticles={articles} kategori={kategori} />
       <Footer footerLinks={footerLinks} socialLinks={socialLinks} />

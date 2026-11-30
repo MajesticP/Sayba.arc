@@ -2,10 +2,11 @@ import type { Metadata } from "next"
 import { siteConfig, hero, about, cta, navItems, footerLinks, socialLinks, ogImage } from "@/lib/data"
 import Header from "@/components/header"
 import Hero from "@/components/hero"
-import PromoCarousel from "@/components/promo-carousel"
+import ProductCollection from "@/components/product-collection"
 import Services from "@/components/services"
+import PinnedProcess from "@/components/pinned-process"
+import NewsGrid from "@/components/news-grid"
 import InformasiHighlight from "@/components/informasi-highlight"
-import NewsHighlight from "@/components/news-highlight"
 import About from "@/components/about"
 import CTA from "@/components/cta"
 import Footer from "@/components/footer"
@@ -16,11 +17,11 @@ import { getKategori, kategoriDariDokumen } from "@/lib/kategori"
 import { generateOrganizationSchema, generateLocalBusinessSchema } from "@/lib/structured-data"
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name}, Konsultan IT & Engineering Pontianak`,
+  title: `${siteConfig.name}: Studio IT & Engineering Pontianak`,
   description: siteConfig.description,
   alternates: { canonical: siteConfig.url },
   openGraph: {
-    title: `${siteConfig.name}, Konsultan IT & Engineering Pontianak`,
+    title: `${siteConfig.name}: Studio IT & Engineering Pontianak`,
     description: siteConfig.description,
     url: siteConfig.url,
     type: "website",
@@ -51,7 +52,7 @@ async function ambilBeritaBeranda(): Promise<{ data: Berita[] | null; error: { m
     .eq("status", "active")
     .order("featured_order", { ascending: true, nullsFirst: false })
     .order("published_at", { ascending: false })
-    .limit(3)
+    .limit(6)
 
   if (!denganSorotan.error) {
     return { data: (denganSorotan.data ?? []) as Berita[], error: null }
@@ -64,7 +65,7 @@ async function ambilBeritaBeranda(): Promise<{ data: Berita[] | null; error: { m
     .select(kolomDasar)
     .eq("status", "active")
     .order("published_at", { ascending: false })
-    .limit(3)
+    .limit(6)
 
   return {
     data: (tanpaSorotan.data ?? []) as Berita[],
@@ -146,16 +147,28 @@ export default async function Home() {
 
       <Header navItems={navItems} />
 
-      {/* Beranda v3.0: deretan PITA selebar layar, bukan tumpukan panel.
-          Tiap pita menempel ke tepi kiri-kanan dan dipisah garis rambut, jadi
-          halaman terbaca sebagai satu dokumen panjang. */}
+      {/* Urutan komposisi landing page — disusun ulang supaya efek gerak jatuh
+          di tempat yang memang cocok, bukan tersebar rata:
+
+          1. Hero parallax        — kedalaman tiga lapis saat mulai menggulir
+          2. Banner promosi       — gambar utuh dari admin, tanpa efek
+          3. Layanan (POLOS)      — daftar yang dipindai, tanpa gerak gulir
+          4. Pinned process       — tahap kerja tertahan, satu per satu
+          5. Informasi            — daftar dokumen, tenang
+          6. Berita horizontal    — album foto digeser mendatar
+          7. Tentang & CTA        — penutup sebelum footer
+
+          Efek tidak dipasang di Layanan dan Informasi karena keduanya dibaca
+          untuk mengambil keputusan; gerak di sana hanya memperlambat. */}
       <Hero data={hero} />
-      <PromoCarousel slides={promoBanners} />
+      <ProductCollection items={promoBanners} />
       <Services allLayanan={allLayanan} depts={depts} />
+      <PinnedProcess />
       <InformasiHighlight articles={informasiTerbaru} kategori={kategoriInfo} />
-      <NewsHighlight articles={beritaTerbaru} kategori={kategoriBeritaList} />
+      <NewsGrid articles={beritaTerbaru} kategori={kategoriBeritaList} />
       <About data={about} />
       <CTA data={cta} />
+      <div className="h-4 md:h-6" aria-hidden="true" />
 
       <Footer footerLinks={footerLinks} socialLinks={socialLinks} />
     </main>

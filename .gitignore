@@ -16,5 +16,7 @@ _*.json
 supabase/.temp/
 _probe*.ts
 
-# Artefak build Rust/WASM — hasil kompilasi, bukan sumber
-rust/target/
+# Artefak Rust
+/target
+rust-engine/target/
+**/target/

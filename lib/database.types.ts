@@ -256,11 +256,12 @@ export type Database = {
           id: string
           image_url: string
           alt: string
-          eyebrow: string | null        // tidak lagi dirender: banner tampil sebagai gambar penuh
-          title: string | null          // tidak lagi dirender: taruh teks di dalam gambar
-          subtitle: string | null       // tidak lagi dirender
-          cta_text: string | null       // tidak lagi dirender: banner tidak punya tombol
-          cta_href: string | null       // tautan seluruh gambar; kosong = gambar tidak bisa diklik
+          eyebrow: string | null        // label kecil di atas judul, mis. "Produk GIS"
+          title: string | null          // nama produk
+          subtitle: string | null       // satu baris penjelas di bawah judul
+          description: string | null    // paragraf penjelasan di panel samping
+          cta_text: string | null       // label tautan, mis. "Lihat Geofold"
+          cta_href: string | null       // tujuan tautan; kosong = tanpa tautan
           sort_order: number
           status: "active" | "draft"
           created_at: string

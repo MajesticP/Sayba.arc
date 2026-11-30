@@ -2,7 +2,7 @@ import Link from "next/link"
 import { navItems, footerLinks, socialLinks } from "@/lib/data"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import { Band } from "@/components/band"
+import CuttingBoardBackground, { BoardSection } from "@/components/cutting-board-bg"
 
 /**
  * 404 kustom, pengganti halaman default Next.js yang berbahasa Inggris.
@@ -21,25 +21,26 @@ export default function NotFound() {
   ]
 
   return (
-    <main className="min-h-screen flex flex-col">
+    <main className="board-area min-h-screen flex flex-col">
       <Header navItems={navItems} />
 
-      <Band nada="kanvas" id="not-found" className="flex-1">
+      <BoardSection dark id="not-found" className="flex-1" panelClassName="relative overflow-hidden flex-1 flex items-center">
+        <CuttingBoardBackground tone="dark" />
 
         <div className="relative z-10 w-full max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24 text-center">
-          <p className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-orange-soft mb-4">
+          <p className="text-[12px] font-bold uppercase tracking-widest text-accent-soft mb-4">
             Kesalahan 404
           </p>
 
- <h1 className=" text-[length:var(--teks-display)] font-bold leading-none text-ice tracking-tight mb-4 tabular-nums">
+          <h1 className="text-[56px] sm:text-[80px] md:text-[104px] font-bold leading-none text-paper tracking-tight mb-4 tabular-nums">
             404
           </h1>
 
- <h2 className=" text-[length:var(--teks-judul-besar)] font-bold text-ice mb-3">
+          <h2 className="text-[20px] md:text-[28px] font-bold text-paper mb-3">
             Halaman tidak ditemukan
           </h2>
 
- <p className=" text-[length:var(--teks-badan)] text-ice/85 leading-relaxed max-w-xl mx-auto mb-9">
+          <p className="text-[14px] md:text-[16px] text-paper/85 leading-relaxed max-w-xl mx-auto mb-9">
             Alamat yang Anda buka tidak ada atau sudah dipindahkan. Periksa kembali
             tautannya, atau mulai lagi dari salah satu bagian di bawah ini.
           </p>
@@ -54,7 +55,7 @@ export default function NotFound() {
             ))}
           </nav>
         </div>
-      </Band>
+      </BoardSection>
 
       <div className="h-4 md:h-6" aria-hidden="true" />
       <Footer footerLinks={footerLinks} socialLinks={socialLinks} />

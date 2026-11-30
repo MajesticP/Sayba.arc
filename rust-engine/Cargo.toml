@@ -1,0 +1,9 @@
+[package]
+name = "sayba-motion"
+version = "0.1.0"
+edition = "2021"
+description = "Mesin gerak landing page SAYBA ARC: progress gulir, easing, parallax, dan track horizontal. Dikompilasi ke WebAssembly."
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]

@@ -5,9 +5,9 @@
 
 export const siteConfig = {
   name: "SAYBA ARC",
-  tagline: "Konsultan IT & Engineering: Pontianak",
+  tagline: "Studio IT & Engineering — Pontianak",
   description:
-    "SAYBA ARC adalah konsultan IT dan engineering dari Pontianak. Kami mengerjakan pengembangan perangkat lunak, pemetaan spasial, dan dokumen teknik untuk bisnis dan instansi di Indonesia.",
+    "SAYBA ARC membangun perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik untuk bisnis dan instansi di Kalimantan Barat. Dikerjakan langsung dari Pontianak.",
   url: "https://sayba.id",
   logoText: "SAYBA ARC",
   logoLink: "/",
@@ -45,7 +45,7 @@ export const ogImage = {
   url: "https://sayba.id/og-image.png",
   width: 1200,
   height: 630,
-  alt: "SAYBA ARC: Konsultan IT & Engineering",
+  alt: "SAYBA ARC: studio IT dan engineering di Pontianak",
 }
 
 export const navItems = [
@@ -59,27 +59,29 @@ export const navItems = [
 ]
 
 export const hero = {
-  // Judul: menyebut apa yang dibeli klien, bukan siapa kami.
-  // "Konsultan IT & Engineering untuk Kebutuhan Teknis Anda" adalah kalimat
-  // yang bisa dipakai perusahaan mana pun — tidak memilih siapa pun.
-  // Kata terpanjang sengaja dijaga <= 12 huruf. "dipertanggungjawabkan" (21)
-  // lebih lebar dari kolom hero di 375px, dan apa pun yang dipaksakan akan
-  // terpotong di tengah kata — cacat yang terlihat, bukan masalah teoretis.
-  title: "Sistem yang bekerja, dokumen yang bisa diperiksa.",
+  // Dua baris dengan bobot berbeda. Baris kedua diberi aksen pada frasa
+  // kuncinya lewat `accentPhrase`.
+  title: "Perangkat lunak, peta, dan dokumen teknik yang bisa Anda periksa",
+  accentPhrase: "bisa Anda periksa",
   subtitle:
-    "Kami membangun perangkat lunak, sistem informasi, dan peta spasial untuk instansi dan perusahaan di Kalimantan Barat — lalu menyerahkan seluruh berkas sumbernya. Tidak ada yang tertahan di tangan kami.",
-  primaryButton: { text: "Lihat lingkup kerja", href: "/services" },
-  secondaryButton: { text: "Bicarakan proyek Anda", href: "/contact" },
-  badge: "Pontianak · melayani Kalimantan Barat",
+    "Kami membangun sistem, memetakan wilayah, dan menyusun dokumen kerja — lalu menyerahkan berkas sumbernya. Anda bisa membuka, memeriksa, dan merawat hasilnya tanpa bergantung pada kami.",
+  primaryButton: { text: "Lihat layanan", href: "/services" },
+  secondaryButton: { text: "Mulai diskusi", href: "/contact" },
+  badge: "Pontianak, Kalimantan Barat",
+  facts: [
+    { value: "02", label: "Bidang kerja" },
+    { value: "2025", label: "Berdiri sejak" },
+    { value: "100%", label: "Berkas sumber" },
+  ],
 }
 
 // Keunggulan ini harus bisa dibuktikan. Jangan tambah klaim tanpa bukti.
 export const features = [
   {
     icon: "users",
-    title: "Dua Bidang, Satu Tim",
+    title: "Dua Bidang, Satu Penanggung Jawab",
     description:
-      "Pekerjaan IT dan engineering ditangani tim yang sama, jadi Anda tidak perlu mengoordinasi dua vendor terpisah.",
+      "Pekerjaan IT dan engineering ditangani satu penanggung jawab, jadi Anda tidak perlu mengoordinasi dua vendor terpisah.",
   },
   {
     icon: "map-pin",
@@ -114,24 +116,24 @@ export const features = [
 ]
 
 export const about = {
-  title: "Dua Departemen, Satu Standar Kerja",
+  title: "Dua Bidang Kerja, Satu Standar",
   description:
-    "SAYBA ARC berdiri di Pontianak pada 2025. Kami membagi pekerjaan ke dua departemen, IT Consultant dan Engineering Consultant: supaya keahlian tiap bidang tetap tajam, sementara klien cukup berurusan dengan satu tim. Setiap proyek punya penanggung jawab yang bisa Anda hubungi langsung.",
+    "SAYBA ARC berdiri di Pontianak pada 2025. Pekerjaan kami terbagi dua bidang: pengembangan sistem digital, dan pekerjaan lapangan yang berujung pada peta serta dokumen teknik. Setiap proyek punya satu penanggung jawab yang bisa Anda hubungi langsung — tidak perlu berurusan dengan beberapa orang untuk satu keputusan.",
   stats: [
     { value: "2025", label: "Tahun Berdiri" },
-    { value: "2", label: "Departemen" },
+    { value: "2", label: "Bidang kerja" },
     { value: "1", label: "Titik Kontak per Proyek" },
     { value: "100%", label: "Berkas Sumber Diserahkan" },
   ],
-  buttonText: "Kenali Tim Kami",
-  buttonHref: "/about",
+  buttonText: "Lihat Cara Kerja",
+  buttonHref: "/services",
 }
 
 export const cta = {
-  title: "Punya pekerjaan yang belum jelas harus mulai dari mana?",
+  title: "Ada Pekerjaan Teknis yang Sedang Direncanakan?",
   subtitle:
-    "Kirim satu paragraf tentang masalahnya. Kami balas dengan lingkup awal, perkiraan waktu, dan dokumen apa yang perlu Anda siapkan — tanpa biaya dan tanpa komitmen.",
-  buttonText: "Kirim ringkasan masalah",
+    "Ceritakan lingkupnya lewat WhatsApp atau email. Kami akan bantu petakan kebutuhan datanya dan langkah pertama yang perlu disiapkan.",
+  buttonText: "Mulai Diskusi",
   buttonHref: "/contact",
 }
 
@@ -155,19 +157,46 @@ export const socialLinks = [
 export const servicesPage = {
   title: "Layanan Kami",
   subtitle:
-    "Dua departemen dengan lingkup kerja yang jelas. Pilih bidang yang Anda butuhkan, atau diskusikan kalau pekerjaannya mencakup keduanya.",
+    "Dua bidang kerja dengan lingkup yang jelas. Pilih yang Anda butuhkan, atau ceritakan pekerjaannya kalau mencakup keduanya.",
 }
 
 export const aboutPage = {
   hero: {
     title: "Tentang SAYBA ARC",
     subtitle:
-      "Konsultan IT dan engineering dari Pontianak yang bekerja untuk bisnis dan instansi di Kalimantan Barat.",
+      "Studio IT dan engineering dari Pontianak yang membangun sistem, peta, dan dokumen kerja untuk bisnis dan instansi di Kalimantan Barat.",
   },
   mission:
-    "Mengerjakan pekerjaan teknis dengan standar yang bisa diperiksa: lingkup jelas di awal, progres terbuka selama pengerjaan, dan berkas sumber diserahkan di akhir.",
+    "Membuat pekerjaan teknis bisa diperiksa oleh orang yang memesannya: lingkup yang jelas sebelum mulai, progres yang bisa dilihat kapan saja, dan berkas kerja yang diserahkan utuh di akhir — supaya hasilnya tetap bisa dipakai dan dirawat tanpa bergantung pada kami.",
   vision:
-    "Menjadi konsultan IT dan engineering yang bisa diandalkan di Kalimantan Barat, dikenal dari hasil pekerjaan bukan dari klaim.",
+    "Menjadi tempat pertama yang dihubungi instansi dan usaha di Kalimantan Barat ketika mereka butuh sistem, peta, atau dokumen teknik — bukan karena kami paling sering muncul di iklan, tapi karena pekerjaan kami bisa ditunjukkan sebagai bukti.",
+  // Prinsip kerja: tiga hal yang bisa diperiksa pembaca di setiap proyek.
+  // Tidak ada klaim tentang orang, jumlah staf, atau pengalaman yang tidak
+  // bisa dibuktikan dari dokumen.
+  principles: [
+    {
+      title: "Lingkup ditulis sebelum mulai",
+      body:
+        "Setiap proyek dimulai dari Kerangka Acuan Kerja: apa yang dikerjakan, apa yang tidak, kapan selesainya, dan berapa biayanya. Kalau ada perubahan di tengah jalan, perubahannya ditulis juga — bukan disepakati lewat obrolan.",
+    },
+    {
+      title: "Progres dilaporkan, bukan ditanyakan",
+      body:
+        "Pekerjaan berjalan dengan milestone mingguan. Anda menerima laporan kemajuan tanpa perlu menghubungi kami lebih dulu, dan setiap milestone punya keluaran yang bisa diperiksa sendiri.",
+    },
+    {
+      title: "Berkas sumber ikut diserahkan",
+      body:
+        "Di akhir proyek, Anda menerima berkas kerjanya — DWG/DXF, SHP/GDB, atau repositori kode — bukan hanya hasil akhir dalam bentuk PDF atau tangkapan layar. Kalau nanti Anda memakai vendor lain, pekerjaannya tidak terkunci pada kami.",
+    },
+  ],
+  // Fakta yang bisa dicek, bukan angka pemasaran.
+  facts: [
+    { label: "Berdiri", value: "2025" },
+    { label: "Bidang kerja", value: "2 departemen" },
+    { label: "Titik kontak", value: "1 per proyek" },
+    { label: "Berkas sumber", value: "Selalu diserahkan" },
+  ],
 }
 
 export const contactPage = {

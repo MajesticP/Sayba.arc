@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = ["rust-engine", "api"]
+
+# Profil rilis untuk WASM dan API. Diletakkan di workspace, bukan di tiap
+# crate, karena Cargo mengabaikan profil yang ditulis di crate anggota.
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

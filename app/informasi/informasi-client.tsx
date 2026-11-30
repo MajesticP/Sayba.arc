@@ -18,7 +18,8 @@ import {
 } from "lucide-react"
 import PageTransition from "@/components/page-transition"
 import TiltCard from "@/components/tilt-card"
-import { Band } from "@/components/band"
+import { BoardSection } from "@/components/cutting-board-bg"
+import PageHeader from "@/components/page-header"
 import type { Informasi } from "@/lib/database.types"
 import type { KategoriItem } from "@/lib/kategori"
 import { formatInformasiDate } from "@/lib/informasi-data"
@@ -48,7 +49,10 @@ function CategoryIcon({ slug, className }: { slug: string; className?: string })
 export default function InformasiClient({ initialArticles, kategori }: Props) {
   const [search, setSearch] = useState("")
   const [activeCategory, setActiveCategory] = useState("semua")
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid")
+  // Daftar baris sebagai tampilan bawaan. Dokumen dibaca karena judulnya,
+  // jadi satu baris per dokumen lebih cepat dipindai daripada kartu bergambar.
+  // Tampilan kotak tetap tersedia lewat tombol di kanan atas.
+  const [viewMode, setViewMode] = useState<"grid" | "list">("list")
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
   // Peta slug → label/warna untuk pencarian cepat
@@ -59,7 +63,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
   }, [kategori])
 
   const catOf = (slug: string): KategoriItem =>
-    catMap.get(slug.toLowerCase()) ?? { slug, label: slug, color: "#5a5c62" }
+    catMap.get(slug.toLowerCase()) ?? { slug, label: slug, color: "#6b6660" }
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
@@ -102,61 +106,52 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
 
   return (
     <>
-      {/* ══ HERO: rata kiri, sumbu sama dengan sisa halaman ══ */}
-      <Band nada="kanvas" id="informasi-hero" garisAtas={false} className="pt-24 pb-10 md:pt-28 md:pb-14">
-        <div className="band-isi">
-          <div className="max-w-3xl">
-            <p className="animate-fade-in stagger-1 mb-4 text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.18em] text-orange-soft">
-              Informasi
-            </p>
- <h1 className="animate-blur-in stagger-2 max-w-[22ch] font-bold leading-[1.1] tracking-[-0.025em] text-ice text-[length:var(--teks-judul-raksasa)]">
-              Panduan, Standar &amp; Pengumuman
-            </h1>
- <p className="animate-fade-in-up stagger-3 mt-5 max-w-[54ch] leading-relaxed text-ice/70 text-[length:var(--teks-badan)]">
-              Acuan kerja, format berkas, dan kabar layanan yang kami pakai sehari-hari.
-            </p>
-
-            <div className="animate-fade-in-up stagger-4 relative mt-7 max-w-xl">
-              <Search
-                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/45"
-                aria-hidden="true"
-              />
-              <input
-                type="text" inputMode="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari panduan, standar, atau pengumuman…"
-              aria-label="Cari informasi"
-              className="search-no-native-clear w-full pl-11 pr-11 py-3.5 rounded-2xl bg-ice text-[length:var(--teks-badan)] text-ink placeholder:text-ink/50 outline-none focus:ring-2 focus:ring-orange transition-all"
-            />
-            {search && (
-              <button
-                type="button"
-                onClick={() => setSearch("")}
-                aria-label="Bersihkan pencarian"
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center text-ink/50 hover:text-ink hover:bg-ink/5 transition-colors"
-              >
-                <X className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-            )}
-            </div>
-          </div>
+      {/* ══ HERO ══ */}
+      <PageHeader
+        eyebrow="Informasi"
+        title="Panduan, standar"
+        dim="& pengumuman"
+        description="Acuan kerja, format berkas, dan kabar layanan yang kami pakai sehari-hari."
+      >
+        <div className="relative mt-7 max-w-md">
+          <Search
+            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-brand"
+            aria-hidden="true"
+          />
+          <input
+            type="text" inputMode="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Cari panduan, standar, atau pengumuman…"
+            aria-label="Cari informasi"
+            className="search-no-native-clear w-full rounded-xl border border-paper-line bg-white py-3 pl-11 pr-11 text-[14px] text-ink outline-none transition-all placeholder:text-muted-brand focus:border-accent-brand focus:ring-2 focus:ring-accent-brand/20"
+          />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch("")}
+              aria-label="Bersihkan pencarian"
+              className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-brand transition-colors hover:bg-paper-dim hover:text-ink"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          )}
         </div>
-      </Band>
+      </PageHeader>
 
       {/* ══ ISI ══ */}
-      <Band id="informasi-list">
-        <div className="band-isi">
+      <BoardSection id="informasi-list">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-10 md:py-14">
 
           {/* ── Belum ada dokumen sama sekali ── */}
           {initialArticles.length === 0 && (
             <div className="py-20 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-ice-dim border border-ice-line flex items-center justify-center mx-auto mb-5">
-                <FileText className="w-6 h-6 text-slate-brand" aria-hidden="true" />
+              <div className="w-14 h-14 rounded-2xl bg-paper-dim border border-paper-line flex items-center justify-center mx-auto mb-5">
+                <FileText className="w-6 h-6 text-muted-brand" aria-hidden="true" />
               </div>
-              <h2 className="text-[length:var(--teks-judul-kecil)] font-bold text-navy mb-2">Belum ada dokumen</h2>
-              <p className="text-[length:var(--teks-badan)] text-slate-brand max-w-md mx-auto mb-6 leading-relaxed">
-                Panduan dan standar kerja sedang disiapkan. Untuk pertanyaan teknis, hubungi tim kami
+              <h2 className="text-[17px] font-bold text-ink mb-2">Belum ada dokumen</h2>
+              <p className="text-[14px] text-body max-w-md mx-auto mb-6 leading-relaxed">
+                Panduan dan standar kerja sedang disiapkan. Untuk pertanyaan teknis, hubungi kami
                 langsung.
               </p>
               <Link
@@ -197,21 +192,21 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
             <PageTransition>
               <Link
                 href={`/informasi/${featured.slug}`}
-                className="kartu-angkat-gelap kartu kartu-padat group block rounded-2xl md:rounded-3xl overflow-hidden mb-10 md:mb-14 p-6 md:p-9 transition-all duration-200"
+                className="kartu-angkat-gelap group block bg-ink rounded-2xl md:rounded-3xl overflow-hidden mb-10 md:mb-14 p-6 md:p-9 transition-all duration-200"
               >
-                <p className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-orange-soft mb-3">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-accent-soft mb-3">
                   Sorotan
                 </p>
- <h2 className=" text-[length:var(--teks-judul-besar)] font-bold text-ice leading-snug mb-3 group-hover:text-orange-soft transition-colors max-w-3xl">
+                <h2 className="display text-[20px] md:text-[26px] text-paper leading-snug mb-3 group-hover:text-accent-soft transition-colors max-w-3xl">
                   {featured.title}
                 </h2>
                 {featured.excerpt && (
- <p className="text-ice/75 text-[length:var(--teks-badan)] leading-relaxed line-clamp-2 mb-5 max-w-3xl">
+                  <p className="text-paper/75 text-[14px] md:text-[15px] leading-relaxed line-clamp-2 mb-5 max-w-3xl">
                     {featured.excerpt}
                   </p>
                 )}
-                <div className="flex items-center flex-wrap gap-x-3 gap-y-1.5 text-[length:var(--teks-mikro)] text-ice/70">
-                  <span className="text-orange-soft font-semibold">{catOf(featured.category).label}</span>
+                <div className="flex items-center flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-paper/70">
+                  <span className="text-accent-soft font-semibold">{catOf(featured.category).label}</span>
                   <span aria-hidden="true">·</span>
                   <span>{formatInformasiDate(featured.published_at)}</span>
                   <span aria-hidden="true">·</span>
@@ -223,17 +218,17 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
 
           {/* ── Toolbar ── */}
           {initialArticles.length > 0 && (
-            <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-ice-line">
-              <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy">
+            <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-paper-line">
+              <h2 className="display text-[19px] md:text-[24px] text-ink">
                 {activeCategory === "semua"
                   ? "Semua Dokumen"
                   : catOf(activeCategory).label}
-                <span className="ml-2 text-[length:var(--teks-badan)] font-medium text-slate-brand align-middle tabular-nums">
+                <span className="ml-2 text-[13px] font-medium text-muted-brand align-middle tabular-nums">
                   {filtered.length} dokumen
                 </span>
               </h2>
 
-              <div className="flex items-center p-1 rounded-xl bg-ice-dim border border-ice-line shrink-0">
+              <div className="flex items-center p-1 rounded-xl bg-paper-dim border border-paper-line shrink-0">
                 <button
                   type="button"
                   onClick={() => setViewMode("grid")}
@@ -242,8 +237,8 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                   aria-pressed={viewMode === "grid"}
                   className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
                     viewMode === "grid"
-                      ? "bg-panel text-navy shadow-sm"
-                      : "text-slate-brand hover:text-navy"
+                      ? "bg-white text-ink shadow-sm"
+                      : "text-muted-brand hover:text-ink"
                   }`}
                 >
                   <LayoutGrid className="w-4 h-4" aria-hidden="true" />
@@ -256,8 +251,8 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                   aria-pressed={viewMode === "list"}
                   className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
                     viewMode === "list"
-                      ? "bg-panel text-navy shadow-sm"
-                      : "text-slate-brand hover:text-navy"
+                      ? "bg-white text-ink shadow-sm"
+                      : "text-muted-brand hover:text-ink"
                   }`}
                 >
                   <List className="w-4 h-4" aria-hidden="true" />
@@ -269,8 +264,8 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
           {/* ── Kosong karena filter ── */}
           {initialArticles.length > 0 && filtered.length === 0 && (
             <div className="py-16 text-center">
-              <h3 className="text-[length:var(--teks-badan)] font-bold text-navy mb-1.5">Tidak ada dokumen yang cocok</h3>
-              <p className="text-[length:var(--teks-badan)] text-slate-brand max-w-md mx-auto mb-5">
+              <h3 className="text-[15px] font-bold text-ink mb-1.5">Tidak ada dokumen yang cocok</h3>
+              <p className="text-[14px] text-body max-w-md mx-auto mb-5">
                 {search
                   ? `Tidak ada hasil untuk "${search}". Coba kata kunci lain.`
                   : "Belum ada dokumen pada kategori ini."}
@@ -301,40 +296,40 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
 
           {/* ── Daftar ── */}
           {viewMode === "list" && filtered.length > 0 && (
-            <div className="rounded-2xl border border-ice-line overflow-hidden divide-y divide-ice-line">
+            <div className="rounded-2xl border border-paper-line overflow-hidden divide-y divide-paper-line">
               {filtered.map((article, i) => (
                 <PageTransition key={article.id} delay={Math.min(i, 8) * 40}>
                   <Link
                     href={`/informasi/${article.slug}`}
-                    className="group flex items-start gap-4 p-4 md:p-5 bg-ice-dim/40 hover:bg-ice-dim/70 transition-colors"
+                    className="group flex items-start gap-4 p-4 md:p-5 bg-paper-dim/40 hover:bg-paper-dim/70 transition-colors"
                   >
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2.5 flex-wrap mb-1">
-                        <span className="text-[length:var(--teks-mikro)] font-semibold text-orange-text">
+                        <span className="text-[11px] font-semibold text-accent-text">
                           {catOf(article.category).label}
                         </span>
-                        <span aria-hidden="true" className="text-slate-brand">·</span>
-                        <span className="text-[length:var(--teks-mikro)] text-slate-brand">
+                        <span aria-hidden="true" className="text-muted-brand">·</span>
+                        <span className="text-[11px] text-muted-brand">
                           {formatInformasiDate(article.published_at)}
                         </span>
-                        <span aria-hidden="true" className="text-slate-brand">·</span>
-                        <span className="inline-flex items-center gap-1 text-[length:var(--teks-mikro)] text-slate-brand">
+                        <span aria-hidden="true" className="text-muted-brand">·</span>
+                        <span className="inline-flex items-center gap-1 text-[11px] text-muted-brand">
                           <Clock className="w-3 h-3" aria-hidden="true" />
                           {article.read_minutes} mnt
                         </span>
                       </span>
-                      <span className="block text-[length:var(--teks-badan)] font-semibold text-navy leading-snug group-hover:text-orange-text transition-colors line-clamp-2">
+                      <span className="block text-[14px] font-semibold text-ink leading-snug group-hover:text-accent-text transition-colors line-clamp-2">
                         {article.title}
                       </span>
                       {article.excerpt && (
-                        <span className="block text-[length:var(--teks-badan)] text-slate-brand leading-relaxed line-clamp-1 mt-1">
+                        <span className="block text-[13px] text-body leading-relaxed line-clamp-1 mt-1">
                           {article.excerpt}
                         </span>
                       )}
                     </span>
 
                     <ArrowRight
-                      className="w-4 h-4 text-slate-brand group-hover:text-orange-text group-hover:translate-x-1 transition-all shrink-0 mt-3"
+                      className="w-4 h-4 text-muted-brand group-hover:text-accent-text group-hover:translate-x-1 transition-all shrink-0 mt-3"
                       aria-hidden="true"
                     />
                   </Link>
@@ -345,11 +340,11 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
 
           {/* ── FAQ ── */}
           {initialArticles.length > 0 && (
-            <section className="mt-14 md:mt-20 pt-10 md:pt-14 border-t border-ice-line">
-              <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy mb-2">
+            <section className="mt-14 md:mt-20 pt-10 md:pt-14 border-t border-paper-line">
+              <h2 className="display text-[20px] md:text-[24px] text-ink mb-2">
                 Pertanyaan yang Sering Diajukan
               </h2>
-              <p className="text-[length:var(--teks-badan)] text-slate-brand mb-6 max-w-2xl">
+              <p className="text-[14px] text-body mb-6 max-w-2xl">
                 Seputar alur kerja, penyerahan berkas, dan revisi di SAYBA ARC.
               </p>
 
@@ -363,8 +358,8 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                       // Kemiringannya sengaja TIDAK dipakai di sini: isinya teks
                       // yang dibaca sambil menunggu, dan kartu yang bergerak saat
                       // kursor lewat justru mengganggu membaca.
-                      className={`kartu-sorot rounded-xl border bg-panel transition-colors ${
-                        isOpen ? "border-orange" : "border-ice-line"
+                      className={`kartu-sorot rounded-xl border bg-white transition-colors ${
+                        isOpen ? "border-accent-brand" : "border-paper-line"
                       }`}
                     >
                       <button
@@ -373,18 +368,18 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                         aria-expanded={isOpen}
                         className="search-no-native-clear w-full p-4 text-left flex items-start justify-between gap-4"
                       >
-                        <span className="text-[length:var(--teks-badan)] font-semibold text-navy leading-snug">
+                        <span className="text-[14px] font-semibold text-ink leading-snug">
                           {faq.q}
                         </span>
                         <ChevronDown
                           className={`w-4 h-4 shrink-0 mt-0.5 transition-transform ${
-                            isOpen ? "rotate-180 text-orange-text" : "text-slate-brand"
+                            isOpen ? "rotate-180 text-accent-text" : "text-muted-brand"
                           }`}
                           aria-hidden="true"
                         />
                       </button>
                       {isOpen && (
-                        <div className="px-4 pb-4 -mt-1 text-[length:var(--teks-badan)] text-slate-brand leading-relaxed">
+                        <div className="px-4 pb-4 -mt-1 text-[14px] text-body leading-relaxed">
                           {faq.a}
                         </div>
                       )}
@@ -395,7 +390,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
             </section>
           )}
         </div>
-      </Band>
+      </BoardSection>
     </>
   )
 }
@@ -441,15 +436,15 @@ function FilterChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[length:var(--teks-badan)] font-semibold border transition-colors ${
+      className={`shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[13px] font-semibold border transition-colors ${
         active
-          ? "bg-navy text-ice border-navy"
-          : "bg-panel text-slate-brand border-ice-line hover:border-orange hover:text-navy"
+          ? "bg-ink text-paper border-ink"
+          : "bg-white text-muted-brand border-paper-line hover:border-accent-brand hover:text-ink"
       }`}
     >
       {label}
       <span
-        className={`text-[length:var(--teks-mikro)] tabular-nums ${active ? "text-ice/70" : "text-slate-brand"}`}
+        className={`text-[11px] tabular-nums ${active ? "text-paper/70" : "text-muted-brand"}`}
       >
         {count}
       </span>
@@ -465,38 +460,38 @@ function DocumentCard({ article, cat }: { article: Informasi; cat: KategoriItem 
     <TiltCard max={4} lift={3} className="h-full">
     <Link
       href={`/informasi/${article.slug}`}
-      className="kartu-sorot kartu-angkat kartu group flex flex-col h-full overflow-hidden hover:border-orange transition-all duration-200"
+      className="kartu-sorot kartu-angkat kartu-putih group flex flex-col h-full overflow-hidden hover:border-accent-brand transition-all duration-200"
     >
       <span className="block h-1 w-full" style={{ backgroundColor: cat.color }} aria-hidden="true" />
 
       <span className="flex flex-col flex-1 p-5">
         <span className="flex items-center justify-between gap-2 mb-3">
-          <span className="inline-flex items-center gap-1.5 text-[length:var(--teks-mikro)] font-semibold text-orange-text">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-accent-text">
             <CategoryIcon slug={article.category} className="w-3.5 h-3.5" />
             {cat.label}
           </span>
-          <span className="inline-flex items-center gap-1 text-[length:var(--teks-mikro)] text-slate-brand">
+          <span className="inline-flex items-center gap-1 text-[11px] text-muted-brand">
             <Clock className="w-3 h-3" aria-hidden="true" />
             {article.read_minutes} mnt
           </span>
         </span>
 
-        <span className="block text-[length:var(--teks-badan)] font-bold text-navy leading-snug mb-2 line-clamp-2 group-hover:text-orange-text transition-colors">
+        <span className="block text-[15px] font-bold text-ink leading-snug mb-2 line-clamp-2 group-hover:text-accent-text transition-colors">
           {article.title}
         </span>
 
         {article.excerpt && (
-          <span className="block text-[length:var(--teks-badan)] text-slate-brand leading-relaxed line-clamp-3 flex-1">
+          <span className="block text-[13px] text-body leading-relaxed line-clamp-3 flex-1">
             {article.excerpt}
           </span>
         )}
 
-        <span className="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-ice-line">
-          <span className="text-[length:var(--teks-mikro)] text-slate-brand">
+        <span className="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-paper-line">
+          <span className="text-[11px] text-muted-brand">
             {formatInformasiDate(article.published_at)}
           </span>
           {article.views > 0 && (
-            <span className="inline-flex items-center gap-1 text-[length:var(--teks-mikro)] text-slate-brand">
+            <span className="inline-flex items-center gap-1 text-[11px] text-muted-brand">
               <Eye className="w-3 h-3" aria-hidden="true" />
               {article.views.toLocaleString("id-ID")}
             </span>

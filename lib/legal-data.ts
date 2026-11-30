@@ -309,7 +309,7 @@ export const syaratKetentuan: LegalDokumen = {
           jenis: "daftar",
           butir: [
             "**Situs** adalah sayba.id beserta seluruh halaman di dalamnya.",
-            "**Kami** adalah SAYBA ARC, usaha mikro yang bergerak di bidang konsultansi IT dan engineering, berkedudukan di Pontianak, Kalimantan Barat.",
+            "**Kami** adalah SAYBA ARC, usaha mikro yang bergerak di bidang pengembangan sistem digital dan pekerjaan teknik, berkedudukan di Pontianak, Kalimantan Barat.",
             "**Anda** adalah setiap orang yang mengakses Situs.",
             "**Layanan** adalah jasa yang kami tawarkan, mencakup pengembangan perangkat lunak dan sistem informasi, pemetaan dan analisis spasial, gambar teknik, serta dokumen rancang bangun.",
             "**KAK** adalah Kerangka Acuan Kerja, dokumen yang memuat lingkup, keluaran, jadwal, dan biaya pekerjaan.",
@@ -550,7 +550,7 @@ export const sanggahan: LegalDokumen = {
       blok: [
         {
           jenis: "paragraf",
-          teks: "Mengakses Situs, membaca artikel, atau mengirimkan pertanyaan lewat WhatsApp dan surel tidak dengan sendirinya menciptakan hubungan klien dan konsultan antara Anda dan SAYBA ARC.",
+          teks: "Mengakses Situs, membaca artikel, atau mengirimkan pertanyaan lewat WhatsApp dan surel tidak dengan sendirinya menciptakan hubungan kerja antara Anda dan SAYBA ARC.",
         },
         { jenis: "paragraf", teks: "Hubungan kerja sama baru terbentuk setelah SPK ditandatangani kedua pihak." },
         {

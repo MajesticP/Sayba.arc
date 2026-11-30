@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, ImageIcon } from "lucide-react"
+import { useState } from "react"
+import { ArrowRight } from "lucide-react"
 import TiltCard from "@/components/tilt-card"
 import { isGambarContoh } from "@/lib/image-path"
 import { gambarAman } from "@/lib/gambar"
@@ -49,7 +50,11 @@ export default function ServiceCard({
   accent?: string
   deptLabel?: string
 }) {
-  const img = gdriveToImg(item.image_url)
+  // `gagal` menangani berkas yang tautannya ada di database tapi filenya
+  // sudah tidak ada di storage (404). Tanpa ini, browser menampilkan ikon
+  // gambar rusak — dan itu terbaca sebagai situs yang belum selesai.
+  const [gagal, setGagal] = useState(false)
+  const img = gagal ? null : gdriveToImg(item.image_url)
 
   return (
     // Efek kartu disamakan dengan kartu Informasi dan Berita: sorot kursor
@@ -59,26 +64,33 @@ export default function ServiceCard({
     <TiltCard max={4} lift={3}>
       <Link
         href={`/services/${item.slug}`}
-        className="kartu-sorot kartu-angkat kartu group flex flex-row items-stretch overflow-hidden hover:border-orange transition-all duration-200"
+        className="kartu-sorot kartu-angkat kartu-putih group flex flex-row items-stretch overflow-hidden hover:border-accent-brand transition-all duration-200"
         style={{ height: "var(--kartu-h)" }}
       >
         {/* Garis aksen departemen di tepi kiri. Tipis saja: penanda, bukan hiasan. */}
         {accent && <span className="w-1 shrink-0" style={{ backgroundColor: accent }} aria-hidden="true" />}
 
         {/* Foto 1:1 di kiri, setinggi kartu. */}
-        <div className="relative aspect-square shrink-0 self-stretch bg-ice-dim overflow-hidden">
+        <div className="relative aspect-square shrink-0 self-stretch bg-paper-dim overflow-hidden">
           {img ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={img}
               alt=""
               loading="lazy"
+              onError={() => setGagal(true)}
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center">
-              <ImageIcon className="w-5 h-5 text-slate-brand" aria-hidden="true" />
-            </div>
+            /* Tanpa foto: bidang porselen dengan monogram huruf pertama.
+               Ikon gambar kosong terbaca sebagai "gambar rusak"; huruf
+               terbaca sebagai penanda yang disengaja. */
+            <>
+              <span className="cutting-grid absolute inset-0" aria-hidden="true" />
+              <span className="absolute inset-0 flex items-center justify-center text-[18px] font-semibold text-ink/25 select-none" aria-hidden="true">
+                {(item.title || "·").charAt(0)}
+              </span>
+            </>
           )}
         </div>
 
@@ -89,19 +101,19 @@ export default function ServiceCard({
             <span className="flex items-center gap-1.5 mb-0.5">
               <span
                 className="w-1.5 h-1.5 rounded-full shrink-0"
-                style={{ backgroundColor: accent ?? "#5a5c62" }}
+                style={{ backgroundColor: accent ?? "#6b6660" }}
                 aria-hidden="true"
               />
-              <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-slate-brand truncate">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-brand truncate">
                 {deptLabel}
               </span>
             </span>
           )}
- <h3 className=" text-[length:var(--teks-badan)] font-bold text-navy leading-snug group-hover:text-orange-text transition-colors line-clamp-1">
+          <h3 className="text-[14px] md:text-[15.5px] font-bold text-ink leading-snug group-hover:text-accent-text transition-colors line-clamp-1">
             {item.title}
           </h3>
           {item.description && (
- <p className=" text-[length:var(--teks-badan)] text-slate-brand leading-snug line-clamp-1 mt-0.5">
+            <p className="text-[12px] md:text-[13px] text-muted-brand leading-snug line-clamp-1 mt-0.5">
               {item.description}
             </p>
           )}
@@ -109,7 +121,7 @@ export default function ServiceCard({
 
         <span className="flex items-center pr-3.5 md:pr-4 shrink-0">
           <ArrowRight
-            className="w-4 h-4 text-slate-brand group-hover:text-orange-text group-hover:translate-x-0.5 transition-all"
+            className="w-4 h-4 text-muted-brand group-hover:text-accent-text group-hover:translate-x-0.5 transition-all"
             aria-hidden="true"
           />
         </span>

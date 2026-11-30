@@ -20,8 +20,11 @@ function buildCsp(nonce: string): string {
     // /api/img does the same for images pasted from any other site, so the
     // allowlist above can stay narrow instead of growing with every source
     // editors happen to use.
-    `img-src 'self' data: ${supabaseUrl}/storage/v1/object/public/ https://lh3.googleusercontent.com https://drive.google.com https://storage.googleapis.com`,
+    `img-src 'self' data: ${supabaseUrl}/storage/v1/object/public/ https://lh3.googleusercontent.com https://drive.google.com https://storage.googleapis.com https://maps.gstatic.com https://*.googleapis.com https://*.ggpht.com`,
     `connect-src 'self' ${supabaseUrl} https://docs.google.com https://va.vercel-scripts.com`,
+    // Google Maps embed di halaman Tentang Kami. Hanya domain maps.google.com
+    // yang diizinkan membingkai halaman ini; tidak ada domain lain.
+    `frame-src https://www.google.com https://maps.google.com https://www.google.co.id`,
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",

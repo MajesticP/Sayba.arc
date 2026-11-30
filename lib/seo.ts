@@ -91,7 +91,7 @@ export interface SeoInput {
    */
   kategori?: string | null
   /**
-   * Label departemen/bidang (mis. "Engineering Consultant"). Ikut jadi keyword
+   * Label bidang kerja (mis. "Pemetaan & Dokumen Teknik"). Ikut jadi keyword
    * otomatis.
    */
   departemen?: string | null
@@ -107,8 +107,8 @@ export interface SeoInput {
  */
 const KEYWORD_SITUS = [
   "SAYBA ARC",
-  "konsultan IT Pontianak",
-  "konsultan engineering Pontianak",
+  "studio IT Pontianak",
+  "jasa pemetaan spasial Pontianak",
   "Kalimantan Barat",
 ]
 

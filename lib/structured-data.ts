@@ -1,6 +1,6 @@
 // Structured Data untuk SEO Rich Snippets
 //
-// Konteks usaha: SAYBA ARC adalah konsultan IT & engineering di Pontianak.
+// Konteks usaha: SAYBA ARC adalah studio IT & engineering di Pontianak.
 // Skema di bawah disesuaikan dengan konteks itu, bukan skema produk/e-commerce.
 
 const BASE_URL = "https://sayba.id"
@@ -21,10 +21,8 @@ export function generateOrganizationSchema() {
     url: BASE_URL,
     logo: LOGO_URL,
     image: OG_FALLBACK,
-    // Deskripsi disamakan dengan meta description: kalau berbeda, Google
-    // menerima dua sinyal yang bersaing untuk entitas yang sama.
     description:
-      "Konsultan IT dan engineering di Pontianak. Membangun aplikasi, sistem informasi, peta spasial, dan gambar kerja CAD untuk instansi dan perusahaan di Kalimantan Barat.",
+      "SAYBA ARC membangun perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik untuk bisnis dan instansi di Kalimantan Barat. Berbasis di Pontianak sejak 2025.",
     sameAs: [
       "https://instagram.com/sayba.arc",
       "https://linkedin.com/company/sayba-arc",
@@ -167,8 +165,8 @@ export function generateServiceDetailMetadata(options: {
         : [
             options.serviceTitle,
             `jasa ${options.serviceTitle.toLowerCase()}`,
-            "konsultan IT Pontianak",
-            "konsultan engineering Pontianak",
+            "studio IT Pontianak",
+            "jasa pemetaan spasial Pontianak",
             "SAYBA ARC",
           ],
     canonical: options.canonicalUrl || url,

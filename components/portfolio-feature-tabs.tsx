@@ -8,7 +8,7 @@ interface Props {
   techStack: string[]
   /** Warna departemen. Dipakai sebagai GARIS dan TINT saja, bukan warna teks:
       sebagian warna departemen gagal kontras bila dipakai menulis di latar
-      terang (orange mentah 2.79:1). Teks selalu memakai warna palet. */
+      terang (accent-brand mentah 2.79:1). Teks selalu memakai warna palet. */
   accent: string
 }
 
@@ -29,14 +29,14 @@ export default function FeatureTabs({ features, techStack, accent }: Props) {
 
   if (tabs.length === 0) return null
 
-  const ikonWarna = accent === "#f07a26" ? "#a34b09" : accent
+  const ikonWarna = accent === "#9c4522" ? "#9c4522" : accent
 
   return (
     <div>
       {/* Tab: label selalu navy, penanda aktif adalah garis bawah berwarna
           departemen. Menandai posisi dengan garis lebih jelas daripada
           mengubah warna teks, dan tidak mengorbankan kontras. */}
-      <div className="flex gap-1 border-b border-ice-line mb-6" role="tablist">
+      <div className="flex gap-1 border-b border-paper-line mb-6" role="tablist">
         {tabs.map((tab) => {
           const aktif = active === tab.id
           return (
@@ -46,8 +46,8 @@ export default function FeatureTabs({ features, techStack, accent }: Props) {
               role="tab"
               aria-selected={aktif}
               onClick={() => setActive(tab.id)}
-              className={`relative min-h-[44px] px-5 md:px-7 py-3 font-bold text-[length:var(--teks-badan)] md:text-sm transition-colors duration-200 ${
-                aktif ? "text-navy" : "text-slate-brand hover:text-navy"
+              className={`relative min-h-[44px] px-5 md:px-7 py-3 font-bold text-[13.5px] md:text-sm transition-colors duration-200 ${
+                aktif ? "text-ink" : "text-muted-brand hover:text-ink"
               }`}
             >
               {tab.label}
@@ -76,7 +76,7 @@ export default function FeatureTabs({ features, techStack, accent }: Props) {
               <div
                 key={i}
                 // Kartu item tab: efek sorot disamakan dengan kartu lain.
-                className="kartu-sorot flex items-center gap-3.5 rounded-xl px-4 md:px-5 py-3.5 md:py-4 bg-ice-dim border border-ice-line hover:border-orange/40 transition-colors duration-150"
+                className="kartu-sorot flex items-center gap-3.5 rounded-xl px-4 md:px-5 py-3.5 md:py-4 bg-paper-dim border border-paper-line hover:border-accent-brand/40 transition-colors duration-150"
               >
                 <div
                   className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
@@ -84,7 +84,7 @@ export default function FeatureTabs({ features, techStack, accent }: Props) {
                 >
                   <Ikon size={15} style={{ color: ikonWarna }} aria-hidden="true" />
                 </div>
- <span className="text-ink font-medium text-[length:var(--teks-badan)] leading-relaxed">{item}</span>
+                <span className="text-ink font-medium text-[13px] md:text-[14.5px] leading-relaxed">{item}</span>
               </div>
             ))}
           </div>

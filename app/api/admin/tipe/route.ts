@@ -36,7 +36,7 @@ function toClient(row: Row) {
     value: row.value,
     label: row.label,
     description: row.description ?? "",
-    color: row.color ?? "#5a5c62",
+    color: row.color ?? "#6b6660",
     scope: row.sub_categories ?? [],
     sort_order: row.sort_order ?? 0,
   }
@@ -148,7 +148,7 @@ export async function POST(req: NextRequest) {
       value,
       label,
       description: body?.description ? String(body.description).trim() : null,
-      color: body?.color ?? "#5a5c62",
+      color: body?.color ?? "#6b6660",
       sub_categories: toScope(body?.scope),
       sort_order: sort,
     })
@@ -179,7 +179,7 @@ export async function PUT(req: NextRequest) {
     .update({
       label: String(body.label).trim(),
       description: body.description ? String(body.description).trim() : null,
-      color: body.color ?? "#5a5c62",
+      color: body.color ?? "#6b6660",
       sub_categories: toScope(body.scope),
       sort_order: Number.isFinite(Number(body.sort_order)) ? Number(body.sort_order) : 0,
     })

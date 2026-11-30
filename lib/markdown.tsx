@@ -251,7 +251,7 @@ export function renderSebaris(teks: string, warnaTebal?: string): React.ReactNod
             key={kunci++}
             href={m[2]}
             {...(luar ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="font-semibold text-orange-text underline decoration-orange/40 underline-offset-2 hover:decoration-orange transition-colors"
+            className="font-semibold text-accent-text underline decoration-accent-brand/40 underline-offset-2 hover:decoration-accent-brand transition-colors"
           >
             {m[1]}
           </a>
@@ -261,7 +261,7 @@ export function renderSebaris(teks: string, warnaTebal?: string): React.ReactNod
       keluar.push(
         <code
           key={kunci++}
-          className="px-1.5 py-0.5 rounded-md bg-ice-dim border border-ice-line text-[0.9em] font-mono text-navy"
+          className="px-1.5 py-0.5 rounded-md bg-paper-dim border border-paper-line text-[0.9em] font-mono text-ink"
         >
           {bagian.slice(1, -1)}
         </code>

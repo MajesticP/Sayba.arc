@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { isGambarContoh } from "@/lib/image-path"
-import { Band } from "@/components/band"
+import Container from "@/components/container"
 import { notFound } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
@@ -10,7 +10,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import PageTransition from "@/components/page-transition"
 import FeatureTabs from "@/components/portfolio-feature-tabs"
-import { ArrowLeft, ExternalLink, Globe, Map, ChevronRight } from "lucide-react"
+import { ArrowLeft, ChevronRight, ExternalLink, Globe, Map } from "lucide-react"
 import { generatePortfolioSchema, generateBreadcrumbSchema } from "@/lib/structured-data"
 import { buildSeoMetadata } from "@/lib/seo"
 
@@ -73,16 +73,16 @@ export default async function PortfolioSlugPage({ params }: Props) {
 
   const thumbnail = resolveThumbnail(item.image_url)
   // Warna departemen dipakai sebagai FILL dan garis saja. Sebagai teks di
-  // latar terang ia bisa gagal kontras (orange 2.79:1), jadi teks selalu
+  // latar terang ia bisa gagal kontras (accent-brand 2.79:1), jadi teks selalu
   // memakai warna palet yang aman. Dept lama 'arcgis' tidak dipakai lagi;
   // dua departemen yang berlaku adalah it_konsulting dan engineering_konsulting.
   const isEngineering = item.dept === "engineering_konsulting"
-  const accent = isEngineering ? "#f07a26" : "#112a46"
+  const accent = isEngineering ? "#9c4522" : "#1a1917"
   const features: string[] = item.features ?? []
   const techStack: string[] = item.tech_stack ?? []
 
   return (
-    <main className="min-h-screen flex flex-col">
+    <main className="board-area min-h-screen flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema) }}
@@ -93,134 +93,118 @@ export default async function PortfolioSlugPage({ params }: Props) {
       />
       <Header navItems={navItems} />
 
-      <div className="flex-1">
-        {/* Breadcrumb: panel tipis tersendiri, jadi ia juga bagian dari
-            tumpukan lembar, bukan bilah yang menempel di tepi layar. */}
-        <Band id="breadcrumb" className="pb-0">
-          <div className="band-isi pt-0">
-            <nav className="flex items-center gap-1.5 text-[length:var(--teks-mikro)] text-slate-brand flex-wrap" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-navy transition-colors">Beranda</Link>
-              <ChevronRight size={13} />
-              <Link href="/portfolio" className="hover:text-navy transition-colors">Portofolio</Link>
-              <ChevronRight size={13} />
-              <span className="text-navy font-semibold truncate max-w-[200px]">{item.title}</span>
-            </nav>
-          </div>
-        </Band>
+      {/* ══ KEPALA PROYEK ══
+          Memakai pola yang sama dengan detail Berita dan Informasi: kontainer
+          `wide`, grid 12 kolom, judul di 8 kolom kiri, ringkasan di 4 kolom
+          kanan. Sebelumnya halaman ini memakai beberapa `BoardSection`
+          bertumpuk dengan `panel-pad` yang tidak punya batas lebar, sehingga
+          tepi kirinya berbeda dari kepala halaman lain. */}
+      <section className="relative border-b border-paper-line bg-paper">
+        <Container size="wide" className="pb-10 pt-8 md:pb-14 md:pt-12">
+          <nav
+            className="animate-fade-in stagger-1 mb-6 flex flex-wrap items-center gap-1 text-[11.5px] text-muted-brand"
+            aria-label="Remah roti"
+          >
+            <Link href="/" className="link-underline transition-colors hover:text-ink">Beranda</Link>
+            <ChevronRight className="h-3 w-3 shrink-0 text-paper-line" aria-hidden="true" />
+            <Link href="/portfolio" className="link-underline transition-colors hover:text-ink">Portofolio</Link>
+            <ChevronRight className="h-3 w-3 shrink-0 text-paper-line" aria-hidden="true" />
+            <span aria-current="page" className="line-clamp-1 text-ink">{item.title}</span>
+          </nav>
 
-        {/* Hero Section - two column */}
-        <Band id="hero-proyek">
-          <PageTransition>
-            <div className="band-isi">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* ── Kiri: judul & keterangan (8 kolom) ── */}
+            <div className="min-w-0 lg:col-span-8">
+              {item.category && (
+                <span
+                  className="animate-fade-in stagger-2 inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink"
+                  style={{ borderColor: accent }}
+                >
+                  <span
+                    className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: accent }}
+                    aria-hidden="true"
+                  />
+                  {item.category}
+                </span>
+              )}
 
-                {/* Left: Content */}
-                <div>
-                  <div
-                    className="w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl flex items-center justify-center mb-3 md:mb-6"
-                    style={{ backgroundColor: `${accent}15` }}
+              <h1 className="display animate-mask-in stagger-2 mt-4 max-w-[26ch] t-page text-ink">
+                {item.title}
+              </h1>
+
+              <p className="animate-fade-in-up stagger-3 mt-4 max-w-[60ch] text-[15px] leading-[1.7] text-body md:text-[16.5px]">
+                {item.description ?? "Detail proyek tidak tersedia."}
+              </p>
+
+              <div className="animate-fade-in stagger-4 mt-6 flex flex-wrap items-center gap-2.5 border-t border-paper-line pt-4">
+                {item.result_url && item.result_url !== "-" && (
+                  <a
+                    href={item.result_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-ink px-4 text-[13px] font-semibold text-paper transition-[background-color,transform] duration-200 hover:bg-ink-700 active:translate-y-px"
                   >
-                    {isEngineering
-                      ? <Map size={20} style={{ color: "var(--orange-text)" }} />
-                      : <Globe size={20} style={{ color: accent }} />
-                    }
-                  </div>
-
- <h1 className=" text-[length:var(--teks-judul-raksasa)] font-bold text-navy mb-1.5 md:mb-2 leading-tight">
-                    {item.title}
-                  </h1>
-
-                  {item.category && (
-                    <span
-                      className="inline-block text-[length:var(--teks-mikro)] font-bold px-2.5 py-1 rounded-full text-navy mb-3 md:mb-5"
-                      style={{ backgroundColor: `${accent}1f`, boxShadow: `inset 0 0 0 1.5px ${accent}` }}
-                    >
-                      {item.category}
-                    </span>
-                  )}
-
- <p className="text-slate-brand text-[length:var(--teks-badan)] leading-relaxed mb-5 md:mb-8">
-                    {item.description ?? "Detail proyek tidak tersedia."}
-                  </p>
-
-                  <div className="flex flex-col sm:flex-row flex-wrap gap-2 md:gap-3">
-                    {item.result_url && item.result_url !== "-" && (
-                      <a
-                        href={item.result_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`btn-solid ${isEngineering ? "" : "!bg-navy !text-ice hover:!bg-navy-700"}`}
-                      >
-                        Lihat Hasil Proyek
-                        <ExternalLink size={14} className="shrink-0" />
-                      </a>
-                    )}
-                    <Link href="/contact" className="btn-quiet">
-                      Diskusikan Proyek Serupa
-                    </Link>
-                  </div>
-
-                  <div className="mt-4 md:mt-6">
-                    <Link
-                      href="/portfolio"
-                      className="inline-flex items-center gap-2 text-[length:var(--teks-mikro)] text-slate-brand hover:text-navy transition-colors group"
-                    >
-                      <ArrowLeft size={12} className="transition-transform group-hover:-translate-x-1" />
-                      Kembali ke Portofolio
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Right: Thumbnail */}
-                <div className="order-first lg:order-last">
-                  <div
-                    className="relative w-full rounded-2xl overflow-hidden"
-                    style={{
-                      aspectRatio: "16/9",
-                      border: `2px solid ${accent}`,
-                      boxShadow: `0 24px 64px ${accent}22`
-                    }}
-                  >
-                    {thumbnail ? (
-                      <Image
-                        src={thumbnail}
-                        alt={item.title}
-                        fill
-                        className="object-cover"
-                        unoptimized
-                        priority
-                      />
-                    ) : (
-                      <div
-                        className="w-full h-full flex flex-col items-center justify-center gap-3"
-                        style={{ backgroundColor: `${accent}08` }}
-                      >
-                        {isEngineering
-                          ? <Map size={40} style={{ color: "var(--orange-text)", opacity: 0.35 }} />
-                          : <Globe size={40} style={{ color: accent, opacity: 0.25 }} />
-                        }
-                        <span className="text-[length:var(--teks-badan)] text-slate-brand">Belum ada gambar</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
+                    Lihat hasil proyek
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                )}
+                <Link
+                  href="/contact"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-paper-line px-4 text-[13px] font-semibold text-ink transition-colors hover:border-accent-brand hover:text-accent-text"
+                >
+                  Diskusikan proyek serupa
+                </Link>
+                <Link
+                  href="/portfolio"
+                  className="group inline-flex h-10 items-center gap-1.5 px-1 text-[12.5px] font-medium text-muted-brand transition-colors hover:text-ink"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+                  Semua portofolio
+                </Link>
               </div>
             </div>
-          </PageTransition>
-        </Band>
 
-        {/* Feature + Tech Tabs */}
-        {(features.length > 0 || techStack.length > 0) && (
-          <Band id="detail-proyek">
-            <PageTransition delay={150}>
-              <div className="band-isi">
-                <FeatureTabs features={features} techStack={techStack} accent={accent} />
+            {/* ── Kanan: gambar proyek (4 kolom) ── */}
+            <div className="order-first lg:order-last lg:col-span-4">
+              <div className="overflow-hidden rounded-xl border border-paper-line bg-paper-dim">
+                <div className="relative aspect-[16/10] w-full">
+                  {thumbnail ? (
+                    <Image
+                      src={thumbnail}
+                      alt={item.title}
+                      fill
+                      className="object-cover"
+                      unoptimized
+                      priority
+                    />
+                  ) : (
+                    <>
+                      <div className="cutting-grid absolute inset-0" aria-hidden="true" />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
+                        {isEngineering
+                          ? <Map className="h-7 w-7 text-muted-brand/50" aria-hidden="true" />
+                          : <Globe className="h-7 w-7 text-muted-brand/50" aria-hidden="true" />}
+                        <span className="text-[11px] text-muted-brand">Belum ada gambar</span>
+                      </div>
+                    </>
+                  )}
+                </div>
               </div>
+            </div>
+          </div>
+        </Container>
+        <div className="rule-ticks absolute inset-x-0 bottom-0" aria-hidden="true" />
+      </section>
+      {(features.length > 0 || techStack.length > 0) && (
+        <section className="bg-white">
+          <Container size="wide" className="py-10 md:py-14">
+            <PageTransition delay={150}>
+              <FeatureTabs features={features} techStack={techStack} accent={accent} />
             </PageTransition>
-          </Band>
-        )}
-      </div>
+          </Container>
+        </section>
+      )}
 
       <div className="h-4 md:h-6" aria-hidden="true" />
       <Footer footerLinks={footerLinks} socialLinks={socialLinks} />

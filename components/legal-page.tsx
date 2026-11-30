@@ -71,15 +71,15 @@ export default function LegalPage({ dok }: { dok: LegalDokumen }) {
             terstruktur saja: pembaca perlu tahu posisinya sekarang, dan
             mesin pencari membaca yang sama. */}
         <nav
-          className="flex items-center justify-center gap-1.5 text-[length:var(--teks-mikro)] mt-5 flex-wrap"
-          style={{ color: "rgba(244,246,249,0.65)" }}
+          className="flex items-center justify-center gap-1.5 text-[11.5px] mt-5 flex-wrap"
+          style={{ color: "rgba(248,247,244,0.65)" }}
           aria-label="Breadcrumb"
         >
-          <Link href="/" className="hover:text-ice transition-colors">
+          <Link href="/" className="hover:text-paper transition-colors">
             Beranda
           </Link>
           <ChevronRight className="w-3 h-3 opacity-50" aria-hidden="true" />
-          <span className="font-medium" style={{ color: "#f4f6f9" }}>
+          <span className="font-medium" style={{ color: "#f8f7f4" }}>
             {dok.judul}
           </span>
         </nav>

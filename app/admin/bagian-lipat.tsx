@@ -38,13 +38,13 @@ export default function BagianLipat({ label, ringkas, awalBuka = false, children
       >
         <ChevronDown
           size={13}
-          className={cn("text-white/65 flex-shrink-0 transition-transform", buka && "rotate-180")}
+          className={cn("text-white/70 flex-shrink-0 transition-transform", buka && "rotate-180")}
         />
-        <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-white/70">{label}</span>
+        <span className="text-[11px] font-bold uppercase tracking-widest text-white/60">{label}</span>
         {ringkas && !buka && (
-          <span className="text-[length:var(--teks-mikro)] text-white/75 truncate ml-1">{ringkas}</span>
+          <span className="text-[10.5px] text-white/70 truncate ml-1">{ringkas}</span>
         )}
-        <span className="ml-auto text-[length:var(--teks-mikro)] text-white/75 flex-shrink-0">{buka ? "Tutup" : "Buka"}</span>
+        <span className="ml-auto text-[10.5px] text-white/70 flex-shrink-0">{buka ? "Tutup" : "Buka"}</span>
       </button>
 
       {buka && (

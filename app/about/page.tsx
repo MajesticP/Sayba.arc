@@ -1,12 +1,12 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { siteConfig, aboutPage, navItems, footerLinks, socialLinks, ogImage } from "@/lib/data"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import PageHero from "@/components/page-hero"
+import PageHeader from "@/components/page-header"
+import Container from "@/components/container"
 import PageTransition from "@/components/page-transition"
-import TeamSection, { type TimMember } from "@/components/team-section"
-import { Band } from "@/components/band"
 
 export const metadata: Metadata = {
   title: `Tentang Kami: ${siteConfig.name}`,
@@ -23,98 +23,191 @@ export const metadata: Metadata = {
 
 export const revalidate = 60
 
-async function getTeam(): Promise<TimMember[]> {
-  try {
-    const { createClient } = await import("@supabase/supabase-js")
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
-    )
-    const { data, error } = await supabase
-      .from("tim")
-      .select("id, name, role, bio, photo_url, github_url, linkedin_url, instagram_url, order_num, status")
-      .eq("status", "active")
-      .order("order_num", { ascending: true })
-    if (error || !data?.length) return []
-    return data as TimMember[]
-  } catch { return [] }
-}
-
-export default async function AboutPage() {
-  const team = await getTeam()
-  const hasTeam = team.length > 0
-
+export default function AboutPage() {
   return (
-    <main className="min-h-screen flex flex-col">
+    <main className="board-area flex min-h-screen flex-col">
       <Header navItems={navItems} />
 
-      {/* Hero */}
-      <PageHero
+      {/* ══ KEPALA HALAMAN ══
+          Memakai PageHeader yang sama dengan Berita, Layanan, Informasi, dan
+          Portofolio. Sebelumnya halaman ini masih memakai PageHero — panel
+          tinta selebar layar dengan judul rata tengah — sehingga terbaca
+          sebagai situs lain saat berpindah dari halaman daftar. */}
+      <PageHeader
         eyebrow="Siapa Kami"
         title={aboutPage.hero.title}
-        subtitle={aboutPage.hero.subtitle}
+        description={aboutPage.hero.subtitle}
       />
 
-      {/* Misi & Visi */}
-      <Band id="misi-visi">
-        <div className="band-isi">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            <div className="kartu p-5 md:p-8">
-              <div className="w-9 h-9 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-ice-dim flex items-center justify-center mb-3 md:mb-5">
-                <svg className="w-4 h-4 md:w-6 md:h-6 text-slate-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h2 className="text-[length:var(--teks-badan)] md:text-xl font-bold text-navy mb-1.5 md:mb-3">Misi Kami</h2>
- <p className="text-slate-brand leading-relaxed text-[length:var(--teks-badan)]">{aboutPage.mission}</p>
+      {/* ══ ARAH KERJA: misi & visi ══
+          Dua kartu sejajar. Keduanya sederajat, jadi tidak ada yang diberi
+          bidang gelap. Yang membedakan hanya label kecil di atas isinya. */}
+      <section className="bg-white">
+        <Container size="wide" className="py-12 md:py-16">
+          <PageTransition>
+            <div className="mb-7 md:mb-9">
+              <span className="eyebrow mb-3">Arah Kerja</span>
+              <h2 className="display mt-3 max-w-[24ch] t-sub text-ink">
+                Apa yang kami kejar, <span className="display-dim">dan bagaimana</span>
+              </h2>
             </div>
-            <div className="kartu kartu-padat rounded-2xl p-5 md:p-8">
-              <div className="w-9 h-9 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-orange/20 flex items-center justify-center mb-3 md:mb-5">
-                <svg className="w-4 h-4 md:w-6 md:h-6 text-ice" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                </svg>
-              </div>
-              <h2 className="text-[length:var(--teks-badan)] md:text-xl font-bold text-ice mb-1.5 md:mb-3">Visi Kami</h2>
- <p className="text-orange-soft leading-relaxed text-[length:var(--teks-badan)]">{aboutPage.vision}</p>
-            </div>
-          </div>
-        </div>
-      </Band>
+          </PageTransition>
 
-      {/* Tim: hanya tampil kalau ada anggota aktif.
-          Kalau kosong, section disembunyikan sepenuhnya; instruksi internal
-          tidak pernah muncul di halaman publik. */}
-      {hasTeam && (
-        <Band id="tim">
-          <div className="band-isi">
-            <PageTransition delay={100}>
-              <div className="text-center mb-5 md:mb-14">
-                <span className="text-[length:var(--teks-mikro)] font-bold text-slate-brand uppercase tracking-widest mb-1 block">Tim Kami</span>
-                <h2 className="text-[length:var(--teks-judul-kecil)] md:text-3xl font-bold text-navy mb-1 md:mb-3">Kenali Tim SAYBA ARC</h2>
-                <p className="text-slate-brand text-[length:var(--teks-mikro)] md:text-base">Para ahli di balik setiap proyek yang kami kerjakan</p>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+            <PageTransition delay={80}>
+              <div className="h-full rounded-2xl border border-paper-line bg-white p-5 md:p-7">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brass-deep">
+                  Misi
+                </span>
+                <p className="mt-3 max-w-[58ch] text-[14px] leading-[1.75] text-body md:text-[15px]">
+                  {aboutPage.mission}
+                </p>
               </div>
             </PageTransition>
-            <TeamSection team={team} />
-          </div>
-        </Band>
-      )}
 
-      {/* CTA: panel terang. Footer tepat di bawahnya navy, dan permukaan
-          terang inilah yang memisahkan keduanya supaya tinggi footer terbaca
-          apa adanya, bukan menyatu jadi satu bidang biru panjang. */}
-      <Band id="cta">
-        <PageTransition delay={200}>
-          <div className="px-5 sm:px-8 lg:px-12 pb-8 md:pb-14 text-center max-w-2xl mx-auto">
- <h2 className=" text-[length:var(--teks-judul-raksasa)] font-bold text-navy mb-2.5 md:mb-3.5 leading-tight">Siap Berkolaborasi?</h2>
- <p className="text-slate-brand text-[length:var(--teks-badan)] leading-relaxed mb-6 md:mb-8">Mari diskusikan bagaimana SAYBA ARC dapat membantu proyek Anda.</p>
-            <div className="btn-row justify-center">
+            <PageTransition delay={160}>
+              <div className="h-full rounded-2xl border border-paper-line bg-white p-5 md:p-7">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brass-deep">
+                  Visi
+                </span>
+                <p className="mt-3 max-w-[58ch] text-[14px] leading-[1.75] text-body md:text-[15px]">
+                  {aboutPage.vision}
+                </p>
+              </div>
+            </PageTransition>
+          </div>
+        </Container>
+      </section>
+
+      {/* ══ PRINSIP KERJA ══ */}
+      <section className="border-y border-paper-line bg-paper">
+        <Container size="wide" className="py-12 md:py-16">
+          <PageTransition delay={100}>
+            <div className="mb-7 md:mb-9">
+              <span className="eyebrow mb-3">Cara Kami Bekerja</span>
+              <h2 className="display mt-3 max-w-[20ch] t-sub text-ink">
+                Tiga hal yang <span className="display-dim">bisa Anda periksa</span>
+              </h2>
+              <p className="mt-3 max-w-[56ch] text-[13.5px] leading-relaxed text-body md:text-[15px]">
+                Bukan janji tentang hasil, melainkan aturan main yang berlaku di
+                setiap proyek — dan bisa Anda cek sendiri di dokumennya.
+              </p>
+            </div>
+          </PageTransition>
+
+          <ol className="space-y-0">
+            {aboutPage.principles.map((pr, i) => (
+              <PageTransition key={pr.title} delay={150 + i * 80}>
+                <li className="grid grid-cols-[auto_1fr] gap-4 border-t border-paper-line py-6 md:gap-7 md:py-7">
+                  <span
+                    className="figure-display w-9 shrink-0 text-[26px] text-brass-deep/60 tabular-nums md:text-[34px]"
+                    aria-hidden="true"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="display text-[19px] text-ink md:text-[23px]">{pr.title}</h3>
+                    <p className="mt-2 max-w-[62ch] text-[13.5px] leading-[1.75] text-body md:text-[15px]">
+                      {pr.body}
+                    </p>
+                  </div>
+                </li>
+              </PageTransition>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      {/* ══ RINGKASAN ══
+          Peta DIHAPUS dari halaman ini. Peta yang sebenarnya ada di halaman
+          Kontak — tempat orang mencarinya — dan menampilkannya dua kali hanya
+          membuat dua halaman bersaing untuk informasi yang sama.
+
+          Yang tersisa adalah ringkasan angka dan alamat dalam satu baris
+          lebar penuh, memakai kontainer yang sama dengan section lain. */}
+      <section className="bg-white">
+        <Container size="wide" className="py-12 md:py-16">
+          <PageTransition delay={120}>
+            <div className="mb-7 md:mb-9">
+              <span className="eyebrow mb-3">Ringkasan</span>
+              <h2 className="display t-sub mt-3 max-w-[22ch] text-ink">
+                SAYBA ARC <span className="display-dim">dalam angka</span>
+              </h2>
+            </div>
+          </PageTransition>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+            {/* Angka: empat kolom sejajar, dipisah garis kuningan tipis.
+                Di ponsel menumpuk dua-dua supaya tidak berdesakan. */}
+            <PageTransition delay={160} className="lg:col-span-7">
+              <dl className="grid grid-cols-2 gap-x-5 gap-y-6 sm:gap-x-8">
+                {aboutPage.facts.map((f) => (
+                  <div key={f.label} className="border-l border-brass/30 pl-3.5 md:pl-4">
+                    <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-dim">
+                      {f.label}
+                    </dt>
+                    <dd className="mt-1.5 text-[15px] font-semibold leading-tight text-ink md:text-[17px]">
+                      {f.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </PageTransition>
+
+            {/* Alamat & kontak: kolom kanan, bukan di bawah peta. */}
+            <PageTransition delay={220} className="lg:col-span-5">
+              <div className="rounded-2xl border border-paper-line bg-paper p-5 md:p-6">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-dim">
+                  Alamat
+                </span>
+                <p className="mt-2.5 text-[13.5px] leading-relaxed text-body">
+                  {siteConfig.address}
+                </p>
+                <div className="mt-4 flex flex-col gap-1.5 border-t border-paper-line pt-4">
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="text-[13px] font-medium text-ink transition-colors hover:text-accent-text"
+                  >
+                    {siteConfig.email}
+                  </a>
+                  <a
+                    href={siteConfig.phone ? `tel:${siteConfig.phone.replace(/[^+\d]/g, "")}` : "/contact"}
+                    className="text-[13px] font-medium text-ink transition-colors hover:text-accent-text"
+                  >
+                    {siteConfig.phone}
+                  </a>
+                </div>
+                <Link
+                  href="/contact"
+                  className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink transition-colors hover:text-accent-text"
+                >
+                  Lihat peta di halaman Kontak
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </PageTransition>
+          </div>
+        </Container>
+      </section>
+
+      {/* ══ CTA ══ */}
+      <section className="border-t border-paper-line bg-paper">
+        <Container size="narrow" className="py-14 text-center md:py-20">
+          <PageTransition delay={200}>
+            <h2 className="display t-sub leading-tight text-ink">
+              Ada pekerjaan yang <span className="display-dim">sedang direncanakan?</span>
+            </h2>
+            <p className="mx-auto mt-3 max-w-[48ch] text-[13.5px] leading-relaxed text-body md:text-[15.5px]">
+              Ceritakan lingkupnya. Kami bantu petakan kebutuhan datanya dan
+              langkah pertama yang perlu disiapkan.
+            </p>
+            <div className="btn-row mt-7 justify-center">
               <Link href="/contact" className="btn-solid">Hubungi Kami</Link>
               <Link href="/services" className="btn-quiet">Lihat layanan</Link>
             </div>
-          </div>
-        </PageTransition>
-      </Band>
+          </PageTransition>
+        </Container>
+      </section>
 
       <div className="h-4 md:h-6" aria-hidden="true" />
       <Footer footerLinks={footerLinks} socialLinks={socialLinks} />

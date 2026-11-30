@@ -26,7 +26,7 @@ export const DEFAULT_FAQ_SECTION: FAQSection = {
     {
       question: "Bagaimana cara memulai?",
       answer:
-        "Hubungi tim kami untuk konsultasi awal. Kami akan membantu Anda memahami kebutuhan dan memberikan solusi terbaik.",
+        "Hubungi kami untuk konsultasi awal. Kami akan membantu Anda memahami kebutuhan dan menyusun langkah berikutnya.",
     },
     {
       question: "Berapa lama proses implementasi?",

@@ -5,7 +5,8 @@ import Link from "next/link"
 import { ArrowRight, Search } from "lucide-react"
 import ServiceCard from "@/components/service-card"
 import PageTransition from "@/components/page-transition"
-import { Band } from "@/components/band"
+import CuttingBoardBackground, { BoardSection } from "@/components/cutting-board-bg"
+import PageHeader from "@/components/page-header"
 import type { Layanan } from "@/lib/database.types"
 import type { LayananDept } from "@/lib/layanan-config"
 import { findDeptColor } from "@/lib/layanan-config"
@@ -68,27 +69,17 @@ export default function ServicesClient({ allLayanan, depts, kategori }: Props) {
 
   return (
     <>
-      {/* ══ HERO: pita gelap, rata kiri, sumbu sama dengan sisa halaman ══ */}
-      <Band nada="kanvas" id="services-hero" garisAtas={false} className="pt-24 pb-10 md:pt-28 md:pb-14">
-        <div className="band-isi">
-          <div className="max-w-3xl">
-            <p className="animate-fade-in stagger-1 mb-4 text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.18em] text-orange-soft">
-              Layanan
-            </p>
- <h1 className="animate-blur-in stagger-2 max-w-[22ch] font-bold leading-[1.1] tracking-[-0.025em] text-ice text-[length:var(--teks-judul-raksasa)]">
-              Dua Departemen, Lingkup Kerja yang Jelas
-            </h1>
- <p className="animate-fade-in-up stagger-3 mt-5 max-w-[54ch] leading-relaxed text-ice/70 text-[length:var(--teks-badan)]">
-              Pilih bidang yang Anda butuhkan. Kalau pekerjaannya mencakup keduanya, satu tim kami yang
-              menangani.
-            </p>
-          </div>
-        </div>
-      </Band>
+      {/* ══ HERO ══ */}
+      <PageHeader
+        eyebrow="Layanan"
+        title="Dua bidang kerja,"
+        dim="lingkup kerja yang jelas"
+        description="Pilih bidang yang Anda butuhkan. Kalau pekerjaannya mencakup keduanya, satu penanggung jawab yang menangani."
+      />
 
       {/* ══ DAFTAR LAYANAN ══ */}
-      <Band id="services-list">
-        <div className="band-isi">
+      <BoardSection id="services-list">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-10 md:py-14">
 
           {/* ── Filter departemen + pencarian ── */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 md:mb-12">
@@ -119,7 +110,7 @@ export default function ServicesClient({ allLayanan, depts, kategori }: Props) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Cari layanan…"
                 aria-label="Cari layanan"
-                className="search-no-native-clear w-full pl-10 pr-4 py-2.5 rounded-xl border border-ice-line bg-panel text-[length:var(--teks-badan)] text-ink placeholder:text-ink/70 outline-none focus:border-orange focus:ring-2 focus:ring-orange/25 transition-all"
+                className="search-no-native-clear w-full pl-10 pr-4 py-2.5 rounded-xl border border-paper-line bg-white text-[14px] text-ink placeholder:text-ink/70 outline-none focus:border-accent-brand focus:ring-2 focus:ring-accent-brand/25 transition-all"
               />
             </div>
           </div>
@@ -127,10 +118,10 @@ export default function ServicesClient({ allLayanan, depts, kategori }: Props) {
           {/* ── Kosong ── */}
           {grouped.length === 0 && (
             <div className="py-16 text-center">
-              <h2 className="text-[length:var(--teks-badan)] font-bold text-navy mb-1.5">
+              <h2 className="display text-[19px] text-ink mb-1.5">
                 {query ? "Tidak ada layanan yang cocok" : "Belum ada layanan tersedia"}
               </h2>
-              <p className="text-[length:var(--teks-badan)] text-slate-brand max-w-md mx-auto mb-5">
+              <p className="text-[14px] text-body max-w-md mx-auto mb-5">
                 {query
                   ? `Tidak ada hasil untuk "${query}". Coba kata kunci lain.`
                   : "Layanan sedang disiapkan. Hubungi kami untuk mendiskusikan kebutuhan Anda."}
@@ -151,18 +142,18 @@ export default function ServicesClient({ allLayanan, depts, kategori }: Props) {
           {grouped.map(({ dept, items }, gi) => (
             <section key={dept?.value ?? gi} className="mb-12 md:mb-16 last:mb-0">
               {/* Judul departemen */}
-              <div className="flex items-baseline justify-between gap-3 mb-5 pb-3 border-b border-ice-line">
+              <div className="flex items-baseline justify-between gap-3 mb-5 pb-3 border-b border-paper-line">
                 <div>
-                  <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy">
+                  <h2 className="display text-[20px] md:text-[24px] text-ink">
                     {dept?.label ?? "Layanan"}
                   </h2>
                   {dept?.description && (
-                    <p className="text-[length:var(--teks-badan)] text-slate-brand mt-1 max-w-2xl leading-relaxed">
+                    <p className="text-[13px] text-body mt-1 max-w-2xl leading-relaxed">
                       {dept.description}
                     </p>
                   )}
                 </div>
-                <span className="text-[length:var(--teks-badan)] text-slate-brand shrink-0 tabular-nums">
+                <span className="text-[13px] text-muted-brand shrink-0 tabular-nums">
                   {items.length} layanan
                 </span>
               </div>
@@ -173,7 +164,7 @@ export default function ServicesClient({ allLayanan, depts, kategori }: Props) {
                   {dept.scope.map((s) => (
                     <li
                       key={s}
-                      className="text-[length:var(--teks-mikro)] text-slate-brand bg-panel border border-ice-line px-2.5 py-1 rounded-lg"
+                      className="text-[11px] text-muted-brand bg-white border border-paper-line px-2.5 py-1 rounded-lg"
                     >
                       {s}
                     </li>
@@ -197,13 +188,14 @@ export default function ServicesClient({ allLayanan, depts, kategori }: Props) {
 
           {/* ── Ajakan ── */}
           <div className="mt-14 md:mt-20">
-            <div className="kartu kartu-padat relative rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-10">
+            <div className="relative bg-ink rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-10">
+              <CuttingBoardBackground tone="dark" />
               <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
                 <div className="max-w-xl">
-                  <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-ice mb-2">
+                  <h2 className="display text-[20px] md:text-[24px] text-paper mb-2">
                     Lingkupnya belum jelas?
                   </h2>
- <p className="text-ice/75 text-[length:var(--teks-badan)] leading-relaxed">
+                  <p className="text-paper/75 text-[14px] md:text-[15px] leading-relaxed">
                     Ceritakan kondisi yang Anda hadapi. Kami bantu petakan kebutuhan teknisnya dan
                     langkah pertama yang perlu disiapkan.
                   </p>
@@ -219,7 +211,7 @@ export default function ServicesClient({ allLayanan, depts, kategori }: Props) {
             </div>
           </div>
         </div>
-      </Band>
+      </BoardSection>
     </>
   )
 }
@@ -239,10 +231,10 @@ function FilterChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`shrink-0 px-5 py-2.5 rounded-xl text-[length:var(--teks-badan)] font-semibold border transition-colors ${
+      className={`shrink-0 px-5 py-2.5 rounded-xl text-[13px] font-semibold border transition-colors ${
         active
-          ? "bg-navy text-ice border-navy"
-          : "bg-panel text-slate-brand border-ice-line hover:border-orange hover:text-navy"
+          ? "bg-ink text-paper border-ink"
+          : "bg-white text-muted-brand border-paper-line hover:border-accent-brand hover:text-ink"
       }`}
     >
       {label}

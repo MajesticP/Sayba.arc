@@ -4,13 +4,13 @@ import Link from "next/link"
 import { siteConfig, navItems, footerLinks, socialLinks, ogImage } from "@/lib/data"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import PageHero from "@/components/page-hero"
+import PageHeader from "@/components/page-header"
+import Container from "@/components/container"
 import PageTransition from "@/components/page-transition"
 import { supabase } from "@/lib/supabase"
 import type { Portfolio } from "@/lib/database.types"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight, FolderOpen } from "lucide-react"
 import { getDepts } from "@/lib/layanan-config"
-import { Band } from "@/components/band"
 import TiltCard from "@/components/tilt-card"
 
 export const metadata: Metadata = {
@@ -65,38 +65,48 @@ export default async function PortfolioPage() {
   const fallback: DeptConfig = { value: "unknown", label: "DEPT", color: "#000000" }
 
   return (
-    <main className="min-h-screen flex flex-col">
+    <main className="board-area min-h-screen flex flex-col">
       <Header navItems={navItems} />
 
-      {/* Hero */}
-      <PageHero
+      {/* ══ KEPALA HALAMAN ══
+          Memakai PageHeader yang sama dengan Berita, Layanan, dan Informasi:
+          eyebrow ber-garis kuningan, judul dua nada, satu baris keterangan.
+          Sebelumnya halaman ini memakai PageHero — panel tinta selebar layar
+          dengan judul rata tengah — sehingga terbaca sebagai situs lain. */}
+      <PageHeader
         eyebrow="Karya Kami"
         title="Portofolio"
-        subtitle="Hasil kerja nyata dari berbagai proyek yang telah kami selesaikan untuk klien."
+        description="Hasil kerja nyata dari berbagai proyek yang telah kami selesaikan untuk klien."
       />
 
-      {/* Grid */}
-      <Band id="portofolio">
-        <PageTransition delay={100}>
-          <div className="band-isi">
+      {/* ══ ISI ══
+          Kontainer `wide` yang sama dengan halaman daftar lain, jadi tepi
+          kirinya sejajar dengan kepala halaman di atasnya. */}
+      <section className="bg-white">
+        <Container size="wide" className="py-10 md:py-14">
+          <PageTransition delay={100}>
             {items.length === 0 ? (
-              /* Keadaan kosong yang jujur: sebutkan sebabnya dan beri satu
-                 tindakan, bukan sekadar "belum ada data". */
-              <div className="text-center py-14 md:py-20 max-w-md mx-auto">
- <p className="text-navy font-bold text-[length:var(--teks-judul-kecil)] mb-2">
-                  Portofolio sedang disiapkan
-                </p>
-                <p className="text-slate-brand text-[length:var(--teks-badan)] leading-relaxed mb-6">
-                  Katalog proyek belum kami tampilkan di sini. Sementara itu, Anda bisa
-                  melihat lingkup pekerjaan kami atau langsung menanyakan proyek serupa.
-                </p>
-                <div className="btn-row justify-center">
-                  <Link href="/services" className="btn-solid">Lihat layanan</Link>
-                  <Link href="/contact" className="btn-quiet">Tanya proyek serupa</Link>
+              /* Keadaan kosong: sebutkan sebabnya, beri satu tindakan. */
+              <div className="rounded-2xl border border-paper-line bg-paper px-6 py-14 text-center md:py-20">
+                <div className="mx-auto max-w-md">
+                  <span className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-full border border-brass/40 text-brass-deep">
+                    <FolderOpen className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h2 className="display text-[22px] text-ink md:text-[26px]">
+                    Portofolio <span className="display-dim">sedang disiapkan</span>
+                  </h2>
+                  <p className="mx-auto mt-3 max-w-[46ch] text-[13.5px] leading-relaxed text-body md:text-[14.5px]">
+                    Katalog proyek belum kami tampilkan di sini. Sementara itu, Anda bisa
+                    melihat lingkup pekerjaan kami atau langsung menanyakan proyek serupa.
+                  </p>
+                  <div className="btn-row mt-7 justify-center">
+                    <Link href="/services" className="btn-solid">Lihat layanan</Link>
+                    <Link href="/contact" className="btn-quiet">Tanya proyek serupa</Link>
+                  </div>
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 xl:grid-cols-3">
                 {items.map((item) => {
                   const thumbnail = convertDriveUrl(item.image_url)
                   const dept = deptMap.get(item.dept) ?? fallback
@@ -113,18 +123,18 @@ export default async function PortfolioPage() {
               </div>
             )}
 
-            <div className="mt-8 md:mt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ice-line">
-              <p className="text-slate-brand text-[length:var(--teks-badan)] text-center sm:text-left leading-relaxed">
+            <div className="mt-9 flex flex-col gap-4 border-t border-paper-line pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-12">
+              <p className="text-center text-[13px] leading-relaxed text-muted-brand sm:text-left">
                 Tertarik dengan proyek serupa?
               </p>
-              <Link href="/contact" className="btn-solid w-full sm:w-auto shrink-0">
+              <Link href="/contact" className="btn-solid w-full shrink-0 sm:w-auto">
                 Diskusikan Proyek Anda
-                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
             </div>
-          </div>
-        </PageTransition>
-      </Band>
+          </PageTransition>
+        </Container>
+      </section>
 
       <div className="h-4 md:h-6" aria-hidden="true" />
       <Footer footerLinks={footerLinks} socialLinks={socialLinks} />
@@ -132,7 +142,7 @@ export default async function PortfolioPage() {
   )
 }
 
-function PortfolioCard({ item, thumbnail, dept, hexToRgba }: {
+function PortfolioCard({ item, thumbnail, dept }: {
   item: Portfolio
   thumbnail: string | null
   dept: DeptConfig
@@ -141,85 +151,70 @@ function PortfolioCard({ item, thumbnail, dept, hexToRgba }: {
   const color = dept.color
 
   return (
-    // Efek kartu disamakan dengan kartu Layanan, Informasi, dan Berita:
-    // sorot kursor (.kartu-sorot) plus kemiringan mengikuti kursor (TiltCard).
-    <TiltCard max={4} lift={3} className="w-full">
+    // Kartu ini memakai bahasa yang sama dengan kartu Berita di beranda:
+    // bingkai garis rambut, gambar rasionya tetap, judul sans 600, dan satu
+    // panah di kaki. Sebelumnya kartu portofolio memakai tinggi gambar
+    // terpatok 180px, badge putih dengan cincin warna, dan garis warna di
+    // tepi bawah — tiga gaya yang tidak dipakai di tempat lain.
+    <TiltCard max={3} lift={3} className="h-full w-full">
       <Link
         href={`/portfolio/${item.slug}`}
-        className="portfolio-card kartu-sorot kartu-angkat kartu group transition-all duration-300 overflow-hidden w-full flex flex-col"
-        style={{
-          "--dept-color": color,
-          "--dept-color-30": hexToRgba(color, 0.3),
-          "--dept-color-08": hexToRgba(color, 0.08),
-        } as React.CSSProperties}
+        className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-paper-line bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-brass/60"
       >
-        {/* Thumbnail: hard-capped height */}
-        <div
-          className="relative w-full bg-navy/5 overflow-hidden leading-[0]" style={{ height: "180px" }}
-        >
+        {/* Gambar: rasio 16:10, sama dengan kartu berita. Tanpa gambar, bidang
+            kisi ukur dengan label departemen — bukan kotak warna kosong. */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-paper-dim">
           {thumbnail ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={thumbnail}
-              alt={item.title}
-              className="w-full object-cover transition-transform duration-500 group-hover:scale-105 block"
-              style={{ height: "100%" }}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div
-              className="w-full h-full flex items-center justify-center"
-              style={{ backgroundColor: hexToRgba(color, 0.08) }}
-            >
-              <span className="text-[length:var(--teks-mikro)] font-bold uppercase tracking-widest text-slate-brand">
+            <>
+              <div className="cutting-grid absolute inset-0" aria-hidden="true" />
+              <span className="absolute inset-0 flex items-center justify-center text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-brand">
                 {dept.label}
               </span>
-            </div>
+            </>
           )}
 
-          {/* Dept badge */}
-          <div className="absolute top-2.5 left-2.5">
-            {/* Label departemen: warna dept jadi garis tepi saja, teksnya navy
-                di atas bidang putih supaya selalu lolos kontras apa pun warna
-                departemennya. */}
-            <span
-              className="inline-flex items-center text-[length:var(--teks-mikro)] font-bold px-2.5 py-1 rounded-full text-navy"
-              style={{ backgroundColor: "var(--kaca-panel)", boxShadow: `inset 0 0 0 1.5px ${color}` }}
-            >
-              {dept.label}
-            </span>
-          </div>
-
-          {/* Bottom color bar */}
-          <div className="absolute bottom-0 left-0 right-0 h-0.5" style={{ backgroundColor: color }} />
+          {/* Label departemen: garis berwarna + kaca terang, sama seperti
+              label kategori di kartu berita. */}
+          <span
+            className="absolute left-2.5 top-2.5 inline-flex items-center rounded-full border border-paper-line bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink"
+            style={{ boxShadow: `inset 0 0 0 1.5px ${color}` }}
+          >
+            {dept.label}
+          </span>
         </div>
 
-        {/* Content: hard-capped at remaining 130px, clipped */}
-        <div
-          className="flex flex-col p-4 flex-1"
-        >
+        {/* Isi */}
+        <div className="flex flex-1 flex-col p-4">
           {item.category && (
-            <span
-              className="inline-flex text-[length:var(--teks-mikro)] font-bold px-2.5 py-1 rounded-full w-fit mb-2 flex-shrink-0 text-navy"
-              style={{ backgroundColor: hexToRgba(color, 0.14) }}
-            >
+            <span className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-accent-text">
               {item.category}
             </span>
           )}
 
-          <h3 className="text-[length:var(--teks-badan)] font-bold text-navy mb-1.5 leading-snug line-clamp-2 flex-shrink-0">
+          <h3 className="line-clamp-2 text-[14.5px] font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-accent-text">
             {item.title}
           </h3>
 
           {item.description && (
-            <p className="text-slate-brand text-[length:var(--teks-mikro)] leading-relaxed line-clamp-3">
+            <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-body">
               {item.description}
             </p>
           )}
 
-          {/* Tautan detail: teks selalu navy, warna dept hanya pada ikon. */}
-          <div className="mt-auto flex items-center gap-1 text-[length:var(--teks-mikro)] font-bold text-navy flex-shrink-0 pt-3">
-            Lihat Detail
-            <ArrowRight size={12} className="transition-transform duration-200 group-hover:translate-x-1" style={{ color }} />
+          <div className="mt-auto flex items-center justify-between gap-2 border-t border-paper-line pt-3">
+            <span className="text-[11.5px] font-semibold text-ink">Lihat detail</span>
+            <ArrowUpRight
+              className="h-3.5 w-3.5 text-muted-brand transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-text"
+              aria-hidden="true"
+            />
           </div>
         </div>
       </Link>

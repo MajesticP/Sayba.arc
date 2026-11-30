@@ -1,6 +1,6 @@
 import type React from "react"
 import PageTransition from "@/components/page-transition"
-import { Band } from "@/components/band"
+import Container from "@/components/container"
 
 interface PageHeroProps {
   eyebrow?: string
@@ -11,18 +11,20 @@ interface PageHeroProps {
 }
 
 /**
- * PageHero v3.0: kepala halaman untuk halaman daftar.
+ * PageHero: kepala halaman generik.
  *
- * Perubahan wajah dari v2.0:
+ * Bentuknya sekarang SAMA dengan PageHeader dan kepala section di beranda:
+ * latar porselen, eyebrow ber-garis kuningan, judul rata kiri, satu baris
+ * keterangan. Sebelumnya ia panel tinta selebar layar dengan judul rata
+ * tengah — sehingga halaman Kontak dan halaman legal terbaca sebagai situs
+ * yang berbeda dari Berita, Layanan, Informasi, dan Portofolio.
  *
- *   v2.0  panel gelap mengambang, isinya rata TENGAH, tinggi minimum tetap,
- *         dan judulnya diapit eyebrow kecil di atasnya.
- *   v3.0  pita gelap penuh selebar layar, isinya rata KIRI, dan judulnya
- *         diberi nomor bagian di kiri seperti kepala bab.
+ * Komponen ini dipertahankan (bukan diganti PageHeader di semua tempat)
+ * karena halaman legal memakai `children` untuk remah roti di dalam kepalanya.
+ * Dengan bentuk yang disamakan, keduanya kini tampil identik.
  *
- * Rata kiri dipilih karena seluruh halaman di bawahnya rata kiri. Kepala
- * halaman yang rata tengah membuat sumbu baca berpindah dua kali dalam satu
- * layar; rata kiri menjaga satu sumbu dari atas ke bawah.
+ * `children` dirender rata kiri mengikuti judul, bukan di tengah — satu tepi
+ * kiri yang lurus dari judul sampai isi tambahan di bawahnya.
  */
 export default function PageHero({
   eyebrow,
@@ -31,32 +33,21 @@ export default function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <Band
-      id="page-hero"
-      nada="kanvas"
-      garisAtas={false}
-      className="pt-24 pb-10 md:pt-28 md:pb-14"
-    >
-      <div className="band-isi">
+    <section className="relative border-b border-paper-line bg-paper">
+      <Container size="wide" className="pb-10 pt-10 md:pb-14 md:pt-14">
         <PageTransition>
-          <div className="max-w-3xl">
-            {eyebrow && (
-              <p className="mb-4 text-[length:var(--teks-mikro)] font-bold uppercase tracking-[0.18em] text-orange-soft">
-                {eyebrow}
-              </p>
-            )}
- <h1 className="max-w-[22ch] font-bold leading-[1.1] tracking-[-0.025em] text-ice text-[length:var(--teks-judul-raksasa)]">
-              {title}
-            </h1>
-            {subtitle && (
- <p className="mt-5 max-w-[54ch] leading-relaxed text-ice/70 text-[length:var(--teks-badan)]">
-                {subtitle}
-              </p>
-            )}
-            {children}
-          </div>
+          {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
+          <h1 className="display mt-4 max-w-[22ch] text-[34px] text-ink sm:text-[46px] lg:text-[56px]">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="mt-4 max-w-[62ch] text-[14px] leading-relaxed text-body md:text-[16px]">
+              {subtitle}
+            </p>
+          )}
+          {children}
         </PageTransition>
-      </div>
-    </Band>
+      </Container>
+    </section>
   )
 }

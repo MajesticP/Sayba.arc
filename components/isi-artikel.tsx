@@ -47,17 +47,17 @@ function GambarIsi({ url, alt }: { url: string; alt: string }) {
     return (
       <div
         className="w-full rounded-2xl border border-dashed px-4 py-6 text-center"
-        style={{ borderColor: "#d8e0ea", backgroundColor: "#f7f9fc" }}
+        style={{ borderColor: "#e6e2db", backgroundColor: "#f7f9fc" }}
       >
-        <p className="text-[length:var(--teks-badan)] mb-1.5" style={{ color: "#5a5c62" }}>
+        <p className="text-[13px] mb-1.5" style={{ color: "#6b6660" }}>
           Gambar ini tidak bisa ditampilkan — sumbernya menolak ditampilkan di situs lain.
         </p>
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[length:var(--teks-badan)] font-semibold underline break-all"
-          style={{ color: "#f07a26" }}
+          className="text-[13px] font-semibold underline break-all"
+          style={{ color: "#9c4522" }}
         >
           Buka gambar di situs asalnya
         </a>
@@ -77,7 +77,7 @@ function GambarIsi({ url, alt }: { url: string; alt: string }) {
         loading="lazy"
         onError={() => setGagal(true)}
         className="w-full rounded-2xl border"
-        style={{ borderColor: "#d8e0ea" }}
+        style={{ borderColor: "#e6e2db" }}
       />
     </>
   )
@@ -85,9 +85,9 @@ function GambarIsi({ url, alt }: { url: string; alt: string }) {
 
 export default function IsiArtikel({
   body,
-  warnaTebal = "#112a46",
-  warnaTeks = "#112a46",
-  aksen = "#f07a26",
+  warnaTebal = "#1a1917",
+  warnaTeks = "#1a1917",
+  aksen = "#9c4522",
 }: Props) {
   const blok = useMemo(() => parseIsi(body), [body])
 
@@ -101,7 +101,7 @@ export default function IsiArtikel({
           return (
             <p
               key={i}
- className=" text-[length:var(--teks-judul-kecil)] leading-[1.7] mb-5 max-w-[68ch] font-medium"
+              className="text-[16px] md:text-[19px] leading-[1.7] mb-5 max-w-[68ch] font-medium"
               style={{ color: warnaTeks }}
             >
               {renderSebaris(b.teks, warnaTebal)}
@@ -114,7 +114,7 @@ export default function IsiArtikel({
           return (
             <p
               key={i}
- className=" text-[length:var(--teks-badan)] leading-[1.75] my-4 whitespace-pre-line max-w-[70ch]"
+              className="text-[15px] md:text-[16px] leading-[1.75] my-4 whitespace-pre-line max-w-[70ch]"
               style={{ color: warnaTeks }}
             >
               {renderSebaris(b.teks, warnaTebal)}
@@ -129,7 +129,7 @@ export default function IsiArtikel({
               <h3
                 key={i}
                 data-info-heading={b.teks}
- className=" text-[length:var(--teks-judul-kecil)] font-bold mt-7 mb-3 leading-snug scroll-mt-28"
+                className="display text-[19px] md:text-[23px] mt-8 mb-3 scroll-mt-28"
                 style={{ color: warnaTebal }}
               >
                 {b.teks}
@@ -140,8 +140,8 @@ export default function IsiArtikel({
             <h2
               key={i}
               data-info-heading={b.teks}
- className=" text-[length:var(--teks-judul-besar)] font-black mt-9 mb-4 pb-2.5 border-b flex items-start gap-2.5 scroll-mt-28 leading-snug"
-              style={{ color: warnaTebal, borderColor: "#d8e0ea" }}
+              className="text-[18px] md:text-[24px] font-semibold mt-9 mb-4 pb-2.5 border-b flex items-start gap-2.5 scroll-mt-28 leading-snug"
+              style={{ color: warnaTebal, borderColor: "#e6e2db" }}
             >
               <span className="w-1 self-stretch rounded-full shrink-0" style={{ backgroundColor: aksen }} aria-hidden="true" />
               {b.teks}
@@ -160,12 +160,12 @@ export default function IsiArtikel({
               {b.butir.map((butir, bi) => (
                 <li
                   key={bi}
- className="flex items-start gap-2.5 text-[length:var(--teks-badan)] leading-[1.75]"
+                  className="flex items-start gap-2.5 text-[15px] md:text-[16px] leading-[1.75]"
                   style={{ color: warnaTeks }}
                 >
                   {b.bernomor ? (
                     <span
-                      className="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center text-[length:var(--teks-mikro)] font-bold shrink-0 tabular-nums"
+                      className="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold shrink-0 tabular-nums"
                       style={{ backgroundColor: `${aksen}1f`, color: warnaTebal }}
                       aria-hidden="true"
                     >
@@ -190,7 +190,7 @@ export default function IsiArtikel({
           return (
             <blockquote
               key={i}
- className="my-6 pl-4 py-1 border-l-[3px] italic text-[length:var(--teks-badan)] leading-[1.7] max-w-[68ch]"
+              className="my-6 pl-4 py-1 border-l-[3px] italic text-[15px] md:text-[16.5px] leading-[1.7] max-w-[68ch]"
               style={{ borderColor: aksen, color: warnaTeks }}
             >
               {renderSebaris(b.teks, warnaTebal)}
@@ -201,7 +201,7 @@ export default function IsiArtikel({
         // ── Garis pemisah ──
         if (b.jenis === "garis") {
           return (
-            <hr key={i} className="my-8 border-0 h-px" style={{ backgroundColor: "#d8e0ea" }} aria-hidden="true" />
+            <hr key={i} className="my-8 border-0 h-px" style={{ backgroundColor: "#e6e2db" }} aria-hidden="true" />
           )
         }
 
@@ -211,7 +211,7 @@ export default function IsiArtikel({
             <figure key={i} className="my-7">
               <GambarIsi url={b.url} alt={b.alt} />
               {b.alt && (
-                <figcaption className="text-[length:var(--teks-mikro)] mt-2 text-center" style={{ color: "#5a5c62" }}>
+                <figcaption className="text-[12px] mt-2 text-center" style={{ color: "#6b6660" }}>
                   {b.alt}
                 </figcaption>
               )}
@@ -230,7 +230,7 @@ export default function IsiArtikel({
                   muat seluruhnya. Tanpa petunjuk ini, kolom yang terpotong di
                   tepi kanan terbaca seperti tabel yang rusak, bukan seperti
                   tabel yang bisa digeser. */}
-              <p className="sm:hidden text-[length:var(--teks-mikro)] mb-2" style={{ color: "var(--slate)" }}>
+              <p className="sm:hidden text-[11px] mb-2" style={{ color: "#8a8d94" }}>
                 Geser tabel ke samping untuk melihat semua kolom →
               </p>
               <div className="-mx-1 px-1 overflow-x-auto">
@@ -240,8 +240,8 @@ export default function IsiArtikel({
                     {b.kepala.map((sel, j) => (
                       <th
                         key={j}
- className=" text-[length:var(--teks-badan)] font-bold uppercase tracking-wide pb-2.5 px-3 first:pl-0 border-b-2"
-                        style={{ borderColor: aksen, color: warnaTebal ?? "#112a46" }}
+                        className="text-[12.5px] md:text-[13.5px] font-bold uppercase tracking-wide pb-2.5 px-3 first:pl-0 border-b-2"
+                        style={{ borderColor: aksen, color: warnaTebal ?? "#1a1917" }}
                       >
                         {renderSebaris(sel, warnaTebal)}
                       </th>
@@ -254,7 +254,7 @@ export default function IsiArtikel({
                       {row.map((sel, k) => (
                         <td
                           key={k}
- className=" text-[length:var(--teks-badan)] py-2.5 px-3 first:pl-0 border-b leading-relaxed"
+                          className="text-[13.5px] md:text-[14.5px] py-2.5 px-3 first:pl-0 border-b leading-relaxed"
                           style={{ borderColor: "#e4eaf1", color: warnaTeks }}
                         >
                           {renderSebaris(sel, warnaTebal)}

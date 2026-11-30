@@ -93,7 +93,7 @@ export async function POST(req: NextRequest) {
       slug,
       label: String(body.label).trim(),
       description: body.description ? String(body.description).trim() : null,
-      color: body.color || "#5a5c62",
+      color: body.color || "#6b6660",
       sort_order: Number(sortOrder) || 0,
       status: body.status === "draft" ? "draft" : "active",
     })
@@ -128,7 +128,7 @@ export async function PUT(req: NextRequest) {
   if (body.label !== undefined) patch.label = String(body.label).trim()
   if (body.description !== undefined)
     patch.description = body.description ? String(body.description).trim() : null
-  if (body.color !== undefined) patch.color = body.color || "#5a5c62"
+  if (body.color !== undefined) patch.color = body.color || "#6b6660"
   if (body.sort_order !== undefined) patch.sort_order = Number(body.sort_order) || 0
   if (body.status !== undefined) patch.status = body.status === "draft" ? "draft" : "active"
 

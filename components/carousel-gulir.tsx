@@ -426,7 +426,7 @@ export default function CarouselGulir({
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-5 transition-opacity duration-300"
           style={{
-            background: "linear-gradient(to bottom, var(--kertas-kartu), transparent)",
+            background: "linear-gradient(to bottom, var(--panel), transparent)",
             opacity: adaDiAtas ? 1 : 0,
           }}
           aria-hidden="true"
@@ -434,7 +434,7 @@ export default function CarouselGulir({
         <div
           className="pointer-events-none absolute inset-x-0 bottom-0 h-6 transition-opacity duration-300"
           style={{
-            background: "linear-gradient(to top, var(--kertas-kartu), transparent)",
+            background: "linear-gradient(to top, var(--panel), transparent)",
             opacity: adaDiBawah ? 1 : 0,
           }}
           aria-hidden="true"

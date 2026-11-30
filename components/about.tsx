@@ -1,8 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useRef, useState } from "react"
-import { Section, SectionHead } from "@/components/band"
+import { ArrowRight } from "lucide-react"
+import Reveal from "@/components/reveal"
 
 interface AboutData {
   title: string; description: string
@@ -10,100 +10,127 @@ interface AboutData {
   buttonText: string; buttonHref: string
 }
 
-function useInView(threshold = 0.12) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [inView, setInView] = useState(false)
-  useEffect(() => {
-    const el = ref.current; if (!el) return
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); obs.disconnect() } }, { threshold })
-    obs.observe(el); return () => obs.disconnect()
-  }, [threshold])
-  return { ref, inView }
-}
-
-function StatCard({ value, label, active, delay }: { value: string; label: string; active: boolean; delay: number }) {
-  // Angka ditampilkan statis, tanpa count-up. Tahun kalender (2025) tidak
-  // masuk akal kalau dianimasikan dari nol, dan gerakan itu juga mengabaikan
-  // preferensi reduced-motion. Reveal tetap ada lewat fade-in-up yang sudah
-  // dimatikan otomatis di globals.css saat pengguna minta reduce motion.
-  //
-  // Label memakai `text-orange-soft` pada opasitas penuh, bukan `text-orange/70`.
-  // Orange pada 70% opasitas menyatu dengan navy di belakangnya sehingga
-  // rasionya jatuh di bawah 4.5:1; orange-soft penuh 7.36:1.
-  return (
-    // Kartu statistik: efek sorot kursor disamakan dengan kartu konten lain.
-    // Kemiringannya tidak dipakai di sini karena kartunya kecil dan angkanya
-    // dibaca sekilas — memiringkannya justru menyulitkan.
-    <div className={`kartu-sorot kartu kartu-padat rounded-xl p-3 md:p-5 hover:-translate-y-1 transition-all duration-500 ${active ? "animate-fade-in-up" : "opacity-0"}`} style={{ animationDelay: `${delay}ms` }}>
-      <div className="text-[length:var(--teks-judul-kecil)] md:text-3xl font-bold text-ice mb-1 tabular-nums leading-none">{value}</div>
- <div className="text-orange-soft text-[length:var(--teks-badan)] leading-snug">{label}</div>
-    </div>
-  )
-}
-
 /**
- * About: section Tentang Kami.
+ * About: dua departemen, satu standar kerja — section di beranda.
  *
- * Dua kartu di dalam satu panel: panel statistik bernada navy di kiri, dan
- * kartu teks putih di kanan. Teks sengaja dibungkus kartu, bukan dibiarkan
- * jatuh di atas permukaan panel, supaya seluruh section punya permukaan yang
- * pasti dan tidak ada paragraf yang tampak mengambang tanpa bingkai.
+ * TATA LETAK
+ *
+ * Sebelumnya kolom kiri berisi narasi + peta SVG, kolom kanan tabel ringkasan.
+ * Peta itu dihapus: gambar kontur yang digambar tangan tidak bisa diperbesar,
+ * tidak memberi alamat, dan tidak menambah apa pun yang belum dikatakan
+ * teksnya. Peta yang sebenarnya sekarang ada di halaman Kontak, tempat orang
+ * memang mencarinya.
+ *
+ * Susunan baru memakai tiga baris yang masing-masing punya tugas:
+ *
+ *   1. Judul + narasi di kiri, tabel ringkasan di kanan — pembaca yang hanya
+ *      ingin tahu "ini siapa" selesai di sini.
+ *   2. Tiga poin nilai di bawahnya, dipisah garis rambut — menjawab "kenapa
+ *      memilih mereka" tanpa paragraf tambahan.
+ *   3. Satu baris penutup dengan dua tautan — langkah berikutnya.
+ *
+ * Ruang kosong di kolom kanan diisi oleh tabel ringkasan yang tingginya
+ * mengikuti isi, bukan ditarik setinggi narasi.
  */
 export default function About({ data }: { data: AboutData }) {
-  const left = useInView(); const right = useInView()
+  // Tiga poin yang bisa diperiksa, bukan klaim pemasaran. Setiap poin
+  // menyebut sesuatu yang benar-benar dilakukan, bukan sifat yang diklaim.
+  const poin = [
+    {
+      judul: "Satu penanggung jawab",
+      isi: "Pekerjaan IT dan engineering ditangani orang yang sama, jadi Anda tidak perlu mengoordinasi dua vendor terpisah.",
+    },
+    {
+      judul: "Berkas sumber diserahkan",
+      isi: "DWG/DXF, SHP/GDB, atau repositori kode ikut diserahkan. Pekerjaan Anda tidak terkunci pada kami.",
+    },
+    {
+      judul: "Lingkup tertulis di awal",
+      isi: "Kerangka Acuan Kerja menyebut apa yang dikerjakan, kapan selesai, dan berapa biayanya — sebelum mulai.",
+    },
+  ]
 
   return (
-    <Section id="about" labelledBy="about-heading">
-        <SectionHead
-          nomor="04"
-          label="Tentang Kami"
-          judul={data.title}
-          id="about-heading"
-        />
+    <section id="about" className="relative border-y border-paper-line bg-white" aria-labelledby="about-heading">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24 lg:px-10">
+        {/* ── Baris 1: narasi + ringkasan ── */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="lg:col-span-7">
+            <span className="eyebrow mb-4">Tentang Kami</span>
+            <h2
+              id="about-heading"
+              className="display mt-4 max-w-[19ch] text-[32px] text-ink sm:text-[40px] lg:text-[48px]"
+            >
+              {data.title}
+            </h2>
+            <hr className="brass-rule mt-6 mb-6 max-w-[160px]" />
+            <p className="max-w-[62ch] text-[14.5px] leading-[1.75] text-body md:text-[16px]">
+              {data.description}
+            </p>
+          </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-7 items-stretch">
-
-          {/* Kartu statistik: satu-satunya bidang navy di section ini. */}
-          <div ref={left.ref} className={`transition-all duration-700 ease-out ${left.inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}>
-            <div className="h-full rounded-[var(--r-besar)] border p-5 md:p-8">
-              <div className="grid grid-cols-2 gap-2.5 md:gap-4">
-                {data.stats.map((stat, index) => (
-                  <StatCard key={index} value={stat.value} label={stat.label} active={left.inView} delay={index * 100} />
+          <Reveal className="lg:col-span-5" delay={120}>
+            <div className="overflow-hidden rounded-xl border border-paper-line">
+              <div className="flex items-center justify-between border-b border-paper-line bg-paper-dim px-5 py-3">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-brand">
+                  Ringkasan
+                </span>
+                <span className="font-mono text-[10px] tabular-nums text-dim">SAYBA ARC</span>
+              </div>
+              <dl className="divide-y divide-paper-line">
+                {data.stats.map((stat) => (
+                  <div key={stat.label} className="flex items-baseline justify-between gap-4 px-5 py-3.5">
+                    <dt className="text-[12.5px] text-muted-brand">{stat.label}</dt>
+                    <dd className="figure-display text-[22px] tabular-nums text-ink">
+                      {stat.value}
+                    </dd>
+                  </div>
                 ))}
-              </div>
-              {/* Peta ringkas: memperlihatkan lokasi kerja, bukan hiasan. */}
-              <div className="kartu kartu-padat mt-4 rounded-lg p-3 relative overflow-hidden">
-                <div className="absolute inset-0 opacity-15" style={{ backgroundImage: "linear-gradient(rgba(244,246,249,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(244,246,249,0.4) 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
-                <svg className="w-full h-20 relative z-10 opacity-90" viewBox="0 0 300 100" role="img" aria-label="Peta ringkas wilayah kerja di Kalimantan Barat">
-                  <polygon points="30,20 100,10 150,40 120,80 20,70" fill="rgba(244,246,249,0.20)" stroke="rgba(244,246,249,0.55)" strokeWidth="1" />
-                  <polygon points="130,30 220,20 270,60 230,90 100,75" fill="rgba(244,246,249,0.05)" stroke="rgba(244,246,249,0.22)" strokeWidth="1" />
-                  <circle cx="75" cy="45" r="5" fill="#f07a26" />
-                  <circle cx="190" cy="55" r="4" fill="#f4f6f9" opacity="0.5" />
-                </svg>
-                <div className="text-[length:var(--teks-mikro)] text-ice/85 text-center mt-1.5 relative z-10">Kalimantan Barat, Indonesia</div>
-              </div>
+              </dl>
             </div>
-          </div>
-
-          {/* Kartu teks: terang, sejajar tinggi dengan kartu statistik. */}
-          <div
-            ref={right.ref}
-            className={`transition-all duration-700 ease-out ${right.inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"}`}
-            style={{ transitionDelay: "150ms" }}
-          >
-            <div className="kartu p-5 md:p-8 h-full flex flex-col">
- <p className="text-slate-brand text-[length:var(--teks-badan)] leading-relaxed">{data.description}</p>
-              <div className="btn-row mt-6 md:mt-auto md:pt-7">
-                <Link href={data.buttonHref} className="btn-solid">
-                  {data.buttonText}
-                </Link>
-                <Link href="/services" className="btn-outline">
-                  Layanan Kami
-                </Link>
-              </div>
-            </div>
-          </div>
+          </Reveal>
         </div>
-    </Section>
+
+        {/* ── Baris 2: tiga poin nilai ── */}
+        <div className="mt-12 grid grid-cols-1 gap-0 border-t border-paper-line sm:grid-cols-3 md:mt-16">
+          {poin.map((p, i) => (
+            <Reveal
+              key={p.judul}
+              delay={i * 80}
+              className={
+                // Garis pemisah vertikal antar kolom di layar lebar; di ponsel
+                // cukup garis atas tiap butir supaya tidak berdesakan.
+                "border-b border-paper-line py-6 sm:border-b-0 sm:border-l sm:pl-6 sm:first:border-l-0 sm:first:pl-0 md:py-7"
+              }
+            >
+              <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-ink md:text-[15px]">
+                {p.judul}
+              </h3>
+              <p className="mt-2 max-w-[36ch] text-[12.5px] leading-relaxed text-body md:text-[13px]">
+                {p.isi}
+              </p>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* ── Baris 3: penutup ── */}
+        <Reveal delay={200}>
+          <div className="mt-10 flex flex-col gap-4 border-t border-paper-line pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-12">
+            <p className="max-w-[52ch] text-[13px] leading-relaxed text-muted-brand md:text-[13.5px]">
+              Ingin tahu lebih jauh soal cara kerja kami?
+            </p>
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+              <Link href={data.buttonHref} className="btn-solid">
+                {data.buttonText}
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+              <Link href="/services" className="btn-quiet">
+                Layanan kami
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
   )
 }

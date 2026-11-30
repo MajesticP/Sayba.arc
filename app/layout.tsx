@@ -1,10 +1,11 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Geist, JetBrains_Mono, Instrument_Serif } from "next/font/google"
+import { Inter_Tight } from "next/font/google"
 import { headers } from "next/headers"
 import { ogImage } from "@/lib/data"
+import CuttingBoardBackground from "@/components/cutting-board-bg"
 import KartuSorot from "@/components/kartu-sorot"
-import Providers from "@/components/providers"
+import ScrollProgress from "@/components/scroll-progress"
 import "./globals.css"
 
 export const viewport: Viewport = {
@@ -14,29 +15,32 @@ export const viewport: Viewport = {
   userScalable: true,
 }
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", weight: ["400", "500", "600"] })
-// Instrument Serif: satu bobot (400), memang begitu desainnya. Dipakai hanya
-// untuk judul; memaksanya tebal akan merusak bentuk hurufnya.
-const serif = Instrument_Serif({ subsets: ["latin"], variable: "--font-instrument", weight: ["400"] })
+// Satu keluarga huruf untuk seluruh situs: Inter Tight.
+//
+// Sebelumnya badan teks memakai Geist dan judul memakai Inter Tight. Dua
+// grotesque yang mirip tapi tidak sama membuat halaman terasa disusun dari
+// dua sistem: bobot huruf "a" dan "g" berbeda antar bagian, dan garis dasar
+// judul tidak sejajar dengan paragraf di bawahnya.
+//
+// Inter Tight dipilih karena pada ukuran judul ia bisa ditarik rapat
+// (-0.03em) tanpa huruf saling menempel, sementara pada ukuran badan ia
+// tetap terbaca. Empat bobot: 400 badan, 500 penekanan ringan, 600 judul,
+// 700 angka tebal.
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-inter-tight",
+})
 
 export const metadata: Metadata = {
-  // Template judul: setiap halaman hanya perlu menulis judulnya sendiri,
-  // akhiran merek ditambahkan otomatis. Tanpa ini, judul halaman dalam
-  // kehilangan konteks saat muncul di hasil pencarian.
-  title: {
-    default: "SAYBA ARC — Konsultan IT & Engineering Pontianak",
-    template: "%s — SAYBA ARC",
-  },
-  // Deskripsi: menyebut JENIS pekerjaan dan WILAYAH, dua hal yang benar-benar
-  // dicari calon klien. Panjang dijaga di bawah 160 karakter supaya tidak
-  // terpotong di hasil pencarian.
+  title: "SAYBA ARC: Studio IT & Engineering Pontianak",
   description:
-    "Konsultan IT dan engineering di Pontianak. Membangun aplikasi, sistem informasi, peta spasial, dan gambar kerja CAD untuk instansi dan perusahaan di Kalimantan Barat.",
+    "SAYBA ARC membangun perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik untuk bisnis dan instansi di Kalimantan Barat. Berbasis di Pontianak sejak 2025.",
   applicationName: "SAYBA ARC",
   keywords: [
-    "konsultan IT Pontianak",
-    "konsultan engineering Pontianak",
+    "jasa pembuatan sistem informasi Pontianak",
+    "jasa pemetaan spasial Kalimantan Barat",
     "jasa pembuatan aplikasi Pontianak",
     "jasa pemetaan GIS Kalimantan Barat",
     "jasa gambar teknik AutoCAD",
@@ -60,31 +64,22 @@ export const metadata: Metadata = {
     locale: "id_ID",
     url: "https://sayba.id",
     siteName: "SAYBA ARC",
-    title: "SAYBA ARC — Konsultan IT & Engineering Pontianak",
+    title: "SAYBA ARC: Studio IT & Engineering Pontianak",
     description:
-      "Membangun aplikasi, sistem informasi, peta spasial, dan gambar kerja CAD untuk instansi dan perusahaan di Kalimantan Barat.",
-    images: [{ ...ogImage, alt: "SAYBA ARC — konsultan IT dan engineering Pontianak" }],
+      "Pengembangan perangkat lunak, sistem informasi, pemetaan spasial, dan dokumen rancang bangun untuk bisnis dan instansi di Kalimantan Barat.",
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SAYBA ARC — Konsultan IT & Engineering Pontianak",
+    title: "SAYBA ARC: Studio IT & Engineering Pontianak",
     description:
-      "Aplikasi, sistem informasi, peta spasial, dan gambar kerja CAD untuk instansi di Kalimantan Barat.",
+      "Pengembangan perangkat lunak, sistem informasi, pemetaan spasial, dan dokumen rancang bangun.",
     images: [ogImage.url],
   },
-  // Alternate bahasa tidak ditambahkan: situs ini satu bahasa. Menambah
-  // hreflang palsu justru menurunkan kualitas sinyal.
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
   },
-  category: "technology",
   other: {
     "facebook-domain-verification": "marr0bprnwfpm0mlot2sixgg29lv36",
   },
@@ -97,25 +92,17 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const nonce = (await headers()).get("x-nonce") ?? undefined
 
   return (
-    <html lang="id" suppressHydrationWarning className={`${geist.variable} ${mono.variable} ${serif.variable}`}>
+    <html lang="id">
       <head>
         {/* Exposes nonce to Next.js runtime so it stamps all its inline scripts */}
         {nonce && <meta property="csp-nonce" content={nonce} />}
-        <meta name="theme-color" content="#112a46" />
-        {/* Tidak ada preconnect ke Google Fonts: next/font/google mengunduh
-            Geist saat build dan menyajikannya dari domain sendiri
-            (/_next/static/media/*.woff2). Preconnect ke fonts.googleapis.com
-            dan fonts.gstatic.com hanya membuka koneksi TLS yang tak pernah
-            dipakai, dan itu mengambil jatah koneksi di jalur kritis. */}
+        <meta name="theme-color" content="#f8f7f4" />
       </head>
-      {/* Latar body = nada meja. Kalau body memakai ice, tepi layar dan area
-          di luar `.board-page` (mis. saat tinggi halaman sangat pendek) akan
-          berkedip putih di atas meja navy. */}
-      <body className={`${geist.className} antialiased`} style={{ backgroundColor: "var(--kertas)", color: "var(--tinta)" }}>
-        <Providers nonce={nonce}>
-          <KartuSorot />
-          <div className="relative z-10">{children}</div>
-        </Providers>
+      <body className={`${interTight.className} ${interTight.variable} antialiased bg-paper text-body`}>
+        <KartuSorot />
+        <ScrollProgress />
+        <CuttingBoardBackground variant="page" />
+        <div className="relative z-10">{children}</div>
       </body>
     </html>
   )

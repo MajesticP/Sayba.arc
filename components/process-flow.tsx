@@ -128,23 +128,23 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
       aria-roledescription="Alur proses kerja"
     >
       <div className="flex items-end justify-between gap-4 mb-1.5">
-        <h2 id="process-flow-title" className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy">
+        <h2 id="process-flow-title" className="display t-sub text-ink">
           Proses Kerja Layanan
         </h2>
         {/* "Tahap 3 dari 6" lebih informatif daripada titik polos, dan sekaligus
             memberi tahu bahwa bagian ini memang berganti-ganti. */}
-        <span className="text-[length:var(--teks-mikro)] text-slate-brand tabular-nums whitespace-nowrap" aria-live="polite">
+        <span className="text-[12px] text-muted-brand tabular-nums whitespace-nowrap" aria-live="polite">
           Tahap {aktif + 1} dari {items.length}
         </span>
       </div>
-      <p className="text-[length:var(--teks-badan)] text-slate-brand mb-6 md:mb-8 max-w-2xl">
+      <p className="text-[14px] text-body mb-6 md:mb-8 max-w-2xl">
         Enam tahap yang kami lalui bersama klien, dari konsultasi awal sampai serah terima berkas.
         Klik salah satu nomor untuk melihat penjelasannya.
       </p>
 
       <div
         ref={ref}
-        className="relative rounded-2xl border border-ice-line bg-ice-dim p-5 md:p-8 overflow-hidden"
+        className="relative rounded-2xl border border-paper-line bg-paper-dim p-5 md:p-8 overflow-hidden"
         onTouchStart={awalSentuh}
         onTouchEnd={akhirSentuh}
       >
@@ -181,12 +181,12 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                       <>
                         <span
                           aria-hidden="true"
-                          className="absolute h-px bg-ice-line hidden sm:block"
+                          className="absolute h-px bg-paper-line hidden sm:block"
                           style={{ top: 21, left: "50%", right: "calc(-50% - var(--celah))" }}
                         />
                         <span
                           aria-hidden="true"
-                          className={`absolute h-[2px] bg-orange origin-left transition-transform ease-out ${durasi} hidden sm:block`}
+                          className={`absolute h-[2px] bg-accent-brand origin-left transition-transform ease-out ${durasi} hidden sm:block`}
                           style={{
                             top: 20,
                             left: "50%",
@@ -202,10 +202,10 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                       onClick={() => pindah(i)}
                       aria-label={`Tahap ${i + 1}: ${step.title}`}
                       aria-current={ini ? "step" : undefined}
-                      className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-[length:var(--teks-badan)] font-bold tabular-nums transition-all ease-out ${durasi} ${
+                      className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-[13px] font-bold tabular-nums transition-all ease-out ${durasi} ${
                         ini || lewat
-                          ? "border-orange bg-orange text-white"
-                          : "border-ice-line bg-panel text-slate-brand hover:border-orange/50 hover:text-orange-text"
+                          ? "border-accent-brand bg-accent-brand text-white"
+                          : "border-paper-line bg-white text-muted-brand hover:border-accent-brand/50 hover:text-accent-text"
                       }`}
                     >
                       {/* Isi lingkaran mengikuti keadaan: centang (sudah lewat),
@@ -214,7 +214,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                       {lewat ? (
                         <Check className="w-4 h-4" aria-hidden="true" />
                       ) : ini ? (
-                        <span className="block h-2.5 w-2.5 rounded-full bg-panel" aria-hidden="true" />
+                        <span className="block h-2.5 w-2.5 rounded-full bg-white" aria-hidden="true" />
                       ) : (
                         i + 1
                       )}
@@ -225,8 +225,8 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                         tahap aktif sudah tampil di kotak penjelasan di bawahnya,
                         jadi di sini cukup lingkarannya saja. */}
                     <span
-                      className={`mt-2.5 hidden sm:block text-[length:var(--teks-mikro)] leading-snug transition-colors ${durasiIsi} ${
-                        ini ? "font-bold text-navy" : "font-medium text-slate-brand"
+                      className={`mt-2.5 hidden sm:block text-[12.5px] leading-snug transition-colors ${durasiIsi} ${
+                        ini ? "font-bold text-ink" : "font-medium text-muted-brand"
                       }`}
                     >
                       {step.title}
@@ -241,11 +241,11 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
               Latarnya sengaja lebih gelap dari panel putih. Sebagai bidang yang
               sama-sama terang, kotak ini dulu menyatu dengan panelnya sehingga
               batasnya tidak terbaca. */}
-          <div className="mt-6 md:mt-7 rounded-xl border border-navy/10 bg-ice-sunken overflow-hidden">
-            <div className="flex items-center gap-3 px-4 md:px-5 py-2.5 border-b border-ice-line">
-              <span className="flex items-center gap-2 text-[length:var(--teks-mikro)] font-bold uppercase tracking-wider text-orange-text min-w-0">
+          <div className="mt-6 md:mt-7 rounded-xl border border-[#c3cfe0] bg-paper-sunken overflow-hidden">
+            <div className="flex items-center gap-3 px-4 md:px-5 py-2.5 border-b border-paper-line">
+              <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent-text min-w-0">
                 <span
-                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-orange text-white text-[length:var(--teks-mikro)] tabular-nums"
+                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-accent-brand text-white text-[10.5px] tabular-nums"
                   aria-hidden="true"
                 >
                   {aktif + 1}
@@ -259,7 +259,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                   onClick={() => pindah(aktif - 1)}
                   disabled={aktif === 0}
                   aria-label="Tahap sebelumnya"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-ice-line bg-panel text-slate-brand transition-colors hover:border-orange hover:text-orange-text disabled:opacity-30 disabled:hover:border-ice-line disabled:hover:text-slate-brand"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-paper-line bg-white text-muted-brand transition-colors hover:border-accent-brand hover:text-accent-text disabled:opacity-30 disabled:hover:border-paper-line disabled:hover:text-muted-brand"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -268,7 +268,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
                   onClick={() => pindah(aktif + 1)}
                   disabled={!maju}
                   aria-label="Tahap berikutnya"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-ice-line bg-panel text-slate-brand transition-colors hover:border-orange hover:text-orange-text disabled:opacity-30 disabled:hover:border-ice-line disabled:hover:text-slate-brand"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-paper-line bg-white text-muted-brand transition-colors hover:border-accent-brand hover:text-accent-text disabled:opacity-30 disabled:hover:border-paper-line disabled:hover:text-muted-brand"
                 >
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -278,7 +278,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
             {/* Kunci `aktif` pada pembungkus: React memasang ulang isinya tiap
                 tahap berganti, sehingga animasi masuknya berjalan lagi. */}
             <div key={aktif} className={`px-4 md:px-5 py-4 ${kurangiGerak ? "" : "animate-masuk"}`}>
- <p className=" text-[length:var(--teks-badan)] leading-relaxed text-slate-brand max-w-[62ch]">
+              <p className="text-[13.5px] md:text-[14.5px] leading-relaxed text-body max-w-[62ch]">
                 {items[aktif].description || "Penjelasan tahap ini belum diisi."}
               </p>
             </div>
@@ -292,7 +292,7 @@ export default function ProcessFlow({ steps }: { steps?: ProcessStep[] }) {
               <span
                 key={i}
                 className={`h-1.5 w-1.5 rounded-full transition-colors ${durasiIsi} ${
-                  i === aktif ? "bg-orange" : i < aktif ? "bg-orange/45" : "bg-ice-line"
+                  i === aktif ? "bg-accent-brand" : i < aktif ? "bg-accent-brand/45" : "bg-paper-line"
                 }`}
               />
             ))}

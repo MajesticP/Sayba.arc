@@ -118,11 +118,11 @@ export default async function InformasiDetailPage({ params }: PageProps) {
     { name: article.title, url: `${siteConfig.url}/informasi/${article.slug}` },
   ])
 
-  // Tanpa bg-ice: latar halaman ini harus meja potong dari layout, sama seperti
-  // halaman lain. Dengan bg-ice, permukaan meja tertutup bidang putih sehingga
+  // Tanpa bg-paper: latar halaman ini harus meja potong dari layout, sama seperti
+  // halaman lain. Dengan bg-paper, permukaan meja tertutup bidang putih sehingga
   // halaman ini terbaca berbeda dari yang lain.
   return (
-    <main className="min-h-screen flex flex-col">
+    <main className="board-area min-h-screen flex flex-col">
       {/* Penghitung tampilan: naik saat halaman dibuka atau di-refresh */}
       <ViewCounter table="informasi" slug={article.slug} />
 

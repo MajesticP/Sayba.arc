@@ -1,55 +1,176 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "./band.css";
-@import "./tema.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /* ════════════════════════════════════════════════════════════════════════
-   SAYBA ARC: Sistem Warna
-   Palet "Executive Navy": Navy (otoritas) + Orange (aksen, maks 10%).
+   SAYBA ARC — PORCELAIN STUDIO
+   Tema: porselen dingin + tinta slate + satu aksen cobalt.
 
-   Semua pasangan teks/latar diverifikasi dengan contrast-check.py.
-   Aturan pemakaian ada di DESIGN.md dan wajib diikuti.
+   Prinsip:
+   1. Cerah dan bersih. Latar porselen, panel putih, tanpa bidang gelap besar
+      kecuali SATU section tinta sebagai jeda irama.
+   2. Satu aksen. Cobalt dipakai untuk aksi dan penanda; tidak pernah sebagai
+      latar section besar.
+   3. Hierarki dari ukuran dan berat, bukan dari warna tambahan.
+   4. Semua pasangan teks/latar lolos WCAG AA (>= 4.5:1).
    ════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── Palet inti ──
+     Nama sengaja memakai akhiran -brand untuk accent dan muted: shadcn
+     memakai nama `--accent` dan `--muted` untuk token semantiknya, dan bila
+     nama itu ditimpa langsung, token semantik di bawah jadi merujuk dirinya
+     sendiri (--muted: var(--muted)) sehingga semua teks sekunder dan latar
+     muted menjadi tidak valid. */
+  --ink: #1a1917;        /* tinta: judul, permukaan gelap. 16.4:1 di paper */
+  --accent-brand: #9c4522; /* bata: aksi, penanda, garis aktif. 5.96:1 di paper */
+  --paper: #f8f7f4;      /* porselen hangat: latar halaman */
 
+  /* ══ Skala teks (terukur, bukan dikira-kira) ══
+     Sebelumnya seluruh teks sekunder memakai satu abu #6b6660. Di layar
+     terang, abu tunggal itu membuat hierarki hilang: judul, badan, dan meta
+     semuanya punya nada yang sama, dan paragraf panjang terbaca pucat.
 
-.dark {
-  --background: var(--navy);
-  --foreground: var(--ice);
-  --card: var(--navy-800);
-  --card-foreground: var(--ice);
-  --popover: var(--navy-800);
-  --popover-foreground: var(--ice);
-  --primary: var(--orange);
-  --primary-foreground: var(--navy);
-  --secondary: var(--orange);
-  --secondary-foreground: var(--navy);
-  --muted: var(--navy-700);
-  --muted-foreground: var(--orange-soft);
-  --accent: var(--orange);
-  --accent-foreground: var(--navy);
-  --destructive: #d4756f;
-  --destructive-foreground: var(--navy);
-  --border: rgba(255, 255, 255, 0.10);
-  --input: var(--navy-700);
-  --ring: var(--orange);
+     Sekarang empat tingkat dengan kontras terukur di atas paper:
+       ink   16.4:1  judul
+       body   9.5:1  paragraf — cukup gelap untuk bacaan panjang
+       muted  7.2:1  keterangan pendukung, label
+       dim    5.0:1  meta paling ringan (tanggal, hitungan) */
+  --body: #45413c;       /* 9.45:1 di paper · 10.12:1 di putih */
+  --muted-brand: #57524c; /* 7.22:1 di paper · 7.73:1 di putih */
+  --dim: #6e6a64;        /* 5.02:1 di paper · 5.37:1 di putih */
+
+  /* ── Turunan tinta: permukaan berjenjang di section gelap ── */
+  --ink-800: #232220;
+  --ink-700: #2e2c29;
+  --ink-600: #3b3935;
+
+  /* ── Turunan porselen: latar pembeda & garis ── */
+  --paper-dim: #f1efea;
+  --paper-line: #e6e2db;
+  --paper-sunken: #eae6df;
+
+  /* ── Permukaan panel ── */
+  --panel: #ffffff;
+  --panel-line: #e4e0d8;
+  --panel-shadow: rgba(26, 25, 23, 0.10);
+  --mat: #efede8;
+
+  /* ── Ukuran kartu layanan (satu sumber) ── */
+  --kartu-h: 92px;
+  --kartu-jarak: 16px;
+
+  --mat-line: rgba(26, 25, 23, 0.045);
+  --mat-line-bold: rgba(26, 25, 23, 0.075);
+
+  /* ══ Tangga bayangan ══
+     Empat tingkat, tiap tingkat punya makna jarak benda dari meja.
+     Bayangan diwarnai tinta, bukan hitam pekat, supaya senada. */
+  --bayang-1:
+    0 1px 1px rgba(26, 25, 23, 0.04),
+    0 1px 3px -1px rgba(26, 25, 23, 0.05);
+  --bayang-2:
+    0 1px 1px rgba(26, 25, 23, 0.04),
+    0 4px 10px -3px rgba(26, 25, 23, 0.07),
+    0 12px 24px -14px rgba(26, 25, 23, 0.08);
+  --bayang-3:
+    0 1px 2px rgba(26, 25, 23, 0.04),
+    0 10px 28px -18px var(--panel-shadow),
+    0 28px 56px -34px rgba(26, 25, 23, 0.10);
+  --bayang-4:
+    0 2px 4px rgba(26, 25, 23, 0.05),
+    0 12px 32px -12px rgba(26, 25, 23, 0.14),
+    0 32px 64px -28px rgba(26, 25, 23, 0.18);
+
+  /* Garis cahaya tepi atas: pasangan putih 1px + bidang sedikit lebih gelap. */
+  --cahaya-atas:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 2px 0 -1px rgba(26, 25, 23, 0.04);
+  --cahaya-atas-gelap: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+  /* ── Warna pendukung ── */
+  --accent-text: #9c4522; /* rust sbg teks di latar terang, 5.96:1 */
+  --accent-soft: #d99a6c; /* rust lembut untuk aksen di latar gelap */
+
+  /* ── Kuningan: garis rambut & ornamen, bukan latar ──
+     Kuningan di atas latar terang gagal kontras sebagai teks (2.89:1),
+     jadi ia hanya dipakai sebagai garis 1px, ornamen, dan aksen di latar
+     gelap. Di latar gelap ia lolos (5.68:1 di ink). */
+  --brass: #b08d57;        /* garis & ornamen di latar gelap */
+  --brass-deep: #8a6a3b;   /* label kecil di latar terang, 4.66:1 */
+  --brass-soft: #d4b483;   /* sorotan kuningan di latar gelap */
+  --brass-line: rgba(176, 141, 87, 0.42); /* garis rambut di latar terang */
+
+  /* ── Token semantik (shadcn) ── */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--accent-brand);
+  --secondary-foreground: #ffffff;
+  --muted: var(--paper-dim);
+  --muted-foreground: var(--muted-brand);
+  --accent: var(--accent-brand);
+  --accent-foreground: #ffffff;
+  --destructive: #b4453f;
+  --destructive-foreground: #ffffff;
+  --border: var(--paper-line);
+  --input: #ffffff;
+  --ring: var(--accent-brand);
+  --chart-1: var(--ink);
+  --chart-2: var(--accent-brand);
+  --chart-3: var(--muted-brand);
+  --chart-4: var(--ink-700);
+  --chart-5: var(--paper-dim);
+  --radius: 0.75rem;
+
+  /* ── Token admin (panel gelap) ── */
+  --sidebar: var(--ink);
+  --sidebar-foreground: var(--paper);
+  --sidebar-primary: var(--accent-brand);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--ink-800);
+  --sidebar-accent-foreground: var(--paper);
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: var(--accent-brand);
+
+  /* ── Token gerak ── */
+  --motion-fast: 130ms;
+  --motion-base: 220ms;
+  --motion-slow: 340ms;
+  --motion-ease: cubic-bezier(0.22, 0.61, 0.2, 1);
 }
 
+.dark {
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --card: var(--ink-800);
+  --card-foreground: var(--paper);
+  --popover: var(--ink-800);
+  --popover-foreground: var(--paper);
+  --primary: var(--accent-brand);
+  --primary-foreground: #ffffff;
+  --secondary: var(--accent-brand);
+  --secondary-foreground: #ffffff;
+  --muted: var(--ink-700);
+  --muted-foreground: var(--accent-soft);
+  --accent: var(--accent-brand);
+  --accent-foreground: #ffffff;
+  --destructive: #d4756f;
+  --destructive-foreground: var(--ink);
+  --border: rgba(255, 255, 255, 0.10);
+  --input: var(--ink-700);
+  --ring: var(--accent-brand);
+}
 
-
-
-/* ════════════════════════════════════════════════════════════════════════
-   Pemetaan token ke utility Tailwind
-
-   Blok ini WAJIB ada: tanpa `@theme inline`, utility seperti `border-border`,
-   `bg-background`, atau `text-muted-foreground` tidak dikenali Tailwind v4
-   dan build gagal. Saat token kaca dibersihkan, blok ini ikut terhapus —
-   sekarang dikembalikan dengan token tema v5.0.
-   ════════════════════════════════════════════════════════════════════════ */
 @theme inline {
-  --font-sans: var(--font-geist), "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  --font-display: var(--font-inter-tight), "Inter Tight", "Inter", system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -61,15 +182,24 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
+  --color-muted: var(--muted-brand);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
+  --color-accent: var(--accent-brand);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -79,73 +209,24 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --radius-sm: var(--r-mikro);
-  --radius-md: var(--r-kecil);
-  --radius-lg: var(--r-sedang);
-  --radius-xl: var(--r-besar);
-
-  /* Palet tema v7 sebagai utility. */
-  --color-kertas: var(--kertas);
-  --color-kertas-naik: var(--kertas-naik);
-  --color-kertas-kartu: var(--kertas-kartu);
-  --color-tinta: var(--tinta);
-  --color-tinta-redup: var(--tinta-redup);
-  --color-tinta-hantu: var(--tinta-hantu);
-  --color-garis: var(--garis);
-  --color-garis-kuat: var(--garis-kuat);
-  --color-copper: var(--copper);
-  --color-copper-lembut: var(--copper-lembut);
-  --color-copper-teks: var(--copper-teks);
-  --color-mat: var(--mat);
-  --color-panel: var(--kertas-kartu);
-  /* Alias lama: nama v1-v6 masih dipakai di banyak komponen. Dipetakan ke
-     token v7 supaya kelas seperti bg-navy, text-ice, bg-ice-dim tetap
-     menghasilkan CSS — dan otomatis ikut mode terang/gelap. */
-  --color-navy: var(--tinta);
-  --color-navy-800: var(--kertas-naik);
-  --color-navy-700: var(--kertas-naik);
-  --color-navy-600: var(--garis-kuat);
-  --color-ice: var(--tinta);
-  --color-ice-dim: var(--kertas-naik);
-  --color-ice-line: var(--garis);
-  --color-ice-sunken: var(--kertas-naik);
-  --color-orange: var(--copper);
-  --color-orange-soft: var(--copper-teks);
-  --color-orange-text: var(--copper-teks);
-  --color-slate-brand: var(--tinta-redup);
-  --color-carbon: var(--tinta);
-  --color-carbon-800: var(--kertas-naik);
-  --color-carbon-700: var(--kertas-naik);
-  --color-steel: var(--copper);
-  --color-powder: var(--tinta);
-  --color-platinum: var(--kertas);
-  --color-platinum-dim: var(--kertas-naik);
-  --color-platinum-line: var(--garis);
-  --color-ink: var(--tinta);
-  --color-sukses: var(--sukses);
-  --color-sukses-tebal: var(--sukses);
-  --color-sukses-terang: var(--sukses);
-  --color-bahaya: var(--bahaya);
-  --color-bahaya-terang: var(--bahaya);
-  --color-bahaya-garis: var(--bahaya);
-  --color-peringatan: var(--copper);
-  --color-peringatan-terang: var(--copper-teks);
-  --color-topeng: var(--topeng);
-  --color-topeng-tipis: var(--topeng);
-  --color-mat-kaki: var(--kertas);
-
-  --color-sukses: var(--sukses);
-  --color-sukses-tebal: var(--sukses-tebal);
-  --color-sukses-terang: var(--sukses-terang);
-  --color-bahaya: var(--bahaya);
-  --color-bahaya-terang: var(--bahaya-terang);
-  --color-bahaya-garis: var(--bahaya-garis);
-  --color-peringatan: var(--peringatan);
-  --color-peringatan-terang: var(--peringatan-terang);
-  --color-topeng: var(--topeng);
-  --color-topeng-tipis: var(--topeng-tipis);
-  --color-mat-kaki: var(--mat-kaki);
-
+  /* ── Palet sebagai utility Tailwind ── */
+  --color-ink: var(--ink);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+  --color-ink-600: var(--ink-600);
+  --color-accent-brand: var(--accent-brand);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-paper: var(--paper);
+  --color-paper-dim: var(--paper-dim);
+  --color-paper-line: var(--paper-line);
+  --color-paper-sunken: var(--paper-sunken);
+  --color-muted-brand: var(--muted-brand);
+  --color-body: var(--body);
+  --color-dim: var(--dim);
+  --color-brass: var(--brass);
+  --color-brass-deep: var(--brass-deep);
+  --color-brass-soft: var(--brass-soft);
 }
 
 @layer base {
@@ -158,455 +239,126 @@
   html { font-size: 15px; }
   @media (min-width: 768px) { html { font-size: 16px; } }
 
-  /* Target sentuh minimum (WCAG 2.5.5) */
-  button, [role="button"], a {
+  /* Target sentuh minimum (WCAG 2.5.5)
+     Hanya untuk kontrol yang memang berdiri sendiri. Tautan teks di dalam
+     paragraf dan baris navigasi tidak dipaksa 44px: memaksanya membuat
+     tautan inline melompat keluar dari alur baris, dan tombol ber-padding
+     kecil jadi lebih tinggi daripada teksnya sehingga labelnya terpotong. */
+  button, [role="button"] {
     min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
   }
-  /* Tautan teks inline tidak boleh jadi block */
-  p a, li a, span a, nav a, label, footer a { min-height: unset; display: revert; }
+  p a, li a, span a, nav a, label, footer a, header a { min-height: unset; }
 
-  /* Fokus terlihat (WCAG 2.4.7)
-     Garis orange ditambah cincin tipis di luarnya. Cincinnya bukan hiasan:
-     di atas latar yang ramai (kartu bergambar, banner), garis orange saja
-     bisa tenggelam karena warnanya mirip unsur di sekitarnya. Cincin navy
-     tipis memisahkan garis itu dari latarnya, jadi fokusnya tetap terbaca
-     di mana pun ia berada. */
+  /* Fokus terlihat (WCAG 2.4.7) */
   :focus-visible {
-    outline: 2px solid var(--orange);
+    outline: 2px solid var(--accent-brand);
     outline-offset: 2px;
     border-radius: 4px;
   }
 
-  /* Gambar: ukuran bawaan yang aman.
-     WAJIB di dalam @layer base. Aturan tanpa layer mengalahkan SEMUA utility
-     Tailwind, jadi kalau `height: auto` ini ditulis di luar layer, utility
-     `h-full` pada gambar banner kalah dan gambarnya tidak mengisi kontainer
-     rasionya (menyisakan ruang kosong di bawah). Dengan berada di layer base,
-     utility seperti h-full/w-full/object-cover bisa menimpanya seperti biasa. */
   img { max-width: 100%; height: auto; display: block; }
+
+  /* Angka tabular di seluruh situs: banyak ukuran, tanggal, nomor dokumen. */
+  body { font-feature-settings: "tnum" 1, "ss01" 1; }
+
+  /* Judul display: tracking rapat, bobot 600. Satu keluarga huruf. */
+  h1, h2, h3 { letter-spacing: -0.022em; }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   MOTIF: Meja Potong Arsitek (architect's cutting mat)
+   GRID & UKUR — motif identitas, versi tenang
 
-   Motif identitas situs ini. Terinspirasi meja potong self-healing:
-   kisi halus, garis tepi terukur, tanda registrasi di sudut.
-
-   DIPAKAI SEBAGAI LATAR HALAMAN PENUH (lihat .board-page di layout).
-   Section di atasnya adalah panel yang mengambang di atas meja, jadi
-   meja tetap terlihat di sela-sela section. Ini yang membuat latar
-   konsisten dari atas sampai bawah halaman.
-
-   Prinsip: sangat tipis, tidak bergerak, tidak pernah menutupi teks.
+   Kisi halus hanya muncul di tempat yang memang butuh: hero dan panel
+   proses. Opasitasnya di bawah 0.06 supaya tidak pernah bersaing dengan teks.
    ════════════════════════════════════════════════════════════════════════ */
-
-/* Kisi meja potong untuk latar terang: dua lapis (24px halus, 120px tegas) */
 .cutting-grid {
   background-image:
-    linear-gradient(to right, rgba(17, 42, 70, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 42, 70, 0.045) 1px, transparent 1px),
-    linear-gradient(to right, rgba(17, 42, 70, 0.075) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 42, 70, 0.075) 1px, transparent 1px);
-  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+    linear-gradient(to right, rgba(26, 25, 23, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 25, 23, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px;
 }
 
-/* Kisi meja potong untuk section gelap */
 .cutting-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(244, 246, 249, 0.040) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 246, 249, 0.040) 1px, transparent 1px),
-    linear-gradient(to right, rgba(244, 246, 249, 0.070) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 246, 249, 0.070) 1px, transparent 1px);
-  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+    linear-gradient(to right, rgba(248, 247, 244, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 247, 244, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px;
 }
 
-/* Meja potong halaman penuh: menempel di viewport, tidak ikut menggulir.
-   `fixed` + z-index rendah supaya section di atasnya tetap terbaca. */
+/* Latar halaman: porselen polos. Tanpa meja, tanpa kisi penuh — bersih. */
 .board-page {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-color: var(--mat);
-  /* Enam lapis kisi, meniru meja potong self-healing: 1 satuan halus (14px)
-     dan 5 satuan tegas (70px) sebagai kisi utama, ditambah kisi pendukung
-     28px dan 140px.
-
-     Di bawah kisi ada tiga MEDAN WARNA. Ini bukan dekorasi: kaca baru terbaca
-     kaca kalau ada sesuatu di baliknya yang bisa dibiaskan. Tanpa medan ini,
-     panel tembus pandang di atas meja rata terbaca sebagai putih kusam.
-     Kadarnya 6-14% di bawah panel 62-80% pekat, jadi warnanya tetap samar —
-     cukup untuk memberi kedalaman, tidak cukup untuk menggeser kontras teks
-     (sudah dihitung pada kasus terburuk: garis kisi tegas + cucian biru). */
-  background-image:
-    radial-gradient(70% 50% at 10% 0%, rgba(32, 96, 168, 0.45), transparent 62%),
-    radial-gradient(55% 45% at 94% 22%, rgba(240, 122, 38, 0.20), transparent 58%),
-    radial-gradient(80% 60% at 48% 108%, rgba(24, 58, 104, 0.60), transparent 68%),
-    linear-gradient(to right, var(--mat-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--mat-line) 1px, transparent 1px),
-    linear-gradient(to right, var(--mat-line-bold) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--mat-line-bold) 1px, transparent 1px),
-    linear-gradient(to right, var(--mat-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--mat-line) 1px, transparent 1px);
-  background-size:
-    100% 100%, 100% 100%, 100% 100%,
-    14px 14px, 14px 14px,
-    70px 70px, 70px 70px,
-    140px 140px, 140px 140px;
+  background-color: var(--paper);
 }
 
-/* ── Pencahayaan meja ──
-   Meja potong ini diterangi satu lampu dari atas-depan. Cahayanya jatuh
-   sebagai bidang terang di bagian tengah-atas layar, lalu meredup ke tepi.
-
-   Kenapa begini, bukan glow berwarna: yang ditambahkan bukan warna baru,
-   melainkan SELISIH terang. Bagian tengah meja sedikit lebih terang dari
-   tepinya, persis seperti meja sungguhan di bawah lampu. Karena tidak ada
-   hue baru, tidak ada yang bertabrakan dengan palet, dan teks tetap terbaca
-   karena kontras teks datang dari panel putih, bukan dari latar meja.
-
-   Dua lapis, keduanya sangat tipis:
-     1. kolam cahaya  — putih lembut di tengah-atas, tempat lampu mengarah
-     2. bayangan tepi — sudut dan tepi layar sedikit menggelap, jadi matanya
-                        dibawa ke tengah, dan meja terasa punya luas
-
-   Dipasang di `.board-page` yang sudah `position: fixed` dan
-   `pointer-events: none`, jadi tidak menambah elemen, tidak menangkap klik,
-   dan tidak ikut bergulir (cahayanya menetap di ruangan, bukan menempel di
-   halaman — kalau ikut bergulir, ia terbaca sebagai gambar, bukan cahaya). */
-.board-page::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    /* 1. Terang dari lampu di atas. Bentuknya VERTIKAL, bukan lingkaran lebar:
-          meja diterangi dari atas, jadi terangnya menurun ke bawah. Ini juga
-          yang membuatnya terlihat — area meja yang benar-benar tampak cuma
-          celah tipis di kiri-kanan panel, dan celah itu memanjang tegak, jadi
-          gradien tegaklah yang terbaca di sana. */
-    linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.16),
-      rgba(255, 255, 255, 0.06) 26%,
-      transparent 54%
-    ),
-    /* 2. Sudut meja menggelap. Meja bukan bidang tak berujung: tepinya jauh
-          dari lampu, jadi sudutnya sedikit lebih gelap. Ini yang membuat
-          matanya dibawa ke tengah dan meja terasa punya luas. */
-    radial-gradient(
-      96% 82% at 50% 34%,
-      transparent 40%,
-      rgba(3, 10, 20, 0.18) 78%,
-      rgba(3, 10, 20, 0.34) 100%
-    );
-}
-
-/* Garis ukur tepi meja: garis putus-putus tipis di kiri dan kanan layar.
-   Menegaskan bahwa lembar kerja mengambang di atas permukaan meja, bukan
-   menempel di dinding. Statis, tanpa gerakan, tidak pernah menutupi teks. */
+/* Garis ukur tepi: tanda potong tipis di kiri-kanan layar, sangat redup. */
 .board-page::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image:
-    repeating-linear-gradient(to bottom, rgba(17, 42, 70, 0.28) 0 1px, transparent 1px 10px),
-    repeating-linear-gradient(to bottom, rgba(17, 42, 70, 0.28) 0 1px, transparent 1px 10px);
+    repeating-linear-gradient(to bottom, rgba(26, 25, 23, 0.16) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(to bottom, rgba(26, 25, 23, 0.16) 0 1px, transparent 1px 12px);
   background-size: 1px 100%, 1px 100%;
-  background-position: 15px 0, calc(100% - 15px) 0;
+  background-position: 20px 0, calc(100% - 20px) 0;
   background-repeat: no-repeat;
+  opacity: 0.5;
 }
 
-/* ── Panel melayang: satu section = satu lembar KACA di atas meja ──
-   Panel dibaca sebagai kaca: tembus pandang, garis rambut gelap, sorotan
-   putih di tepi atas, bayangan lebar. Latar meja tetap terlihat samar di
-   baliknya, jadi kedalaman halaman datang dari lapisan, bukan dari warna.
+/* ════════════════════════════════════════════════════════════════════════
+   SECTION — bersih, tanpa panel melayang
 
-   Kenapa masih 88% pekat, bukan 40%: teks harus tetap terbaca di atas
-   permukaan yang pasti. Di 88% semua pasangan teks/latar sudah diukur dan
-   lolos; di bawah itu latar mulai mengubah warna teks dan kontras jadi
-   bergantung pada apa yang kebetulan ada di belakang panel.
-
-   Blur hanya di layar >=768px (lihat @media di bawah). Di ponsel, blur
-   selebar layar saat menggulir membuat bingkai turun; di sana panel memakai
-   putih pekat dengan garis + sorotan yang sama, jadi tetap terbaca kaca. */
-
-
-@media (min-width: 768px) {
-  .board-panel { border-radius: 26px; }
+   Section adalah bidang putih penuh dengan padding lega. Pemisah antar
+   section memakai garis rambut, bukan bayangan. Ini yang membuat halaman
+   terasa lapang dan "porselen".
+   ════════════════════════════════════════════════════════════════════════ */
+.board-panel {
+  position: relative;
+  background-color: var(--panel);
+  overflow: hidden;
 }
 
-/* Panel bernada gelap: dipakai bila satu section memang perlu berat. */
+.board-panel-dark {
+  background-color: var(--ink);
+}
 
+/* Section tinta: dipakai sekali sebagai jeda irama (panel proses). */
+.board-panel-ink {
+  background-color: var(--ink);
+  color: var(--paper);
+}
 
+.board-area { padding-top: 64px; }
 
-/* ── Kartu di dalam panel: kaca di atas kaca ──
-   Kartu memakai putih transparan, bukan abu solid, supaya lapisan panel
-   masih terbaca di baliknya dan kartu terasa satu bahan dengan panelnya.
-   Garis tepinya gelap tipis: di atas latar terang, garis putih tidak
-   terlihat sama sekali (sudah diukur di versi sebelumnya). */
-
-
-
-/* Jarak atas area meja. Header adalah kapsul yang mengambang di atas
-   segalanya; tanpa jarak ini, lembar pertama tertutup kapsul dan titik
-   jendelanya tidak terlihat. Dengan jarak ini, kapsul duduk di atas
-   permukaan meja dan lembar pertama mulai persis di bawahnya, seperti
-   jendela yang duduk di bawah bilah menu. */
-.board-area { padding-top: 78px; }
-@media (min-width: 768px) { .board-area { padding-top: 90px; } }
-
-/* Celah meja di kiri-kanan panel. Lebar celah sengaja cukup supaya garis
-   ukur tepi tetap terlihat di layar lebar. */
 .board-slot {
-  padding-left: 10px;
-  padding-right: 10px;
-  padding-top: 5px;
-  padding-bottom: 5px;
-}
-@media (min-width: 640px) {
-  .board-slot { padding-left: 18px; padding-right: 18px; padding-top: 6px; padding-bottom: 6px; }
-}
-@media (min-width: 768px) {
-  .board-slot { padding-left: 28px; padding-right: 28px; padding-top: 8px; padding-bottom: 8px; }
-}
-@media (min-width: 1024px) {
-  .board-slot { padding-left: 42px; padding-right: 42px; padding-top: 10px; padding-bottom: 10px; }
-}
-@media (min-width: 1280px) {
-  .board-slot { padding-left: 56px; padding-right: 56px; }
-}
-@media (min-width: 1536px) {
-  .board-slot { padding-left: 72px; padding-right: 72px; }
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
-/* Bilah judul panel: strip di bagian atas, tempat titik jendela berada.
-   Fungsinya memisahkan kepala panel dari isinya, seperti bilah judul jendela.
-
-   Warnanya sengaja diturunkan satu tingkat dari isi panel (bukan cuma garis
-   tipis): pada latar putih, strip yang hampir sewarna dengan isinya tidak
-   terbaca sama sekali, sehingga kepala panel menyatu dengan isinya dan titik
-   jendelanya terlihat melayang tanpa tempat berpijak. Yang dipakai tetap
-   selisih terang — bukan garis berwarna — supaya sesuai prinsip pencahayaan
-   di situs ini. */
-.board-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 40px;
-  z-index: 5;
-  pointer-events: none;
-  /* Dua lapis, dan urutannya penting:
-       1. garis cahaya 1px di paling atas — tepi lembar yang menangkap lampu
-       2. bilah judul yang menggelap sedikit di bawahnya
-
-     Kenapa garis cahayanya di sini, bukan sebagai `inset box-shadow` pada
-     panelnya: lapisan ini duduk di z-index 5, di atas panel. Apa pun yang
-     digambar panel (termasuk bayangan ke dalam) akan tertutup olehnya.
-     Sudah diukur: dengan cara lama, baris pertama panel terbaca 246 sedangkan
-     isinya 249 — garis "putihnya" justru lebih GELAP dari isi panel, karena
-     yang terlihat cuma bilah judulnya. */
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.95) 0,
-      rgba(255, 255, 255, 0.95) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.12));
-  border-bottom: 1px solid rgba(17, 42, 70, 0.07);
-  /* Tingginya mengikuti tinggi panel. Pada panel pendek (bilah breadcrumb,
-     tinggi hanya ~90px), bilah setinggi 50px menutupi lebih dari separuh
-     panel dan terbaca sebagai kepala yang terlalu berat. Batas 42% menjaga
-     proporsinya, sedangkan batas bawahnya (30px) menjamin titik jendela
-     (berakhir di 24px) tidak keluar dari bilah. */
-  height: clamp(30px, 42%, 40px);
+/* Padding isi section: satu sumber untuk seluruh halaman. */
+.panel-pad {
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-bottom: 56px;
 }
-@media (min-width: 768px) {
-  /* Batas bawah 34px karena di layar lebar titik jendela berakhir di 29px. */
-  .board-panel::before { height: clamp(34px, 42%, 50px); }
-}
-.board-panel-dark::before {
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.11) 0,
-      rgba(255, 255, 255, 0.11) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-
-/* Kilau kaca dipasang sebagai LAPISAN LATAR, bukan pseudo-element.
-   Alasannya teknis: `::before` sudah dipakai bilah judul, dan pseudo-element
-   sesudah isi akan dicat DI ATAS teks — kilau 55% di atas teks membuat
-   judul memudar. Sebagai lapisan latar, kilau selalu berada di bawah isi.
-   Arahnya 135° (kiri-atas ke kanan-bawah), searah lampu meja dan bayangan. */
-
-/* Kartu gelap di dalam panel terang: kaca asap, bukan navy solid.
-   Dipakai blok "Visi Kami", kartu unggulan Berita/Informasi, dan blok ajakan
-   di halaman detail. Navy solid di atas panel kaca terbaca sebagai lempeng
-   yang ditempel; dengan alpha + garis tepi putih tipis, ia terbaca satu bahan
-   dengan panelnya.
-   Ditaruh SETELAH utility Tailwind, jadi kelas ini menang atas `bg-navy`
-   tanpa perlu `!important`. */
-.kaca-gelap {
-  background-color: rgba(17, 42, 70, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    0 10px 26px -18px rgba(3, 10, 20, 0.55);
-}
-/* Blur DANSA dilepas dari .kaca-gelap. Pada isian 90%+, latar di belakangnya
-   tidak lagi menembus, jadi blur hanya membakar GPU tanpa efek visual —
-   inilah "kaca palsu" yang dilarang aturan sendiri. Kartu ini sengaja pekat
-   supaya oranye-soft di atasnya tetap >=4,5:1 (terukur 6,18:1). */
-
-/* ════════════════════════════════════════════════════════════════════════
-   Kapsul header melayang (amendemen v2.1)
-
-   Header fixed dan selalu berada di atas konten yang sedang digulir. Saat
-   kapsulnya kaca PUTIH (8-12% putih) dan yang lewat di bawahnya adalah panel
-   terang, teks navigasi es di atasnya jatuh ke 1,07:1 — menu hilang total.
-   Karena itu kapsul header WAJIB kaca GELAP: satu bahan, latar apa pun yang
-   lewat di bawahnya.
-
-   Terukur pada dua keadaan terburuk, teks nav ice/75:
-     di atas panel terang (225,228,231) -> 6,21:1  LULUS
-     di atas meja navy  (14,28,46)      -> 8,42:1  LULUS
-   ════════════════════════════════════════════════════════════════════════ */
-
-.kaca-header[data-tebal] {
-  background-color: rgba(17, 42, 70, 0.92);
-  border-color: rgba(255, 255, 255, 0.20);
-  box-shadow:
-    0 12px 34px -10px rgba(3, 10, 20, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-
-/* ════════════════════════════════════════════════════════════════════════
-   Kaca panel admin
-
-   Panel admin dulu memakai tiga warna hijau-abu hardcode (#242c29, #2d3733)
-   yang tidak ada di palet. Sekarang memakai keluarga navy yang sama dengan
-   situs publik, dengan sistem kaca yang sama: tembus pandang, garis rambut
-   putih, sorotan tepi atas.
-
-   Kenapa alfa lebih tinggi dari panel publik (0.72 vs 0.10): isi panel admin
-   adalah tabel padat dengan angka dan tombol kecil. Kaca asap 10% di sana
-   membuat baris tabel bertabrakan dengan kisi meja di belakangnya. 72%
-   mempertahankan kesan kaca tanpa mengorbankan keterbacaan tabel.
-   ════════════════════════════════════════════════════════════════════════ */
-/* Kelas panel admin: nama lama dipertahankan (dipakai 9x di dashboard).
-   Di v7 panel admin memakai token yang sama dengan situs publik, jadi kedua
-   mode berlaku otomatis tanpa penyesuaian terpisah. */
-.admin-kaca {
-  background-color: var(--kertas-kartu);
-  border-color: var(--garis);
-}
-.admin-kaca-tipis {
-  background-color: var(--kertas-naik);
-  border-color: var(--garis);
-}
-.admin-kaca-dalam {
-  background-color: var(--kertas-naik);
-  border-color: var(--garis-kuat);
-}
-
-.admin-board {
-  /* Panel admin memakai latar yang sama dengan situs publik. Tidak ada
-     tekstur dekoratif: tabel padat butuh latar tenang. */
-  background-color: var(--kertas);
-}
-
-
-
-
-
-
-/* Panel rapat tanpa bilah judul: untuk bilah bantu setinggi satu baris
-   (breadcrumb) yang isinya memang mulai dari tepi atas. Panel seperti ini
-   tidak punya "kepala" yang perlu dipisahkan dari isinya, jadi bilahnya
-   justru menimpa teksnya — sudah diukur: teks mulai di y=13px sedangkan
-   bilahnya setinggi 38px. Titik jendelanya ikut dimatikan lewat prop
-   `dots={false}`, karena titik itu menandai lembar kerja, bukan bilah bantu. */
-.panel-tanpa-bilah::before { display: none; }
-
-/* Titik jendela di pojok panel. Menandai panel sebagai lembar kerja yang
-   bisa dipindah di atas meja: satu titik memakai warna aksen supaya panel
-   aktif terbaca sekilas, dua sisanya netral supaya tidak jadi lampu lalu
-   lintas. Titiknya statis, tanpa denyut dan tanpa cahaya. */
-.panel-dots {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  pointer-events: none;
-}
-.panel-dots i {
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--ice-line);
-}
-.panel-dots i:first-child { background-color: var(--orange); }
-@media (min-width: 768px) {
-  .panel-dots { top: 20px; left: 22px; gap: 7px; }
-  .panel-dots i { width: 9px; height: 9px; }
-}
-/* Di panel gelap, titik netral harus terang supaya tetap terlihat. */
-.board-panel-dark .panel-dots i { background-color: rgba(244, 246, 249, 0.22); }
-.board-panel-dark .panel-dots i:first-child { background-color: var(--orange); }
-
-/* Ruang di bawah titik supaya konten panel tidak bertabrakan dengannya. */
-/* ── Padding isi panel (SATU sumber) ──
-   Semua section memakai kelas ini supaya tepi kiri, kanan, dan bawah isinya
-   selalu sejajar dari panel pertama sampai terakhir. Sebelumnya tiap section
-   menulis angkanya sendiri dan pelan-pelan berbeda: ada yang px-5 sm:px-7
-   lg:px-10, ada yang px-5 sm:px-8 lg:px-12, dan banner promosi bahkan tidak
-   punya padding sama sekali sehingga gambarnya menempel ke tepi panel. */
-.panel-pad { padding-left: 20px; padding-right: 20px; padding-bottom: 28px; }
 @media (min-width: 640px) {
   .panel-pad { padding-left: 28px; padding-right: 28px; }
 }
 @media (min-width: 1024px) {
-  .panel-pad { padding-left: 40px; padding-right: 40px; }
-}
-@media (min-width: 768px) {
-  .panel-pad { padding-bottom: 48px; }
+  .panel-pad { padding-left: 40px; padding-right: 40px; padding-bottom: 88px; }
 }
 
-.panel-top-pad { padding-top: 52px; }
-@media (min-width: 768px) {
-  .panel-top-pad { padding-top: 68px; }
-}
+.panel-top-pad { padding-top: 56px; }
+@media (min-width: 768px) { .panel-top-pad { padding-top: 88px; } }
 
-/* Sapuan pisau potong: satu garis tipis melintas sekali saat panel masuk
-   layar. Gerakannya mengikuti posisi gulir, bukan berjalan terus-menerus,
-   jadi ia menandai momen "lembar ini baru dibuka" lalu berhenti. */
-.panel-sweep { opacity: 0; }
-
-/* Tanda registrasi sudut, seperti tanda potong di meja cetak */
-.reg-mark { position: absolute; width: 22px; height: 22px; pointer-events: none; }
-.reg-mark::before,
-.reg-mark::after {
-  content: "";
-  position: absolute;
-  background: currentColor;
-  opacity: 0.22;
-}
-.reg-mark::before { width: 100%; height: 1px; top: 0; left: 0; }
-.reg-mark::after  { width: 1px; height: 100%; top: 0; left: 0; }
+/* Elemen dekoratif lama: disembunyikan, tetapi tetap aman bila dipanggil. */
+.panel-dots, .panel-sweep, .reg-mark { display: none; }
 
 /* Garis ukur dengan tick, seperti penggaris baja */
 .rule-line {
@@ -620,107 +372,725 @@
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   Animasi: semua halus, semua menghormati prefers-reduced-motion
-   MOTION dial = 2: reveal saat masuk viewport + transisi hover.
-   Tidak ada gerakan berjalan terus (loop) kecuali indikator proses.
+   ORNAMEN: garis kuningan & tipografi serif
+
+   Kuningan di sini adalah GARIS dan AKSEN, bukan bidang. Bidang kuningan
+   besar akan gagal kontras dan terlihat seperti foil murah; garis 1px dengan
+   gradien yang menipis di kedua ujung terbaca sebagai logam yang menangkap
+   cahaya — itu yang membuat halaman terasa megah tanpa berteriak.
    ════════════════════════════════════════════════════════════════════════ */
-@keyframes fadeInUp {
-  0% { opacity: 0; transform: translateY(20px); }
-  100% { opacity: 1; transform: translateY(0); }
+
+/* Garis kuningan yang menipis di ujung, seperti tepi pelat logam */
+.brass-rule {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--brass-line) 12%,
+    var(--brass) 50%,
+    var(--brass-line) 88%,
+    transparent
+  );
+}
+
+.brass-rule-strong {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(176, 141, 87, 0.55) 10%,
+    var(--brass) 50%,
+    rgba(176, 141, 87, 0.55) 90%,
+    transparent
+  );
+}
+
+/* Versi untuk latar gelap */
+.brass-rule-dark {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(176, 141, 87, 0.30) 12%,
+    rgba(212, 180, 131, 0.85) 50%,
+    rgba(176, 141, 87, 0.30) 88%,
+    transparent
+  );
+}
+
+/* Garis vertikal kuningan untuk rail */
+.brass-rail {
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--brass-line) 8%,
+    var(--brass) 50%,
+    var(--brass-line) 92%,
+    transparent
+  );
+}
+
+/* ── Label eyebrow dengan garis kuningan di kiri ──
+   Dipakai untuk menandai bagian: "LAYANAN", "PROSES KERJA", dst.
+   Huruf kecil berjarak lebar + garis pendek adalah pola editorial yang
+   membuat judul di bawahnya terasa punya tingkat, bukan sekadar tebal. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--brass-deep);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+.eyebrow-on-dark { color: var(--brass-soft); }
+.eyebrow-on-dark::before { background: var(--brass-soft); opacity: 0.8; }
+
+/* ── Judul display ──
+   Inter Tight: grotesque rapat untuk judul besar. Hierarki datang dari
+   UKURAN dan TRACKING, bukan ketebalan — pada grotesque, bobot 700+ membuat
+   huruf gemuk dan kehilangan ketelitian. Bobot maksimum di sini 600.
+
+   Tracking negatif (-0.03em) adalah yang membuat judul besar terbaca sebagai
+   satu blok padat, seperti judul laporan tahunan. Tanpa itu, huruf-hurufnya
+   terlihat renggang dan judulnya kehilangan bobot visual.
+
+   Nama keluarganya ditulis langsung, bukan lewat `var(--font-display)`:
+   `@theme inline` tidak bisa membaca variabel yang dipasang `next/font` pada
+   <body> (variabel itu baru ada di elemen body, sedangkan @theme diselesaikan
+   di :root). Akibatnya variabelnya kosong dan seluruh judul jatuh ke font
+   sans bawaan. */
+/* ════════════════════════════════════════════════════════════════════════
+   SKALA TIPOGRAFI FLUID
+
+   Sebelumnya setiap judul menulis tiga ukuran (mobile, sm, md) sebagai
+   utility terpisah. Hasilnya ukuran melompat di titik patah: judul yang di
+   639px masih 30px tiba-tiba jadi 40px di 640px. Di layar di antara dua
+   titik itu, judulnya terbaca terlalu kecil atau terlalu besar.
+
+   `clamp(min, fluid, max)` membuat ukuran naik terus mengikuti lebar layar.
+   Angka fluid dihitung dari viewport (vw) sehingga tidak ada lompatan.
+
+   Batas bawah dan atasnya dipilih dari ukuran yang sudah dipakai sekarang,
+   jadi tampilan di ponsel dan desktop tidak berubah — yang berubah hanya
+   perjalanan di antaranya.
+   ════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Judul hero: 34px di 360px layar, 68px di 1280px */
+  --t-hero: clamp(2.125rem, 1.15rem + 4.35vw, 4.25rem);
+  /* Judul halaman: 30px -> 46px */
+  --t-page: clamp(1.875rem, 1.35rem + 2.35vw, 2.875rem);
+  /* Judul section: 26px -> 52px */
+  --t-section: clamp(1.625rem, 1.05rem + 2.55vw, 3.25rem);
+  /* Judul sub-section / kartu besar: 20px -> 28px */
+  --t-sub: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  /* Judul kartu: 14.5px -> 17px */
+  --t-card: clamp(0.9rem, 0.84rem + 0.28vw, 1.0625rem);
+  /* Badan teks: 14px -> 16.5px */
+  --t-body: clamp(0.875rem, 0.82rem + 0.28vw, 1.03rem);
+  /* Badan teks panjang (halaman baca): 14.5px -> 16.5px */
+  --t-prose: clamp(0.906rem, 0.85rem + 0.28vw, 1.03rem);
+
+  /* Jarak section: 64px di ponsel -> 96px di desktop */
+  --s-section: clamp(4rem, 2.8rem + 5vw, 6rem);
+  /* Jarak antar blok di dalam section: 40px -> 56px */
+  --s-block: clamp(2.5rem, 2rem + 2.2vw, 3.5rem);
+}
+
+.display {
+  font-family: var(--font-inter-tight), "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+/* Utilitas ukuran fluid. Dipakai menggantikan tiga utility ukuran sekaligus. */
+.t-hero { font-size: var(--t-hero); line-height: 1.03; }
+.t-page { font-size: var(--t-page); line-height: 1.06; }
+.t-section { font-size: var(--t-section); line-height: 1.06; }
+.t-sub { font-size: var(--t-sub); line-height: 1.12; }
+.t-card { font-size: var(--t-card); line-height: 1.3; }
+.t-body { font-size: var(--t-body); line-height: 1.72; }
+.t-prose { font-size: var(--t-prose); line-height: 1.75; }
+
+/* ── Dua nada lewat BOBOT, bukan warna ──
+   Versi pertama meredupkan paruh kedua judul ke 62% campuran tinta. Hasilnya
+   terbaca seperti teks yang belum selesai dimuat, bukan seperti penekanan:
+   abu di sebelah hitam selalu terbaca sebagai "kurang penting" sekaligus
+   "kurang selesai".
+
+   Yang dipakai sekarang: warna SAMA (tinta penuh), yang berbeda bobotnya.
+   Baris pertama 600, baris kedua 400. Mata membaca perbedaan ketebalan
+   sebagai irama — bukan sebagai teks yang pudar. Kontrasnya juga tidak
+   turun sedikit pun: keduanya 16.4:1 di paper.
+
+   Huruf kedua tetap bisa diberi aksen tipis lewat `display-accent` untuk
+   kasus yang memang butuh penekanan warna (mis. satu frasa kunci). */
+.display-dim {
+  font-weight: 400;
+  color: inherit;
+}
+.display-dim-on-dark {
+  font-weight: 400;
+  color: inherit;
+}
+
+/* Aksen tipis: satu frasa yang diberi warna bata. Dipakai hemat — satu per
+   judul, tidak lebih. Warna bata di paper 5.96:1, lolos untuk teks besar. */
+.display-accent {
+  color: var(--accent-brand);
+}
+.display-accent-on-dark {
+  color: var(--brass-soft);
+}
+
+/* Angka besar gaya editorial (untuk nomor tahap, statistik) */
+.figure-display {
+  font-family: var(--font-inter-tight), "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+/* ── Ornamen sudut: empat tanda kurung tipis, seperti bingkai pelat ── */
+.corner-frame {
+  position: relative;
+}
+.corner-frame::before,
+.corner-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: var(--brass);
+  opacity: 0.55;
+}
+.corner-frame::before {
+  top: 0;
+  left: 0;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.corner-frame::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* ── Tekstur guratan: kertas halus, bukan noise digital ──
+   Dua gradien silang dengan ukuran berbeda terbaca sebagai serat kertas.
+   Opasitasnya sangat rendah supaya tidak pernah bersaing dengan teks.
+
+   Teksturnya dipasang lewat ::after pada section, TANPA menyentuh posisi
+   anak-anaknya. Aturan `position: relative` pada anak akan mencabut anak
+   yang seharusnya `absolute` (lapis parallax) dari penempatannya, dan
+   section jadi setinggi isinya alih-alih setinggi layar. */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      rgba(26, 25, 23, 0.028) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      2deg,
+      rgba(26, 25, 23, 0.022) 0 1px,
+      transparent 1px 4px
+    );
+  mix-blend-mode: multiply;
+}
+
+/* ── Cahaya lembut di belakang ornamen ──
+   Bukan glow berwarna: yang ditambahkan adalah SELISIH terang (putih
+   transparan), jadi latar tetap porselen dan teks tetap terbaca. */
+.halo-soft {
+  background: radial-gradient(
+    60% 55% at 50% 42%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.35) 45%,
+    transparent 72%
+  );
+}
+
+/* ── Emblem busur: cincin tipis yang berputar SANGAT pelan ──
+   Satu-satunya gerak berjalan terus di situs, dan hanya di hero. Ia berhenti
+   saat reduce motion dan saat tab tidak aktif (diatur komponennya). */
+@keyframes arcDrift {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.arc-spin-slow {
+  animation: arcDrift 180s linear infinite;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc-spin-slow { animation: none; }
+}
+/* Putaran emblem dimatikan di layar kecil. Satu SVG 520px yang berputar
+   terus-menerus memaksa browser menyusun ulang lapisan tiap frame selama
+   tab terbuka — di ponsel itu biaya baterai tanpa manfaat yang terlihat,
+   karena busurnya nyaris tidak bergerak dalam sekali pandang. */
+@media (max-width: 767px) {
+  .arc-spin-slow { animation: none; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   KARTU
+   ════════════════════════════════════════════════════════════════════════ */
+.kartu-putih {
+  background-color: #ffffff;
+  border: 1px solid var(--panel-line);
+  border-radius: 16px;
+}
+@media (min-width: 768px) {
+  .kartu-putih { border-radius: 18px; }
+}
+
+.kartu-angkat {
+  box-shadow: var(--bayang-1);
+  transition:
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .kartu-angkat:hover {
+    box-shadow: var(--bayang-2);
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kartu-angkat,
+  .kartu-angkat:hover { transition: none; transform: none; }
+}
+
+.kartu-angkat:focus-visible {
+  box-shadow: var(--bayang-2), 0 0 0 4px rgba(156, 69, 34, 0.16);
+}
+.kartu-angkat-gelap:focus-visible {
+  box-shadow:
+    0 1px 2px rgba(26, 25, 23, 0.12),
+    0 10px 26px -16px rgba(26, 25, 23, 0.40),
+    0 0 0 4px rgba(156, 69, 34, 0.24);
+}
+
+.kartu-angkat-gelap {
+  box-shadow:
+    0 1px 2px rgba(26, 25, 23, 0.12),
+    0 10px 26px -16px rgba(26, 25, 23, 0.40),
+    var(--cahaya-atas-gelap);
+  transition:
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .kartu-angkat-gelap:hover {
+    box-shadow:
+      0 2px 4px rgba(26, 25, 23, 0.14),
+      0 16px 38px -18px rgba(26, 25, 23, 0.52),
+      0 32px 60px -34px rgba(26, 25, 23, 0.40),
+      var(--cahaya-atas-gelap);
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kartu-angkat-gelap,
+  .kartu-angkat-gelap:hover { transition: none; transform: none; }
+}
+
+/* Sorot kursor pada kartu */
+.kartu-sorot { position: relative; }
+.kartu-sorot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease-out;
+  background: radial-gradient(
+    220px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(156, 69, 34, 0.09),
+    transparent 68%
+  );
+}
+.kartu-sorot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease-out;
+  padding: 1px;
+  background: radial-gradient(
+    240px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(156, 69, 34, 0.55),
+    rgba(156, 69, 34, 0.10) 55%,
+    transparent 75%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+@media (hover: hover) and (pointer: fine) {
+  .kartu-sorot:hover::after { opacity: 1; }
+  .kartu-sorot:hover::before { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kartu-sorot::after,
+  .kartu-sorot::before { transition: none; }
+}
+
+/* TiltCard */
+.tilt-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --tilt-lift: 0px;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tilt-card:hover {
+    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
+      translateY(var(--tilt-lift));
+    transform-style: preserve-3d;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .tilt-card:hover { transition: none; transform: none; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   ANIMASI MASUK (reveal saat viewport)
+   MOTION: masuk 8px + fade, 340ms, ease. Tidak ada loop.
+   ════════════════════════════════════════════════════════════════════════ */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
-}
-@keyframes blurIn {
-  0% { opacity: 0; filter: blur(8px); transform: translateY(12px); }
-  100% { opacity: 1; filter: blur(0); transform: translateY(0); }
-}
-@keyframes scaleIn {
-  0% { opacity: 0; transform: scale(0.96); }
-  100% { opacity: 1; transform: scale(1); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 @keyframes drawLine {
   from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  to   { transform: scaleX(1); }
 }
 @keyframes drawLineY {
   from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
+  to   { transform: scaleY(1); }
 }
-/* Denyut indikator proses: hanya dipakai penanda tahap aktif pada diagram
-   alir, memberi tahu posisi pembaca. Bukan dekorasi. */
-@keyframes pulseMark {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.55; transform: scale(1.15); }
-}
-@keyframes sweepAcross {
-  0%   { transform: translateX(-100%); opacity: 0; }
-  15%  { opacity: 1; }
-  85%  { opacity: 1; }
-  100% { transform: translateX(100%); opacity: 0; }
-}
-@keyframes loaderIn { from { opacity: 0; } to { opacity: 1; } }
-/* Indikator memuat: empat kotak menyala berurutan. Opasitas, bukan geser —
-   tema ini tidak memakai gerakan horizontal untuk status. */
-@keyframes loaderBar {
-  0%, 100% { opacity: 0.22; }
-  50% { opacity: 1; }
-}
-
-/* Isi tahap proses kerja masuk sedikit dari kanan saat tahap berganti.
-   Dipakai ProcessFlow: penjelasan tahap bergantian, dan gerakan kecil ini yang
-   membuat pergantiannya terasa, bukan sekadar bertukar teks. */
 @keyframes masuk {
   from { opacity: 0; transform: translateX(10px); }
   to   { opacity: 1; transform: translateX(0); }
 }
+@keyframes loaderIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes loaderBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
 
-.animate-fade-in-up   { animation: fadeInUp 0.55s cubic-bezier(.22,1,.36,1) both; }
-.animate-fade-in      { animation: fadeIn 0.45s ease-out both; }
-.animate-blur-in      { animation: blurIn 0.6s cubic-bezier(.22,1,.36,1) both; }
-.animate-scale-in     { animation: scaleIn 0.45s cubic-bezier(.22,1,.36,1) both; }
-.animate-draw-line    { animation: drawLine 0.9s cubic-bezier(.22,1,.36,1) both; transform-origin: left; }
-.animate-draw-line-y  { animation: drawLineY 0.9s cubic-bezier(.22,1,.36,1) both; transform-origin: top; }
-.animate-pulse-mark   { animation: pulseMark 2.4s ease-in-out infinite; }
-.animate-sweep        { animation: sweepAcross 3.2s ease-in-out infinite; }
-.animate-masuk        { animation: masuk 0.35s ease-out both; }
+.animate-fade-in-up   { animation: riseIn 340ms var(--motion-ease) both; }
+.animate-fade-in      { animation: fadeIn 300ms ease-out both; }
+.animate-blur-in      { animation: riseIn 420ms var(--motion-ease) both; }
+.animate-scale-in     { animation: fadeIn 300ms ease-out both; }
+.animate-draw-line    { animation: drawLine 700ms var(--motion-ease) both; transform-origin: left; }
+.animate-draw-line-y  { animation: drawLineY 700ms var(--motion-ease) both; transform-origin: top; }
+.animate-masuk        { animation: masuk 280ms ease-out both; }
 
-.stagger-1 { animation-delay: 70ms; }
-.stagger-2 { animation-delay: 140ms; }
-.stagger-3 { animation-delay: 210ms; }
-.stagger-4 { animation-delay: 280ms; }
-.stagger-5 { animation-delay: 350ms; }
-.stagger-6 { animation-delay: 420ms; }
+.stagger-1 { animation-delay: 60ms; }
+.stagger-2 { animation-delay: 120ms; }
+.stagger-3 { animation-delay: 180ms; }
+.stagger-4 { animation-delay: 240ms; }
+.stagger-5 { animation-delay: 300ms; }
+.stagger-6 { animation-delay: 360ms; }
 
-/* ── Gerak yang mengikuti gulir (scroll-driven) ──────────────────────────
-   Bukan animasi berjalan terus: posisinya ditentukan oleh posisi gulir
-   pembaca. Panel naik sedikit saat masuk layar, dan sapuan pisau potong
-   melintas sekali di momen yang sama. Browser yang belum mendukung
-   animation-timeline cukup menampilkan panel tanpa gerakan tambahan. */
-@keyframes panelRise {
-  from { opacity: 0; transform: translateY(22px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* Reveal berbasis IntersectionObserver (dipakai <Reveal />). */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 520ms var(--motion-ease),
+    transform 520ms var(--motion-ease);
+  will-change: opacity, transform;
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .board-panel {
-      animation: panelRise linear both;
-      animation-timeline: --panel-enter;
-      animation-range: entry 0% entry 28%;
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   DETAIL TEKNIS
+   Tiga hal yang membuat halaman terasa digambar, bukan disusun: garis ukur
+   di batas section, judul yang naik dari balik garis potong, dan transisi
+   antar halaman yang tenang. Semuanya memakai transform/opacity kecuali
+   mask reveal, yang hanya berjalan sekali saat halaman dibuka.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── Garis ukur: garis rambut dengan tanda skala tiap 64px ──
+   Dipakai sebagai batas atas section terang. Tanda-tandanya menggemakan
+   skala penggaris pada emblem, jadi batas section terbaca sebagai bagian
+   dari bahasa gambar teknik — bukan sekadar garis pemisah. */
+.rule-ticks {
+  height: 6px;
+  border-top: 1px solid var(--paper-line);
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(176, 141, 87, 0.5) 0 1px,
+    transparent 1px 64px
+  );
+  background-size: 100% 4px;
+  background-repeat: no-repeat;
+}
+.rule-ticks-dark {
+  height: 6px;
+  border-top: 1px solid rgba(248, 247, 244, 0.14);
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(212, 180, 131, 0.42) 0 1px,
+    transparent 1px 64px
+  );
+  background-size: 100% 4px;
+  background-repeat: no-repeat;
+}
+
+/* ── Mask reveal: baris judul naik dari balik garis potong ──
+   Bukan fade biasa: teks seolah tergambar dari bawah. Dipakai hanya di
+   hero, karena elemen di bawah lipatan sudah ditangani <Reveal /> saat
+   masuk viewport. `clip-path` tidak bisa berjalan di compositor, jadi
+   durasinya pendek dan hanya sekali. */
+@keyframes maskIn {
+  from {
+    clip-path: inset(0 0 105% 0);
+    transform: translateY(0.16em);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(-30% -15% -30% -15%);
+    transform: none;
+    opacity: 1;
+  }
+}
+.animate-mask-in { animation: maskIn 720ms var(--motion-ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-mask-in {
+    animation: none;
+    clip-path: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ── Angka yang berganti: slide pendek, bukan lompatan ── */
+@keyframes digitIn {
+  from { opacity: 0; transform: translateY(0.45em); }
+  to   { opacity: 1; transform: none; }
+}
+.digit-in {
+  display: inline-block;
+  animation: digitIn 320ms var(--motion-ease) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .digit-in { animation: none; }
+}
+
+/* ── Kilau pelat saat foto produk berganti ──
+   Satu sapuan tipis, sekali per pergantian. Menandai bahwa gambar baru,
+   tanpa menambah elemen yang menetap. */
+@keyframes sheenSweep {
+  from { transform: translateX(-130%); }
+  to   { transform: translateX(130%); }
+}
+.produk-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 62%
+  );
+  animation: sheenSweep 900ms var(--motion-ease) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .produk-sheen { display: none; }
+}
+
+/* ── Transisi antar halaman ──
+   Hanya opacity. Transform pada pembungkus halaman akan mencabut header
+   `position: fixed` dari viewport dan membuatnya ikut bergulir — jadi
+   gerak tidak dipakai di sini, cukup fade 280ms. */
+@keyframes pageFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.page-enter { animation: pageFade 280ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: none; }
+}
+
+/* ── Tautan bergaris: garis bawah tumbuh dari kiri saat disorot ── */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 260ms var(--motion-ease);
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-underline::after { transition: none; }
+}
+
+/* ── Garis progres gulir di tepi atas ──
+   Digerakkan `scroll()` bawaan CSS: tidak ada listener, tidak ada JS per
+   frame. Di peramban tanpa dukungan, garisnya tetap di skala 0 sehingga
+   tidak pernah terlihat — aman sebagai hiasan murni. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 60;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(
+    to right,
+    var(--brass-deep),
+    var(--brass) 55%,
+    var(--brass-soft)
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: scrollProgress linear both;
+      animation-timeline: scroll(root block);
+      /* Mulai muncul setelah 60% layar pertama, penuh di akhir halaman. */
+      animation-range: 60vh 100%;
     }
-    .panel-sweep {
-      animation: sweepAcross linear both;
-      animation-timeline: --panel-enter;
-      animation-range: entry 12% entry 62%;
+    @keyframes scrollProgress {
+      from { transform: scaleX(0); opacity: 0; }
+      8%   { opacity: 1; }
+      to   { transform: scaleX(1); opacity: 1; }
     }
   }
 }
 
-/* Hormati preferensi pengguna: matikan semua gerakan */
+/* ════════════════════════════════════════════════════════════════════════
+   PARALLAX — digerakkan posisi gulir, dihitung engine Rust/WASM
+   Transform ditulis ke variabel CSS oleh hook; CSS hanya memakai.
+   ════════════════════════════════════════════════════════════════════════ */
+.parallax-layer {
+  transform: translate3d(0, var(--py, 0px), 0);
+}
+/* `will-change` permanen memaksa setiap lapisan parallax menempati memori
+   GPU selama halaman terbuka, termasuk saat lapisan itu jauh di luar layar.
+   Di ponsel dengan 3-4 lapisan besar itu cukup untuk membuat gulir tersendat.
+   Transform-nya tetap jalan tanpa hint ini; yang hilang hanya optimasi
+   spekulatif. */
+@media (min-width: 768px) {
+  .parallax-layer { will-change: transform; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .panel-sweep { opacity: 0 !important; animation: none !important; }
-  .board-panel { animation: none !important; }
+  .parallax-layer { transform: none; will-change: auto; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   PINNED SECTION — sticky native, tanpa merebut gulir
+   ════════════════════════════════════════════════════════════════════════ */
+.pin-wrap {
+  position: relative;
+}
+.pin-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin-stage { position: relative; height: auto; }
+}
+
+/* ── Koleksi produk: layar pendek ─────────────────────────────────────────
+   Susunan apa pun butuh tinggi minimum: kepala, foto, panel, navigasi. Di
+   bawah sekitar 720px tinggi, bagian-bagian itu mulai saling menekan dan
+   ada yang menembus navigasi. Karena itu layar pendek dipadatkan: jarak
+   dan ukuran huruf turun satu tingkat, deskripsi dibatasi dua baris.
+   Tinggi panel tidak dipaksa — kotaknya mengikuti isi, jadi yang menyusut
+   selalu jarak dan tipografi, bukan isi yang terpotong. */
+@media (max-height: 720px) {
+  .produk-pin { padding-top: 62px; padding-bottom: 10px; }
+  .produk-head { margin-bottom: 10px; }
+  .produk-head-eyebrow { margin-bottom: 0; font-size: 9px; }
+  .produk-head-title { margin-top: 4px; font-size: 17px; }
+  .produk-nav { margin-top: 8px; padding-top: 8px; }
+  .produk-panel-title { margin-top: 2px; font-size: 20px; }
+  .produk-panel-sub { margin-top: 2px; font-size: 11.5px; }
+  .produk-panel-rule { margin-top: 6px; margin-bottom: 6px; max-width: 64px; }
+  .produk-panel-desc { font-size: 10.5px; line-height: 1.55; -webkit-line-clamp: 2; line-clamp: 2; }
+  .produk-panel-cta { margin-top: 8px; padding: 5px 12px; font-size: 11.5px; }
+}
+@media (max-height: 520px) and (min-width: 560px) and (max-width: 1023px) {
+  .produk-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+  }
+  .produk-photo { height: 100%; min-height: 0; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   HORMATI PREFERENSI PENGGUNA
+   ════════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -730,13 +1100,8 @@
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   Utilitas
+   UTILITAS
    ════════════════════════════════════════════════════════════════════════ */
-/* Kolom pencarian: matikan tombol X bawaan browser.
-   Browser menambahkan tombol bersihkan sendiri untuk input bertipe search,
-   dan karena kita sudah punya tombol X sendiri, hasilnya jadi dua X. Karena
-   itu input memakai type="text" inputMode="search" plus aturan ini sebagai
-   jaring pengaman untuk Safari dan Edge yang tetap menggambarnya. */
 .search-no-native-clear::-webkit-search-cancel-button,
 .search-no-native-clear::-webkit-search-decoration,
 .search-no-native-clear::-webkit-search-results-button,
@@ -755,63 +1120,21 @@
 .line-clamp-4 { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 
 @media (hover: none) {
-  button, a { -webkit-tap-highlight-color: rgba(240, 122, 38, 0.15); }
+  button, a { -webkit-tap-highlight-color: rgba(156, 69, 34, 0.12); }
 }
 
-/* Kata dipatahkan HANYA kalau benar-benar tidak muat. `word-break: break-word`
-   memotong kata di tengah meskipun masih ada ruang — itu yang membuat judul
-   hero terbelah "dipertanggungjawabk/an". `overflow-wrap: anywhere` hanya
-   mematahkan kata yang lebih panjang dari barisnya. */
-p, h1, h2, h3, h4, h5 { overflow-wrap: anywhere; word-break: normal; hyphens: none; }
+p, h1, h2, h3, h4, h5 { overflow-wrap: break-word; word-break: break-word; }
 
-/* Warna seleksi teks. Bawaannya biru sistem, yang di atas palet ini terlihat
-   seperti warna dari situs lain. Dipakai orange dengan teks navy: itu pasangan
-   yang sudah lolos kontras (5.21:1), jadi teks yang tersorot tetap terbaca. */
 ::selection {
-  background-color: rgba(240, 122, 38, 0.30);
-  color: var(--navy);
+  background-color: rgba(156, 69, 34, 0.20);
+  color: var(--ink);
 }
-/* Aturan `img` dan judul dipindahkan ke dalam @layer base di atas. Di luar
-   layer, aturan itu mengalahkan utility Tailwind (mis. h-full pada gambar
-   banner), sehingga gambar tidak bisa dipaksa mengisi kontainernya. */
+
 .card-img-fill { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-/* Gambar di dalam kartu: garis cahaya tipis di tepi atas supaya gambar
-   menyatu dengan kartu yang mengangkatnya, bukan terlihat seperti ditempel.
-
-   Garisnya dipasang pada PEMBUNGKUS gambar, bukan pada <img>-nya: bayangan
-   ke dalam (inset) pada elemen gambar tidak akan terlihat sama sekali, karena
-   isi gambarnya sendiri menutupi seluruh kotaknya. */
-.kartu-angkat > .relative,
-.kartu-angkat-gelap > .relative {
-  position: relative;
-}
-.kartu-angkat > .relative::after,
-.kartu-angkat-gelap > .relative::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(255, 255, 255, 0.55) 22%,
-    rgba(255, 255, 255, 0.55) 78%,
-    transparent
-  );
-  z-index: 2;
-}
 
 .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 header { padding-top: env(safe-area-inset-top); }
 
-/* Bola dunia di hero: tepinya dipudarkan supaya tidak berhenti mendadak di
-   tepi panel. Memakai mask, bukan tabir di atas panel, sehingga tidak ada
-   lapisan warna tambahan yang menutupi latar dan menurunkan kontras teks. */
-/* Wadah globe. Latarnya dibiarkan tembus supaya kisi meja potong tetap
-   terlihat di belakangnya, jadi bolanya terbaca sebagai bagian dari meja,
-   bukan gambar yang ditempel di atasnya. */
 .globe-wrap {
   position: relative;
   width: 100%;
@@ -819,39 +1142,23 @@ header { padding-top: env(safe-area-inset-top); }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   Banner promosi (carousel 3:1, gambar penuh tanpa teks)
-
-   Deretannya digambar sebagai satu baris selebar layar dan digeser dengan
-   transform. Salinan slide terakhir dan slide pertama diletakkan di ujung
-   deretan, jadi perpindahan ujung <-> ujung tetap punya animasi; setelah
-   animasinya selesai posisinya dipindah diam-diam ke slide aslinya.
-
-   Seret manual memakai Pointer Events: tetikus, jari, dan pena memakai jalur
-   yang sama. Selama diseret, transisinya dimatikan supaya gambarnya persis
-   mengikuti jari, bukan tertinggal di belakang.
+   BANNER PROMOSI
    ════════════════════════════════════════════════════════════════════════ */
 .promo-view {
-  /* Seret mendatar ditangani sendiri; gulir tegak tetap diteruskan ke
-     halaman supaya banner tidak mengunci layar di ponsel. */
   touch-action: pan-y;
   -webkit-user-select: none;
   user-select: none;
 }
 .promo-view[data-seret="true"] { cursor: grab; }
 .promo-view[data-drag="true"] { cursor: grabbing; }
-/* Tanpa gambar yang bisa diklik, tidak ada yang bisa diseret: kursor normal. */
 .promo-view[data-seret="false"] { cursor: default; }
 
 .promo-track {
   transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1);
   will-change: transform;
 }
-/* Sesaat saat posisi dilompatkan diam-diam: tanpa animasi, kalau tidak
-   lompatannya terlihat sebagai guliran cepat ke arah sebaliknya. */
 .promo-view[data-lompat="true"] .promo-track { transition: none; }
-/* Saat diseret: gambar harus menempel di jari. */
 .promo-view[data-drag="true"] .promo-track { transition: none; }
-/* Satu slide: tidak ada gunanya beranimasi. */
 .promo-view[data-seret="false"] .promo-track { transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -859,67 +1166,21 @@ header { padding-top: env(safe-area-inset-top); }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   Carousel Informasi di beranda (vertikal)
-
-   Kartu dokumen bergerak dari bawah ke atas. Jendelanya setinggi DUA kartu,
-   jadi tingginya tetap sama berapa pun jumlah dokumennya: daftar dokumen
-   boleh terus bertambah tanpa memanjangkan beranda.
-
-   Tinggi jendela TIDAK memakai angka tetap. Kartu dokumen tingginya
-   mengikuti isinya (judul boleh dua baris), jadi jendela dihitung dari
-   dua kartu PERTAMA yang benar-benar dirender, diukur oleh browser lewat
-   --info-h yang diisi komponen. Dengan begitu jendela tidak pernah salah
-   tinggi walau kartunya sedang tinggi karena judul panjang.
-
-   Seret manual memakai Pointer Events: tetikus, jari, dan pena memakai jalur
-   yang sama. Selama diseret, transisinya dimatikan supaya kartunya persis
-   mengikuti jari, bukan tertinggal di belakang.
+   CAROUSEL VERTIKAL (daftar dokumen)
    ════════════════════════════════════════════════════════════════════════ */
 .carousel-gulir {
   overflow-y: auto;
   overflow-x: hidden;
-  /* Gulir TEGAK di sini yang utama, jadi browser harus mengurusnya. Kalau
-     ditulis `pan-x`, gulir tegak dengan jari justru diblokir dan isinya tidak
-     bisa digulir sama sekali di ponsel. */
   touch-action: pan-y;
-  /* SENGAJA tanpa `scroll-behavior: smooth`.
-     Guliran otomatis menambah `scrollTop` sedikit demi sedikit tiap frame.
-     Dengan `smooth`, setiap penambahan memulai animasi baru dari posisi saat
-     itu, dan hasilnya isinya nyaris tidak bergerak. Kehalusan untuk tombol
-     naik/turun dipasang di tombolnya sendiri lewat `behavior: "smooth"`. */
   scroll-behavior: auto;
-  /* Scrollbar disembunyikan: kendalinya sudah ada tombol naik/turun, dan
-     guliran otomatis berjalan sendiri. Isi yang bisa digulir tetap terbaca
-     dari kartu yang terpotong di tepi bawah. */
   scrollbar-width: none;
   -ms-overflow-style: none;
-  /* Ruang tepi untuk kartu yang miring dan bayangannya saat disorot.
-     Jendela gulir memotong apa pun yang keluar dari kotaknya, jadi tanpa ruang
-     ini tepi kartu yang miring akan terpangkas.
-
-     KIRI-KANAN dilebihkan lalu ditarik kembali dengan margin negatif, jadi
-     lebar isinya tidak berubah sedikit pun: kartunya tetap sejajar dengan teks
-     di atas dan di bawahnya. Ruang tegak cukup tipis, karena kemiringan tegak
-     hampir tidak menggeser apa pun (kartu setinggi 116 px baru bergeser 0,3 px
-     pada 4°), dan ruang tebal di sini hanya akan menambah tinggi section tanpa
-     gunanya. */
   padding: 6px 14px;
   margin: 0 -14px;
 }
 .carousel-gulir::-webkit-scrollbar { display: none; }
-/* Kursor: teks tetap bisa dipilih, tapi jendelanya tidak menangkap fokus
-   tanpa alasan. */
-.carousel-gulir:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 12px; }
+.carousel-gulir:focus-visible { outline: 2px solid var(--accent-brand); outline-offset: 2px; border-radius: 12px; }
 
-/* Jarak antar kartu.
-   Dipasang lewat `.carousel-isi`, bukan `.carousel-gulir`: jendela gulir
-   hanya dipakai kalau isinya memang lebih dari dua item. Dengan dua item atau
-   kurang, komponennya tidak merender jendela gulir sama sekali — dan kalau
-   jaraknya menempel pada kelas jendela, jaraknya ikut hilang dan kartunya
-   saling menempel. `.carousel-isi` selalu ada di kedua keadaan.
-
-   Nilainya dari `--kartu-jarak`, sama dengan yang dipakai daftar layanan,
-   jadi jarak antar kartu seragam di seluruh situs. */
 .carousel-isi [data-item] { margin-bottom: var(--kartu-jarak); }
 .carousel-isi [data-item]:last-child { margin-bottom: 0; }
 
@@ -928,312 +1189,115 @@ header { padding-top: env(safe-area-inset-top); }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   Kartu terangkat
-
-   Satu perilaku untuk SEMUA kartu di situs: saat disorot, kartunya terangkat
-   sedikit dari meja dan bayangannya ikut memanjang. Sebelumnya tiap kartu
-   memakai utility Tailwind sendiri-sendiri (hover:shadow-md, hover:shadow-lg,
-   hover:shadow-xl) dan hasilnya berbeda-beda: ada yang bayangannya cuma satu
-   lapis abu, ada yang tidak berubah sama sekali saat disorot.
-
-   Sekarang semuanya membaca token --bayang-2 dan --bayang-4, jadi naiknya
-   sama di mana pun, dan bayangannya berlapis seperti benda sungguhan.
-
-   Angkatnya cuma 2px. Lebih dari itu terasa gelisah, dan di daftar yang
-   panjang (puluhan kartu) gerakannya jadi melelahkan dilihat.
-
-   Dipasang hanya di perangkat berpenunjuk: di layar sentuh tidak ada hover,
-   jadi tidak ada gunanya, dan tap-highlight sudah menangani umpan baliknya. */
-/* Saat DIAM, kartu sudah membawa bayangan kontak + garis cahaya tepinya.
-   Tanpa garis cahaya di keadaan diam, kartunya baru "jadi benda" saat
-   disentuh kursor — dan di layar sentuh tidak ada kursor, jadi tidak pernah. */
-
-
-@media (prefers-reduced-motion: reduce) {
-  .kartu-angkat,
-  .kartu-angkat:hover { transition: none; transform: none; }
-}
-
-/* Cincin fokus pada kartu.
-   `box-shadow` cuma satu properti, jadi cincin fokus dan bayangan kartu tidak
-   bisa ditulis di dua tempat berbeda — yang satu akan menghapus yang lain.
-   Karena itu keduanya digabung dalam satu aturan di sini: bayangannya tetap
-   (kartunya tidak "kehilangan tinggi" saat difokus) dan cincinnya muncul
-   sebagai lapisan terluar.
-
-   Ini juga sebabnya aturan ini ditulis DI LUAR @layer base: aturan di dalam
-   layer selalu kalah dari aturan di luar layer, jadi cincin fokus yang ditulis
-   di dalam layer akan dihapus oleh bayangan kartu — tepat di elemen yang
-   paling butuh fokus terlihat. */
-
-.kartu-angkat-gelap:focus-visible {
-  box-shadow:
-    0 1px 2px rgba(17, 42, 70, 0.12),
-    0 10px 26px -16px rgba(17, 42, 70, 0.40),
-    0 0 0 4px rgba(17, 42, 70, 0.16);
-}
-
-/* Kartu gelap: sama seperti .kartu-angkat, tapi permukaan navy memantulkan
-   jauh lebih sedikit cahaya, jadi garis cahaya tepinya diredam. Kalau
-   disamakan dengan kartu putih, tepi atasnya terlihat seperti garis putih
-   yang ditempel, bukan seperti pantulan lampu. */
-.kartu-angkat-gelap {
-  box-shadow:
-    0 1px 2px rgba(17, 42, 70, 0.12),
-    0 10px 26px -16px rgba(17, 42, 70, 0.40),
-    var(--cahaya-atas-gelap);
-  transition:
-    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-@media (hover: hover) and (pointer: fine) {
-  .kartu-angkat-gelap:hover {
-    box-shadow:
-      0 2px 4px rgba(17, 42, 70, 0.14),
-      0 16px 38px -18px rgba(17, 42, 70, 0.52),
-      0 32px 60px -34px rgba(17, 42, 70, 0.40),
-      var(--cahaya-atas-gelap);
-    transform: translateY(-2px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .kartu-angkat-gelap,
-  .kartu-angkat-gelap:hover { transition: none; transform: none; }
-}
-
-/* ════════════════════════════════════════════════════════════════════════
-   Sorot kursor pada kartu
-   Diadaptasi dari pola SpotlightCard di React Bits. Kartu membaca posisi
-   kursor dari dua variabel CSS yang diperbarui oleh JavaScript, lalu
-   menggambar sorotan lembut tepat di bawah kursor.
-
-   Dipakai CSS, bukan JavaScript, supaya sorotannya tidak menambah satu pun
-   perhitungan per frame: browser yang mengurus penggambarannya.
-
-   Hanya di perangkat berpenunjuk. Di layar sentuh tidak ada kursor, jadi
-   variabelnya tidak pernah diisi dan sorotannya tidak pernah muncul.
+   TOMBOL
    ════════════════════════════════════════════════════════════════════════ */
-.kartu-sorot {
-  position: relative;
-}
-.kartu-sorot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 260ms ease-out;
-  background: radial-gradient(
-    220px circle at var(--sx, 50%) var(--sy, 50%),
-    rgba(240, 122, 38, 0.13),
-    transparent 68%
-  );
-}
-
-/* Tepi kartu ikut menyala tepat di bawah kursor, seperti tepi kertas yang
-   tertangkap cahaya. Ini yang membuat kartunya terasa benda, bukan bidang
-   datar: sorotan di tengah saja terbaca sebagai warna, sedangkan tepi yang
-   menyala terbaca sebagai bentuk.
-
-   Caranya: satu lapis gradien radial dipotong jadi bingkai 1px memakai mask
-   (dua lapis mask, yang luar dikurangi yang dalam). Tetap CSS murni, jadi
-   tidak ada satu pun perhitungan tambahan per frame: browser yang
-   menggambarnya, dan posisinya ikut variabel yang sudah ada. */
-.kartu-sorot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 260ms ease-out;
-  padding: 1px;
-  background: radial-gradient(
-    240px circle at var(--sx, 50%) var(--sy, 50%),
-    rgba(240, 122, 38, 0.65),
-    rgba(240, 122, 38, 0.12) 55%,
-    transparent 75%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .kartu-sorot:hover::after { opacity: 1; }
-  .kartu-sorot:hover::before { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .kartu-sorot::after,
-  .kartu-sorot::before { transition: none; }
-}
-
-/* ════════════════════════════════════════════════════════════════════════
-   TiltCard: kartu miring mengikuti kursor
-   Diadaptasi dari TiltedCard di React Bits. Pegasnya pakai transisi CSS,
-   bukan pustaka `motion`, supaya tidak ada dependensi baru untuk satu efek.
-   Efeknya sendiri hanya menyala di perangkat berpenunjuk (lihat
-   components/tilt-card.tsx), jadi tidak ada biaya di layar sentuh.
-   ════════════════════════════════════════════════════════════════════════ */
-/* Kartu miring mengikuti kursor.
-   Kemiringan dan angkatnya datang dari dua variabel CSS yang ditulis JavaScript
-   (lihat components/tilt-card.tsx), lalu dihitung di sini. Jadi React tidak
-   pernah dirender ulang saat kursor bergerak.
-
-   Transform 3D-nya hanya dipasang SAAT DISOROT. Kalau dipasang permanen, setiap
-   kartu di halaman (di beranda ada tiga section kartu sekaligus) memaksa
-   browser menyimpan lapisan komposit sendiri-sendiri — boros memori, dan di
-   ponsel terasa. Saat tidak disorot, kartunya kembali jadi elemen biasa.
-
-   `will-change` juga sengaja tidak dipakai, dengan alasan yang sama. */
-.tilt-card {
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-  --tilt-lift: 0px;
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .tilt-card:hover {
-    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
-      translateY(var(--tilt-lift));
-    transform-style: preserve-3d;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tilt-card,
-  .tilt-card:hover { transition: none; transform: none; }
-}
-
-/* ════════════════════════════════════════════════════════════════════════
-   Tombol situs publik
-   Satu sistem untuk seluruh halaman. Tinggi seragam, target sentuh aman,
-   dan melebar penuh di ponsel supaya mudah ditekan dengan jempol.
-   ════════════════════════════════════════════════════════════════════════ */
-/* ════════════════════════════════════════════════════════════════════════
-   Tombol — Architectural Editorial
-
-   Dua peran saja di situs publik:
-     btn-utama  bidang copper, teks kontras (putih di terang, arang di gelap)
-     btn-garis  garis 1px, tanpa latar, teks tinta
-
-   Nama lama (btn-solid, btn-outline, btn-quiet, btn-sekunder) dipertahankan
-   sebagai alias supaya puluhan call site tidak perlu disunting sekaligus.
-
-   Radius 4px, tinggi 44px (target sentuh), tanpa bayangan. Di atas kertas,
-   bayangan pada tombol terbaca sebagai kotoran, bukan kedalaman.
-   ════════════════════════════════════════════════════════════════════════ */
-.btn-utama,
 .btn-solid,
-.btn-garis,
-.btn-sekunder,
 .btn-outline,
-.btn-ghost,
 .btn-quiet {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.625rem 1.125rem;
-  border-radius: var(--r-kecil);
-  font-family: var(--font-badan);
-  font-size: var(--teks-badan);
-  font-weight: 500;
+  min-height: 46px;
+  padding: 0.7rem 1.35rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.2;
   text-align: center;
   white-space: nowrap;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background-color var(--gerak-cepat) var(--ease),
-              border-color var(--gerak-cepat) var(--ease),
-              color var(--gerak-cepat) var(--ease);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
-
-/* Primer */
-.btn-utama,
-.btn-solid {
-  background-color: var(--copper);
-  color: var(--primary-foreground);
-  border-color: var(--copper);
+@media (min-width: 768px) {
+  .btn-solid, .btn-outline, .btn-quiet { min-height: 50px; padding: 0.8rem 1.6rem; font-size: 0.9375rem; }
 }
-.btn-utama:hover,
-.btn-solid:hover {
-  /* Di terang: menggelap. Di gelap: mengcerah. Dihitung agar teks tetap
-     4.5:1 di kedua arah. */
-  background-color: color-mix(in oklab, var(--copper) 88%, var(--tinta));
-  border-color: color-mix(in oklab, var(--copper) 88%, var(--tinta));
-}
-
-/* Garis */
-.btn-garis,
-.btn-sekunder,
-.btn-outline {
-  background-color: transparent;
-  color: var(--tinta);
-  border-color: var(--garis-kuat);
-}
-.btn-garis:hover,
-.btn-sekunder:hover,
-.btn-outline:hover {
-  background-color: var(--kertas-naik);
-  border-color: var(--tinta-redup);
-}
-
-/* Tanpa garis */
-.btn-ghost,
-.btn-quiet {
-  background-color: transparent;
-  color: var(--tinta-redup);
-  border-color: transparent;
-}
-.btn-ghost:hover,
-.btn-quiet:hover {
-  background-color: var(--kertas-naik);
-  color: var(--tinta);
-}
-
-/* Fokus: cincin copper 2px + offset. Terlihat di kedua mode karena copper
-   selalu kontras dengan latarnya. */
-.btn-utama:focus-visible,
-.btn-solid:focus-visible,
-.btn-garis:focus-visible,
-.btn-sekunder:focus-visible,
-.btn-outline:focus-visible,
-.btn-ghost:focus-visible,
-.btn-quiet:focus-visible {
-  outline: 2px solid var(--copper);
-  outline-offset: 2px;
-}
-
 .btn-row { display: flex; flex-direction: column; gap: 0.625rem; }
 @media (min-width: 640px) {
   .btn-row { flex-direction: row; align-items: center; }
 }
-.btn-row > .btn-utama,
 .btn-row > .btn-solid,
-.btn-row > .btn-garis,
-.btn-row > .btn-sekunder,
 .btn-row > .btn-outline,
 .btn-row > .btn-quiet { width: 100%; }
 @media (min-width: 640px) {
-  .btn-row > .btn-utama,
   .btn-row > .btn-solid,
-  .btn-row > .btn-garis,
-  .btn-row > .btn-sekunder,
   .btn-row > .btn-outline,
   .btn-row > .btn-quiet { width: auto; }
 }
 
-.btn-primary { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.875rem; border-radius: 0.5rem; font-size: 0.8rem; font-weight: 600; background-color: var(--orange); color: var(--navy); transition: background-color 0.15s; white-space: nowrap; }
-.btn-primary:hover { background-color: var(--orange-soft); }
+/* Tombol utama: cobalt dengan teks putih. 6.7:1. */
+.btn-solid {
+  background-color: var(--accent-brand);
+  color: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(26, 25, 23, 0.06),
+    0 4px 10px -4px rgba(156, 69, 34, 0.30);
+}
+.btn-solid:hover {
+  background-color: #843818;
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 2px rgba(26, 25, 23, 0.06),
+    0 6px 14px -4px rgba(156, 69, 34, 0.38);
+}
+.btn-solid:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(26, 25, 23, 0.10);
+}
+
+/* Tombol kedua: bidang tinta. Teks porselen, 16:1. */
+.btn-outline {
+  background-color: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow:
+    0 1px 2px rgba(26, 25, 23, 0.10),
+    0 6px 16px -10px rgba(26, 25, 23, 0.34);
+}
+.btn-outline:hover {
+  background-color: var(--ink-700);
+  border-color: var(--ink-700);
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 2px rgba(26, 25, 23, 0.12),
+    0 10px 22px -12px rgba(26, 25, 23, 0.40);
+}
+.btn-outline:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(26, 25, 23, 0.14);
+}
+
+/* Tombol tenang: hanya garis. */
+.btn-quiet {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--paper-line);
+}
+.btn-quiet:hover { background-color: var(--paper-dim); border-color: var(--muted-brand); }
+.btn-quiet:active { transform: translateY(1px); }
+
+.board-panel-dark .btn-quiet,
+.board-panel-ink .btn-quiet,
+.on-dark .btn-quiet {
+  color: var(--paper);
+  border-color: rgba(248, 247, 244, 0.28);
+}
+.board-panel-dark .btn-quiet:hover,
+.board-panel-ink .btn-quiet:hover,
+.on-dark .btn-quiet:hover {
+  background-color: rgba(248, 247, 244, 0.08);
+  border-color: rgba(248, 247, 244, 0.5);
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   TOMBOL ADMIN
+   ════════════════════════════════════════════════════════════════════════ */
+.btn-primary { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.875rem; border-radius: 0.5rem; font-size: 0.8rem; font-weight: 600; background-color: var(--accent-brand); color: #ffffff; transition: background-color 0.15s; white-space: nowrap; }
+.btn-primary:hover { background-color: #843818; }
 .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn-ghost { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.875rem; border-radius: 0.5rem; font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.08); transition: color 0.15s, border-color 0.15s; white-space: nowrap; }
 .btn-ghost:hover { color: rgba(255,255,255,0.75); border-color: rgba(255,255,255,0.2); }

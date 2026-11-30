@@ -14,7 +14,7 @@ import { supabase } from "@/lib/supabase"
  */
 
 /** Warna cadangan bila kategori belum punya warna. */
-export const KATEGORI_FALLBACK_COLOR = "#5a5c62"
+export const KATEGORI_FALLBACK_COLOR = "#6b6660"
 
 /** Bentuk ringkas yang dikirim ke komponen klien. */
 export interface KategoriItem {

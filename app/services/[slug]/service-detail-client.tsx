@@ -10,7 +10,8 @@ import {
   ChevronRight,
   MessageSquare,
 } from "lucide-react"
-import { Band } from "@/components/band"
+import Container from "@/components/container"
+import DetailHeader from "@/components/detail-header"
 import ProcessFlow from "@/components/process-flow"
 import type { ContentBlock, Layanan } from "@/lib/database.types"
 
@@ -42,111 +43,114 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
 
   return (
     <>
-      {/* ══ HERO ══ */}
-      <Band nada="kanvas" id="service-hero">
-
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-[96px] pb-12 md:pt-32 md:pb-16">
-          <nav className="flex items-center gap-1.5 text-[length:var(--teks-mikro)] text-ice/70 mb-6 flex-wrap" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-ice transition-colors">Beranda</Link>
-            <ChevronRight className="w-3 h-3" aria-hidden="true" />
-            <Link href="/services" className="hover:text-ice transition-colors">Layanan</Link>
-            <ChevronRight className="w-3 h-3" aria-hidden="true" />
-            <span className="text-ice truncate max-w-[240px]">{service.title}</span>
-          </nav>
-
-          <div className="flex items-center gap-2.5 flex-wrap mb-3">
-            <p className="text-[length:var(--teks-mikro)] font-bold text-orange-soft">{deptLabel}</p>
-            {categoryLabel && (
-              <>
-                <span aria-hidden="true" className="text-ice/75">·</span>
-                <p className="text-[length:var(--teks-mikro)] text-ice/75">{categoryLabel}</p>
-              </>
-            )}
-          </div>
-
- <h1 className=" text-[length:var(--teks-judul-raksasa)] font-bold text-ice leading-tight tracking-tight mb-4">
-            {service.title}
-          </h1>
-
-          {service.description && (
- <p className=" text-[length:var(--teks-judul-kecil)] text-ice/75 leading-relaxed max-w-2xl mb-7">
-              {service.description}
-            </p>
-          )}
-
-          <div className="flex flex-wrap gap-3">
+      {/* ══ KEPALA LAYANAN ══
+          Pola yang sama dengan detail Berita, Informasi, dan Portofolio:
+          kontainer `wide`, grid 12 kolom, judul di 8 kolom kiri, ringkasan
+          di 4 kolom kanan. Sebelumnya halaman ini memakai panel tinta
+          selebar layar dengan kolom `max-w-4xl` di tengah, sehingga tepi
+          kirinya berbeda dari halaman detail lain. */}
+      <DetailHeader
+        crumbs={[
+          { label: "Beranda", href: "/" },
+          { label: "Layanan", href: "/services" },
+          { label: service.title, href: `/services/${service.slug}` },
+        ]}
+        badge={deptLabel}
+        title={service.title}
+        summary={service.description}
+        actions={
+          <>
             <a
               href={`https://wa.me/6287721916495?text=${waText}`}
               target="_blank"
               rel="noreferrer"
-              className="btn-solid"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-ink px-4 text-[13px] font-semibold text-paper transition-[background-color,transform] duration-200 hover:bg-ink-700 active:translate-y-px"
             >
-              <MessageSquare className="w-4 h-4" aria-hidden="true" />
-              Diskusikan Layanan Ini
+              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+              Diskusikan layanan ini
             </a>
             <Link
               href="/services"
-              className="btn-quiet"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-paper-line px-4 text-[13px] font-semibold text-ink transition-colors hover:border-accent-brand hover:text-accent-text"
             >
-              Layanan Lain
+              Layanan lain
             </Link>
+          </>
+        }
+        aside={
+          <div className="rounded-xl border border-paper-line bg-white p-4">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-dim">
+              Ringkasan layanan
+            </span>
+            <dl className="mt-3 space-y-0">
+              <div className="flex items-baseline justify-between gap-3 border-b border-paper-line py-2">
+                <dt className="text-[11.5px] text-muted-brand">Departemen</dt>
+                <dd className="text-right text-[12px] font-medium text-ink">{deptLabel}</dd>
+              </div>
+              {categoryLabel && (
+                <div className="flex items-baseline justify-between gap-3 border-b border-paper-line py-2">
+                  <dt className="text-[11.5px] text-muted-brand">Kategori</dt>
+                  <dd className="text-right text-[12px] font-medium text-ink">{categoryLabel}</dd>
+                </div>
+              )}
+              <div className="flex items-baseline justify-between gap-3 py-2">
+                <dt className="text-[11.5px] text-muted-brand">Penyusunan</dt>
+                <dd className="text-right text-[12px] font-medium text-ink">Per proyek (KAK)</dd>
+              </div>
+            </dl>
           </div>
-        </div>
-      </Band>
+        }
+      />
 
-      {/* ══ ISI ══ */}
-      <Band id="service-body">
-        {/* Padding bawah WAJIB ada: tanpa ini, kartu terakhir (ajakan
-            WhatsApp, atau daftar layanan lain) menempel ke tepi bawah panel.
-            Halaman Informasi, Berita, dan Portofolio semuanya memakai
-            `.panel-pad` yang sudah menyertakan padding bawah; halaman Layanan
-            ini satu-satunya yang menulis paddingnya sendiri dan lupa bagian
-            bawahnya. Jaraknya disamakan dengan halaman Berita supaya seluruh
-            halaman detail terasa sama. */}
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-14 pb-10 md:pb-16">
-
+      {/* ══ ISI ══
+          Kontainer `wide` yang sama dengan kepala, jadi tepi kirinya sejajar.
+          Isi teks dibatasi `prose` di dalamnya supaya barisnya tidak panjang. */}
+      <section className="bg-white">
+        <Container size="wide" className="py-10 md:py-14">
           {/* Gambar utama: hanya bila ada */}
           {heroImg && (
-            <figure className="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-2xl overflow-hidden border border-ice-line bg-ice-dim mb-10 md:mb-14">
+            <figure className="relative mb-10 w-full overflow-hidden rounded-xl border border-paper-line bg-paper-dim md:mb-12">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={heroImg} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              <img src={heroImg} alt="" className="block h-auto w-full" />
             </figure>
           )}
 
-          {/* ── Diagram alir proses kerja ── */}
-          <ProcessFlow steps={service.process_steps ?? undefined} />
+          <div className="max-w-[72ch]">
+            {/* ── Diagram alir proses kerja ── */}
+            <ProcessFlow steps={service.process_steps ?? undefined} />
 
-          {/* ── Isi yang disusun admin ── */}
-          {blocks.length > 0 && (
-            <div className="mt-12 md:mt-16">
-              {blocks.map((block, i) => (
-                <ContentBlockView key={i} block={block} />
-              ))}
-            </div>
-          )}
+            {/* ── Isi yang disusun admin ── */}
+            {blocks.length > 0 && (
+              <div className="mt-12 md:mt-14">
+                {blocks.map((block, i) => (
+                  <ContentBlockView key={i} block={block} />
+                ))}
+              </div>
+            )}
+          </div>
 
           {/* ── Galeri ── */}
           {gallery.length > 0 && (
-            <section className="mt-12 md:mt-16">
-              <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy mb-1.5">
-                Contoh Hasil Pekerjaan
+            <section className="mt-12 md:mt-14">
+              <h2 className="display t-sub text-ink">
+                Contoh <span className="display-dim">hasil pekerjaan</span>
               </h2>
-              <p className="text-[length:var(--teks-badan)] text-slate-brand mb-6">
+              <p className="mt-2 max-w-[56ch] text-[13.5px] leading-relaxed text-body">
                 Cuplikan keluaran dari layanan ini.
               </p>
 
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
                 {gallery.map((url, i) => (
                   <figure
                     key={i}
-                    className="relative aspect-square rounded-xl overflow-hidden border border-ice-line bg-panel"
+                    className="relative aspect-square overflow-hidden rounded-xl border border-paper-line bg-paper-dim"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={url}
                       alt={`Contoh hasil pekerjaan ${service.title} ${i + 1}`}
                       loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover"
+                      className="absolute inset-0 h-full w-full object-cover"
                     />
                   </figure>
                 ))}
@@ -156,46 +160,42 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
 
           {/* ── FAQ ── */}
           {faqs.length > 0 && (
-            <section className="mt-12 md:mt-16">
-              <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy mb-1.5">
-                Pertanyaan yang Sering Diajukan
+            <section className="mt-12 md:mt-14">
+              <h2 className="display t-sub text-ink">
+                Pertanyaan yang <span className="display-dim">sering diajukan</span>
               </h2>
-              <p className="text-[length:var(--teks-badan)] text-slate-brand mb-6 max-w-2xl">
+              <p className="mt-2 max-w-[56ch] text-[13.5px] leading-relaxed text-body">
                 Hal yang paling sering ditanyakan klien tentang layanan ini.
               </p>
 
-              <div className="space-y-2.5 max-w-3xl">
+              <div className="mt-5 max-w-[72ch] space-y-2.5">
                 {faqs.map((faq, i) => {
                   const isOpen = openFaq === i
                   return (
                     <div
                       key={i}
-                      // Kartu FAQ: efek sorot kursor disamakan dengan kartu lain.
-                      // Kemiringannya sengaja TIDAK dipakai di sini: isinya teks
-                      // yang dibaca, dan kartu yang bergerak saat kursor lewat
-                      // justru mengganggu.
-                      className={`kartu-sorot rounded-xl border transition-colors ${
-                        isOpen ? "border-orange bg-panel" : "border-ice-line bg-panel"
+                      className={`rounded-xl border bg-white transition-colors ${
+                        isOpen ? "border-accent-brand" : "border-paper-line"
                       }`}
                     >
                       <button
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="w-full p-4 text-left flex items-start justify-between gap-4"
+                        className="flex w-full items-start justify-between gap-4 p-4 text-left"
                       >
-                        <span className="text-[length:var(--teks-badan)] font-semibold text-navy leading-snug">
+                        <span className="text-[14px] font-semibold leading-snug text-ink">
                           {faq.question}
                         </span>
                         <ChevronDown
-                          className={`w-4 h-4 shrink-0 mt-0.5 transition-transform ${
-                            isOpen ? "rotate-180 text-orange-text" : "text-slate-brand"
+                          className={`mt-0.5 h-4 w-4 shrink-0 transition-transform ${
+                            isOpen ? "rotate-180 text-accent-text" : "text-muted-brand"
                           }`}
                           aria-hidden="true"
                         />
                       </button>
                       {isOpen && (
-                        <div className="px-4 pb-4 -mt-1 text-[length:var(--teks-badan)] text-slate-brand leading-relaxed">
+                        <div className="-mt-1 px-4 pb-4 text-[13.5px] leading-relaxed text-body">
                           {faq.answer}
                         </div>
                       )}
@@ -207,64 +207,60 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
           )}
 
           {/* ── Ajakan ── */}
-          <div className="kartu kartu-padat mt-12 md:mt-16 relative rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-9">
-            <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
-              <div className="max-w-xl">
-                <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-ice mb-2">
-                  Siap mendiskusikan layanan ini?
-                </h2>
- <p className="text-ice/75 text-[length:var(--teks-badan)] leading-relaxed">
-                  Kirimkan lingkup pekerjaan Anda. Kami balas dengan langkah teknis dan kebutuhan data
-                  yang perlu disiapkan.
-                </p>
-              </div>
-              <a
-                href={`https://wa.me/6287721916495?text=${waText}`}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-solid shrink-0"
-              >
-                Hubungi via WhatsApp
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </div>
+          <div className="mt-12 rounded-2xl bg-ink p-6 md:mt-14 md:p-8">
+            <h2 className="display text-[20px] text-paper md:text-[24px]">
+              Siap mendiskusikan <span className="display-dim-on-dark">layanan ini?</span>
+            </h2>
+            <p className="mt-2.5 max-w-lg text-[13.5px] leading-relaxed text-paper/60 md:text-[14.5px]">
+              Kirimkan lingkup pekerjaan Anda. Kami balas dengan langkah teknis
+              dan kebutuhan data yang perlu disiapkan.
+            </p>
+            <a
+              href={`https://wa.me/6287721916495?text=${waText}`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-paper px-5 py-3 text-[13.5px] font-semibold text-ink transition-colors hover:bg-white"
+            >
+              Hubungi via WhatsApp
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
 
           {/* ── Layanan lain di departemen sama ── */}
           {others.length > 0 && (
-            <section className="mt-12 md:mt-16">
-              <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy mb-5">
-                Layanan Lain di {deptLabel}
+            <section className="mt-12 md:mt-14">
+              <h2 className="display t-sub text-ink">
+                Layanan lain <span className="display-dim">di {deptLabel}</span>
               </h2>
-              {/* Jaraknya disamakan dengan daftar kartu lain di situs (16 px),
-                  supaya kartu-kartunya tidak terlihat menempel. */}
-              <div className="space-y-4">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {others.map((o) => {
                   const img = gdriveToImg(o.image_url)
                   return (
                     <Link
                       key={o.id}
                       href={`/services/${o.slug}`}
-                      className="kartu group flex items-center gap-4 p-4 hover:border-orange transition-colors"
+                      className="group flex items-center gap-3.5 rounded-xl border border-paper-line bg-white p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brass/60 hover:shadow-[0_1px_2px_rgba(26,25,23,0.04),0_10px_24px_-16px_rgba(26,25,23,0.28)]"
                     >
-                      <span className="relative w-14 h-14 rounded-lg overflow-hidden bg-ice-dim shrink-0">
+                      <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-paper-dim">
                         {img ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={img} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-                        ) : null}
+                          <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        ) : (
+                          <span className="cutting-grid absolute inset-0" aria-hidden="true" />
+                        )}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[length:var(--teks-badan)] font-semibold text-navy group-hover:text-orange-text transition-colors truncate">
+                        <span className="block truncate text-[13.5px] font-semibold text-ink transition-colors group-hover:text-accent-text">
                           {o.title}
                         </span>
                         {o.description && (
-                          <span className="block text-[length:var(--teks-badan)] text-slate-brand line-clamp-1 mt-0.5">
+                          <span className="mt-0.5 block line-clamp-1 text-[12px] text-muted-brand">
                             {o.description}
                           </span>
                         )}
                       </span>
                       <ArrowRight
-                        className="w-4 h-4 text-slate-brand group-hover:text-orange-text group-hover:translate-x-1 transition-all shrink-0"
+                        className="h-4 w-4 shrink-0 text-muted-brand transition-all group-hover:translate-x-1 group-hover:text-accent-text"
                         aria-hidden="true"
                       />
                     </Link>
@@ -273,8 +269,8 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
               </div>
             </section>
           )}
-        </div>
-      </Band>
+        </Container>
+      </section>
     </>
   )
 }
@@ -283,7 +279,7 @@ export default function ServiceDetailClient({ service, deptLabel, categoryLabel,
 function ContentBlockView({ block }: { block: ContentBlock }) {
   if (block.type === "heading") {
     return (
-      <h2 className="text-[length:var(--teks-judul-kecil)] md:text-2xl font-bold text-navy mt-10 mb-4 pb-2.5 border-b border-ice-line leading-snug first:mt-0">
+      <h2 className="display t-sub text-ink mt-10 mb-4 pb-2.5 border-b border-paper-line first:mt-0">
         {block.text}
       </h2>
     )
@@ -294,12 +290,12 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
     if (!src) return null
     return (
       <figure className="my-7">
-        <span className="relative block w-full aspect-[16/9] rounded-xl overflow-hidden border border-ice-line bg-panel">
+        <span className="relative block w-full aspect-[16/9] rounded-xl overflow-hidden border border-paper-line bg-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt={block.caption ?? ""} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
         </span>
         {block.caption && (
-          <figcaption className="text-[length:var(--teks-badan)] text-slate-brand mt-2 text-center">
+          <figcaption className="text-[13px] text-muted-brand mt-2 text-center">
             {block.caption}
           </figcaption>
         )}
@@ -312,8 +308,8 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
     return (
       <ul className="my-5 space-y-2.5">
         {items.map((item, i) => (
- <li key={i} className="flex items-start gap-2.5 text-[length:var(--teks-badan)] text-ink leading-relaxed">
-            <span className="mt-2 w-1.5 h-1.5 rounded-full bg-orange shrink-0" aria-hidden="true" />
+          <li key={i} className="flex items-start gap-2.5 text-[14px] md:text-[15px] text-ink leading-relaxed">
+            <span className="mt-2 w-1.5 h-1.5 rounded-full bg-accent-brand shrink-0" aria-hidden="true" />
             <span>{item}</span>
           </li>
         ))}
@@ -323,7 +319,7 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
 
   // paragraph
   return (
- <p className=" text-[length:var(--teks-badan)] text-ink leading-[1.85] my-4 whitespace-pre-line">
+    <p className="text-[15px] md:text-[16px] text-ink leading-[1.85] my-4 whitespace-pre-line">
       {block.text}
     </p>
   )

@@ -33,10 +33,10 @@ export interface LayananDept {
 export const LAYANAN_DEPTS: LayananDept[] = [
   {
     value: "it_konsulting",
-    label: "IT Consultant",
+    label: "Sistem Digital",
     description:
-      "Pengembangan perangkat lunak, sistem informasi, dan infrastruktur digital yang dipakai sehari-hari oleh tim Anda.",
-    color: "#f07a26",
+      "Perangkat lunak dan sistem informasi yang dipakai sehari-hari oleh tim Anda — dari perancangan basis data sampai antarmuka.",
+    color: "#9c4522",
     scope: [
       "Website & aplikasi web",
       "Aplikasi mobile & desktop",
@@ -47,10 +47,10 @@ export const LAYANAN_DEPTS: LayananDept[] = [
   },
   {
     value: "engineering_konsulting",
-    label: "Engineering Consultant",
+    label: "Pemetaan & Dokumen Teknik",
     description:
-      "Pemetaan spasial, rancang bangun, dan dokumen teknik yang siap dipakai untuk perizinan maupun pelaksanaan lapangan.",
-    color: "#5a5c62",
+      "Peta tematik, gambar kerja, dan dokumen teknik yang siap dipakai untuk perizinan maupun pelaksanaan lapangan.",
+    color: "#6b6660",
     scope: [
       "Pemetaan & analisis spasial (GIS)",
       "Gambar teknik 2D & 3D (AutoCAD)",
@@ -75,7 +75,7 @@ export const getDeptLabel = (value: string): string =>
 
 /** Warna aksen departemen */
 export const getDeptColor = (value: string): string =>
-  getDept(value)?.color ?? "#5a5c62"
+  getDept(value)?.color ?? "#6b6660"
 
 
 /**
@@ -120,7 +120,7 @@ export async function getDepts(): Promise<LayananDept[]> {
         value: r.value,
         label: r.label,
         description: r.description ?? bawaan?.description ?? "",
-        color: r.color ?? bawaan?.color ?? "#5a5c62",
+        color: r.color ?? bawaan?.color ?? "#6b6660",
         scope: r.sub_categories?.length ? r.sub_categories : (bawaan?.scope ?? []),
         sort_order: r.sort_order ?? bawaan?.sort_order ?? 0,
       }
@@ -152,4 +152,4 @@ export const findDeptLabel = (depts: LayananDept[], value: string): string =>
 
 /** Warna departemen dari daftar yang diberikan. */
 export const findDeptColor = (depts: LayananDept[], value: string): string =>
-  findDept(depts, value)?.color ?? "#5a5c62"
+  findDept(depts, value)?.color ?? "#6b6660"
