@@ -26,7 +26,7 @@ const MAX_INPUT_SIZE = 4.5 * 1024 * 1024 // 4.5 MB
 // dan harus muat di bawah 100 KB.
 const TARGET_SIZE = 100 * 1024 // 100 KB
 
-const ALLOWED_FOLDERS = ["informasi", "layanan", "portfolio", "tim", "berita", "promo"]
+const ALLOWED_FOLDERS = ["informasi", "layanan", "portfolio", "berita", "promo"]
 
 // path = "<folder>/<sha256-of-contents>.<ext>". Unggahan baru SELALU ".webp",
 // tetapi svg/png masih diterima di sini supaya berkas lama (dari sebelum
