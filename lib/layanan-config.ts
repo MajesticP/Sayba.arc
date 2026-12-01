@@ -33,30 +33,30 @@ export interface LayananDept {
 export const LAYANAN_DEPTS: LayananDept[] = [
   {
     value: "it_konsulting",
-    label: "Sistem Digital",
+    label: "IT",
     description:
-      "Perangkat lunak dan sistem informasi yang dipakai sehari-hari oleh tim Anda — dari perancangan basis data sampai antarmuka.",
+      "Perangkat lunak dan sistem informasi yang dipakai sehari-hari oleh tim Anda, dari perancangan basis data sampai antarmuka.",
     color: "#9c4522",
     scope: [
-      "Website & aplikasi web",
-      "Aplikasi mobile & desktop",
+      "Website dan aplikasi web",
+      "Aplikasi mobile dan desktop",
       "Backend, API, dan basis data",
-      "Machine learning & analisis data",
+      "Machine learning dan analisis data",
       "Cloud, deployment, dan pemeliharaan",
     ],
   },
   {
     value: "engineering_konsulting",
-    label: "Pemetaan & Dokumen Teknik",
+    label: "Pemetaan",
     description:
-      "Peta tematik, gambar kerja, dan dokumen teknik yang siap dipakai untuk perizinan maupun pelaksanaan lapangan.",
+      "Peta tematik, gambar kerja, dan dokumen teknik yang siap dipakai untuk perizinan maupun pelaksanaan di lapangan.",
     color: "#6b6660",
     scope: [
-      "Pemetaan & analisis spasial (GIS)",
-      "Gambar teknik 2D & 3D (AutoCAD)",
+      "Pemetaan dan analisis spasial (GIS)",
+      "Gambar teknik 2D dan 3D (AutoCAD)",
       "Desain rancang bangun",
-      "Survey dan pengolahan data lapangan",
-      "Dokumen teknis & laporan",
+      "Survei dan pengolahan data lapangan",
+      "Dokumen teknis dan laporan",
     ],
   },
 ]

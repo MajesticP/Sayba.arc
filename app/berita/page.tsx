@@ -8,7 +8,7 @@ import { getKategori, kategoriDariDokumen } from "@/lib/kategori"
 import NewsList from "@/components/news-list"
 
 const description =
-  "Catatan proyek, panduan teknis, dan kabar kerja SAYBA ARC — studio IT dan engineering di Pontianak."
+  "Catatan proyek, panduan teknis, dan kabar kerja SAYBA ARC, studio IT dan pemetaan di Pontianak."
 
 export const metadata: Metadata = {
   title: `Berita: ${siteConfig.name}`,

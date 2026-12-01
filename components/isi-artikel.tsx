@@ -50,7 +50,7 @@ function GambarIsi({ url, alt }: { url: string; alt: string }) {
         style={{ borderColor: "#e6e2db", backgroundColor: "#f7f9fc" }}
       >
         <p className="text-[13px] mb-1.5" style={{ color: "#6b6660" }}>
-          Gambar ini tidak bisa ditampilkan — sumbernya menolak ditampilkan di situs lain.
+          Gambar ini tidak bisa ditampilkan karena sumbernya menolak ditampilkan di situs lain.
         </p>
         <a
           href={url}

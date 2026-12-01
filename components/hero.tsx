@@ -73,7 +73,7 @@ export default function Hero({ data }: { data: HeroData }) {
   const barisDua = words.slice(cut).join(" ")
 
   const facts = data.facts ?? [
-    { value: "02", label: "Bidang kerja" },
+    { value: "02", label: "Layanan" },
     { value: "2025", label: "Berdiri sejak" },
     { value: "100%", label: "Berkas sumber" },
   ]
@@ -117,7 +117,7 @@ export default function Hero({ data }: { data: HeroData }) {
           <p className="animate-fade-in stagger-1 mb-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-brass-deep md:mb-8">
             <span>{data.badge}</span>
             <span className="h-px w-6 bg-brass/40" aria-hidden="true" />
-            <span className="text-muted-brand">IT &amp; Engineering</span>
+            <span className="text-muted-brand">IT &amp; Pemetaan</span>
           </p>
         )}
 

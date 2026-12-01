@@ -8,7 +8,7 @@ import { getKategori, kategoriDariDokumen } from "@/lib/kategori"
 import InformasiClient from "./informasi-client"
 
 const description =
-  "Panduan kerja, standar berkas, dan pengumuman layanan dari SAYBA ARC — studio IT dan engineering di Pontianak."
+  "Panduan kerja, standar berkas, dan pengumuman layanan dari SAYBA ARC, studio IT dan pemetaan di Pontianak."
 
 export const metadata: Metadata = {
   title: `Informasi: ${siteConfig.name}`,

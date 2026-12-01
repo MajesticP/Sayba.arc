@@ -5,9 +5,9 @@
 
 export const siteConfig = {
   name: "SAYBA ARC",
-  tagline: "Studio IT & Engineering — Pontianak",
+  tagline: "Studio IT & Pemetaan, Pontianak",
   description:
-    "SAYBA ARC membangun perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik untuk bisnis dan instansi di Kalimantan Barat. Dikerjakan langsung dari Pontianak.",
+    "SAYBA ARC mengerjakan perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik untuk bisnis dan instansi di Kalimantan Barat. Dikerjakan langsung dari Pontianak.",
   url: "https://sayba.id",
   logoText: "SAYBA ARC",
   logoLink: "/",
@@ -45,7 +45,7 @@ export const ogImage = {
   url: "https://sayba.id/og-image.png",
   width: 1200,
   height: 630,
-  alt: "SAYBA ARC: studio IT dan engineering di Pontianak",
+  alt: "SAYBA ARC: studio IT dan pemetaan di Pontianak",
 }
 
 export const navItems = [
@@ -64,12 +64,12 @@ export const hero = {
   title: "Perangkat lunak, peta, dan dokumen teknik yang bisa Anda periksa",
   accentPhrase: "bisa Anda periksa",
   subtitle:
-    "Kami membangun sistem, memetakan wilayah, dan menyusun dokumen kerja — lalu menyerahkan berkas sumbernya. Anda bisa membuka, memeriksa, dan merawat hasilnya tanpa bergantung pada kami.",
+    "Kami mengerjakan sistem, memetakan wilayah, dan menyusun dokumen kerja, lalu menyerahkan berkas sumbernya. Anda bisa membuka, memeriksa, dan merawat hasilnya tanpa bergantung pada kami.",
   primaryButton: { text: "Lihat layanan", href: "/services" },
   secondaryButton: { text: "Mulai diskusi", href: "/contact" },
   badge: "Pontianak, Kalimantan Barat",
   facts: [
-    { value: "02", label: "Bidang kerja" },
+    { value: "02", label: "Layanan" },
     { value: "2025", label: "Berdiri sejak" },
     { value: "100%", label: "Berkas sumber" },
   ],
@@ -79,9 +79,9 @@ export const hero = {
 export const features = [
   {
     icon: "users",
-    title: "Dua Bidang, Satu Penanggung Jawab",
+    title: "IT dan Pemetaan, Satu Penanggung Jawab",
     description:
-      "Pekerjaan IT dan engineering ditangani satu penanggung jawab, jadi Anda tidak perlu mengoordinasi dua vendor terpisah.",
+      "Pekerjaan IT dan pemetaan ditangani satu penanggung jawab, jadi Anda tidak perlu mengoordinasi dua vendor terpisah.",
   },
   {
     icon: "map-pin",
@@ -116,12 +116,12 @@ export const features = [
 ]
 
 export const about = {
-  title: "Dua Bidang Kerja, Satu Standar",
+  title: "Dua Layanan, Satu Standar",
   description:
-    "SAYBA ARC berdiri di Pontianak pada 2025. Pekerjaan kami terbagi dua bidang: pengembangan sistem digital, dan pekerjaan lapangan yang berujung pada peta serta dokumen teknik. Setiap proyek punya satu penanggung jawab yang bisa Anda hubungi langsung — tidak perlu berurusan dengan beberapa orang untuk satu keputusan.",
+    "SAYBA ARC berdiri di Pontianak pada 2025. Pekerjaan kami terbagi dua layanan: IT untuk perangkat lunak dan sistem informasi, serta Pemetaan untuk peta spasial dan dokumen teknik. Setiap proyek punya satu penanggung jawab yang bisa Anda hubungi langsung, jadi tidak perlu berurusan dengan beberapa orang untuk satu keputusan.",
   stats: [
     { value: "2025", label: "Tahun Berdiri" },
-    { value: "2", label: "Bidang kerja" },
+    { value: "2", label: "Layanan" },
     { value: "1", label: "Titik Kontak per Proyek" },
     { value: "100%", label: "Berkas Sumber Diserahkan" },
   ],
@@ -157,19 +157,19 @@ export const socialLinks = [
 export const servicesPage = {
   title: "Layanan Kami",
   subtitle:
-    "Dua bidang kerja dengan lingkup yang jelas. Pilih yang Anda butuhkan, atau ceritakan pekerjaannya kalau mencakup keduanya.",
+    "IT dan Pemetaan dalam satu tim. Lingkup keduanya dipisah jelas, dikerjakan dari Pontianak untuk Kalimantan Barat.",
 }
 
 export const aboutPage = {
   hero: {
     title: "Tentang SAYBA ARC",
     subtitle:
-      "Studio IT dan engineering dari Pontianak yang membangun sistem, peta, dan dokumen kerja untuk bisnis dan instansi di Kalimantan Barat.",
+      "Studio IT dan pemetaan dari Pontianak yang mengerjakan sistem, peta, dan dokumen kerja untuk bisnis dan instansi di Kalimantan Barat.",
   },
   mission:
-    "Membuat pekerjaan teknis bisa diperiksa oleh orang yang memesannya: lingkup yang jelas sebelum mulai, progres yang bisa dilihat kapan saja, dan berkas kerja yang diserahkan utuh di akhir — supaya hasilnya tetap bisa dipakai dan dirawat tanpa bergantung pada kami.",
+    "Membuat pekerjaan teknis bisa diperiksa oleh orang yang memesannya: lingkup yang jelas sebelum mulai, progres yang bisa dilihat kapan saja, dan berkas kerja yang diserahkan utuh di akhir, supaya hasilnya tetap bisa dipakai dan dirawat tanpa bergantung pada kami.",
   vision:
-    "Menjadi tempat pertama yang dihubungi instansi dan usaha di Kalimantan Barat ketika mereka butuh sistem, peta, atau dokumen teknik — bukan karena kami paling sering muncul di iklan, tapi karena pekerjaan kami bisa ditunjukkan sebagai bukti.",
+    "Menjadi tempat pertama yang dihubungi instansi dan usaha di Kalimantan Barat ketika mereka butuh sistem, peta, atau dokumen teknik, bukan karena kami paling sering muncul di iklan, tapi karena pekerjaan kami bisa ditunjukkan sebagai bukti.",
   // Prinsip kerja: tiga hal yang bisa diperiksa pembaca di setiap proyek.
   // Tidak ada klaim tentang orang, jumlah staf, atau pengalaman yang tidak
   // bisa dibuktikan dari dokumen.
@@ -177,7 +177,7 @@ export const aboutPage = {
     {
       title: "Lingkup ditulis sebelum mulai",
       body:
-        "Setiap proyek dimulai dari Kerangka Acuan Kerja: apa yang dikerjakan, apa yang tidak, kapan selesainya, dan berapa biayanya. Kalau ada perubahan di tengah jalan, perubahannya ditulis juga — bukan disepakati lewat obrolan.",
+        "Setiap proyek dimulai dari Kerangka Acuan Kerja: apa yang dikerjakan, apa yang tidak, kapan selesainya, dan berapa biayanya. Kalau ada perubahan di tengah jalan, perubahannya ditulis juga, bukan disepakati lewat obrolan.",
     },
     {
       title: "Progres dilaporkan, bukan ditanyakan",
@@ -187,13 +187,13 @@ export const aboutPage = {
     {
       title: "Berkas sumber ikut diserahkan",
       body:
-        "Di akhir proyek, Anda menerima berkas kerjanya — DWG/DXF, SHP/GDB, atau repositori kode — bukan hanya hasil akhir dalam bentuk PDF atau tangkapan layar. Kalau nanti Anda memakai vendor lain, pekerjaannya tidak terkunci pada kami.",
+        "Di akhir proyek, Anda menerima berkas kerjanya: DWG/DXF, SHP/GDB, atau repositori kode, bukan hanya hasil akhir dalam bentuk PDF atau tangkapan layar. Kalau nanti Anda memakai vendor lain, pekerjaannya tidak terkunci pada kami.",
     },
   ],
   // Fakta yang bisa dicek, bukan angka pemasaran.
   facts: [
     { label: "Berdiri", value: "2025" },
-    { label: "Bidang kerja", value: "2 departemen" },
+    { label: "Layanan", value: "IT dan Pemetaan" },
     { label: "Titik kontak", value: "1 per proyek" },
     { label: "Berkas sumber", value: "Selalu diserahkan" },
   ],

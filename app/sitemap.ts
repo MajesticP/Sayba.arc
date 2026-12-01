@@ -26,8 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/sanggahan`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ]
 
-  const [layananRes, informasiRes, portfolioRes, beritaRes] = await Promise.all([
-    supabase.from("layanan").select("slug, created_at, image_url, og_image").eq("status", "active"),
+  const [informasiRes, portfolioRes, beritaRes] = await Promise.all([
     supabase.from("informasi").select("slug, created_at, image_url, og_image").eq("status", "active"),
     supabase.from("portfolio").select("slug, created_at, image_url, og_image").eq("status", "active"),
     supabase.from("berita").select("slug, published_at, image_url, og_image").eq("status", "active"),
@@ -80,7 +79,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticPages,
-    ...toPages(layananRes.data as ItemRow[] | null, "services", 0.8),
     ...toPages(portfolioRes.data as ItemRow[] | null, "portfolio", 0.7),
     ...toPages(informasiRes.data as ItemRow[] | null, "informasi", 0.6),
     ...newsPages,

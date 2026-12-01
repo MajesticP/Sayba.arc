@@ -31,11 +31,11 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
               <img src="/logo-256.png" alt={siteConfig.name} width={28} height={28} loading="lazy" decoding="async" className="w-7 h-7 rounded-md object-contain" />
               <span className="font-semibold text-ink text-[15px]">{siteConfig.name}</span>
             </div>
-            <p className="text-[12.5px] leading-relaxed mb-1 max-w-sm text-muted-brand">Studio IT dan engineering dari Pontianak. Membangun perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik.</p>
+            <p className="text-[12.5px] leading-relaxed mb-1 max-w-sm text-muted-brand">Studio IT dan pemetaan dari Pontianak. Mengerjakan perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik.</p>
             <p className="text-[11.5px] text-muted-brand/80">{siteConfig.address}</p>
             <div className="flex flex-wrap gap-1.5 mt-3">
-              <span className="text-[11px] px-2 py-0.5 rounded-full border border-accent-brand/30 text-accent-text">Sistem Digital</span>
-              <span className="text-[11px] px-2 py-0.5 rounded-full border border-paper-line text-muted-brand">Pemetaan &amp; Dokumen</span>
+              <span className="text-[11px] px-2 py-0.5 rounded-full border border-accent-brand/30 text-accent-text">IT</span>
+              <span className="text-[11px] px-2 py-0.5 rounded-full border border-paper-line text-muted-brand">Pemetaan</span>
             </div>
           </div>
 
@@ -136,7 +136,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
 
         <div className="border-t border-paper-line pt-4 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11.5px] text-muted-brand/80">
           <span>© {new Date().getFullYear()} {siteConfig.name}. Hak cipta dilindungi.</span>
-          <span className="hidden sm:block">Studio IT &amp; Engineering · Pontianak</span>
+          <span className="hidden sm:block">Studio IT &amp; Pemetaan · Pontianak</span>
         </div>
       </div>
     </footer>

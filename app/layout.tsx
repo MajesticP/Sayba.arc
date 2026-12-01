@@ -34,9 +34,9 @@ const interTight = Inter_Tight({
 })
 
 export const metadata: Metadata = {
-  title: "SAYBA ARC: Studio IT & Engineering Pontianak",
+  title: "SAYBA ARC: Layanan IT dan Pemetaan Pontianak",
   description:
-    "SAYBA ARC membangun perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik untuk bisnis dan instansi di Kalimantan Barat. Berbasis di Pontianak sejak 2025.",
+    "SAYBA ARC mengerjakan perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik untuk bisnis dan instansi di Kalimantan Barat. Berbasis di Pontianak sejak 2025.",
   applicationName: "SAYBA ARC",
   keywords: [
     "jasa pembuatan sistem informasi Pontianak",
@@ -46,6 +46,7 @@ export const metadata: Metadata = {
     "jasa gambar teknik AutoCAD",
     "pengembangan web Pontianak",
     "sistem informasi instansi",
+    "jasa survei dan pemetaan Pontianak",
     "SAYBA ARC",
     "Kalimantan Barat",
   ],
@@ -64,16 +65,16 @@ export const metadata: Metadata = {
     locale: "id_ID",
     url: "https://sayba.id",
     siteName: "SAYBA ARC",
-    title: "SAYBA ARC: Studio IT & Engineering Pontianak",
+    title: "SAYBA ARC: Layanan IT dan Pemetaan Pontianak",
     description:
-      "Pengembangan perangkat lunak, sistem informasi, pemetaan spasial, dan dokumen rancang bangun untuk bisnis dan instansi di Kalimantan Barat.",
+      "Perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik untuk bisnis dan instansi di Kalimantan Barat.",
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SAYBA ARC: Studio IT & Engineering Pontianak",
+    title: "SAYBA ARC: Layanan IT dan Pemetaan Pontianak",
     description:
-      "Pengembangan perangkat lunak, sistem informasi, pemetaan spasial, dan dokumen rancang bangun.",
+      "Perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik di Kalimantan Barat.",
     images: [ogImage.url],
   },
   robots: {

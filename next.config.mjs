@@ -8,6 +8,9 @@ const nextConfig = {
       { source: '/products/:slug', destination: '/informasi/:slug', permanent: true },
       { source: '/applications', destination: '/services', permanent: true },
       { source: '/applications/:slug', destination: '/services', permanent: true },
+      // Layanan kini satu halaman. Halaman detail lama diarahkan ke sana agar
+      // tautan yang sudah tersebar dan hasil pencarian tidak berakhir di 404.
+      { source: '/services/:slug', destination: '/services', permanent: true },
     ]
   },
   // TypeScript errors must be fixed — never suppress them in production builds

@@ -294,13 +294,13 @@ export default function AdminDashboard() {
     if (!target || deleting) return
     setDeleting(true)
     try {
-      // Departemen dihapus lewat endpoint sendiri karena tabelnya berbeda.
+      // Bidang dihapus lewat endpoint sendiri karena tabelnya berbeda.
       if ((target.table as string) === "tipe") {
         const res = await fetch(`/api/admin/tipe?value=${encodeURIComponent(target.id)}`, { method: "DELETE" })
         if (!res.ok) throw new Error((await res.json()).error ?? "Gagal menghapus departemen")
         setDeleteTarget(null); deleteRef.current = null
         fetchDepts(); fetchLayanan()
-        showToast("Departemen dihapus")
+        showToast("Bidang dihapus")
         return
       }
       // Kategori informasi memakai kolom `slug` sebagai kunci, bukan `id`.
@@ -398,7 +398,7 @@ export default function AdminDashboard() {
 
           {tab === "layanan" && (
             <div className="pt-2 border-t border-white/[0.05] mt-2">
-              <p className="text-[9px] font-bold uppercase tracking-widest text-white/70 px-2 mb-1.5 mt-2">Per Departemen</p>
+              <p className="text-[9px] font-bold uppercase tracking-widest text-white/70 px-2 mb-1.5 mt-2">Per Bidang</p>
               {depts.map(d => (
                 <div key={d.value} className="flex items-center justify-between px-2.5 py-0.5">
                   <span className="text-[11px] text-white/70 truncate">{d.label}</span>
@@ -570,7 +570,7 @@ export default function AdminDashboard() {
                   : tab === "informasi" ? "Daftar Informasi"
                   : tab === "kategori"
                     ? (katScope === "departemen"
-                        ? "Daftar Departemen"
+                        ? "Daftar Bidang"
                         : `Kategori ${KATEGORI_SCOPES.find(x => x.value === katScope)?.label ?? ""}`)
                   : tab === "berita" ? "Daftar Berita"
                   : "Koleksi Produk Beranda"}
@@ -671,7 +671,7 @@ export default function AdminDashboard() {
         onError={showToast} />
       <DepartemenModal open={deptModal} initial={deptEdit}
         onClose={() => setDeptModal(false)}
-        onSaved={() => { setDeptModal(false); fetchDepts(); fetchLayanan(); showToast(deptEdit ? "Departemen diperbarui" : "Departemen ditambahkan") }}
+        onSaved={() => { setDeptModal(false); fetchDepts(); fetchLayanan(); showToast(deptEdit ? "Bidang diperbarui" : "Bidang ditambahkan") }}
         onError={showToast} />
       <KategoriModal open={katModal} initial={katEdit}
         defaultScope={(katScope === "departemen" ? "layanan" : katScope) as KategoriScope}
@@ -969,7 +969,7 @@ function PortfolioModal({ open, initial, onClose, onSaved, onError, depts }: {
         <Field label="Judul Proyek" required><Input value={form.title} onChange={handleTitle} placeholder="Sistem Pemetaan Tata Ruang" /></Field>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Slug" required><Input value={form.slug} onChange={v => { setSlugManual(true); set("slug", v) }} placeholder="sistem-pemetaan" /></Field>
-          <Field label="Departemen" required><Select value={form.dept} onChange={v => set("dept", v)} options={depts.map(d => ({ value: d.value, label: d.label }))} /></Field>
+          <Field label="Bidang" required><Select value={form.dept} onChange={v => set("dept", v)} options={depts.map(d => ({ value: d.value, label: d.label }))} /></Field>
         </div>
         <Field label="Deskripsi"><Textarea value={form.description ?? ""} onChange={v => set("description", v)} placeholder="Deskripsi singkat proyek…" /></Field>
 
@@ -1309,10 +1309,10 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
           <Input value={form.title} onChange={handleTitle} placeholder="Pengembangan Web GIS" />
         </Field>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Field label="Slug / Href" required hint={`Alamat akhir: /services/${form.slug || "slug"}. Huruf kecil, pakai tanda hubung.`}>
+          <Field label="Slug / Href" required hint={`Penanda internal. Layanan tampil di satu halaman /services, tanpa halaman terpisah.`}>
             <Input value={form.slug} onChange={v => { setSlugManual(true); set("slug", v) }} placeholder="web-gis-development" />
           </Field>
-          <Field label="Departemen" required hint="Pilih salah satu dari dua departemen tetap.">
+          <Field label="Bidang" required hint="Pilih salah satu: IT atau Pemetaan.">
             <Select value={form.dept} onChange={v => set("dept", v)} options={depts.map(d => ({ value: d.value, label: d.label }))} />
           </Field>
         </div>
@@ -2108,7 +2108,7 @@ const KATEGORI_SCOPES: { value: KategoriScope | "departemen"; label: string; hin
   { value: "layanan",    label: "Layanan",    hint: "Pengelompokan pekerjaan di halaman Layanan." },
   { value: "berita",     label: "Berita",     hint: "Pengelompokan artikel di halaman Berita." },
   { value: "informasi",  label: "Informasi",  hint: "Pengelompokan dokumen di halaman Informasi." },
-  { value: "departemen", label: "Departemen", hint: "Departemen perusahaan. Dipakai untuk mengelompokkan Layanan dan Portofolio." },
+  { value: "departemen", label: "Bidang", hint: "Bidang kerja perusahaan: IT dan Pemetaan. Dipakai untuk mengelompokkan Layanan dan Portofolio." },
 ]
 
 const KATEGORI_COLORS = [
@@ -2443,8 +2443,8 @@ function DepartemenModal({ open, initial, onClose, onSaved, onError }: {
       <ModalHeader icon={<Layers size={15} className="text-paper" />} iconBg="bg-paper/10"
         title={initial ? "Edit Departemen" : "Tambah Departemen"} onClose={onClose} />
       <div className="px-4 py-4 space-y-3.5 overflow-y-auto max-h-[75vh]">
-        <Field label="Nama Departemen" required hint="Tampil sebagai judul kartu di halaman Layanan, mis. “Sistem Digital”.">
-          <Input value={label} onChange={handleLabel} placeholder="Sistem Digital" />
+        <Field label="Nama Bidang" required hint="Tampil sebagai judul lingkup di halaman Layanan, mis. “IT”.">
+          <Input value={label} onChange={handleLabel} placeholder="IT" />
         </Field>
 
         <Field label="Kode" required

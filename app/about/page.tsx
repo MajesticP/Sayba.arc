@@ -90,7 +90,7 @@ export default function AboutPage() {
               </h2>
               <p className="mt-3 max-w-[56ch] text-[13.5px] leading-relaxed text-body md:text-[15px]">
                 Bukan janji tentang hasil, melainkan aturan main yang berlaku di
-                setiap proyek — dan bisa Anda cek sendiri di dokumennya.
+                setiap proyek, dan bisa Anda cek sendiri di dokumennya.
               </p>
             </div>
           </PageTransition>

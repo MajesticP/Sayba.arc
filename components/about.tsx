@@ -38,7 +38,7 @@ export default function About({ data }: { data: AboutData }) {
   const poin = [
     {
       judul: "Satu penanggung jawab",
-      isi: "Pekerjaan IT dan engineering ditangani orang yang sama, jadi Anda tidak perlu mengoordinasi dua vendor terpisah.",
+      isi: "Pekerjaan IT dan pemetaan ditangani orang yang sama, jadi Anda tidak perlu mengoordinasi dua vendor terpisah.",
     },
     {
       judul: "Berkas sumber diserahkan",
@@ -46,7 +46,7 @@ export default function About({ data }: { data: AboutData }) {
     },
     {
       judul: "Lingkup tertulis di awal",
-      isi: "Kerangka Acuan Kerja menyebut apa yang dikerjakan, kapan selesai, dan berapa biayanya — sebelum mulai.",
+      isi: "Kerangka Acuan Kerja menyebut apa yang dikerjakan, kapan selesai, dan berapa biayanya, sebelum mulai.",
     },
   ]
 

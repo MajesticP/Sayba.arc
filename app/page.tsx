@@ -11,7 +11,7 @@ import About from "@/components/about"
 import CTA from "@/components/cta"
 import Footer from "@/components/footer"
 import { supabase } from "@/lib/supabase"
-import type { Layanan, PromoBanner, Berita, Informasi } from "@/lib/database.types"
+import type { PromoBanner, Berita, Informasi } from "@/lib/database.types"
 import { getDepts } from "@/lib/layanan-config"
 import { getKategori, kategoriDariDokumen } from "@/lib/kategori"
 import { generateOrganizationSchema, generateLocalBusinessSchema } from "@/lib/structured-data"
@@ -76,15 +76,8 @@ async function ambilBeritaBeranda(): Promise<{ data: Berita[] | null; error: { m
 export default async function Home() {
   // Urutan section di beranda: Hero, Banner Promosi, Layanan, Informasi, Berita.
   // Semua data diambil paralel supaya waktu render tidak menumpuk.
-  const [layananRes, promoRes, beritaRes, informasiRes, kategoriInformasi, kategoriBerita, depts] =
+  const [promoRes, beritaRes, informasiRes, kategoriInformasi, kategoriBerita, depts] =
     await Promise.all([
-    supabase
-      .from("layanan")
-      .select("*")
-      .eq("status", "active")
-      .not("featured_order", "is", null)
-      .order("featured_order", { ascending: true })
-      .limit(3),
     supabase
       .from("promo_banner")
       .select("*")
@@ -108,11 +101,9 @@ export default async function Home() {
     getDepts(),
   ])
 
-  if (layananRes.error) console.error("Error fetching layanan:", layananRes.error.message)
   if (beritaRes.error) console.error("Error fetching berita:", beritaRes.error.message)
   if (informasiRes.error) console.error("Error fetching informasi:", informasiRes.error.message)
 
-  const allLayanan: Layanan[] = layananRes.data ?? []
   const promoBanners: PromoBanner[] = promoRes.data ?? []
   const beritaTerbaru = (beritaRes.data ?? []) as Berita[]
   const informasiTerbaru = (informasiRes.data ?? []) as Informasi[]
@@ -162,7 +153,7 @@ export default async function Home() {
           untuk mengambil keputusan; gerak di sana hanya memperlambat. */}
       <Hero data={hero} />
       <ProductCollection items={promoBanners} />
-      <Services allLayanan={allLayanan} depts={depts} />
+      <Services depts={depts} />
       <PinnedProcess />
       <InformasiHighlight articles={informasiTerbaru} kategori={kategoriInfo} />
       <NewsGrid articles={beritaTerbaru} kategori={kategoriBeritaList} />
