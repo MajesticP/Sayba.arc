@@ -17,7 +17,7 @@ const description =
   "SAYBA ARC mengerjakan perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik dalam satu tim. Dari perancangan sampai serah terima berkas sumber, dikerjakan langsung dari Pontianak."
 
 export const metadata: Metadata = {
-  title: `Jasa IT dan Pemetaan, ${siteConfig.name}`,
+  title: `Layanan IT dan Pemetaan, ${siteConfig.name}`,
   description,
   keywords: [
     "jasa pembuatan sistem informasi Pontianak",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${siteConfig.url}/services` },
   openGraph: {
-    title: `Jasa IT dan Pemetaan, ${siteConfig.name}`,
+    title: `Layanan IT dan Pemetaan, ${siteConfig.name}`,
     description,
     url: `${siteConfig.url}/services`,
     type: "website",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Jasa IT dan Pemetaan, ${siteConfig.name}`,
+    title: `Layanan IT dan Pemetaan, ${siteConfig.name}`,
     description,
     images: [ogImage.url],
   },
@@ -83,14 +83,14 @@ export default async function ServicesPage() {
     ]
 
   const serviceSchema = generateServiceSchema({
-    name: "Jasa IT dan Pemetaan SAYBA ARC",
+    name: "Layanan IT dan Pemetaan SAYBA ARC",
     description,
     url: `${siteConfig.url}/services`,
     serviceType: "Pengembangan perangkat lunak dan pemetaan spasial",
   })
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Beranda", url: siteConfig.url },
-    { name: "Jasa", url: `${siteConfig.url}/services` },
+    { name: "Layanan", url: `${siteConfig.url}/services` },
   ])
 
   return (
@@ -110,7 +110,7 @@ export default async function ServicesPage() {
         </div>
 
         <Container size="wide" className="relative z-10 pb-14 pt-12 md:pb-20 md:pt-16">
-          <p className="eyebrow animate-fade-in stagger-1 mb-6">Jasa</p>
+          <p className="eyebrow animate-fade-in stagger-1 mb-6">Layanan</p>
           <h1 className="display t-hero max-w-[16ch] text-ink">
             <span className="animate-mask-in stagger-2 block font-semibold">Satu tim</span>
             <span className="display-dim animate-mask-in stagger-3 block">untuk IT dan pemetaan</span>
@@ -139,15 +139,35 @@ export default async function ServicesPage() {
       <section className="border-b border-paper-line bg-white">
         <Container size="wide" className="py-14 md:py-20">
           <Reveal className="mb-10 md:mb-14">
-            <span className="eyebrow mb-4">Daftar Jasa</span>
+            <span className="eyebrow mb-4">Daftar Layanan</span>
             <h2 className="display mt-4 max-w-[24ch] t-section text-ink">
               Yang kami kerjakan <span className="display-dim">dan serahkan</span>
             </h2>
+
+            {/* Tab ke tiap layanan: lompat ke bagiannya di halaman yang sama.
+                Isi keduanya tetap ada di DOM, jadi mesin pencari membaca semua
+                dan tidak ada konten yang disembunyikan. */}
+            {layanan.length > 1 && (
+              <nav
+                className="mt-8 flex flex-wrap gap-2 border-t border-paper-line pt-6"
+                aria-label="Pilih layanan"
+              >
+                {layanan.map((l) => (
+                  <a
+                    key={l.id}
+                    href={`#${l.slug}`}
+                    className="inline-flex min-h-[40px] items-center rounded-xl border border-paper-line bg-white px-4 text-[12.5px] font-semibold text-ink transition-colors hover:border-brass/60 hover:text-accent-text"
+                  >
+                    {l.title}
+                  </a>
+                ))}
+              </nav>
+            )}
           </Reveal>
 
           {layanan.length === 0 && (
             <p className="text-[14px] text-body">
-              Daftar jasa sedang disiapkan. Hubungi kami untuk mendiskusikan kebutuhan Anda.
+              Daftar layanan sedang disiapkan. Hubungi kami untuk mendiskusikan kebutuhan Anda.
             </p>
           )}
 
@@ -158,7 +178,7 @@ export default async function ServicesPage() {
               const faqs = (l.faqs ?? []) as LayananFAQ[]
               return (
                 <Reveal key={l.id} delay={i === 0 ? 0 : 80}>
-                  <article className="border-t border-paper-line pt-10 md:pt-12">
+                  <article id={l.slug} className="scroll-mt-24 border-t border-paper-line pt-10 md:pt-12">
                     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
                       {/* Kolom kiri: judul, ringkasan, lingkup */}
                       <div className="lg:col-span-4">
@@ -276,7 +296,7 @@ export default async function ServicesPage() {
             <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-brass/30 pt-8 sm:grid-cols-4 md:gap-x-10">
               {[
                 { value: "2025", label: "Berdiri di Pontianak" },
-                { value: String(layanan.length || 2), label: "Jasa dikerjakan" },
+                { value: String(layanan.length || 2), label: "Layanan dikerjakan" },
                 { value: "1", label: "Titik kontak per proyek" },
                 { value: "100%", label: "Berkas sumber diserahkan" },
               ].map((f, i) => (
@@ -300,7 +320,7 @@ export default async function ServicesPage() {
       </section>
 
       {/* ══ AJAKAN ══ */}
-      <section className="grain relative overflow-hidden bg-ink" aria-labelledby="jasa-cta">
+      <section className="grain relative overflow-hidden bg-ink" aria-labelledby="layanan-cta">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-32 top-1/2 h-[560px] w-[560px] -translate-y-1/2 opacity-[0.12]"
@@ -310,7 +330,7 @@ export default async function ServicesPage() {
         <Container size="wide" className="relative z-10 py-16 md:py-24">
           <Reveal className="max-w-2xl">
             <span className="eyebrow eyebrow-on-dark mb-5">Langkah pertama</span>
-            <h2 id="jasa-cta" className="display t-hero mt-5 max-w-[18ch] text-paper">
+            <h2 id="layanan-cta" className="display t-hero mt-5 max-w-[18ch] text-paper">
               Ceritakan kebutuhannya, kami petakan langkahnya.
             </h2>
             <hr className="brass-rule-dark mt-7 mb-6 max-w-[180px]" />

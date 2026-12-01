@@ -12,7 +12,6 @@ import CTA from "@/components/cta"
 import Footer from "@/components/footer"
 import { supabase } from "@/lib/supabase"
 import type { PromoBanner, Berita, Informasi } from "@/lib/database.types"
-import { getDepts } from "@/lib/layanan-config"
 import { getKategori, kategoriDariDokumen } from "@/lib/kategori"
 import { generateOrganizationSchema, generateLocalBusinessSchema } from "@/lib/structured-data"
 
@@ -76,7 +75,7 @@ async function ambilBeritaBeranda(): Promise<{ data: Berita[] | null; error: { m
 export default async function Home() {
   // Urutan section di beranda: Hero, Banner Promosi, Layanan, Informasi, Berita.
   // Semua data diambil paralel supaya waktu render tidak menumpuk.
-  const [promoRes, beritaRes, informasiRes, kategoriInformasi, kategoriBerita, depts] =
+  const [promoRes, beritaRes, informasiRes, kategoriInformasi, kategoriBerita] =
     await Promise.all([
     supabase
       .from("promo_banner")
@@ -98,7 +97,6 @@ export default async function Home() {
       .limit(5),
     getKategori("informasi"),
     getKategori("berita"),
-    getDepts(),
   ])
 
   if (beritaRes.error) console.error("Error fetching berita:", beritaRes.error.message)
@@ -153,7 +151,7 @@ export default async function Home() {
           untuk mengambil keputusan; gerak di sana hanya memperlambat. */}
       <Hero data={hero} />
       <ProductCollection items={promoBanners} />
-      <Services depts={depts} />
+      <Services />
       <PinnedProcess />
       <InformasiHighlight articles={informasiTerbaru} kategori={kategoriInfo} />
       <NewsGrid articles={beritaTerbaru} kategori={kategoriBeritaList} />
