@@ -22,9 +22,9 @@
      nama itu ditimpa langsung, token semantik di bawah jadi merujuk dirinya
      sendiri (--muted: var(--muted)) sehingga semua teks sekunder dan latar
      muted menjadi tidak valid. */
-  --ink: #1a1917;        /* tinta: judul, permukaan gelap. 16.4:1 di paper */
-  --accent-brand: #9c4522; /* bata: aksi, penanda, garis aktif. 5.96:1 di paper */
-  --paper: #f8f7f4;      /* porselen hangat: latar halaman */
+  --ink: #1a1917;        /* charcoal: latar halaman dan permukaan gelap */
+  --accent-brand: #b45a2a; /* copper: aksi, penanda, garis aktif */
+  --paper: #ece6da;      /* bone hangat: teks utama di atas charcoal */
 
   /* ══ Skala teks (terukur, bukan dikira-kira) ══
      Sebelumnya seluruh teks sekunder memakai satu abu #6b6660. Di layar
@@ -36,25 +36,25 @@
        body   9.5:1  paragraf — cukup gelap untuk bacaan panjang
        muted  7.2:1  keterangan pendukung, label
        dim    5.0:1  meta paling ringan (tanggal, hitungan) */
-  --body: #45413c;       /* 9.45:1 di paper · 10.12:1 di putih */
-  --muted-brand: #57524c; /* 7.22:1 di paper · 7.73:1 di putih */
-  --dim: #6e6a64;        /* 5.02:1 di paper · 5.37:1 di putih */
+  --body: #c4bcaf;       /* teks paragraf di atas charcoal */
+  --muted-brand: #c8c0b3; /* teks sekunder di atas charcoal */
+  --dim: #968d80;        /* meta paling ringan di atas charcoal */
 
   /* ── Turunan tinta: permukaan berjenjang di section gelap ── */
-  --ink-800: #232220;
-  --ink-700: #2e2c29;
-  --ink-600: #3b3935;
+  --ink-800: #221f1c;
+  --ink-700: #2a2723;
+  --ink-600: #363129;
 
   /* ── Turunan porselen: latar pembeda & garis ── */
-  --paper-dim: #f1efea;
-  --paper-line: #e6e2db;
-  --paper-sunken: #eae6df;
+  --paper-dim: #252220;
+  --paper-line: #2d2924;
+  --paper-sunken: #141311;
 
   /* ── Permukaan panel ── */
-  --panel: #ffffff;
-  --panel-line: #e4e0d8;
-  --panel-shadow: rgba(26, 25, 23, 0.10);
-  --mat: #efede8;
+  --panel: #211e1b;
+  --panel-line: #2d2924;
+  --panel-shadow: rgba(0, 0, 0, 0.55);
+  --mat: #1d1b18;
 
   /* ── Ukuran kartu layanan (satu sumber) ── */
   --kartu-h: 92px;
@@ -89,27 +89,27 @@
   --cahaya-atas-gelap: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 
   /* ── Warna pendukung ── */
-  --accent-text: #9c4522; /* rust sbg teks di latar terang, 5.96:1 */
-  --accent-soft: #d99a6c; /* rust lembut untuk aksen di latar gelap */
+  --accent-text: #e3a17a; /* copper terang sebagai teks di atas charcoal */
+  --accent-soft: #e3a17a;
 
   /* ── Kuningan: garis rambut & ornamen, bukan latar ──
      Kuningan di atas latar terang gagal kontras sebagai teks (2.89:1),
      jadi ia hanya dipakai sebagai garis 1px, ornamen, dan aksen di latar
      gelap. Di latar gelap ia lolos (5.68:1 di ink). */
-  --brass: #b08d57;        /* garis & ornamen di latar gelap */
-  --brass-deep: #8a6a3b;   /* label kecil di latar terang, 4.66:1 */
-  --brass-soft: #d4b483;   /* sorotan kuningan di latar gelap */
-  --brass-line: rgba(176, 141, 87, 0.42); /* garis rambut di latar terang */
+  --brass: #d4b483;        /* garis & ornamen di latar gelap */
+  --brass-deep: #d4b483;   /* label kecil di latar terang, 4.66:1 */
+  --brass-soft: #e3c79b;   /* sorotan kuningan di latar gelap */
+  --brass-line: rgba(212, 180, 131, 0.32); /* garis rambut di latar terang */
 
   /* ── Token semantik (shadcn) ── */
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: #ffffff;
-  --card-foreground: var(--ink);
-  --popover: #ffffff;
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --card: #1e1c19;
+  --card-foreground: var(--paper);
+  --popover: #1e1c19;
+  --popover-foreground: var(--paper);
+  --primary: var(--accent-brand);
+  --primary-foreground: #ffffff;
   --secondary: var(--accent-brand);
   --secondary-foreground: #ffffff;
   --muted: var(--paper-dim);
@@ -119,7 +119,7 @@
   --destructive: #b4453f;
   --destructive-foreground: #ffffff;
   --border: var(--paper-line);
-  --input: #ffffff;
+  --input: #201e1b;
   --ring: var(--accent-brand);
   --chart-1: var(--ink);
   --chart-2: var(--accent-brand);
@@ -143,6 +143,17 @@
   --motion-base: 220ms;
   --motion-slow: 340ms;
   --motion-ease: cubic-bezier(0.22, 0.61, 0.2, 1);
+  /* Palet copper: dipakai efek hero, intro, dan banner produk. */
+  --copper: #e3a17a;
+  --copper-deep: #c2703f;
+  --copper-accent: #f97316;
+  --copper-glow: rgba(227, 161, 122, 0.55);
+
+  /* ── Tema charcoal: garis & skala teks di atas charcoal ── */
+  --line-dark: #2d2924;
+  --body-dark: #c4bcaf;
+  --muted-dark: #a89f92;
+  --dim-dark: #8d8376;
 }
 
 .dark {
@@ -227,6 +238,10 @@
   --color-brass: var(--brass);
   --color-brass-deep: var(--brass-deep);
   --color-brass-soft: var(--brass-soft);
+  --color-line-dark: var(--line-dark);
+  --color-body-dark: var(--body-dark);
+  --color-muted-dark: var(--muted-dark);
+  --color-dim-dark: var(--dim-dark);
 }
 
 @layer base {
@@ -273,8 +288,8 @@
    ════════════════════════════════════════════════════════════════════════ */
 .cutting-grid {
   background-image:
-    linear-gradient(to right, rgba(26, 25, 23, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(26, 25, 23, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(243, 238, 229, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 238, 229, 0.04) 1px, transparent 1px);
   background-size: 32px 32px, 32px 32px;
 }
 
@@ -291,7 +306,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-color: var(--paper);
+  background-color: var(--ink);
 }
 
 /* Garis ukur tepi: tanda potong tipis di kiri-kanan layar, sangat redup. */
@@ -301,8 +316,8 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    repeating-linear-gradient(to bottom, rgba(26, 25, 23, 0.16) 0 1px, transparent 1px 12px),
-    repeating-linear-gradient(to bottom, rgba(26, 25, 23, 0.16) 0 1px, transparent 1px 12px);
+    repeating-linear-gradient(to bottom, rgba(243, 238, 229, 0.10) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(to bottom, rgba(243, 238, 229, 0.10) 0 1px, transparent 1px 12px);
   background-size: 1px 100%, 1px 100%;
   background-position: 20px 0, calc(100% - 20px) 0;
   background-repeat: no-repeat;
@@ -490,7 +505,7 @@
    ════════════════════════════════════════════════════════════════════════ */
 :root {
   /* Judul hero: 34px di 360px layar, 68px di 1280px */
-  --t-hero: clamp(2.125rem, 1.15rem + 4.35vw, 4.25rem);
+  --t-hero: clamp(2rem, 1.1rem + 3.95vw, 3.9rem);
   /* Judul halaman: 30px -> 46px */
   --t-page: clamp(1.875rem, 1.35rem + 2.35vw, 2.875rem);
   /* Judul section: 26px -> 52px */
@@ -612,15 +627,15 @@
   background-image:
     repeating-linear-gradient(
       92deg,
-      rgba(26, 25, 23, 0.028) 0 1px,
+      rgba(243, 238, 229, 0.02) 0 1px,
       transparent 1px 3px
     ),
     repeating-linear-gradient(
       2deg,
-      rgba(26, 25, 23, 0.022) 0 1px,
+      rgba(243, 238, 229, 0.016) 0 1px,
       transparent 1px 4px
     );
-  mix-blend-mode: multiply;
+  mix-blend-mode: screen;
 }
 
 /* ── Cahaya lembut di belakang ornamen ──
@@ -629,8 +644,8 @@
 .halo-soft {
   background: radial-gradient(
     60% 55% at 50% 42%,
-    rgba(255, 255, 255, 0.85) 0%,
-    rgba(255, 255, 255, 0.35) 45%,
+    rgba(227, 161, 122, 0.10) 0%,
+    rgba(227, 161, 122, 0.04) 45%,
     transparent 72%
   );
 }
@@ -661,7 +676,7 @@
    KARTU
    ════════════════════════════════════════════════════════════════════════ */
 .kartu-putih {
-  background-color: #ffffff;
+  background-color: var(--panel);
   border: 1px solid var(--panel-line);
   border-radius: 16px;
 }
@@ -924,29 +939,6 @@
   .digit-in { animation: none; }
 }
 
-/* ── Kilau pelat saat foto produk berganti ──
-   Satu sapuan tipis, sekali per pergantian. Menandai bahwa gambar baru,
-   tanpa menambah elemen yang menetap. */
-@keyframes sheenSweep {
-  from { transform: translateX(-130%); }
-  to   { transform: translateX(130%); }
-}
-.produk-sheen {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    105deg,
-    transparent 38%,
-    rgba(255, 255, 255, 0.16) 50%,
-    transparent 62%
-  );
-  animation: sheenSweep 900ms var(--motion-ease) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .produk-sheen { display: none; }
-}
-
 /* ── Transisi antar halaman ──
    Hanya opacity. Transform pada pembungkus halaman akan mencabut header
    `position: fixed` dari viewport dan membuatnya ikut bergulir — jadi
@@ -1042,52 +1034,6 @@
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   PINNED SECTION — sticky native, tanpa merebut gulir
-   ════════════════════════════════════════════════════════════════════════ */
-.pin-wrap {
-  position: relative;
-}
-.pin-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-}
-@media (prefers-reduced-motion: reduce) {
-  .pin-stage { position: relative; height: auto; }
-}
-
-/* ── Koleksi produk: layar pendek ─────────────────────────────────────────
-   Susunan apa pun butuh tinggi minimum: kepala, foto, panel, navigasi. Di
-   bawah sekitar 720px tinggi, bagian-bagian itu mulai saling menekan dan
-   ada yang menembus navigasi. Karena itu layar pendek dipadatkan: jarak
-   dan ukuran huruf turun satu tingkat, deskripsi dibatasi dua baris.
-   Tinggi panel tidak dipaksa — kotaknya mengikuti isi, jadi yang menyusut
-   selalu jarak dan tipografi, bukan isi yang terpotong. */
-@media (max-height: 720px) {
-  .produk-pin { padding-top: 62px; padding-bottom: 10px; }
-  .produk-head { margin-bottom: 10px; }
-  .produk-head-eyebrow { margin-bottom: 0; font-size: 9px; }
-  .produk-head-title { margin-top: 4px; font-size: 17px; }
-  .produk-nav { margin-top: 8px; padding-top: 8px; }
-  .produk-panel-title { margin-top: 2px; font-size: 20px; }
-  .produk-panel-sub { margin-top: 2px; font-size: 11.5px; }
-  .produk-panel-rule { margin-top: 6px; margin-bottom: 6px; max-width: 64px; }
-  .produk-panel-desc { font-size: 10.5px; line-height: 1.55; -webkit-line-clamp: 2; line-clamp: 2; }
-  .produk-panel-cta { margin-top: 8px; padding: 5px 12px; font-size: 11.5px; }
-}
-@media (max-height: 520px) and (min-width: 560px) and (max-width: 1023px) {
-  .produk-grid {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    align-items: center;
-  }
-  .produk-photo { height: 100%; min-height: 0; }
-}
-
-/* ════════════════════════════════════════════════════════════════════════
    HORMATI PREFERENSI PENGGUNA
    ════════════════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
@@ -1139,53 +1085,7 @@ header { padding-top: env(safe-area-inset-top); }
   position: relative;
   width: 100%;
   height: 100%;
-}
 
-/* ════════════════════════════════════════════════════════════════════════
-   BANNER PROMOSI
-   ════════════════════════════════════════════════════════════════════════ */
-.promo-view {
-  touch-action: pan-y;
-  -webkit-user-select: none;
-  user-select: none;
-}
-.promo-view[data-seret="true"] { cursor: grab; }
-.promo-view[data-drag="true"] { cursor: grabbing; }
-.promo-view[data-seret="false"] { cursor: default; }
-
-.promo-track {
-  transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
-}
-.promo-view[data-lompat="true"] .promo-track { transition: none; }
-.promo-view[data-drag="true"] .promo-track { transition: none; }
-.promo-view[data-seret="false"] .promo-track { transition: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .promo-track { transition: none; }
-}
-
-/* ════════════════════════════════════════════════════════════════════════
-   CAROUSEL VERTIKAL (daftar dokumen)
-   ════════════════════════════════════════════════════════════════════════ */
-.carousel-gulir {
-  overflow-y: auto;
-  overflow-x: hidden;
-  touch-action: pan-y;
-  scroll-behavior: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding: 6px 14px;
-  margin: 0 -14px;
-}
-.carousel-gulir::-webkit-scrollbar { display: none; }
-.carousel-gulir:focus-visible { outline: 2px solid var(--accent-brand); outline-offset: 2px; border-radius: 12px; }
-
-.carousel-isi [data-item] { margin-bottom: var(--kartu-jarak); }
-.carousel-isi [data-item]:last-child { margin-bottom: 0; }
-
-@media (prefers-reduced-motion: reduce) {
-  .carousel-gulir { scroll-behavior: auto; }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -1229,7 +1129,7 @@ header { padding-top: env(safe-area-inset-top); }
   .btn-row > .btn-quiet { width: auto; }
 }
 
-/* Tombol utama: cobalt dengan teks putih. 6.7:1. */
+/* Tombol utama: copper dengan teks putih. */
 .btn-solid {
   background-color: var(--accent-brand);
   color: #ffffff;
@@ -1238,7 +1138,7 @@ header { padding-top: env(safe-area-inset-top); }
     0 4px 10px -4px rgba(156, 69, 34, 0.30);
 }
 .btn-solid:hover {
-  background-color: #843818;
+  background-color: #94471f;
   transform: translateY(-1px);
   box-shadow:
     0 1px 2px rgba(26, 25, 23, 0.06),
@@ -1249,18 +1149,18 @@ header { padding-top: env(safe-area-inset-top); }
   box-shadow: 0 1px 2px rgba(26, 25, 23, 0.10);
 }
 
-/* Tombol kedua: bidang tinta. Teks porselen, 16:1. */
+/* Tombol kedua: permukaan charcoal terangkat. */
 .btn-outline {
-  background-color: var(--ink);
+  background-color: var(--ink-700);
   color: var(--paper);
-  border: 1px solid var(--ink);
+  border: 1px solid var(--line-dark);
   box-shadow:
     0 1px 2px rgba(26, 25, 23, 0.10),
     0 6px 16px -10px rgba(26, 25, 23, 0.34);
 }
 .btn-outline:hover {
-  background-color: var(--ink-700);
-  border-color: var(--ink-700);
+  background-color: var(--ink-600);
+  border-color: var(--ink-600);
   transform: translateY(-1px);
   box-shadow:
     0 1px 2px rgba(26, 25, 23, 0.12),
@@ -1274,23 +1174,23 @@ header { padding-top: env(safe-area-inset-top); }
 /* Tombol tenang: hanya garis. */
 .btn-quiet {
   background-color: transparent;
-  color: var(--ink);
-  border: 1px solid var(--paper-line);
+  color: var(--paper);
+  border: 1px solid var(--line-dark);
 }
-.btn-quiet:hover { background-color: var(--paper-dim); border-color: var(--muted-brand); }
+.btn-quiet:hover { background-color: rgba(243, 238, 229, 0.06); border-color: rgba(243, 238, 229, 0.3); }
 .btn-quiet:active { transform: translateY(1px); }
 
 .board-panel-dark .btn-quiet,
 .board-panel-ink .btn-quiet,
 .on-dark .btn-quiet {
   color: var(--paper);
-  border-color: rgba(248, 247, 244, 0.28);
+  border-color: rgba(243, 238, 229, 0.28);
 }
 .board-panel-dark .btn-quiet:hover,
 .board-panel-ink .btn-quiet:hover,
 .on-dark .btn-quiet:hover {
-  background-color: rgba(248, 247, 244, 0.08);
-  border-color: rgba(248, 247, 244, 0.5);
+  background-color: rgba(243, 238, 229, 0.08);
+  border-color: rgba(243, 238, 229, 0.5);
 }
 
 /* ════════════════════════════════════════════════════════════════════════

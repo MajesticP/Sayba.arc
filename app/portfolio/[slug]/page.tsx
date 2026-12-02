@@ -77,7 +77,7 @@ export default async function PortfolioSlugPage({ params }: Props) {
   // memakai warna palet yang aman. Dept lama 'arcgis' tidak dipakai lagi;
   // dua departemen yang berlaku adalah it_konsulting dan engineering_konsulting.
   const isEngineering = item.dept === "engineering_konsulting"
-  const accent = isEngineering ? "#9c4522" : "#1a1917"
+  const accent = isEngineering ? "#c2703f" : "#d4b483"
   const features: string[] = item.features ?? []
   const techStack: string[] = item.tech_stack ?? []
 
@@ -99,17 +99,17 @@ export default async function PortfolioSlugPage({ params }: Props) {
           kanan. Sebelumnya halaman ini memakai beberapa `BoardSection`
           bertumpuk dengan `panel-pad` yang tidak punya batas lebar, sehingga
           tepi kirinya berbeda dari kepala halaman lain. */}
-      <section className="relative border-b border-paper-line bg-paper">
+      <section className="relative border-b border-line-dark bg-ink">
         <Container size="wide" className="pb-10 pt-8 md:pb-14 md:pt-12">
           <nav
-            className="animate-fade-in stagger-1 mb-6 flex flex-wrap items-center gap-1 text-[11.5px] text-muted-brand"
+            className="animate-fade-in stagger-1 mb-6 flex flex-wrap items-center gap-1 text-[11.5px] text-muted-dark"
             aria-label="Remah roti"
           >
-            <Link href="/" className="link-underline transition-colors hover:text-ink">Beranda</Link>
+            <Link href="/" className="link-underline transition-colors hover:text-paper">Beranda</Link>
             <ChevronRight className="h-3 w-3 shrink-0 text-paper-line" aria-hidden="true" />
-            <Link href="/portfolio" className="link-underline transition-colors hover:text-ink">Portofolio</Link>
+            <Link href="/portfolio" className="link-underline transition-colors hover:text-paper">Portofolio</Link>
             <ChevronRight className="h-3 w-3 shrink-0 text-paper-line" aria-hidden="true" />
-            <span aria-current="page" className="line-clamp-1 text-ink">{item.title}</span>
+            <span aria-current="page" className="line-clamp-1 text-paper">{item.title}</span>
           </nav>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
@@ -117,7 +117,7 @@ export default async function PortfolioSlugPage({ params }: Props) {
             <div className="min-w-0 lg:col-span-8">
               {item.category && (
                 <span
-                  className="animate-fade-in stagger-2 inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink"
+                  className="animate-fade-in stagger-2 inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-paper"
                   style={{ borderColor: accent }}
                 >
                   <span
@@ -129,21 +129,21 @@ export default async function PortfolioSlugPage({ params }: Props) {
                 </span>
               )}
 
-              <h1 className="display animate-mask-in stagger-2 mt-4 max-w-[26ch] t-page text-ink">
+              <h1 className="display animate-mask-in stagger-2 mt-4 max-w-[26ch] t-page text-paper">
                 {item.title}
               </h1>
 
-              <p className="animate-fade-in-up stagger-3 mt-4 max-w-[60ch] text-[15px] leading-[1.7] text-body md:text-[16.5px]">
+              <p className="animate-fade-in-up stagger-3 mt-4 max-w-[60ch] text-[15px] leading-[1.7] text-body-dark md:text-[16.5px]">
                 {item.description ?? "Detail proyek tidak tersedia."}
               </p>
 
-              <div className="animate-fade-in stagger-4 mt-6 flex flex-wrap items-center gap-2.5 border-t border-paper-line pt-4">
+              <div className="animate-fade-in stagger-4 mt-6 flex flex-wrap items-center gap-2.5 border-t border-line-dark pt-4">
                 {item.result_url && item.result_url !== "-" && (
                   <a
                     href={item.result_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-ink px-4 text-[13px] font-semibold text-paper transition-[background-color,transform] duration-200 hover:bg-ink-700 active:translate-y-px"
+                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-accent-brand px-4 text-[13px] font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-[#94471f] active:translate-y-px"
                   >
                     Lihat hasil proyek
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -151,13 +151,13 @@ export default async function PortfolioSlugPage({ params }: Props) {
                 )}
                 <Link
                   href="/contact"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-paper-line px-4 text-[13px] font-semibold text-ink transition-colors hover:border-accent-brand hover:text-accent-text"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-line-dark px-4 text-[13px] font-semibold text-paper transition-colors hover:border-accent-brand hover:text-accent-text"
                 >
                   Diskusikan proyek serupa
                 </Link>
                 <Link
                   href="/portfolio"
-                  className="group inline-flex h-10 items-center gap-1.5 px-1 text-[12.5px] font-medium text-muted-brand transition-colors hover:text-ink"
+                  className="group inline-flex h-10 items-center gap-1.5 px-1 text-[12.5px] font-medium text-muted-dark transition-colors hover:text-paper"
                 >
                   <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
                   Semua portofolio
@@ -167,7 +167,7 @@ export default async function PortfolioSlugPage({ params }: Props) {
 
             {/* ── Kanan: gambar proyek (4 kolom) ── */}
             <div className="order-first lg:order-last lg:col-span-4">
-              <div className="overflow-hidden rounded-xl border border-paper-line bg-paper-dim">
+              <div className="overflow-hidden rounded-xl border border-line-dark bg-ink-700">
                 <div className="relative aspect-[16/10] w-full">
                   {thumbnail ? (
                     <Image
@@ -183,9 +183,9 @@ export default async function PortfolioSlugPage({ params }: Props) {
                       <div className="cutting-grid absolute inset-0" aria-hidden="true" />
                       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
                         {isEngineering
-                          ? <Map className="h-7 w-7 text-muted-brand/50" aria-hidden="true" />
-                          : <Globe className="h-7 w-7 text-muted-brand/50" aria-hidden="true" />}
-                        <span className="text-[11px] text-muted-brand">Belum ada gambar</span>
+                          ? <Map className="h-7 w-7 text-muted-dark/50" aria-hidden="true" />
+                          : <Globe className="h-7 w-7 text-muted-dark/50" aria-hidden="true" />}
+                        <span className="text-[11px] text-muted-dark">Belum ada gambar</span>
                       </div>
                     </>
                   )}
@@ -194,10 +194,9 @@ export default async function PortfolioSlugPage({ params }: Props) {
             </div>
           </div>
         </Container>
-        <div className="rule-ticks absolute inset-x-0 bottom-0" aria-hidden="true" />
       </section>
       {(features.length > 0 || techStack.length > 0) && (
-        <section className="bg-white">
+        <section className="bg-ink-800">
           <Container size="wide" className="py-10 md:py-14">
             <PageTransition delay={150}>
               <FeatureTabs features={features} techStack={techStack} accent={accent} />

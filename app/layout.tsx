@@ -97,9 +97,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <head>
         {/* Exposes nonce to Next.js runtime so it stamps all its inline scripts */}
         {nonce && <meta property="csp-nonce" content={nonce} />}
-        <meta name="theme-color" content="#f8f7f4" />
+        <meta name="theme-color" content="#1a1917" />
       </head>
-      <body className={`${interTight.className} ${interTight.variable} antialiased bg-paper text-body`}>
+      <body className={`${interTight.className} ${interTight.variable} antialiased bg-ink text-body-dark`}>
         <KartuSorot />
         <ScrollProgress />
         <CuttingBoardBackground variant="page" />

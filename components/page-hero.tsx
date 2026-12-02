@@ -33,15 +33,15 @@ export default function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section className="relative border-b border-paper-line bg-paper">
+    <section className="relative border-b border-line-dark bg-ink">
       <Container size="wide" className="pb-10 pt-10 md:pb-14 md:pt-14">
         <PageTransition>
           {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
-          <h1 className="display mt-4 max-w-[22ch] text-[34px] text-ink sm:text-[46px] lg:text-[56px]">
+          <h1 className="display mt-4 max-w-[22ch] text-[34px] text-paper sm:text-[46px] lg:text-[56px]">
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-4 max-w-[62ch] text-[14px] leading-relaxed text-body md:text-[16px]">
+            <p className="mt-4 max-w-[62ch] text-[14px] leading-relaxed text-body-dark md:text-[16px]">
               {subtitle}
             </p>
           )}

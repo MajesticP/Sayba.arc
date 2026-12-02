@@ -55,8 +55,8 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? "border-b border-paper-line bg-paper/92 backdrop-blur-lg"
-          : "border-b border-transparent bg-paper/60 backdrop-blur-sm"
+          ? "border-b border-line-dark bg-ink/92 backdrop-blur-lg"
+          : "border-b border-transparent bg-ink/60 backdrop-blur-sm"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-5 sm:px-8 lg:px-10">
@@ -72,13 +72,13 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
             decoding="async"
             className="h-7 w-7 rounded-md object-contain"
           />
-          <span className="text-[15px] font-semibold tracking-tight text-ink transition-colors group-hover:text-accent-text">
+          <span className="text-[15px] font-semibold tracking-tight text-paper transition-colors group-hover:text-accent-text">
             {siteConfig.name}
           </span>
         </Link>
 
         {/* Navigasi desktop */}
-        <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+        <nav className="ml-4 hidden items-center gap-0.5 md:flex" aria-label="Navigasi utama">
           {navItems.map((item) => {
             const active = isActive(item.href)
             return (
@@ -86,10 +86,10 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex h-9 items-center rounded-lg px-3 text-[13.5px] font-medium transition-colors ${
+                className={`inline-flex h-9 items-center rounded-lg px-2.5 text-[13.5px] font-medium transition-colors ${
                   active
-                    ? "bg-paper-dim text-ink"
-                    : "text-muted-brand hover:bg-paper-dim/70 hover:text-ink"
+                    ? "bg-ink-700 text-paper"
+                    : "text-muted-dark hover:bg-ink-700/70 hover:text-paper"
                 }`}
               >
                 {item.label}
@@ -101,14 +101,14 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
         <div className="ml-auto flex items-center gap-2">
           <Link
             href={ctaHref ?? "/contact"}
-            className="hidden h-9 items-center rounded-lg bg-ink px-4 text-[13px] font-semibold text-paper transition-colors hover:bg-ink-700 md:inline-flex"
+            className="hidden h-9 items-center rounded-lg bg-accent-brand px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#94471f] md:inline-flex"
           >
             {ctaText ?? "Diskusi"}
           </Link>
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink/70 transition-colors hover:bg-paper-dim hover:text-ink md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-paper/70 transition-colors hover:bg-ink-700 hover:text-paper md:hidden"
             aria-label={isOpen ? "Tutup menu" : "Buka menu"}
             aria-expanded={isOpen}
             aria-controls="menu-mobile"
@@ -122,7 +122,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
       {isOpen && (
         <div
           id="menu-mobile"
-          className="border-t border-paper-line bg-paper px-5 pb-4 pt-2 md:hidden"
+          className="border-t border-line-dark bg-ink px-5 pb-4 pt-2 md:hidden"
         >
           <nav className="flex flex-col" aria-label="Navigasi ponsel">
             {navItems.map((item) => {
@@ -134,7 +134,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
                   onClick={() => setIsOpen(false)}
                   aria-current={active ? "page" : undefined}
                   className={`flex h-11 items-center rounded-lg px-3 text-[14px] font-medium transition-colors ${
-                    active ? "bg-paper-dim text-ink" : "text-muted-brand hover:bg-paper-dim/70 hover:text-ink"
+                    active ? "bg-ink-700 text-paper" : "text-muted-dark hover:bg-ink-700/70 hover:text-paper"
                   }`}
                 >
                   {item.label}
@@ -144,7 +144,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
             <Link
               href={ctaHref ?? "/contact"}
               onClick={() => setIsOpen(false)}
-              className="mt-2 flex h-11 items-center justify-center rounded-lg bg-ink px-3 text-[14px] font-semibold text-paper"
+              className="mt-2 flex h-11 items-center justify-center rounded-lg bg-accent-brand px-3 text-[14px] font-semibold text-white"
             >
               {ctaText ?? "Diskusi"}
             </Link>

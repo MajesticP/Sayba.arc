@@ -51,7 +51,7 @@ export default function About({ data }: { data: AboutData }) {
   ]
 
   return (
-    <section id="about" className="relative border-y border-paper-line bg-white" aria-labelledby="about-heading">
+    <section id="about" className="relative border-t border-line-dark bg-ink-800" aria-labelledby="about-heading">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24 lg:px-10">
         {/* ── Baris 1: narasi + ringkasan ── */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
@@ -59,29 +59,29 @@ export default function About({ data }: { data: AboutData }) {
             <span className="eyebrow mb-4">Tentang Kami</span>
             <h2
               id="about-heading"
-              className="display mt-4 max-w-[19ch] text-[32px] text-ink sm:text-[40px] lg:text-[48px]"
+              className="display mt-4 max-w-[19ch] text-[32px] text-paper sm:text-[40px] lg:text-[48px]"
             >
               {data.title}
             </h2>
             <hr className="brass-rule mt-6 mb-6 max-w-[160px]" />
-            <p className="max-w-[62ch] text-[14.5px] leading-[1.75] text-body md:text-[16px]">
+            <p className="max-w-[62ch] text-[14.5px] leading-[1.75] text-body-dark md:text-[16px]">
               {data.description}
             </p>
           </Reveal>
 
           <Reveal className="lg:col-span-5" delay={120}>
-            <div className="overflow-hidden rounded-xl border border-paper-line">
-              <div className="flex items-center justify-between border-b border-paper-line bg-paper-dim px-5 py-3">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-brand">
+            <div className="overflow-hidden rounded-xl border border-line-dark">
+              <div className="flex items-center justify-between border-b border-line-dark bg-ink-700 px-5 py-3">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-dark">
                   Ringkasan
                 </span>
-                <span className="font-mono text-[10px] tabular-nums text-dim">SAYBA ARC</span>
+                <span className="font-mono text-[10px] tabular-nums text-dim-dark">SAYBA ARC</span>
               </div>
-              <dl className="divide-y divide-paper-line">
+              <dl className="divide-y divide-line-dark">
                 {data.stats.map((stat) => (
                   <div key={stat.label} className="flex items-baseline justify-between gap-4 px-5 py-3.5">
-                    <dt className="text-[12.5px] text-muted-brand">{stat.label}</dt>
-                    <dd className="figure-display text-[22px] tabular-nums text-ink">
+                    <dt className="text-[12.5px] text-muted-dark">{stat.label}</dt>
+                    <dd className="figure-display text-[22px] tabular-nums text-paper">
                       {stat.value}
                     </dd>
                   </div>
@@ -92,7 +92,7 @@ export default function About({ data }: { data: AboutData }) {
         </div>
 
         {/* ── Baris 2: tiga poin nilai ── */}
-        <div className="mt-12 grid grid-cols-1 gap-0 border-t border-paper-line sm:grid-cols-3 md:mt-16">
+        <div className="mt-12 grid grid-cols-1 gap-0 border-t border-line-dark sm:grid-cols-3 md:mt-16">
           {poin.map((p, i) => (
             <Reveal
               key={p.judul}
@@ -100,13 +100,13 @@ export default function About({ data }: { data: AboutData }) {
               className={
                 // Garis pemisah vertikal antar kolom di layar lebar; di ponsel
                 // cukup garis atas tiap butir supaya tidak berdesakan.
-                "border-b border-paper-line py-6 sm:border-b-0 sm:border-l sm:pl-6 sm:first:border-l-0 sm:first:pl-0 md:py-7"
+                "border-b border-line-dark py-6 sm:border-b-0 sm:border-l sm:pl-6 sm:first:border-l-0 sm:first:pl-0 md:py-7"
               }
             >
-              <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-ink md:text-[15px]">
+              <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-paper md:text-[15px]">
                 {p.judul}
               </h3>
-              <p className="mt-2 max-w-[36ch] text-[12.5px] leading-relaxed text-body md:text-[13px]">
+              <p className="mt-2 max-w-[36ch] text-[12.5px] leading-relaxed text-body-dark md:text-[13px]">
                 {p.isi}
               </p>
             </Reveal>
@@ -115,8 +115,8 @@ export default function About({ data }: { data: AboutData }) {
 
         {/* ── Baris 3: penutup ── */}
         <Reveal delay={200}>
-          <div className="mt-10 flex flex-col gap-4 border-t border-paper-line pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-12">
-            <p className="max-w-[52ch] text-[13px] leading-relaxed text-muted-brand md:text-[13.5px]">
+          <div className="mt-10 flex flex-col gap-4 border-t border-line-dark pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-12">
+            <p className="max-w-[52ch] text-[13px] leading-relaxed text-muted-dark md:text-[13.5px]">
               Ingin tahu lebih jauh soal cara kerja kami?
             </p>
             <div className="flex shrink-0 flex-wrap items-center gap-2.5">

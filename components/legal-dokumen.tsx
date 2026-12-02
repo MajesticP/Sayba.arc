@@ -23,9 +23,9 @@ import type { LegalBlok, LegalDokumen } from "@/lib/legal-data"
  * dan di daftar isi tetap sinkron — tidak ada risiko ada "Pasal 7" dua kali.
  */
 
-const ORANGE = "#9c4522"
-const SLATE = "#6b6660"
-const ICE_LINE = "#e6e2db"
+const ORANGE = "#e3a17a"
+const SLATE = "#a89f91"
+const ICE_LINE = "#302b26"
 
 /** id anchor bagian, dipakai daftar isi. Berbasis urutan supaya stabil. */
 const idBagian = (i: number) => `bagian-${i + 1}`
@@ -38,8 +38,8 @@ const idBagian = (i: number) => `bagian-${i + 1}`
 function Blok({ blok, aksen }: { blok: LegalBlok; aksen: string }) {
   if (blok.jenis === "paragraf") {
     return (
-      <p className="text-[15px] md:text-[16px] leading-[1.75] my-4 max-w-[70ch] text-ink">
-        {renderSebaris(blok.teks, "#1a1917")}
+      <p className="text-[15px] md:text-[16px] leading-[1.75] my-4 max-w-[70ch] text-paper">
+        {renderSebaris(blok.teks, "#f3eee5")}
       </p>
     )
   }
@@ -49,10 +49,10 @@ function Blok({ blok, aksen }: { blok: LegalBlok; aksen: string }) {
     return (
       <Tag className={`my-5 space-y-2.5 pl-1 max-w-[70ch] ${blok.bernomor ? "list-none" : ""}`}>
         {blok.butir.map((butir, i) => (
-          <li key={i} className="flex items-start gap-2.5 text-[15px] md:text-[16px] leading-[1.75] text-ink">
+          <li key={i} className="flex items-start gap-2.5 text-[15px] md:text-[16px] leading-[1.75] text-paper">
             {blok.bernomor ? (
               <span
-                className="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold shrink-0 tabular-nums text-ink"
+                className="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold shrink-0 tabular-nums text-paper"
                 style={{ backgroundColor: `${aksen}1f` }}
                 aria-hidden="true"
               >
@@ -65,7 +65,7 @@ function Blok({ blok, aksen }: { blok: LegalBlok; aksen: string }) {
                 aria-hidden="true"
               />
             )}
-            <span>{renderSebaris(butir, "#1a1917")}</span>
+            <span>{renderSebaris(butir, "#f3eee5")}</span>
           </li>
         ))}
       </Tag>
@@ -86,10 +86,10 @@ function Blok({ blok, aksen }: { blok: LegalBlok; aksen: string }) {
               {blok.kepala.map((sel, j) => (
                 <th
                   key={j}
-                  className="text-[12.5px] md:text-[13.5px] font-bold uppercase tracking-wide pb-2.5 px-3 first:pl-0 border-b-2 text-ink"
+                  className="text-[12.5px] md:text-[13.5px] font-bold uppercase tracking-wide pb-2.5 px-3 first:pl-0 border-b-2 text-paper"
                   style={{ borderColor: aksen }}
                 >
-                  {renderSebaris(sel, "#1a1917")}
+                  {renderSebaris(sel, "#f3eee5")}
                 </th>
               ))}
             </tr>
@@ -100,10 +100,10 @@ function Blok({ blok, aksen }: { blok: LegalBlok; aksen: string }) {
                 {row.map((sel, k) => (
                   <td
                     key={k}
-                    className="text-[13.5px] md:text-[14.5px] py-2.5 px-3 first:pl-0 border-b leading-relaxed text-ink"
-                    style={{ borderColor: "#e4eaf1" }}
+                    className="text-[13.5px] md:text-[14.5px] py-2.5 px-3 first:pl-0 border-b leading-relaxed text-paper"
+                    style={{ borderColor: "#302b26" }}
                   >
-                    {renderSebaris(sel, "#1a1917")}
+                    {renderSebaris(sel, "#f3eee5")}
                   </td>
                 ))}
               </tr>
@@ -155,8 +155,8 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                 {/* Paragraf pembuka: huruf lebih besar, seperti lead di majalah.
                     Fungsinya memberi tahu pembaca dalam satu tarikan napas
                     dokumen ini mengatur apa. */}
-                <p className="text-[16px] md:text-[19px] leading-[1.7] mb-8 max-w-[68ch] font-medium text-ink">
-                  {renderSebaris(dok.pengantar, "#1a1917")}
+                <p className="text-[16px] md:text-[19px] leading-[1.7] mb-8 max-w-[68ch] font-medium text-paper">
+                  {renderSebaris(dok.pengantar, "#f3eee5")}
                 </p>
 
                 {dok.bagian.map((bagian, i) => (
@@ -164,7 +164,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                     <h2
                       id={idBagian(i)}
                       data-legal-heading
-                      className="text-[17px] md:text-[22px] font-semibold mt-10 mb-4 pb-2.5 border-b flex items-start gap-2.5 scroll-mt-28 leading-snug text-ink"
+                      className="text-[17px] md:text-[22px] font-semibold mt-10 mb-4 pb-2.5 border-b flex items-start gap-2.5 scroll-mt-28 leading-snug text-paper"
                       style={{ borderColor: ICE_LINE }}
                     >
                       <span
@@ -191,12 +191,12 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                     hasil pencarian atau salinan orang lain. */}
                 <div
                   className="mt-10 rounded-2xl border p-5 md:p-6"
-                  style={{ borderColor: ICE_LINE, backgroundColor: "#f7f9fc" }}
+                  style={{ borderColor: ICE_LINE, backgroundColor: "#1e1c19" }}
                 >
                   <p className="text-[13px] leading-relaxed" style={{ color: SLATE }}>
                     Dokumen ini terakhir diperbarui pada{" "}
-                    <strong className="text-ink">{dok.diperbarui}</strong> dan berlaku untuk situs{" "}
-                    <strong className="text-ink">sayba.id</strong>. Bila Anda menyimpan salinan
+                    <strong className="text-paper">{dok.diperbarui}</strong> dan berlaku untuk situs{" "}
+                    <strong className="text-paper">sayba.id</strong>. Bila Anda menyimpan salinan
                     dokumen ini, pastikan salinan tersebut merujuk versi terbaru di halaman ini.
                   </p>
                 </div>
@@ -280,7 +280,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                     <li key={d.slug}>
                       <Link
                         href={`/${d.slug}`}
-                        className="group flex items-start gap-2.5 text-[13.5px] font-semibold text-ink hover:text-accent-text transition-colors"
+                        className="group flex items-start gap-2.5 text-[13.5px] font-semibold text-paper hover:text-accent-text transition-colors"
                       >
                         <FileText className="w-4 h-4 mt-0.5 shrink-0" style={{ color: SLATE }} aria-hidden="true" />
                         <span className="flex-1">{d.judul}</span>
@@ -296,7 +296,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
 
               {/* Jalur bertanya: dokumen legal selalu memunculkan pertanyaan,
                   jadi jalan menghubungi kami ditaruh tepat di sebelahnya. */}
-              <div className="rounded-2xl p-5 relative overflow-hidden" style={{ backgroundColor: "#1a1917" }}>
+              <div className="rounded-2xl p-5 relative overflow-hidden" style={{ backgroundColor: "#121110" }}>
                 <div className="absolute top-0 left-0 w-1 h-full" style={{ backgroundColor: ORANGE }} />
                 <div className="relative z-10 pl-3">
                   <div

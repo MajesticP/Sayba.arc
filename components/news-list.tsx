@@ -109,19 +109,19 @@ export default function NewsList({
           penuh; dibandingkan beranda yang porselen, halaman ini jadi terasa
           seperti situs lain. Sekarang tipografinya sama dengan beranda:
           eyebrow kecil, judul dua nada, satu baris keterangan. */}
-      <section className="relative border-b border-paper-line bg-paper">
+      <section className="relative border-b border-line-dark bg-ink">
         <div className="mx-auto max-w-6xl px-5 pb-10 pt-10 sm:px-8 md:pb-14 md:pt-14 lg:px-10">
           <p className="animate-fade-in stagger-1 eyebrow mb-4">Berita</p>
-          <h1 className="display animate-blur-in stagger-2 mt-4 max-w-[20ch] text-[34px] text-ink sm:text-[46px] lg:text-[56px]">
+          <h1 className="display animate-blur-in stagger-2 mt-4 max-w-[20ch] text-[34px] text-paper sm:text-[46px] lg:text-[56px]">
             Catatan kerja <span className="display-dim">&amp; kabar tim</span>
           </h1>
-          <p className="animate-fade-in-up stagger-3 mt-4 max-w-[52ch] text-[14px] leading-relaxed text-body md:text-[16px]">
+          <p className="animate-fade-in-up stagger-3 mt-4 max-w-[52ch] text-[14px] leading-relaxed text-body-dark md:text-[16px]">
             Hal yang kami temui di lapangan, dan hal yang kami pelajari darinya.
           </p>
 
           <div className="animate-fade-in-up stagger-4 relative mt-7 max-w-md">
             <Search
-              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-brand"
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-dark"
               aria-hidden="true"
             />
             <input
@@ -130,14 +130,14 @@ export default function NewsList({
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari berita atau topik…"
               aria-label="Cari berita"
-              className="search-no-native-clear w-full rounded-xl border border-paper-line bg-white py-3 pl-11 pr-11 text-[14px] text-ink outline-none transition-all placeholder:text-muted-brand focus:border-accent-brand focus:ring-2 focus:ring-accent-brand/20"
+              className="search-no-native-clear w-full rounded-xl border border-line-dark bg-ink-800 py-3 pl-11 pr-11 text-[14px] text-paper outline-none transition-all placeholder:text-muted-dark focus:border-accent-brand focus:ring-2 focus:ring-accent-brand/20"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
                 aria-label="Bersihkan pencarian"
-                className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-brand transition-colors hover:bg-paper-dim hover:text-ink"
+                className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-dark transition-colors hover:bg-ink-700 hover:text-paper"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -153,8 +153,8 @@ export default function NewsList({
           {/* ── Belum ada berita ── */}
           {initialArticles.length === 0 && (
             <div className="py-20 text-center">
-              <h2 className="text-[17px] font-bold text-ink mb-2">Belum ada berita</h2>
-              <p className="text-[13.5px] text-body max-w-md mx-auto mb-6 leading-relaxed">
+              <h2 className="text-[17px] font-bold text-paper mb-2">Belum ada berita</h2>
+              <p className="text-[13.5px] text-body-dark max-w-md mx-auto mb-6 leading-relaxed">
                 Kabar dan catatan proyek akan muncul di sini. Sementara itu, Anda bisa
                 membaca panduan kerja kami.
               </p>
@@ -225,7 +225,7 @@ export default function NewsList({
                         )}
                         <span className="block p-6 md:p-9">
                           <span className="inline-flex items-center gap-2 mb-3">
-                            <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-accent-brand text-ink text-[11px] font-black tabular-nums shrink-0">
+                            <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-accent-brand text-paper text-[11px] font-black tabular-nums shrink-0">
                               1
                             </span>
                             <span className="text-[11px] font-bold uppercase tracking-wider text-accent-soft">
@@ -266,13 +266,13 @@ export default function NewsList({
                           className="kartu-sorot kartu-angkat kartu-putih group flex gap-3.5 overflow-hidden hover:border-accent-brand transition-all duration-200 p-3"
                         >
                           {img ? (
-                            <span className="relative w-24 sm:w-28 aspect-square rounded-xl overflow-hidden bg-paper-dim shrink-0">
+                            <span className="relative w-24 sm:w-28 aspect-square rounded-xl overflow-hidden bg-ink-700 shrink-0">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img src={img} alt="" loading="lazy" className="card-img-fill transition-transform duration-500 group-hover:scale-105" />
                             </span>
                           ) : (
-                            <span className="relative w-24 sm:w-28 aspect-square rounded-xl overflow-hidden bg-paper-dim shrink-0 flex items-center justify-center">
-                              <span className="text-[28px] font-bold text-ink/25 select-none" aria-hidden="true">
+                            <span className="relative w-24 sm:w-28 aspect-square rounded-xl overflow-hidden bg-ink-700 shrink-0 flex items-center justify-center">
+                              <span className="text-[28px] font-bold text-paper/25 select-none" aria-hidden="true">
                                 {item.title.charAt(0)}
                               </span>
                             </span>
@@ -284,10 +284,10 @@ export default function NewsList({
                               </span>
                               <span className="text-[10.5px] font-bold text-accent-text truncate">{kat.label}</span>
                             </span>
-                            <span className="block text-[13.5px] md:text-[14.5px] font-bold text-ink leading-snug line-clamp-2 group-hover:text-accent-text transition-colors">
+                            <span className="block text-[13.5px] md:text-[14.5px] font-bold text-paper leading-snug line-clamp-2 group-hover:text-accent-text transition-colors">
                               {item.title}
                             </span>
-                            <span className="text-[11px] text-muted-brand mt-1.5">
+                            <span className="text-[11px] text-muted-dark mt-1.5">
                               {formatNewsDate(item.published_at)} · {item.read_minutes} mnt
                             </span>
                           </span>
@@ -302,10 +302,10 @@ export default function NewsList({
 
           {/* ── Toolbar ── */}
           {initialArticles.length > 0 && (
-            <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-paper-line">
-              <h2 className="display text-[19px] md:text-[24px] text-ink">
+            <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-line-dark">
+              <h2 className="display text-[19px] md:text-[24px] text-paper">
                 {activeCategory === "semua" ? "Semua Berita" : catOf(activeCategory).label}
-                <span className="ml-2 text-[12.5px] font-medium text-muted-brand align-middle tabular-nums">
+                <span className="ml-2 text-[12.5px] font-medium text-muted-dark align-middle tabular-nums">
                   {filtered.length} artikel
                 </span>
               </h2>
@@ -315,8 +315,8 @@ export default function NewsList({
           {/* ── Kosong karena filter ── */}
           {initialArticles.length > 0 && filtered.length === 0 && (
             <div className="py-16 text-center">
-              <h3 className="text-[15px] font-bold text-ink mb-1.5">Tidak ada berita yang cocok</h3>
-              <p className="text-[13.5px] text-muted-brand max-w-md mx-auto mb-5">
+              <h3 className="text-[15px] font-bold text-paper mb-1.5">Tidak ada berita yang cocok</h3>
+              <p className="text-[13.5px] text-muted-dark max-w-md mx-auto mb-5">
                 {search
                   ? `Tidak ada hasil untuk "${search}". Coba kata kunci lain.`
                   : "Belum ada berita pada kategori ini."}
@@ -357,7 +357,7 @@ export default function NewsList({
                     >
                       {/* Foto 4:3 di kiri pada layar lebar */}
                       {img && (
-                        <span className="relative w-full sm:w-48 md:w-56 aspect-[4/3] rounded-xl overflow-hidden bg-paper-dim shrink-0">
+                        <span className="relative w-full sm:w-48 md:w-56 aspect-[4/3] rounded-xl overflow-hidden bg-ink-700 shrink-0">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={img}
@@ -373,15 +373,15 @@ export default function NewsList({
                           <span className="text-[11.5px] font-semibold text-accent-text">
                             {cat.label}
                           </span>
-                          <span aria-hidden="true" className="text-muted-brand">·</span>
-                          <span className="inline-flex items-center gap-1 text-[11.5px] text-muted-brand">
+                          <span aria-hidden="true" className="text-muted-dark">·</span>
+                          <span className="inline-flex items-center gap-1 text-[11.5px] text-muted-dark">
                             <Clock className="w-3 h-3" aria-hidden="true" />
                             {article.read_minutes} mnt
                           </span>
                           {article.views > 0 && (
                             <>
-                              <span aria-hidden="true" className="text-muted-brand">·</span>
-                              <span className="inline-flex items-center gap-1 text-[11.5px] text-muted-brand">
+                              <span aria-hidden="true" className="text-muted-dark">·</span>
+                              <span className="inline-flex items-center gap-1 text-[11.5px] text-muted-dark">
                                 <Eye className="w-3 h-3" aria-hidden="true" />
                                 {article.views.toLocaleString("id-ID")}
                               </span>
@@ -389,22 +389,22 @@ export default function NewsList({
                           )}
                         </span>
 
-                        <span className="block text-[16px] md:text-[18px] font-bold text-ink leading-snug mb-1.5 line-clamp-2 group-hover:text-accent-text transition-colors">
+                        <span className="block text-[16px] md:text-[18px] font-bold text-paper leading-snug mb-1.5 line-clamp-2 group-hover:text-accent-text transition-colors">
                           {article.title}
                         </span>
 
                         {article.excerpt && (
-                          <span className="block text-[13.5px] text-body leading-relaxed line-clamp-2 mb-3">
+                          <span className="block text-[13.5px] text-body-dark leading-relaxed line-clamp-2 mb-3">
                             {article.excerpt}
                           </span>
                         )}
 
-                        <span className="mt-auto flex items-center justify-between gap-2 pt-2 border-t border-paper-line">
-                          <span className="text-[11.5px] text-muted-brand">
+                        <span className="mt-auto flex items-center justify-between gap-2 pt-2 border-t border-line-dark">
+                          <span className="text-[11.5px] text-muted-dark">
                             {formatNewsDate(article.published_at)}
                           </span>
                           <ArrowRight
-                            className="w-4 h-4 text-muted-brand group-hover:text-accent-text group-hover:translate-x-1 transition-all"
+                            className="w-4 h-4 text-muted-dark group-hover:text-accent-text group-hover:translate-x-1 transition-all"
                             aria-hidden="true"
                           />
                         </span>
@@ -441,12 +441,12 @@ function FilterChip({
       aria-pressed={active}
       className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold border transition-colors ${
         active
-          ? "bg-ink text-paper border-ink"
-          : "bg-white text-muted-brand border-paper-line hover:border-accent-brand hover:text-ink"
+          ? "bg-accent-brand text-white border-accent-brand"
+          : "bg-ink-800 text-muted-dark border-line-dark hover:border-accent-brand hover:text-paper"
       }`}
     >
       {label}
-      <span className={`text-[11px] tabular-nums ${active ? "text-paper/70" : "text-muted-brand"}`}>
+      <span className={`text-[11px] tabular-nums ${active ? "text-white/75" : "text-muted-dark"}`}>
         {count}
       </span>
     </button>

@@ -47,7 +47,7 @@ function GambarIsi({ url, alt }: { url: string; alt: string }) {
     return (
       <div
         className="w-full rounded-2xl border border-dashed px-4 py-6 text-center"
-        style={{ borderColor: "#e6e2db", backgroundColor: "#f7f9fc" }}
+        style={{ borderColor: "#302b26", backgroundColor: "#1e1c19" }}
       >
         <p className="text-[13px] mb-1.5" style={{ color: "#6b6660" }}>
           Gambar ini tidak bisa ditampilkan karena sumbernya menolak ditampilkan di situs lain.
@@ -77,7 +77,7 @@ function GambarIsi({ url, alt }: { url: string; alt: string }) {
         loading="lazy"
         onError={() => setGagal(true)}
         className="w-full rounded-2xl border"
-        style={{ borderColor: "#e6e2db" }}
+        style={{ borderColor: "#302b26" }}
       />
     </>
   )
@@ -85,9 +85,9 @@ function GambarIsi({ url, alt }: { url: string; alt: string }) {
 
 export default function IsiArtikel({
   body,
-  warnaTebal = "#1a1917",
-  warnaTeks = "#1a1917",
-  aksen = "#9c4522",
+  warnaTebal = "#f3eee5",
+  warnaTeks = "#c7bfb2",
+  aksen = "#e3a17a",
 }: Props) {
   const blok = useMemo(() => parseIsi(body), [body])
 
@@ -141,7 +141,7 @@ export default function IsiArtikel({
               key={i}
               data-info-heading={b.teks}
               className="text-[18px] md:text-[24px] font-semibold mt-9 mb-4 pb-2.5 border-b flex items-start gap-2.5 scroll-mt-28 leading-snug"
-              style={{ color: warnaTebal, borderColor: "#e6e2db" }}
+              style={{ color: warnaTebal, borderColor: "#302b26" }}
             >
               <span className="w-1 self-stretch rounded-full shrink-0" style={{ backgroundColor: aksen }} aria-hidden="true" />
               {b.teks}
@@ -201,7 +201,7 @@ export default function IsiArtikel({
         // ── Garis pemisah ──
         if (b.jenis === "garis") {
           return (
-            <hr key={i} className="my-8 border-0 h-px" style={{ backgroundColor: "#e6e2db" }} aria-hidden="true" />
+            <hr key={i} className="my-8 border-0 h-px" style={{ backgroundColor: "#302b26" }} aria-hidden="true" />
           )
         }
 
@@ -241,7 +241,7 @@ export default function IsiArtikel({
                       <th
                         key={j}
                         className="text-[12.5px] md:text-[13.5px] font-bold uppercase tracking-wide pb-2.5 px-3 first:pl-0 border-b-2"
-                        style={{ borderColor: aksen, color: warnaTebal ?? "#1a1917" }}
+                        style={{ borderColor: aksen, color: warnaTebal ?? "#f3eee5" }}
                       >
                         {renderSebaris(sel, warnaTebal)}
                       </th>

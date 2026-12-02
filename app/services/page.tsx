@@ -101,7 +101,7 @@ export default async function ServicesPage() {
       <Header navItems={navItems} />
 
       {/* ══ KEPALA ══ */}
-      <section className="grain relative overflow-hidden border-b border-paper-line bg-paper">
+      <section className="grain relative overflow-hidden border-b border-line-dark bg-ink">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-40 top-1/2 h-[620px] w-[620px] -translate-y-1/2 opacity-[0.10]"
@@ -111,12 +111,12 @@ export default async function ServicesPage() {
 
         <Container size="wide" className="relative z-10 pb-14 pt-12 md:pb-20 md:pt-16">
           <p className="eyebrow animate-fade-in stagger-1 mb-6">Layanan</p>
-          <h1 className="display t-hero max-w-[16ch] text-ink">
+          <h1 className="display t-hero max-w-[16ch] text-paper">
             <span className="animate-mask-in stagger-2 block font-semibold">Satu tim</span>
             <span className="display-dim animate-mask-in stagger-3 block">untuk IT dan pemetaan</span>
           </h1>
           <hr className="brass-rule animate-draw-line stagger-4 mt-7 w-full max-w-[260px] md:mt-9" />
-          <p className="animate-fade-in-up stagger-5 mt-6 max-w-[58ch] text-[15px] leading-[1.72] text-body md:text-[16.5px]">
+          <p className="animate-fade-in-up stagger-5 mt-6 max-w-[58ch] text-[15px] leading-[1.72] text-body-dark md:text-[16.5px]">
             Perangkat lunak dan pekerjaan lapangan dikerjakan orang yang sama,
             dari perancangan sampai serah terima. Semua daftar di bawah ini ada
             dalam satu halaman, tanpa perlu memilih lebih dulu.
@@ -132,15 +132,14 @@ export default async function ServicesPage() {
             </Link>
           </div>
         </Container>
-        <div className="rule-ticks absolute inset-x-0 bottom-0" aria-hidden="true" />
       </section>
 
       {/* ══ DAFTAR JASA: isi halaman slug digabung di sini ══ */}
-      <section className="border-b border-paper-line bg-white">
+      <section className="border-b border-line-dark bg-ink-800">
         <Container size="wide" className="py-14 md:py-20">
           <Reveal className="mb-10 md:mb-14">
             <span className="eyebrow mb-4">Daftar Layanan</span>
-            <h2 className="display mt-4 max-w-[24ch] t-section text-ink">
+            <h2 className="display mt-4 max-w-[24ch] t-section text-paper">
               Yang kami kerjakan <span className="display-dim">dan serahkan</span>
             </h2>
 
@@ -149,14 +148,14 @@ export default async function ServicesPage() {
                 dan tidak ada konten yang disembunyikan. */}
             {layanan.length > 1 && (
               <nav
-                className="mt-8 flex flex-wrap gap-2 border-t border-paper-line pt-6"
+                className="mt-8 flex flex-wrap gap-2 border-t border-line-dark pt-6"
                 aria-label="Pilih layanan"
               >
                 {layanan.map((l) => (
                   <a
                     key={l.id}
                     href={`#${l.slug}`}
-                    className="inline-flex min-h-[40px] items-center rounded-xl border border-paper-line bg-white px-4 text-[12.5px] font-semibold text-ink transition-colors hover:border-brass/60 hover:text-accent-text"
+                    className="inline-flex min-h-[40px] items-center rounded-xl border border-line-dark bg-ink-800 px-4 text-[12.5px] font-semibold text-paper transition-colors hover:border-brass/60 hover:text-accent-text"
                   >
                     {l.title}
                   </a>
@@ -166,7 +165,7 @@ export default async function ServicesPage() {
           </Reveal>
 
           {layanan.length === 0 && (
-            <p className="text-[14px] text-body">
+            <p className="text-[14px] text-body-dark">
               Daftar layanan sedang disiapkan. Hubungi kami untuk mendiskusikan kebutuhan Anda.
             </p>
           )}
@@ -178,15 +177,15 @@ export default async function ServicesPage() {
               const faqs = (l.faqs ?? []) as LayananFAQ[]
               return (
                 <Reveal key={l.id} delay={i === 0 ? 0 : 80}>
-                  <article id={l.slug} className="scroll-mt-24 border-t border-paper-line pt-10 md:pt-12">
+                  <article id={l.slug} className="scroll-mt-24 border-t border-line-dark pt-10 md:pt-12">
                     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
                       {/* Kolom kiri: judul, ringkasan, lingkup */}
                       <div className="lg:col-span-4">
-                        <h3 className="display text-[28px] text-ink sm:text-[34px] lg:text-[38px]">
+                        <h3 className="display text-[28px] text-paper sm:text-[34px] lg:text-[38px]">
                           {l.title}
                         </h3>
                         {l.description && (
-                          <p className="mt-3 max-w-[42ch] text-[14px] leading-[1.7] text-body md:text-[15px]">
+                          <p className="mt-3 max-w-[42ch] text-[14px] leading-[1.7] text-body-dark md:text-[15px]">
                             {l.description}
                           </p>
                         )}
@@ -195,7 +194,7 @@ export default async function ServicesPage() {
                             {scope.map((s) => (
                               <li
                                 key={s}
-                                className="rounded-lg border border-paper-line bg-paper px-2.5 py-1 text-[11px] text-muted-brand"
+                                className="rounded-lg border border-line-dark bg-ink-700 px-2.5 py-1 text-[11px] text-muted-dark"
                               >
                                 {s}
                               </li>
@@ -214,7 +213,7 @@ export default async function ServicesPage() {
 
                         {faqs.length > 0 && (
                           <div className="mt-9 max-w-[72ch]">
-                            <h4 className="display mb-3 text-[17px] text-ink md:text-[19px]">
+                            <h4 className="display mb-3 text-[17px] text-paper md:text-[19px]">
                               Pertanyaan yang sering diajukan
                             </h4>
                             <FaqAccordion items={faqs} />
@@ -231,22 +230,22 @@ export default async function ServicesPage() {
       </section>
 
       {/* ══ CARA KERJA ══ */}
-      <section className="border-b border-paper-line bg-paper">
+      <section className="border-b border-line-dark bg-ink">
         <Container size="wide" className="py-14 md:py-20">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-5">
               <span className="eyebrow mb-4">Cara Kerja</span>
-              <h2 className="display mt-4 max-w-[18ch] t-section text-ink">
+              <h2 className="display mt-4 max-w-[18ch] t-section text-paper">
                 Dari diskusi <span className="display-dim">sampai berkas</span>
               </h2>
-              <p className="mt-4 max-w-[46ch] text-[14px] leading-[1.72] text-body md:text-[15px]">
+              <p className="mt-4 max-w-[46ch] text-[14px] leading-[1.72] text-body-dark md:text-[15px]">
                 Setiap proyek dimulai dari Kerangka Acuan Kerja: apa yang
                 dikerjakan, kapan selesai, dan berapa biayanya. Semua tertulis
                 sebelum pekerjaan dimulai.
               </p>
               <Link
                 href="/about"
-                className="link-underline mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink transition-colors hover:text-accent-text"
+                className="link-underline mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-paper transition-colors hover:text-accent-text"
               >
                 Baca alur kerja lengkap
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -254,22 +253,22 @@ export default async function ServicesPage() {
             </Reveal>
 
             <Reveal delay={100} className="lg:col-span-7">
-              <ol className="border-t border-paper-line">
+              <ol className="border-t border-line-dark">
                 {langkah.map((s, i) => (
                   <li
                     key={`${s.title}-${i}`}
-                    className="grid grid-cols-[auto_1fr] gap-4 border-b border-paper-line py-5 md:gap-6 md:py-6"
+                    className="grid grid-cols-[auto_1fr] gap-4 border-b border-line-dark py-5 md:gap-6 md:py-6"
                   >
                     <span
-                      className="figure-display w-6 shrink-0 text-[15px] text-brass-deep/70 tabular-nums"
+                      className="figure-display w-6 shrink-0 text-[15px] text-brass-soft/70 tabular-nums"
                       aria-hidden="true"
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <div>
-                      <h3 className="text-[14.5px] font-semibold text-ink md:text-[15.5px]">{s.title}</h3>
+                      <h3 className="text-[14.5px] font-semibold text-paper md:text-[15.5px]">{s.title}</h3>
                       {s.description && (
-                        <p className="mt-1 max-w-[52ch] text-[13px] leading-relaxed text-body md:text-[13.5px]">
+                        <p className="mt-1 max-w-[52ch] text-[13px] leading-relaxed text-body-dark md:text-[13.5px]">
                           {s.description}
                         </p>
                       )}
@@ -283,11 +282,11 @@ export default async function ServicesPage() {
       </section>
 
       {/* ══ TERUKUR ══ */}
-      <section className="border-b border-paper-line bg-white">
+      <section className="border-b border-line-dark bg-ink-800">
         <Container size="wide" className="py-14 md:py-20">
           <Reveal className="mb-8 md:mb-10">
             <span className="eyebrow mb-4">Terukur</span>
-            <h2 className="display mt-4 max-w-[20ch] t-section text-ink">
+            <h2 className="display mt-4 max-w-[20ch] t-section text-paper">
               Angka yang <span className="display-dim">bisa diperiksa</span>
             </h2>
           </Reveal>
@@ -307,8 +306,8 @@ export default async function ServicesPage() {
                       aria-hidden="true"
                       className="mb-2 block h-[5px] w-8 border-t border-brass/45 bg-[repeating-linear-gradient(to_right,var(--brass)0_1px,transparent_1px_5px)] bg-no-repeat [background-size:100%_3px]"
                     />
-                    <span className="figure-display block text-[30px] text-ink sm:text-[38px]">{f.value}</span>
-                    <span className="mt-1.5 block text-[10.5px] uppercase tracking-[0.1em] text-muted-brand sm:text-[11px]">
+                    <span className="figure-display block text-[30px] text-paper sm:text-[38px]">{f.value}</span>
+                    <span className="mt-1.5 block text-[10.5px] uppercase tracking-[0.1em] text-muted-dark sm:text-[11px]">
                       {f.label}
                     </span>
                   </dd>
@@ -342,7 +341,7 @@ export default async function ServicesPage() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 md:mt-10">
               <Link
                 href="/contact"
-                className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-paper px-6 text-[14.5px] font-semibold text-ink shadow-[0_1px_2px_rgba(0,0,0,0.18)] transition-[background-color,transform,box-shadow] duration-200 hover:bg-white hover:shadow-[0_8px_20px_-10px_rgba(0,0,0,0.5)] active:translate-y-px sm:w-auto"
+                className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-accent-brand px-6 text-[14.5px] font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.18)] transition-[background-color,transform,box-shadow] duration-200 hover:bg-[#94471f] hover:shadow-[0_8px_20px_-10px_rgba(0,0,0,0.5)] active:translate-y-px sm:w-auto"
               >
                 Hubungi kami
                 <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -367,7 +366,7 @@ export default async function ServicesPage() {
 function BlokIsi({ block }: { block: ContentBlock }) {
   if (block.type === "heading") {
     return (
-      <h4 className="display mt-8 mb-3 text-[19px] text-ink first:mt-0 md:text-[21px]">
+      <h4 className="display mt-8 mb-3 text-[19px] text-paper first:mt-0 md:text-[21px]">
         {block.text}
       </h4>
     )
@@ -378,9 +377,9 @@ function BlokIsi({ block }: { block: ContentBlock }) {
     return (
       <ul className="my-4 space-y-2.5">
         {items.map((item, i) => (
-          <li key={i} className="flex items-start gap-2.5 text-[14px] leading-relaxed text-body md:text-[15px]">
+          <li key={i} className="flex items-start gap-2.5 text-[14px] leading-relaxed text-body-dark md:text-[15px]">
             <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-accent-text" aria-hidden="true" />
-            <span>{item}</span>
+            <span>{item.replace(/^[-–—]s*/, "")}</span>
           </li>
         ))}
       </ul>
@@ -396,10 +395,10 @@ function BlokIsi({ block }: { block: ContentBlock }) {
           src={block.image_url}
           alt={block.caption ?? ""}
           loading="lazy"
-          className="w-full rounded-xl border border-paper-line"
+          className="w-full rounded-xl border border-line-dark"
         />
         {block.caption && (
-          <figcaption className="mt-2 text-center text-[12px] text-muted-brand">
+          <figcaption className="mt-2 text-center text-[12px] text-muted-dark">
             {block.caption}
           </figcaption>
         )}
@@ -408,7 +407,7 @@ function BlokIsi({ block }: { block: ContentBlock }) {
   }
 
   return (
-    <p className="my-3 max-w-[72ch] whitespace-pre-line text-[14.5px] leading-[1.8] text-body md:text-[15.5px]">
+    <p className="my-3 max-w-[72ch] whitespace-pre-line text-[14.5px] leading-[1.8] text-body-dark md:text-[15.5px]">
       {block.text}
     </p>
   )

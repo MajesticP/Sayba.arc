@@ -79,7 +79,7 @@ export default function LegalPage({ dok }: { dok: LegalDokumen }) {
             Beranda
           </Link>
           <ChevronRight className="w-3 h-3 opacity-50" aria-hidden="true" />
-          <span className="font-medium" style={{ color: "#f8f7f4" }}>
+          <span className="font-medium" style={{ color: "#f3eee5" }}>
             {dok.judul}
           </span>
         </nav>

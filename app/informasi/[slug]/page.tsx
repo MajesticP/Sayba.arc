@@ -118,8 +118,8 @@ export default async function InformasiDetailPage({ params }: PageProps) {
     { name: article.title, url: `${siteConfig.url}/informasi/${article.slug}` },
   ])
 
-  // Tanpa bg-paper: latar halaman ini harus meja potong dari layout, sama seperti
-  // halaman lain. Dengan bg-paper, permukaan meja tertutup bidang putih sehingga
+  // Tanpa bg-ink: latar halaman ini harus meja potong dari layout, sama seperti
+  // halaman lain. Dengan bg-ink, permukaan meja tertutup bidang putih sehingga
   // halaman ini terbaca berbeda dari yang lain.
   return (
     <main className="board-area min-h-screen flex flex-col">

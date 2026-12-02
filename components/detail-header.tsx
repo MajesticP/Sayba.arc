@@ -55,10 +55,10 @@ export default function DetailHeader({
   aside?: ReactNode
 }) {
   return (
-    <section className="relative border-b border-paper-line bg-paper">
+    <section className="relative border-b border-line-dark bg-ink">
       <Container size="wide" className="pb-10 pt-8 md:pb-14 md:pt-12">
         <nav
-          className="animate-fade-in stagger-1 mb-6 flex flex-wrap items-center gap-1 text-[11.5px] text-muted-brand"
+          className="animate-fade-in stagger-1 mb-6 flex flex-wrap items-center gap-1 text-[11.5px] text-muted-dark"
           aria-label="Remah roti"
         >
           {crumbs.map((c, i) => (
@@ -67,9 +67,9 @@ export default function DetailHeader({
                 <ChevronRight className="h-3 w-3 shrink-0 text-paper-line" aria-hidden="true" />
               )}
               {i === crumbs.length - 1 ? (
-                <span aria-current="page" className="text-ink">{c.label}</span>
+                <span aria-current="page" className="text-paper">{c.label}</span>
               ) : (
-                <Link href={c.href} className="link-underline transition-colors hover:text-ink">
+                <Link href={c.href} className="link-underline transition-colors hover:text-paper">
                   {c.label}
                 </Link>
               )}
@@ -81,7 +81,7 @@ export default function DetailHeader({
           <div className="min-w-0 lg:col-span-8">
             {badge && (
               <span
-                className="animate-fade-in stagger-2 inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink"
+                className="animate-fade-in stagger-2 inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-paper"
                 style={badgeColor ? { borderColor: badgeColor } : undefined}
               >
                 {badgeDot && (
@@ -95,18 +95,18 @@ export default function DetailHeader({
               </span>
             )}
 
-            <h1 className="display animate-mask-in stagger-2 mt-4 max-w-[26ch] t-page text-ink">
+            <h1 className="display animate-mask-in stagger-2 mt-4 max-w-[26ch] t-page text-paper">
               {title}
             </h1>
 
             {summary && (
-              <p className="animate-fade-in-up stagger-3 mt-4 max-w-[60ch] text-[15px] leading-[1.7] text-body md:text-[16.5px]">
+              <p className="animate-fade-in-up stagger-3 mt-4 max-w-[60ch] text-[15px] leading-[1.7] text-body-dark md:text-[16.5px]">
                 {summary}
               </p>
             )}
 
             {actions && (
-              <div className="animate-fade-in stagger-4 mt-6 flex flex-wrap items-center gap-2.5 border-t border-paper-line pt-4">
+              <div className="animate-fade-in stagger-4 mt-6 flex flex-wrap items-center gap-2.5 border-t border-line-dark pt-4">
                 {actions}
               </div>
             )}
@@ -119,7 +119,6 @@ export default function DetailHeader({
           )}
         </div>
       </Container>
-      <div className="rule-ticks absolute inset-x-0 bottom-0" aria-hidden="true" />
     </section>
   )
 }

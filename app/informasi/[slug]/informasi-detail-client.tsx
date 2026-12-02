@@ -45,13 +45,13 @@ interface Props {
  * paper       #f8f7f4  latar terang utama
  * paper-line  #e6e2db  garis pemisah di latar terang
  * ------------------------------------------------------------------------ */
-const NAVY = "#1a1917"
-const NAVY_800 = "#232220"
+const NAVY = "#f3eee5"
+const NAVY_800 = "#1e1c19"
 const ORANGE = "#9c4522"
 const ORANGE_TEXT = "#9c4522"
 const SLATE = "#6b6660"
-const ICE = "#f8f7f4"
-const ICE_LINE = "#e6e2db"
+const ICE = "#1e1c19"
+const ICE_LINE = "#302b26"
 
 export default function InformasiDetailClient({ article, related, heroImg, categories }: Props) {
   const [copied, setCopied] = useState(false)
@@ -135,25 +135,25 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
 
           Kolom kanan (4) diisi ringkasan dokumen, jadi ruang itu tidak
           kosong dan pembaca mendapat keterangan tanpa harus menggulir. */}
-      <section className="relative border-b border-paper-line bg-paper">
+      <section className="relative border-b border-line-dark bg-ink">
         <Container size="wide" className="pb-10 pt-8 md:pb-14 md:pt-12">
           <PageTransition>
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
               {/* ── Kiri: judul & meta (8 kolom) ── */}
               <div className="min-w-0 lg:col-span-8">
                 <nav
-                  className="mb-6 flex flex-wrap items-center gap-1 text-[11.5px] text-muted-brand"
+                  className="mb-6 flex flex-wrap items-center gap-1 text-[11.5px] text-muted-dark"
                   aria-label="Remah roti"
                 >
-                  <Link href="/" className="link-underline transition-colors hover:text-ink">Beranda</Link>
+                  <Link href="/" className="link-underline transition-colors hover:text-paper">Beranda</Link>
                   <ChevronRight className="h-3 w-3 shrink-0 text-paper-line" aria-hidden="true" />
-                  <Link href="/informasi" className="link-underline transition-colors hover:text-ink">Informasi</Link>
+                  <Link href="/informasi" className="link-underline transition-colors hover:text-paper">Informasi</Link>
                   <ChevronRight className="h-3 w-3 shrink-0 text-paper-line" aria-hidden="true" />
-                  <span aria-current="page" className="line-clamp-1 text-ink">{article.title}</span>
+                  <span aria-current="page" className="line-clamp-1 text-paper">{article.title}</span>
                 </nav>
 
                 <span
-                  className="inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink"
+                  className="inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-paper"
                   style={{ borderColor: catColor }}
                 >
                   <span
@@ -164,19 +164,19 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                   {catLabel}
                 </span>
 
-                <h1 className="display animate-mask-in mt-4 max-w-[26ch] t-page text-ink">
+                <h1 className="display animate-mask-in mt-4 max-w-[26ch] t-page text-paper">
                   {article.title}
                 </h1>
 
                 {article.excerpt && (
-                  <p className="mt-4 max-w-[60ch] text-[15px] leading-[1.7] text-body md:text-[16.5px]">
+                  <p className="mt-4 max-w-[60ch] text-[15px] leading-[1.7] text-body-dark md:text-[16.5px]">
                     {article.excerpt}
                   </p>
                 )}
 
-                <div className="mt-6 flex flex-col gap-4 border-t border-paper-line pt-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[12px] text-muted-brand tabular-nums">
-                    <span className="font-medium text-ink">{article.author}</span>
+                <div className="mt-6 flex flex-col gap-4 border-t border-line-dark pt-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[12px] text-muted-dark tabular-nums">
+                    <span className="font-medium text-paper">{article.author}</span>
                     <span aria-hidden="true" className="text-paper-line">·</span>
                     <span>{formatInformasiDate(article.published_at)}</span>
                     <span aria-hidden="true" className="text-paper-line">·</span>
@@ -195,7 +195,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                     <button
                       type="button"
                       onClick={copyLink}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-paper-line px-3 text-[12px] font-semibold text-ink transition-colors hover:border-accent-brand hover:text-accent-text"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line-dark px-3 text-[12px] font-semibold text-paper transition-colors hover:border-accent-brand hover:text-accent-text"
                     >
                       {copied ? (
                         <>
@@ -211,7 +211,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                     </button>
                     <Link
                       href="/informasi"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-paper-line px-3 text-[12px] font-semibold text-ink transition-colors hover:border-accent-brand hover:text-accent-text"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line-dark px-3 text-[12px] font-semibold text-paper transition-colors hover:border-accent-brand hover:text-accent-text"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                       Semua
@@ -224,30 +224,30 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                   Mengisi kolom yang tadinya kosong dengan fakta yang memang
                   dicari pembaca sebelum membaca: kategori, terbit, waktu baca. */}
               <div className="hidden lg:col-span-4 lg:block">
-                <div className="rounded-xl border border-paper-line bg-white p-4">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-dim">
+                <div className="rounded-xl border border-line-dark bg-ink-800 p-4">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-dim-dark">
                     Ringkasan dokumen
                   </span>
                   <dl className="mt-3 space-y-0">
-                    <div className="flex items-baseline justify-between gap-3 border-b border-paper-line py-2">
-                      <dt className="text-[11.5px] text-muted-brand">Kategori</dt>
-                      <dd className="text-right text-[12px] font-medium text-ink">{catLabel}</dd>
+                    <div className="flex items-baseline justify-between gap-3 border-b border-line-dark py-2">
+                      <dt className="text-[11.5px] text-muted-dark">Kategori</dt>
+                      <dd className="text-right text-[12px] font-medium text-paper">{catLabel}</dd>
                     </div>
-                    <div className="flex items-baseline justify-between gap-3 border-b border-paper-line py-2">
-                      <dt className="text-[11.5px] text-muted-brand">Terbit</dt>
-                      <dd className="text-[12px] font-medium text-ink tabular-nums">
+                    <div className="flex items-baseline justify-between gap-3 border-b border-line-dark py-2">
+                      <dt className="text-[11.5px] text-muted-dark">Terbit</dt>
+                      <dd className="text-[12px] font-medium text-paper tabular-nums">
                         {formatInformasiDate(article.published_at)}
                       </dd>
                     </div>
-                    <div className="flex items-baseline justify-between gap-3 border-b border-paper-line py-2">
-                      <dt className="text-[11.5px] text-muted-brand">Waktu baca</dt>
-                      <dd className="text-[12px] font-medium text-ink tabular-nums">
+                    <div className="flex items-baseline justify-between gap-3 border-b border-line-dark py-2">
+                      <dt className="text-[11.5px] text-muted-dark">Waktu baca</dt>
+                      <dd className="text-[12px] font-medium text-paper tabular-nums">
                         {article.read_minutes} menit
                       </dd>
                     </div>
                     <div className="flex items-baseline justify-between gap-3 py-2">
-                      <dt className="text-[11.5px] text-muted-brand">Penulis</dt>
-                      <dd className="text-right text-[12px] font-medium text-ink">{article.author}</dd>
+                      <dt className="text-[11.5px] text-muted-dark">Penulis</dt>
+                      <dd className="text-right text-[12px] font-medium text-paper">{article.author}</dd>
                     </div>
                   </dl>
                 </div>
@@ -255,36 +255,35 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
             </div>
           </PageTransition>
         </Container>
-        <div className="rule-ticks absolute inset-x-0 bottom-0" aria-hidden="true" />
       </section>
 
       {/* ══ ISI: dua kolom di dalam satu kontainer ══
           Kontainer `wide` menjaga margin halaman; kolom baca dibatasi sendiri
           supaya barisnya tidak terlalu panjang. Daftar isi menempel di kanan
           pada layar lebar dan hilang di ponsel. */}
-      <section className="bg-white">
+      <section className="bg-ink-800">
         <Container size="wide" className="py-10 md:py-14">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
 
             {/* ── Kiri: isi dokumen ── */}
             <div className="min-w-0 lg:col-span-8">
               {heroImg && (
-                <figure className="relative mb-8 w-full overflow-hidden rounded-xl border border-paper-line bg-paper-dim md:mb-10">
+                <figure className="relative mb-8 w-full overflow-hidden rounded-xl border border-line-dark bg-ink-700 md:mb-10">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={heroImg} alt="" className="block h-auto w-full" />
                 </figure>
               )}
 
               <article className="max-w-[70ch]">
-                <IsiArtikel body={article.body} warnaTebal={NAVY} warnaTeks="#45413c" aksen={catColor} />
+                <IsiArtikel body={article.body} warnaTebal={NAVY} warnaTeks="#c7bfb2" aksen={catColor} />
               </article>
 
               {article.tags && article.tags.length > 0 && (
-                <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-paper-line pt-6">
+                <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-line-dark pt-6">
                   {article.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-paper-line bg-paper px-2.5 py-1 text-[11px] font-medium text-muted-brand"
+                      className="rounded-full border border-line-dark bg-ink-700 px-2.5 py-1 text-[11px] font-medium text-muted-dark"
                     >
                       #{tag}
                     </span>
@@ -308,7 +307,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                     )}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-paper px-5 py-3 text-[13.5px] font-semibold text-ink transition-colors hover:bg-white"
+                    className="inline-flex items-center gap-2 rounded-xl bg-accent-brand px-5 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#94471f]"
                   >
                     Tanya via WhatsApp
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -382,7 +381,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                   <button
                     type="button"
                     onClick={copyLink}
-                    className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border text-[12px] font-semibold transition-colors hover:border-accent-brand hover:text-accent-text"
+                    className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-ink-800 border text-[12px] font-semibold transition-colors hover:border-accent-brand hover:text-accent-text"
                     style={{ borderColor: ICE_LINE, color: SLATE }}
                   >
                     {copied ? (
@@ -421,7 +420,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                               <span className="w-1 h-1 rounded-full" style={{ backgroundColor: rc.color }} aria-hidden="true" />
                               {rc.label}
                             </span>
-                            <span className="block text-[12.5px] font-bold leading-snug line-clamp-2 mb-1 text-ink group-hover:text-accent-text transition-colors">
+                            <span className="block text-[12.5px] font-bold leading-snug line-clamp-2 mb-1 text-paper group-hover:text-accent-text transition-colors">
                               {r.title}
                             </span>
                             <span className="text-[10.5px]" style={{ color: SLATE }}>

@@ -82,20 +82,20 @@ export default async function PortfolioPage() {
       {/* ══ ISI ══
           Kontainer `wide` yang sama dengan halaman daftar lain, jadi tepi
           kirinya sejajar dengan kepala halaman di atasnya. */}
-      <section className="bg-white">
+      <section className="bg-ink-800">
         <Container size="wide" className="py-10 md:py-14">
           <PageTransition delay={100}>
             {items.length === 0 ? (
               /* Keadaan kosong: sebutkan sebabnya, beri satu tindakan. */
-              <div className="rounded-2xl border border-paper-line bg-paper px-6 py-14 text-center md:py-20">
+              <div className="rounded-2xl border border-line-dark bg-ink-800 px-6 py-14 text-center md:py-20">
                 <div className="mx-auto max-w-md">
-                  <span className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-full border border-brass/40 text-brass-deep">
+                  <span className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-full border border-brass/40 text-brass-soft">
                     <FolderOpen className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h2 className="display text-[22px] text-ink md:text-[26px]">
+                  <h2 className="display text-[22px] text-paper md:text-[26px]">
                     Portofolio <span className="display-dim">sedang disiapkan</span>
                   </h2>
-                  <p className="mx-auto mt-3 max-w-[46ch] text-[13.5px] leading-relaxed text-body md:text-[14.5px]">
+                  <p className="mx-auto mt-3 max-w-[46ch] text-[13.5px] leading-relaxed text-body-dark md:text-[14.5px]">
                     Katalog proyek belum kami tampilkan di sini. Sementara itu, Anda bisa
                     melihat lingkup pekerjaan kami atau langsung menanyakan proyek serupa.
                   </p>
@@ -123,8 +123,8 @@ export default async function PortfolioPage() {
               </div>
             )}
 
-            <div className="mt-9 flex flex-col gap-4 border-t border-paper-line pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-12">
-              <p className="text-center text-[13px] leading-relaxed text-muted-brand sm:text-left">
+            <div className="mt-9 flex flex-col gap-4 border-t border-line-dark pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-12">
+              <p className="text-center text-[13px] leading-relaxed text-muted-dark sm:text-left">
                 Tertarik dengan proyek serupa?
               </p>
               <Link href="/contact" className="btn-solid w-full shrink-0 sm:w-auto">
@@ -159,11 +159,11 @@ function PortfolioCard({ item, thumbnail, dept }: {
     <TiltCard max={3} lift={3} className="h-full w-full">
       <Link
         href={`/portfolio/${item.slug}`}
-        className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-paper-line bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-brass/60"
+        className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-line-dark bg-ink-800 transition-all duration-300 hover:-translate-y-0.5 hover:border-brass/60"
       >
         {/* Gambar: rasio 16:10, sama dengan kartu berita. Tanpa gambar, bidang
             kisi ukur dengan label departemen — bukan kotak warna kosong. */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-paper-dim">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink-700">
           {thumbnail ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -175,7 +175,7 @@ function PortfolioCard({ item, thumbnail, dept }: {
           ) : (
             <>
               <div className="cutting-grid absolute inset-0" aria-hidden="true" />
-              <span className="absolute inset-0 flex items-center justify-center text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-brand">
+              <span className="absolute inset-0 flex items-center justify-center text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-dark">
                 {dept.label}
               </span>
             </>
@@ -184,7 +184,7 @@ function PortfolioCard({ item, thumbnail, dept }: {
           {/* Label departemen: garis berwarna + kaca terang, sama seperti
               label kategori di kartu berita. */}
           <span
-            className="absolute left-2.5 top-2.5 inline-flex items-center rounded-full border border-paper-line bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink"
+            className="absolute left-2.5 top-2.5 inline-flex items-center rounded-full border border-line-dark bg-ink-800/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-paper"
             style={{ boxShadow: `inset 0 0 0 1.5px ${color}` }}
           >
             {dept.label}
@@ -199,20 +199,20 @@ function PortfolioCard({ item, thumbnail, dept }: {
             </span>
           )}
 
-          <h3 className="line-clamp-2 text-[14.5px] font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-accent-text">
+          <h3 className="line-clamp-2 text-[14.5px] font-semibold leading-snug tracking-[-0.01em] text-paper transition-colors group-hover:text-accent-text">
             {item.title}
           </h3>
 
           {item.description && (
-            <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-body">
+            <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-body-dark">
               {item.description}
             </p>
           )}
 
-          <div className="mt-auto flex items-center justify-between gap-2 border-t border-paper-line pt-3">
-            <span className="text-[11.5px] font-semibold text-ink">Lihat detail</span>
+          <div className="mt-auto flex items-center justify-between gap-2 border-t border-line-dark pt-3">
+            <span className="text-[11.5px] font-semibold text-paper">Lihat detail</span>
             <ArrowUpRight
-              className="h-3.5 w-3.5 text-muted-brand transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-text"
+              className="h-3.5 w-3.5 text-muted-dark transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-text"
               aria-hidden="true"
             />
           </div>

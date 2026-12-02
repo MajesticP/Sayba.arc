@@ -53,8 +53,7 @@ export default function NewsGrid({
   const sekunder = rest.slice(0, 4)
 
   return (
-    <section id="berita" className="relative bg-white border-y border-paper-line" aria-labelledby="berita-heading">
-      <div className="rule-ticks" aria-hidden="true" />
+    <section id="berita" className="relative bg-ink-800 border-t border-line-dark" aria-labelledby="berita-heading">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24">
         {/* ── Kepala section ── */}
         <Reveal className="mb-9 md:mb-12">
@@ -63,17 +62,17 @@ export default function NewsGrid({
               <span className="eyebrow mb-4">Berita</span>
               <h2
                 id="berita-heading"
-                className="display t-section text-ink max-w-[17ch] mt-4"
+                className="display t-section text-paper max-w-[17ch] mt-4"
               >
                 Catatan kerja <span className="display-dim">&amp; kabar tim</span>
               </h2>
-              <p className="text-[14px] md:text-[15px] text-body mt-4 max-w-[46ch] leading-relaxed">
+              <p className="text-[14px] md:text-[15px] text-body-dark mt-4 max-w-[46ch] leading-relaxed">
                 Ditulis dari pengalaman lapangan, bukan dari brosur.
               </p>
             </div>
             <Link
               href="/berita"
-              className="group link-underline inline-flex min-h-[36px] items-center gap-1.5 text-[13px] font-semibold text-ink hover:text-accent-text transition-colors self-start md:self-auto shrink-0"
+              className="group link-underline inline-flex min-h-[36px] items-center gap-1.5 text-[13px] font-semibold text-paper hover:text-accent-text transition-colors self-start md:self-auto shrink-0"
             >
               Semua berita
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
@@ -103,12 +102,12 @@ export default function NewsGrid({
 
         {/* ── Kaki section ── */}
         <Reveal delay={200}>
-          <div className="mt-9 md:mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-paper-line bg-paper px-5 py-4 md:px-6 md:py-5">
+          <div className="mt-9 md:mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-line-dark bg-ink px-5 py-4 md:px-6 md:py-5">
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brass/40 text-brass-deep">
+              <span className="mt-0.5 hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brass/40 text-brass-soft">
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </span>
-              <p className="text-[13px] md:text-[13.5px] text-body leading-relaxed max-w-lg">
+              <p className="text-[13px] md:text-[13.5px] text-body-dark leading-relaxed max-w-lg">
                 Ada pertanyaan tentang cara kami bekerja? Kami balas lewat
                 WhatsApp atau email.
               </p>
@@ -221,7 +220,7 @@ function FeaturedCard({
               {article.read_minutes} mnt baca
             </span>
           </span>
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-paper/25 text-paper/80 transition-colors duration-300 group-hover:border-brass group-hover:bg-brass group-hover:text-ink">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-paper/25 text-paper/80 transition-colors duration-300 group-hover:border-brass group-hover:bg-brass group-hover:text-paper">
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </span>
         </div>
@@ -255,11 +254,11 @@ function CompactCard({
   return (
     <Link
       href={`/berita/${article.slug}`}
-      className="group flex h-full min-h-[104px] items-stretch gap-4 rounded-2xl border border-paper-line bg-white p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brass/60 hover:shadow-[0_1px_2px_rgba(26,25,23,0.04),0_10px_24px_-16px_rgba(26,25,23,0.28)]"
+      className="group flex h-full min-h-[104px] items-stretch gap-4 rounded-2xl border border-line-dark bg-ink-800 p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brass/60 hover:shadow-[0_1px_2px_rgba(26,25,23,0.04),0_10px_24px_-16px_rgba(26,25,23,0.28)]"
     >
       {/* Thumbnail: `self-stretch` + pembungkus relative membuat gambar
           mengisi tinggi kartu, bukan tinggi nol. */}
-      <div className="relative w-[96px] shrink-0 self-stretch overflow-hidden rounded-xl bg-paper-dim">
+      <div className="relative w-[96px] shrink-0 self-stretch overflow-hidden rounded-xl bg-ink-700">
         {img ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -274,7 +273,7 @@ function CompactCard({
             <div className="cutting-grid absolute inset-0 opacity-70" aria-hidden="true" />
             <span
               aria-hidden="true"
-              className="figure-display absolute inset-0 flex items-center justify-center text-[30px] text-ink/15 select-none"
+              className="figure-display absolute inset-0 flex items-center justify-center text-[30px] text-paper/15 select-none"
             >
               {String(index + 1).padStart(2, "0")}
             </span>
@@ -290,21 +289,21 @@ function CompactCard({
             style={{ backgroundColor: warna }}
             aria-hidden="true"
           />
-          <span className="text-[9.5px] font-semibold uppercase tracking-[0.12em] text-muted-brand">
+          <span className="text-[9.5px] font-semibold uppercase tracking-[0.12em] text-muted-dark">
             {label}
           </span>
         </div>
 
-        <h3 className="mt-1.5 text-[14.5px] font-semibold leading-[1.3] tracking-[-0.012em] text-ink line-clamp-2 transition-colors duration-200 group-hover:text-accent-text">
+        <h3 className="mt-1.5 text-[14.5px] font-semibold leading-[1.3] tracking-[-0.012em] text-paper line-clamp-2 transition-colors duration-200 group-hover:text-accent-text">
           {article.title}
         </h3>
 
-        <div className="mt-2 flex items-center gap-2 text-[10.5px] text-muted-brand tabular-nums">
+        <div className="mt-2 flex items-center gap-2 text-[10.5px] text-muted-dark tabular-nums">
           <span>{formatNewsDate(article.published_at)}</span>
           <span aria-hidden="true" className="text-paper-line">·</span>
           <span>{article.read_minutes} mnt</span>
           <ArrowUpRight
-            className="ml-auto h-3.5 w-3.5 shrink-0 text-muted-brand/60 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text"
+            className="ml-auto h-3.5 w-3.5 shrink-0 text-muted-dark/60 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text"
             aria-hidden="true"
           />
         </div>

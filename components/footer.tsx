@@ -20,7 +20,7 @@ function SocialIcon({ icon, className }: { icon: string; className: string }) {
 
 export default function Footer({ footerLinks, socialLinks }: FooterProps) {
   return (
-    <footer className="bg-white border-t border-paper-line text-muted-brand">
+    <footer className="bg-ink-800 border-t border-line-dark text-muted-dark">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-10 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 gap-y-8 md:gap-10 mb-6 md:mb-12">
 
@@ -29,60 +29,60 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
             <div className="flex items-center gap-2 mb-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo-256.png" alt={siteConfig.name} width={28} height={28} loading="lazy" decoding="async" className="w-7 h-7 rounded-md object-contain" />
-              <span className="font-semibold text-ink text-[15px]">{siteConfig.name}</span>
+              <span className="font-semibold text-paper text-[15px]">{siteConfig.name}</span>
             </div>
-            <p className="text-[12.5px] leading-relaxed mb-1 max-w-sm text-muted-brand">Studio IT dan pemetaan dari Pontianak. Mengerjakan perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik.</p>
-            <p className="text-[11.5px] text-muted-brand/80">{siteConfig.address}</p>
+            <p className="text-[12.5px] leading-relaxed mb-1 max-w-sm text-muted-dark">Studio IT dan pemetaan dari Pontianak. Mengerjakan perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik.</p>
+            <p className="text-[11.5px] text-muted-dark/80">{siteConfig.address}</p>
             <div className="flex flex-wrap gap-1.5 mt-3">
               <span className="text-[11px] px-2 py-0.5 rounded-full border border-accent-brand/30 text-accent-text">IT</span>
-              <span className="text-[11px] px-2 py-0.5 rounded-full border border-paper-line text-muted-brand">Pemetaan</span>
+              <span className="text-[11px] px-2 py-0.5 rounded-full border border-line-dark text-muted-dark">Pemetaan</span>
             </div>
           </div>
 
           {/* Nav */}
-          <div className="col-span-2 md:col-span-1 order-2 border-t border-paper-line pt-5 md:border-t-0 md:pt-0">
-            <h3 className="text-ink font-semibold text-[11.5px] uppercase tracking-wider mb-2 md:mb-4">Navigasi</h3>
+          <div className="col-span-2 md:col-span-1 order-2 border-t border-line-dark pt-5 md:border-t-0 md:pt-0">
+            <h3 className="text-paper font-semibold text-[11.5px] uppercase tracking-wider mb-2 md:mb-4">Navigasi</h3>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:gap-y-1.5">
               {footerLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="inline-flex min-h-[32px] items-center text-[12.5px] text-muted-brand transition-colors duration-200 hover:text-accent-text">{link.label}</Link>
+                  <Link href={link.href} className="inline-flex min-h-[32px] items-center text-[12.5px] text-muted-dark transition-colors duration-200 hover:text-accent-text">{link.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Legalitas */}
-          <div className="col-span-2 md:col-span-1 order-3 md:order-4 border-t border-paper-line pt-5 md:border-t-0 md:pt-0">
-            <h3 className="text-ink font-semibold text-[11.5px] uppercase tracking-wider mb-2 md:mb-4">Legalitas</h3>
+          <div className="col-span-2 md:col-span-1 order-3 md:order-4 border-t border-line-dark pt-5 md:border-t-0 md:pt-0">
+            <h3 className="text-paper font-semibold text-[11.5px] uppercase tracking-wider mb-2 md:mb-4">Legalitas</h3>
 
-            <p className="text-[12.5px] text-ink font-semibold">
+            <p className="text-[12.5px] text-paper font-semibold">
               {legalitas.namaUsaha}
               {legalitas.bentukUsaha && (
-                <span className="text-muted-brand font-normal"> · {legalitas.bentukUsaha}</span>
+                <span className="text-muted-dark font-normal"> · {legalitas.bentukUsaha}</span>
               )}
             </p>
 
-            <dl className="mt-1.5 space-y-0.5 text-[11.5px] text-muted-brand tabular-nums">
+            <dl className="mt-1.5 space-y-0.5 text-[11.5px] text-muted-dark tabular-nums">
               {legalitas.nib && (
                 <div className="flex gap-1.5">
-                  <dt className="text-muted-brand/70">NIB</dt>
+                  <dt className="text-muted-dark/70">NIB</dt>
                   <dd className="tracking-wide">{legalitas.nib}</dd>
                 </div>
               )}
               {legalitas.kbli && (
                 <div className="flex gap-1.5">
-                  <dt className="text-muted-brand/70">KBLI</dt>
+                  <dt className="text-muted-dark/70">KBLI</dt>
                   <dd className="tracking-wide">
                     {legalitas.kbli}
                     {legalitas.kbliVersi && (
-                      <span className="text-muted-brand/60"> · {legalitas.kbliVersi}</span>
+                      <span className="text-muted-dark/60"> · {legalitas.kbliVersi}</span>
                     )}
                   </dd>
                 </div>
               )}
             </dl>
 
-            <div className="mt-3 inline-flex items-center gap-2 rounded-lg border border-paper-line bg-paper px-2 py-1.5">
+            <div className="mt-3 inline-flex items-center gap-2 rounded-lg border border-line-dark bg-ink px-2 py-1.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={legalitas.ossLogo}
@@ -93,7 +93,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
                 decoding="async"
                 className="w-[18px] h-[18px] rounded object-contain flex-shrink-0"
               />
-              <span className="text-[11px] text-muted-brand leading-tight">{legalitas.ossLabel}</span>
+              <span className="text-[11px] text-muted-dark leading-tight">{legalitas.ossLabel}</span>
             </div>
 
             <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
@@ -101,7 +101,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-[32px] items-center text-[11.5px] text-muted-brand underline decoration-paper-line underline-offset-2 transition-colors duration-200 hover:text-accent-text hover:decoration-accent-soft"
+                    className="inline-flex min-h-[32px] items-center text-[11.5px] text-muted-dark underline decoration-paper-line underline-offset-2 transition-colors duration-200 hover:text-accent-text hover:decoration-accent-soft"
                   >
                     {link.label}
                   </Link>
@@ -111,14 +111,14 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
           </div>
 
           {/* Contact */}
-          <div className="col-span-2 md:col-span-1 order-4 md:order-3 border-t border-paper-line pt-5 md:border-t-0 md:pt-0">
-            <h3 className="text-ink font-semibold text-[11.5px] uppercase tracking-wider mb-2 md:mb-4">Kontak</h3>
+          <div className="col-span-2 md:col-span-1 order-4 md:order-3 border-t border-line-dark pt-5 md:border-t-0 md:pt-0">
+            <h3 className="text-paper font-semibold text-[11.5px] uppercase tracking-wider mb-2 md:mb-4">Kontak</h3>
             <div className="space-y-1.5 mb-3">
-              <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-1.5 text-[12.5px] text-muted-brand hover:text-accent-text transition-colors break-all">
+              <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-1.5 text-[12.5px] text-muted-dark hover:text-accent-text transition-colors break-all">
                 <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                 {siteConfig.email}
               </a>
-              <p className="flex items-center gap-1.5 text-[12.5px] text-muted-brand">
+              <p className="flex items-center gap-1.5 text-[12.5px] text-muted-dark">
                 <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                 {siteConfig.phone}
               </p>
@@ -126,7 +126,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
             <div className="flex gap-2">
               {socialLinks.map((social) => (
                 <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" title={social.name}
-                  className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-paper border border-paper-line text-muted-brand hover:bg-accent-brand/8 hover:border-accent-brand/40 hover:text-accent-text transition-all duration-200">
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-ink border border-line-dark text-muted-dark hover:bg-accent-brand/8 hover:border-accent-brand/40 hover:text-accent-text transition-all duration-200">
                   <SocialIcon icon={social.icon} className="w-3.5 h-3.5" />
                 </a>
               ))}
@@ -134,7 +134,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
           </div>
         </div>
 
-        <div className="border-t border-paper-line pt-4 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11.5px] text-muted-brand/80">
+        <div className="border-t border-line-dark pt-4 flex flex-col sm:flex-row justify-between items-center gap-1 text-[11.5px] text-muted-dark/80">
           <span>© {new Date().getFullYear()} {siteConfig.name}. Hak cipta dilindungi.</span>
           <span className="hidden sm:block">Studio IT &amp; Pemetaan · Pontianak</span>
         </div>

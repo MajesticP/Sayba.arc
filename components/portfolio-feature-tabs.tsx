@@ -36,7 +36,7 @@ export default function FeatureTabs({ features, techStack, accent }: Props) {
       {/* Tab: label selalu navy, penanda aktif adalah garis bawah berwarna
           departemen. Menandai posisi dengan garis lebih jelas daripada
           mengubah warna teks, dan tidak mengorbankan kontras. */}
-      <div className="flex gap-1 border-b border-paper-line mb-6" role="tablist">
+      <div className="flex gap-1 border-b border-line-dark mb-6" role="tablist">
         {tabs.map((tab) => {
           const aktif = active === tab.id
           return (
@@ -47,7 +47,7 @@ export default function FeatureTabs({ features, techStack, accent }: Props) {
               aria-selected={aktif}
               onClick={() => setActive(tab.id)}
               className={`relative min-h-[44px] px-5 md:px-7 py-3 font-bold text-[13.5px] md:text-sm transition-colors duration-200 ${
-                aktif ? "text-ink" : "text-muted-brand hover:text-ink"
+                aktif ? "text-paper" : "text-muted-dark hover:text-paper"
               }`}
             >
               {tab.label}
@@ -76,7 +76,7 @@ export default function FeatureTabs({ features, techStack, accent }: Props) {
               <div
                 key={i}
                 // Kartu item tab: efek sorot disamakan dengan kartu lain.
-                className="kartu-sorot flex items-center gap-3.5 rounded-xl px-4 md:px-5 py-3.5 md:py-4 bg-paper-dim border border-paper-line hover:border-accent-brand/40 transition-colors duration-150"
+                className="kartu-sorot flex items-center gap-3.5 rounded-xl px-4 md:px-5 py-3.5 md:py-4 bg-ink-700 border border-line-dark hover:border-accent-brand/40 transition-colors duration-150"
               >
                 <div
                   className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
@@ -84,7 +84,7 @@ export default function FeatureTabs({ features, techStack, accent }: Props) {
                 >
                   <Ikon size={15} style={{ color: ikonWarna }} aria-hidden="true" />
                 </div>
-                <span className="text-ink font-medium text-[13px] md:text-[14.5px] leading-relaxed">{item}</span>
+                <span className="text-paper font-medium text-[13px] md:text-[14.5px] leading-relaxed">{item}</span>
               </div>
             ))}
           </div>

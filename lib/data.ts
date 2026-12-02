@@ -61,16 +61,16 @@ export const navItems = [
 export const hero = {
   // Dua baris dengan bobot berbeda. Baris kedua diberi aksen pada frasa
   // kuncinya lewat `accentPhrase`.
-  title: "Perangkat lunak, peta, dan dokumen teknik yang bisa Anda periksa",
-  accentPhrase: "bisa Anda periksa",
+  title: "Layanan IT dan pemetaan dikerjakan satu tim",
+  accentPhrase: "satu tim",
   subtitle:
-    "Kami mengerjakan sistem, memetakan wilayah, dan menyusun dokumen kerja, lalu menyerahkan berkas sumbernya. Anda bisa membuka, memeriksa, dan merawat hasilnya tanpa bergantung pada kami.",
+    "Perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik dikerjakan orang yang sama. Berkas sumber ikut diserahkan, jadi hasilnya bisa diperiksa dan dirawat tanpa bergantung pada kami.",
   primaryButton: { text: "Lihat layanan", href: "/services" },
   secondaryButton: { text: "Mulai diskusi", href: "/contact" },
   badge: "Pontianak, Kalimantan Barat",
   facts: [
-    { value: "02", label: "Layanan" },
-    { value: "2025", label: "Berdiri sejak" },
+    { value: "2", label: "Layanan" },
+    { value: "2025", label: "Berdiri" },
     { value: "100%", label: "Berkas sumber" },
   ],
 }
@@ -118,7 +118,7 @@ export const features = [
 export const about = {
   title: "Dua Layanan, Satu Standar",
   description:
-    "SAYBA ARC berdiri di Pontianak pada 2025. Pekerjaan kami terbagi dua layanan: IT untuk perangkat lunak dan sistem informasi, serta Pemetaan untuk peta spasial dan dokumen teknik. Setiap proyek punya satu penanggung jawab yang bisa Anda hubungi langsung, jadi tidak perlu berurusan dengan beberapa orang untuk satu keputusan.",
+    "SAYBA ARC bekerja dari Pontianak sejak 2025 melalui dua pintu masuk: IT untuk perangkat lunak dan sistem informasi, Pemetaan untuk peta spasial dan dokumen teknik. Setiap proyek dipegang satu orang yang bisa Anda hubungi langsung, jadi keputusan tidak berpindah meja dan Anda selalu tahu pekerjaan sedang di tahap mana.",
   stats: [
     { value: "2025", label: "Tahun Berdiri" },
     { value: "2", label: "Layanan" },
@@ -129,10 +129,32 @@ export const about = {
   buttonHref: "/services",
 }
 
+export const proses = {
+  eyebrow: "Cara kerja",
+  steps: [
+    {
+      judul: "Diskusi lingkup",
+      isi: "Kebutuhan, data yang sudah ada, dan tenggat dibahas dulu. Kami tulis apa yang bisa dan tidak bisa dikerjakan, supaya tidak ada kejutan di tengah jalan.",
+    },
+    {
+      judul: "Kerangka kerja",
+      isi: "Lingkup, keluaran, biaya, dan jadwal masuk ke Kerangka Acuan Kerja. Anda menyetujuinya sebelum pekerjaan dimulai.",
+    },
+    {
+      judul: "Pengerjaan bertahap",
+      isi: "Progres dilaporkan tiap milestone. Anda memeriksa hasil sementara, bukan menunggu semuanya selesai baru tahu.",
+    },
+    {
+      judul: "Serah terima",
+      isi: "Berkas sumber, dokumentasi, dan panduan diserahkan utuh, siap dipakai tim Anda atau vendor lain.",
+    },
+  ],
+}
+
 export const cta = {
   title: "Ada Pekerjaan Teknis yang Sedang Direncanakan?",
   subtitle:
-    "Ceritakan lingkupnya lewat WhatsApp atau email. Kami akan bantu petakan kebutuhan datanya dan langkah pertama yang perlu disiapkan.",
+    "Kirim lingkupnya lewat WhatsApp atau email. Kami bantu memetakan kebutuhan data dan menyiapkan langkah pertama sebelum pekerjaan dimulai, tanpa biaya untuk obrolan awal.",
   buttonText: "Mulai Diskusi",
   buttonHref: "/contact",
 }
@@ -157,7 +179,7 @@ export const socialLinks = [
 export const servicesPage = {
   title: "Layanan Kami",
   subtitle:
-    "IT dan Pemetaan dalam satu tim. Lingkup keduanya dipisah jelas, dikerjakan dari Pontianak untuk Kalimantan Barat.",
+    "IT dan Pemetaan dikerjakan satu tim dari Pontianak. Lingkup keduanya dipisah jelas, jadi Anda tahu bagian mana yang sedang dikerjakan dan siapa yang menjawabnya.",
 }
 
 export const aboutPage = {

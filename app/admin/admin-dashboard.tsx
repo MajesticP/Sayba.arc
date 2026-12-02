@@ -2862,7 +2862,7 @@ function PromoTable({ data, loading, onEdit, onDelete }: {
                     {b.title || <span className="text-white/70 italic">Tanpa nama produk</span>}
                   </p>
                   <p className="text-[10px] text-white/70 mt-0.5 truncate max-w-[220px]">
-                    {b.subtitle || b.alt || "Belum ada penjelasan"}
+                    {b.cta_text ? `Tombol: ${b.cta_text}` : "Tanpa tombol"}
                   </p>
                 </td>
                 <td className="px-4 py-3">
@@ -2887,7 +2887,7 @@ function PromoTable({ data, loading, onEdit, onDelete }: {
           <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
             <p className="text-[13px] font-medium text-white truncate">{b.title || b.alt || "Tanpa nama produk"}</p>
             <p className="text-[10.5px] text-white/70 mt-0.5 line-clamp-1">
-              {b.subtitle || (b.cta_href ? `Tautan: ${b.cta_href}` : "Tanpa tombol")}
+              {b.cta_text ? `Tombol: ${b.cta_text}` : "Tanpa tombol"}
             </p>
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
               <span className="text-[10px] text-white/60">Urutan {b.sort_order}</span>
@@ -2907,7 +2907,7 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
 }) {
   const blank = {
     image_url: "", alt: "Produk SAYBA ARC", href: "",
-    eyebrow: "", title: "", subtitle: "", description: "", cta_text: "",
+    title: "", cta_text: "",
     sort_order: nextOrder, status: "active" as "active" | "draft",
   }
   const [form, setForm] = useState(blank)
@@ -2927,10 +2927,7 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
       setForm({
         image_url: initial.image_url, alt: initial.alt,
         href: initial.cta_href ?? "",
-        eyebrow: initial.eyebrow ?? "",
         title: initial.title ?? "",
-        subtitle: initial.subtitle ?? "",
-        description: initial.description ?? "",
         cta_text: initial.cta_text ?? "",
         sort_order: initial.sort_order, status: initial.status,
       })
@@ -2955,15 +2952,13 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
       onError("Link harus alamat lengkap (https://...) atau halaman dalam situs (/services)", "error"); return
     }
     setSaving(true)
-    // Semua kolom teks dikirim apa adanya. Produk tampil di landing page
-    // dengan foto di kiri dan panel penjelasan di kanan; panel itu membaca
-    // eyebrow, title, subtitle, dan description dari baris ini.
+    // Kartu produk hanya memakai nama, foto, dan satu tombol tautan.
     const payload = {
-      image_url: form.image_url, alt: form.alt || "Produk SAYBA ARC",
-      eyebrow: form.eyebrow.trim() || null,
+      image_url: form.image_url, alt: form.title.trim() || "Produk SAYBA ARC",
+      eyebrow: null,
       title: form.title.trim() || null,
-      subtitle: form.subtitle.trim() || null,
-      description: form.description.trim() || null,
+      subtitle: null,
+      description: null,
       cta_text: form.cta_text.trim() || null,
       cta_href: href || null,
       sort_order: Number(form.sort_order) || 1, status: form.status,
@@ -2986,33 +2981,11 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
       <div className="px-4 py-4 space-y-3.5 overflow-y-auto max-h-[75vh]">
         <ImageUploadField value={form.image_url} onChange={v => set("image_url", v)} onTrackChange={trackImageChange} folder="promo" label="Foto Produk (JPG/PNG/WebP/GIF/SVG)" />
         <p className="text-[10.5px] text-white/70 -mt-1.5 leading-relaxed">
-          Foto tampil di kolom kiri dengan rasio <span className="text-white/70">4 : 3</span> (contoh 1600 × 1200 px) dan dipotong tengah. Teks penjelasan diisi di kolom kanan, jadi foto <span className="text-white/70">tidak perlu memuat teks</span>.
+          Foto tampil penuh di kartu dengan rasio <span className="text-white/70">16 : 10</span> (contoh 1600 × 1000 px) dan dipotong tengah, jadi letakkan bagian penting di tengah gambar.
         </p>
 
-        <Field label="Label Kategori" hint="Kata pendek di atas nama produk, mis. Produk GIS">
-          <Input value={form.eyebrow} onChange={v => set("eyebrow", v)} placeholder="Produk GIS" />
-        </Field>
-
-        <Field label="Nama Produk" hint="Judul besar di panel kanan">
+        <Field label="Nama Produk" hint="Nama yang tampil di kepala kartu">
           <Input value={form.title} onChange={v => set("title", v)} placeholder="Geofold" />
-        </Field>
-
-        <Field label="Subjudul" hint="Satu baris penjelas di bawah nama produk">
-          <Input value={form.subtitle} onChange={v => set("subtitle", v)} placeholder="Pencatatan koordinat lapangan yang tidak hilang" />
-        </Field>
-
-        <Field label="Deskripsi" hint="Paragraf penjelasan produk, 2-4 kalimat">
-          <textarea
-            value={form.description}
-            onChange={e => set("description", e.target.value)}
-            rows={4}
-            placeholder="Ceritakan apa produk ini, untuk siapa, dan masalah apa yang diselesaikan."
-            className="w-full bg-ink-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-paper/40 transition-colors resize-y leading-relaxed"
-          />
-        </Field>
-
-        <Field label="Teks Alternatif (alt)" hint="Deskripsi foto untuk pembaca layar dan SEO">
-          <Input value={form.alt} onChange={v => set("alt", v)} placeholder="Produk Geofold SAYBA ARC" />
         </Field>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -3024,7 +2997,7 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
           </Field>
         </div>
         <p className="text-[10.5px] text-white/70 -mt-1.5 leading-relaxed">
-          Kalau tujuan diisi, tombol <span className="text-white/70">akan muncul</span> di bawah penjelasan produk. Kalau dikosongkan, produk tampil tanpa tombol.
+          Tombol muncul di dalam kartu produk. Kalau tujuan dikosongkan, tombol mengarah ke halaman layanan.
         </p>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

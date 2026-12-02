@@ -2,9 +2,7 @@ import type { Metadata } from "next"
 import { siteConfig, hero, about, cta, navItems, footerLinks, socialLinks, ogImage } from "@/lib/data"
 import Header from "@/components/header"
 import Hero from "@/components/hero"
-import ProductCollection from "@/components/product-collection"
-import Services from "@/components/services"
-import PinnedProcess from "@/components/pinned-process"
+import ProcessPinned from "@/components/process-pinned"
 import NewsGrid from "@/components/news-grid"
 import InformasiHighlight from "@/components/informasi-highlight"
 import About from "@/components/about"
@@ -16,11 +14,11 @@ import { getKategori, kategoriDariDokumen } from "@/lib/kategori"
 import { generateOrganizationSchema, generateLocalBusinessSchema } from "@/lib/structured-data"
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name}: Studio IT & Engineering Pontianak`,
+  title: `${siteConfig.name}: Layanan IT & Pemetaan Pontianak`,
   description: siteConfig.description,
   alternates: { canonical: siteConfig.url },
   openGraph: {
-    title: `${siteConfig.name}: Studio IT & Engineering Pontianak`,
+    title: `${siteConfig.name}: Layanan IT & Pemetaan Pontianak`,
     description: siteConfig.description,
     url: siteConfig.url,
     type: "website",
@@ -73,7 +71,7 @@ async function ambilBeritaBeranda(): Promise<{ data: Berita[] | null; error: { m
 }
 
 export default async function Home() {
-  // Urutan section di beranda: Hero, Banner Promosi, Layanan, Informasi, Berita.
+  // Urutan section di beranda: Hero (dengan galeri), Layanan, Informasi, Berita.
   // Semua data diambil paralel supaya waktu render tidak menumpuk.
   const [promoRes, beritaRes, informasiRes, kategoriInformasi, kategoriBerita] =
     await Promise.all([
@@ -139,20 +137,16 @@ export default async function Home() {
       {/* Urutan komposisi landing page — disusun ulang supaya efek gerak jatuh
           di tempat yang memang cocok, bukan tersebar rata:
 
-          1. Hero parallax        — kedalaman tiga lapis saat mulai menggulir
-          2. Banner promosi       — gambar utuh dari admin, tanpa efek
-          3. Layanan (POLOS)      — daftar yang dipindai, tanpa gerak gulir
-          4. Pinned process       — tahap kerja tertahan, satu per satu
-          5. Informasi            — daftar dokumen, tenang
-          6. Berita horizontal    — album foto digeser mendatar
-          7. Tentang & CTA        — penutup sebelum footer
+          1. Hero terbelah        — teks kiri, dinding cetakan kanan, tanpa pin
+          2. Layanan (POLOS)      — daftar yang dipindai, tanpa gerak gulir
+          3. Informasi            — daftar dokumen, tenang
+          4. Berita editorial     — satu unggulan, sisanya indeks
+          5. Tentang & CTA        — penutup sebelum footer
 
           Efek tidak dipasang di Layanan dan Informasi karena keduanya dibaca
           untuk mengambil keputusan; gerak di sana hanya memperlambat. */}
-      <Hero data={hero} />
-      <ProductCollection items={promoBanners} />
-      <Services />
-      <PinnedProcess />
+      <Hero data={hero} items={promoBanners} />
+      <ProcessPinned />
       <InformasiHighlight articles={informasiTerbaru} kategori={kategoriInfo} />
       <NewsGrid articles={beritaTerbaru} kategori={kategoriBeritaList} />
       <About data={about} />

@@ -58,7 +58,7 @@ export default function CTA({ data }: { data: CTAData }) {
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mt-9 md:mt-10">
             <Link
               href={data.buttonHref}
-              className="group inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-xl text-[14.5px] font-semibold bg-paper text-ink hover:bg-white transition-[background-color,transform,box-shadow] duration-200 active:translate-y-px w-full sm:w-auto shadow-[0_1px_2px_rgba(0,0,0,0.18)] hover:shadow-[0_8px_20px_-10px_rgba(0,0,0,0.5)]"
+              className="group inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-xl text-[14.5px] font-semibold bg-accent-brand text-white hover:bg-[#94471f] transition-[background-color,transform,box-shadow] duration-200 active:translate-y-px w-full sm:w-auto shadow-[0_1px_2px_rgba(0,0,0,0.18)] hover:shadow-[0_8px_20px_-10px_rgba(0,0,0,0.5)]"
             >
               {data.buttonText}
               <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />

@@ -33,10 +33,10 @@ export default function PageHeader({
   children?: ReactNode
 }) {
   return (
-    <section className="relative border-b border-paper-line bg-paper">
+    <section className="relative border-b border-line-dark bg-ink">
       <div className="mx-auto max-w-6xl px-5 pb-10 pt-10 sm:px-8 md:pb-14 md:pt-14 lg:px-10">
         <p className="eyebrow mb-4">{eyebrow}</p>
-        <h1 className="display mt-4 max-w-[20ch] text-[34px] text-ink sm:text-[46px] lg:text-[56px]">
+        <h1 className="display mt-4 max-w-[20ch] text-[34px] text-paper sm:text-[46px] lg:text-[56px]">
           {title}
           {dim && (
             <>
@@ -46,7 +46,7 @@ export default function PageHeader({
           )}
         </h1>
         {description && (
-          <p className="mt-4 max-w-[62ch] text-[14px] leading-relaxed text-body md:text-[16px]">
+          <p className="mt-4 max-w-[62ch] text-[14px] leading-relaxed text-body-dark md:text-[16px]">
             {description}
           </p>
         )}
@@ -54,7 +54,6 @@ export default function PageHeader({
       </div>
       {/* Garis ukur di batas bawah kepala halaman: menyambung kepala halaman
           dengan bahasa gambar teknik yang sama seperti di beranda. */}
-      <div className="absolute inset-x-0 bottom-0 rule-ticks" aria-hidden="true" />
     </section>
   )
 }

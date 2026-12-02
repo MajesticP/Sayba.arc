@@ -20,7 +20,7 @@ export default function FaqAccordion({
   if (items.length === 0) return null
 
   return (
-    <div className="divide-y divide-paper-line border-y border-paper-line">
+    <div className="divide-y divide-line-dark border-y border-line-dark">
       {items.map((faq, i) => {
         const isOpen = open === i
         return (
@@ -31,18 +31,18 @@ export default function FaqAccordion({
               aria-expanded={isOpen}
               className="flex w-full items-start justify-between gap-4 py-4 text-left transition-colors hover:text-accent-text"
             >
-              <span className="text-[14px] font-semibold leading-snug text-ink md:text-[15px]">
+              <span className="text-[14px] font-semibold leading-snug text-paper md:text-[15px]">
                 {faq.question}
               </span>
               <ChevronDown
                 className={`mt-0.5 h-4 w-4 shrink-0 transition-transform duration-300 ${
-                  isOpen ? "rotate-180 text-accent-text" : "text-muted-brand"
+                  isOpen ? "rotate-180 text-accent-text" : "text-muted-dark"
                 }`}
                 aria-hidden="true"
               />
             </button>
             {isOpen && (
-              <p className="pb-4 pr-8 text-[13.5px] leading-relaxed text-body md:text-[14px]">
+              <p className="pb-4 pr-8 text-[13.5px] leading-relaxed text-body-dark md:text-[14px]">
                 {faq.answer}
               </p>
             )}
