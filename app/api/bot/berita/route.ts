@@ -4,11 +4,15 @@ import { revalidatePath } from "next/cache"
 import { z } from "zod"
 import { supabaseAdmin } from "@/lib/supabase-admin"
 import { ambilGambarSumber } from "@/lib/ambil-gambar"
+import { simpanGambarUtama } from "@/lib/simpan-gambar"
 
 // Endpoint mesin untuk automation berita (Qoder Cloud / cron eksternal).
 // Dipisahkan dari /api/admin/berita karena tidak memakai sesi admin:
 // autentikasinya token khusus yang HANYA boleh membuat artikel.
 export const runtime = "nodejs"
+// Unduh gambar + kompresi WebP bisa beberapa detik; beri ruang lebih dari
+// batas bawaan function.
+export const maxDuration = 60
 
 // Supabase JS v2.104+ perlu PostgrestVersion di Database type. Sama seperti
 // route admin, kita cast client untuk melewati batasan generic.
@@ -161,6 +165,14 @@ export async function POST(req: NextRequest) {
     const muat = Math.max(0, MAX_GAMBAR_PER_ARTIKEL - hitungGambar(body, imageUrl))
     const pakai = dariSumber.isi.slice(0, Math.min(butuh, muat))
     if (pakai.length > 0) body = sisipkanGambar(body, pakai)
+  }
+
+  // Gambar utama disalin ke Storage: diunduh, dikompres WebP di bawah 100 KB,
+  // lalu URL publiknya yang disimpan. Bila gagal, URL asli dipertahankan
+  // supaya artikel tetap bergambar.
+  if (imageUrl) {
+    const tersimpan = await simpanGambarUtama(imageUrl)
+    if (tersimpan) imageUrl = tersimpan
   }
 
   // Batas kiriman per 24 jam supaya salah prompt tidak membanjiri situs.
