@@ -3,6 +3,7 @@ import { timingSafeEqual } from "crypto"
 import { revalidatePath } from "next/cache"
 import { z } from "zod"
 import { supabaseAdmin } from "@/lib/supabase-admin"
+import { ambilGambarSumber } from "@/lib/ambil-gambar"
 
 // Endpoint mesin untuk automation berita (Qoder Cloud / cron eksternal).
 // Dipisahkan dari /api/admin/berita karena tidak memakai sesi admin:
@@ -35,7 +36,7 @@ const Payload = z.object({
   image_url: urlGambar.optional(),
 })
 
-function hitungGambar(body: string, imageUrl?: string): number {
+function hitungGambar(body: string, imageUrl?: string | null): number {
   const markdown = body.match(/!\[[^\]]*\]\([^)]+\)/g)?.length ?? 0
   const urlMentah = body
     .split("\n")
@@ -67,11 +68,56 @@ function authorized(req: NextRequest): boolean {
 
 function excerptFallback(body: string): string {
   return body
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/[*_>`]/g, "")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 180)
+}
+
+function hitungGambarBody(body: string): number {
+  const markdown = body.match(/!\[[^\]]*\]\([^)]+\)/g)?.length ?? 0
+  const urlMentah = body
+    .split("\n")
+    .filter((l) => /^https?:\/\/\S+\.(png|jpe?g|gif|webp|avif)(\?\S*)?$/i.test(l.trim()))
+    .length
+  return markdown + urlMentah
+}
+
+/**
+ * Sisipkan gambar isi pada posisi yang wajar: satu setelah paragraf pembuka,
+ * satu setelah subjudul pertama. Tanpa posisi yang wajar, gambar menumpuk di
+ * akhir artikel dan terlihat seperti lampiran, bukan bagian tulisan.
+ */
+function sisipkanGambar(body: string, urls: string[]): string {
+  if (urls.length === 0) return body
+  const blok = body
+    .split(/\n{2,}/)
+    .map((b) => b.trim())
+    .filter(Boolean)
+
+  const indeksSubjudul = blok.findIndex((b) => /^##\s/.test(b))
+  const hasil: string[] = []
+  let dipasang = 0
+
+  for (let i = 0; i < blok.length; i++) {
+    hasil.push(blok[i])
+    const tempat =
+      (dipasang === 0 && i === 0) ||
+      (dipasang === 1 && indeksSubjudul >= 0 && i === indeksSubjudul)
+    if (tempat && dipasang < urls.length) {
+      hasil.push(`![Ilustrasi](${urls[dipasang]})`)
+      dipasang++
+    }
+  }
+
+  while (dipasang < urls.length) {
+    hasil.push(`![Ilustrasi](${urls[dipasang]})`)
+    dipasang++
+  }
+
+  return hasil.join("\n\n")
 }
 
 export async function POST(req: NextRequest) {
@@ -101,6 +147,20 @@ export async function POST(req: NextRequest) {
       { error: `Maksimal ${MAX_GAMBAR_PER_ARTIKEL} gambar per artikel (utama + isi). Diterima ${jumlahGambar}.` },
       { status: 422 },
     )
+  }
+
+  // Jaring pengaman gambar: bila pengirim tidak menyertakan gambar utama atau
+  // gambar isi, server membaca halaman sumber sendiri. Kegagalan di sini tidak
+  // pernah menggagalkan penerbitan.
+  let body = input.body
+  let imageUrl = input.image_url ?? null
+  if ((!imageUrl || hitungGambarBody(body) < 2) && input.source_url) {
+    const dariSumber = await ambilGambarSumber(input.source_url)
+    if (!imageUrl && dariSumber.utama) imageUrl = dariSumber.utama
+    const butuh = Math.max(0, 2 - hitungGambarBody(body))
+    const muat = Math.max(0, MAX_GAMBAR_PER_ARTIKEL - hitungGambar(body, imageUrl))
+    const pakai = dariSumber.isi.slice(0, Math.min(butuh, muat))
+    if (pakai.length > 0) body = sisipkanGambar(body, pakai)
   }
 
   // Batas kiriman per 24 jam supaya salah prompt tidak membanjiri situs.
@@ -153,9 +213,9 @@ export async function POST(req: NextRequest) {
       slug,
       excerpt,
       category: input.category,
-      image_url: input.image_url ?? null,
+      image_url: imageUrl,
       author: "Redaksi SAYBA ARC",
-      body: input.body,
+      body,
       published_at: today,
       read_minutes: readMinutes,
       views: 0,
