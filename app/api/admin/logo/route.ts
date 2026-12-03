@@ -1,0 +1,58 @@
+import { NextRequest, NextResponse } from "next/server"
+import { supabaseAdmin } from "@/lib/supabase-admin"
+import { requireAdmin } from "@/lib/admin-auth"
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const db = supabaseAdmin as any
+
+export async function GET() {
+  const { user, unauthorized } = await requireAdmin()
+  if (!user) return unauthorized()
+
+  const { data, error } = await supabaseAdmin
+    .from("logo_loop")
+    .select("*")
+    .order("sort_order", { ascending: true })
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  return NextResponse.json(data)
+}
+
+export async function POST(req: NextRequest) {
+  const { user, unauthorized } = await requireAdmin()
+  if (!user) return unauthorized()
+
+  const payload = await req.json()
+  const { data, error } = await supabaseAdmin.from("logo_loop").insert(payload).select().maybeSingle()
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (!data) return NextResponse.json({ error: "Insert did not return a record" }, { status: 500 })
+  return NextResponse.json(data, { status: 201 })
+}
+
+export async function PUT(req: NextRequest) {
+  const { user, unauthorized } = await requireAdmin()
+  if (!user) return unauthorized()
+
+  const id = req.nextUrl.searchParams.get("id")
+  if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 })
+
+  const payload = await req.json()
+  const { data, error } = await db.from("logo_loop").update(payload).eq("id", id).select().maybeSingle()
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (!data) return NextResponse.json({ error: "Record not found or no changes made" }, { status: 404 })
+  return NextResponse.json(data)
+}
+
+export async function DELETE(req: NextRequest) {
+  const { user, unauthorized } = await requireAdmin()
+  if (!user) return unauthorized()
+
+  const id = req.nextUrl.searchParams.get("id")
+  if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 })
+
+  const { error } = await supabaseAdmin.from("logo_loop").delete().eq("id", id)
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  return new NextResponse(null, { status: 204 })
+}

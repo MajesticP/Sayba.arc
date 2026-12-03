@@ -10,6 +10,7 @@ import { getKategori, resolveKategori } from "@/lib/kategori"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import ViewCounter from "@/components/view-counter"
+import ArticleActions from "@/components/article-actions"
 import IsiArtikel from "@/components/isi-artikel"
 import { generateBreadcrumbSchema } from "@/lib/structured-data"
 import { buildSeoMetadata, gdriveToProxy } from "@/lib/seo"
@@ -215,6 +216,10 @@ export default async function BeritaDetailPage({ params }: PageProps) {
                 <span>{formatNewsDate(article.published_at)}</span>
                 <span aria-hidden="true" className="text-paper-line">·</span>
                 <span>{article.read_minutes} menit baca</span>
+              </div>
+
+              <div className="mt-5">
+                <ArticleActions title={article.title} url={`https://sayba.id/berita/${article.slug}`} views={article.views} />
               </div>
             </div>
 

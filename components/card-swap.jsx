@@ -1,5 +1,7 @@
 'use client';
 
+import { ArrowUpRight } from 'lucide-react';
+
 import {
   Children,
   forwardRef,
@@ -120,7 +122,7 @@ const ItemCard = ({ item }) => (
           {item.href && (
             <a className="card-swap-cta" href={item.href}>
               {item.cta ?? 'Lihat'}
-              <span aria-hidden="true">↗</span>
+              <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
             </a>
           )}
         </div>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState, useCallback, useRef, useId } from "react"
-import type { Portfolio, PortfolioInsert, Layanan, Informasi, Berita, PromoBanner, ContentBlock, LayananFAQ, ProcessStep, KategoriScope } from "@/lib/database.types"
+import type { Portfolio, PortfolioInsert, Layanan, Informasi, Berita, PromoBanner, LogoLoopItem, ContentBlock, LayananFAQ, ProcessStep, KategoriScope } from "@/lib/database.types"
 import { LAYANAN_DEPTS as DEFAULT_DEPTS, type LayananDept } from "@/lib/layanan-config"
 import { LayoutGrid, Layers, Settings, Plus, Pencil, Trash2, RefreshCw, Search, X, Save, ChevronDown, ChevronUp, ExternalLink, Map, CheckCircle, AlertCircle, Loader2, Tag, Users, ImageIcon, Menu, Newspaper, GalleryHorizontalEnd, ListOrdered, Heading, AlignLeft, ImagePlus, Info, AlertTriangle, Star, Wand2 } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -28,7 +28,7 @@ function slugifyTitle(input: string): string {
 // (tabel `kategori`, lewat /api/admin/kategori, mencakup tiga modul).
 
 // ── Types ──────────────────────────────────────────────────────────────────
-type Tab = "portfolio" | "layanan" | "informasi" | "kategori" | "berita" | "promo"
+type Tab = "portfolio" | "layanan" | "informasi" | "kategori" | "berita" | "promo" | "logo"
 
 /**
  * Satu kategori terpusat (tabel `kategori`). Kolom `scope` menentukan modul
@@ -110,6 +110,7 @@ function tabIcon(t: Tab, size = 14) {
   if (t === "kategori") return <Tag size={size} />
   if (t === "berita") return <Newspaper size={size} />
   if (t === "promo") return <GalleryHorizontalEnd size={size} />
+  if (t === "logo") return <ImageIcon size={size} />
   return <Settings size={size} />
 }
 function tabLabel(t: Tab) {
@@ -119,6 +120,7 @@ function tabLabel(t: Tab) {
   if (t === "kategori") return "Kategori"
   if (t === "berita") return "Berita"
   if (t === "promo") return "Produk"
+  if (t === "logo") return "Logo"
   return "Pengaturan"
 }
 
@@ -155,6 +157,7 @@ export default function AdminDashboard() {
   const [informasiData, setInformasiData] = useState<Informasi[]>([])
   const [beritaData, setBeritaData] = useState<Berita[]>([])
   const [promoData, setPromoData] = useState<PromoBanner[]>([])
+  const [logoData, setLogoData] = useState<LogoLoopItem[]>([])
   const [kategoriData, setKategoriData] = useState<KategoriRow[]>([])
 
   // Penyaring kategori per modul. Dipakai form Layanan, Berita, dan Informasi
@@ -172,6 +175,7 @@ export default function AdminDashboard() {
   const [loadingI, setLoadingI] = useState(true)
   const [loadingB, setLoadingB] = useState(true)
   const [loadingPm, setLoadingPm] = useState(true)
+  const [loadingLg, setLoadingLg] = useState(true)
   const [loadingK, setLoadingK] = useState(true)
 
   const [toasts, setToasts] = useState<Toast[]>([])
@@ -187,6 +191,8 @@ export default function AdminDashboard() {
   const [brEdit, setBrEdit] = useState<Berita | null>(null)
   const [pmModal, setPmModal] = useState(false)
   const [pmEdit, setPmEdit] = useState<PromoBanner | null>(null)
+  const [lgModal, setLgModal] = useState(false)
+  const [lgEdit, setLgEdit] = useState<LogoLoopItem | null>(null)
   // `table` bisa "tipe" untuk departemen: datanya di tabel layanan_depts,
   // bukan salah satu dari tabel konten biasa.
   const [deleteTarget, setDeleteTarget] = useState<{ table: Tab | "tipe"; id: string; name: string; scope?: KategoriScope } | null>(null)
@@ -238,6 +244,14 @@ export default function AdminDashboard() {
     setLoadingPm(false)
   }, [showToast])
 
+  const fetchLogo = useCallback(async () => {
+    setLoadingLg(true)
+    const res = await fetch("/api/admin/logo")
+    if (!res.ok) showToast("Gagal memuat logo", "error")
+    else setLogoData(await res.json())
+    setLoadingLg(false)
+  }, [showToast])
+
   // Kategori terpusat: satu endpoint melayani Layanan, Berita, dan Informasi.
   // Data disimpan lengkap lalu disaring per scope saat dipakai.
   const fetchKategori = useCallback(async () => {
@@ -248,7 +262,7 @@ export default function AdminDashboard() {
     setLoadingK(false)
   }, [showToast])
 
-  useEffect(() => { fetchDepts(); fetchPortfolio(); fetchLayanan(); fetchInformasi(); fetchKategori(); fetchBerita(); fetchPromo() }, [fetchDepts, fetchPortfolio, fetchLayanan, fetchInformasi, fetchKategori, fetchBerita, fetchPromo])
+  useEffect(() => { fetchDepts(); fetchPortfolio(); fetchLayanan(); fetchInformasi(); fetchKategori(); fetchBerita(); fetchPromo(); fetchLogo() }, [fetchDepts, fetchPortfolio, fetchLayanan, fetchInformasi, fetchKategori, fetchBerita, fetchPromo, fetchLogo])
 
   const filteredPortfolio = portfolioData.filter(p => {
     const matchDept = deptFilter === "semua" || p.dept === deptFilter
@@ -319,7 +333,8 @@ export default function AdminDashboard() {
       else if (target.table === "informasi") fetchInformasi()
       else if (target.table === "kategori") fetchKategori()
       else if (target.table === "berita") fetchBerita()
-      else fetchPromo()
+      else if (target.table === "promo") fetchPromo()
+      else fetchLogo()
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Delete gagal", "error")
     } finally { setDeleting(false) }
@@ -329,6 +344,7 @@ export default function AdminDashboard() {
     setTab(t); setDeptFilter("semua"); setSearch(""); setShowSearch(false); setSidebarOpen(false)
     if (t === "berita") fetchBerita()
     else if (t === "promo") fetchPromo()
+    else if (t === "logo") fetchLogo()
     else if (t === "kategori") fetchKategori()
   }
 
@@ -344,9 +360,10 @@ export default function AdminDashboard() {
     else if (tab === "kategori") { setKatEdit(null); setKatModal(true) }
     else if (tab === "berita") { setBrEdit(null); setBrModal(true) }
     else if (tab === "promo") { setPmEdit(null); setPmModal(true) }
+    else if (tab === "logo") { setLgEdit(null); setLgModal(true) }
   }
 
-  const isLoading = (tab === "portfolio" && loadingP) || (tab === "layanan" && loadingL) || (tab === "informasi" && loadingI) || (tab === "kategori" && loadingK) || (tab === "berita" && loadingB) || (tab === "promo" && loadingPm)
+  const isLoading = (tab === "portfolio" && loadingP) || (tab === "layanan" && loadingL) || (tab === "informasi" && loadingI) || (tab === "kategori" && loadingK) || (tab === "berita" && loadingB) || (tab === "promo" && loadingPm) || (tab === "logo" && loadingLg)
 
   return (
     <div className="min-h-screen bg-ink text-white font-sans">
@@ -379,7 +396,7 @@ export default function AdminDashboard() {
         {/* Nav */}
         <nav className="flex-1 py-3 px-2.5 space-y-0.5 overflow-y-auto">
           <p className="text-[9px] font-bold uppercase tracking-widest text-white/70 px-2 mb-2">Menu</p>
-          {(["portfolio", "layanan", "informasi", "kategori", "berita", "promo"] as Tab[]).map(t => (
+          {(["portfolio", "layanan", "informasi", "kategori", "berita", "promo", "logo"] as Tab[]).map(t => (
             <button
               key={t}
               onClick={() => switchTab(t)}
@@ -391,7 +408,7 @@ export default function AdminDashboard() {
               {tabIcon(t, 13)}
               {tabLabel(t)}
               <span className={cn("ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-md", tab === t ? "bg-paper/20 text-paper" : "bg-white/[0.06] text-white/70")}>
-                {t === "portfolio" ? portfolioData.length : t === "layanan" ? layananData.length : t === "informasi" ? informasiData.length : t === "kategori" ? kategoriData.length : t === "berita" ? beritaData.length : promoData.length}
+                {t === "portfolio" ? portfolioData.length : t === "layanan" ? layananData.length : t === "informasi" ? informasiData.length : t === "kategori" ? kategoriData.length : t === "berita" ? beritaData.length : t === "logo" ? logoData.length : promoData.length}
               </span>
             </button>
           ))}
@@ -573,10 +590,11 @@ export default function AdminDashboard() {
                         ? "Daftar Bidang"
                         : `Kategori ${KATEGORI_SCOPES.find(x => x.value === katScope)?.label ?? ""}`)
                   : tab === "berita" ? "Daftar Berita"
+                  : tab === "logo" ? "Logo Loop Beranda"
                   : "Koleksi Produk Beranda"}
               </p>
               <span className="text-[10.5px] text-white/70 flex-shrink-0">
-                {tab === "portfolio" ? filteredPortfolio.length : tab === "layanan" ? filteredLayanan.length : tab === "informasi" ? filteredInformasi.length : tab === "kategori" ? filteredKategori.length : tab === "berita" ? filteredBerita.length : promoData.length} item
+                {tab === "portfolio" ? filteredPortfolio.length : tab === "layanan" ? filteredLayanan.length : tab === "informasi" ? filteredInformasi.length : tab === "kategori" ? filteredKategori.length : tab === "berita" ? filteredBerita.length : tab === "logo" ? logoData.length : promoData.length} item
               </span>
             </div>
 
@@ -631,6 +649,12 @@ export default function AdminDashboard() {
                 onEdit={b => { setPmEdit(b); setPmModal(true) }}
                 onDelete={b => { const t = { table: "promo" as Tab, id: b.id, name: b.alt }; deleteRef.current = t; setDeleteTarget(t) }}
               />
+            ) : tab === "logo" ? (
+              <LogoTable
+                data={logoData} loading={loadingLg}
+                onEdit={b => { setLgEdit(b); setLgModal(true) }}
+                onDelete={b => { const t = { table: "logo" as Tab, id: b.id, name: b.name }; deleteRef.current = t; setDeleteTarget(t) }}
+              />
             ) : null}
           </div>
         </main>
@@ -638,7 +662,7 @@ export default function AdminDashboard() {
 
       {/* ── MOBILE BOTTOM NAV ──────────────────────────────────── */}
       <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-ink-800 border-t border-white/[0.07] flex z-30 safe-area-pb">
-        {(["portfolio", "layanan", "informasi", "kategori", "berita", "promo"] as Tab[]).map(t => (
+        {(["portfolio", "layanan", "informasi", "kategori", "berita", "promo", "logo"] as Tab[]).map(t => (
           <button
             key={t}
             onClick={() => switchTab(t)}
@@ -668,6 +692,9 @@ export default function AdminDashboard() {
         onError={showToast} />
       <PromoModal open={pmModal} initial={pmEdit} nextOrder={promoData.length + 1} onClose={() => setPmModal(false)}
         onSaved={() => { setPmModal(false); fetchPromo(); showToast(pmEdit ? "Produk diperbarui" : "Produk ditambahkan") }}
+        onError={showToast} />
+      <LogoModal open={lgModal} initial={lgEdit} nextOrder={logoData.length + 1} onClose={() => setLgModal(false)}
+        onSaved={() => { setLgModal(false); fetchLogo(); showToast(lgEdit ? "Logo diperbarui" : "Logo ditambahkan") }}
         onError={showToast} />
       <DepartemenModal open={deptModal} initial={deptEdit}
         onClose={() => setDeptModal(false)}
@@ -1811,7 +1838,7 @@ async function deleteMediaFile(url: string) {
 }
 
 function ImageUploadField({ value, onChange, folder, label = "Gambar (JPG/PNG/WebP/GIF/SVG)", onTrackChange }: {
-  value: string; onChange: (v: string) => void; folder: "informasi" | "layanan" | "portfolio" | "berita" | "promo"; label?: string
+  value: string; onChange: (v: string) => void; folder: "informasi" | "layanan" | "portfolio" | "berita" | "promo" | "logo"; label?: string
   // Reports (oldUrl, newUrl) whenever the field's value changes, so the
   // parent modal can decide when it's actually safe to delete the old file
   // (only after the record is saved, never on a cancelled edit).
@@ -2999,6 +3026,169 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
         <p className="text-[10.5px] text-white/70 -mt-1.5 leading-relaxed">
           Tombol muncul di dalam kartu produk. Kalau tujuan dikosongkan, tombol mengarah ke halaman layanan.
         </p>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Field label="Urutan Tampil" hint="Angka kecil tampil lebih dulu">
+            <input type="number" min={1} value={form.sort_order} onChange={e => set("sort_order", e.target.value)}
+              className="w-full bg-ink-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-paper/40 transition-colors" />
+          </Field>
+          <Field label="Status">
+            <Select value={form.status} onChange={v => set("status", v)} options={[{ value: "active", label: "Active" }, { value: "draft", label: "Draft" }]} />
+          </Field>
+        </div>
+      </div>
+      <ModalFooter>
+        <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/60 border border-white/[0.08] hover:text-white/70 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-brand transition-all disabled:opacity-50">
+          {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
+          {saving ? "Menyimpan…" : "Simpan"}
+        </button>
+      </ModalFooter>
+    </Modal>
+  )
+}
+
+// ── Logo Loop Table ────────────────────────────────────────────────────────
+function LogoTable({ data, loading, onEdit, onDelete }: {
+  data: LogoLoopItem[]; loading: boolean
+  onEdit: (b: LogoLoopItem) => void; onDelete: (b: LogoLoopItem) => void
+}) {
+  if (loading) return <TableLoading />
+  if (!data.length) return <TableEmpty label="logo" />
+  return (
+    <>
+      <div className="hidden lg:block overflow-x-auto">
+        <table className="w-full">
+          <thead>
+            <tr className="border-b border-white/[0.05]">
+              {["Urutan", "Logo", "Nama", "Tautan", "Status", "Aksi"].map(h => (
+                <th key={h} className="text-left text-[9.5px] font-bold uppercase tracking-widest text-white/70 px-4 py-2.5">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {data.map(b => (
+              <tr key={b.id} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors group">
+                <td className="px-4 py-3"><span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-ink-700 border border-white/[0.07] text-[11px] font-bold text-white/70">{b.sort_order}</span></td>
+                <td className="px-4 py-3">
+                  <div className="w-16 h-8 rounded-lg overflow-hidden border border-white/[0.07] bg-ink-700 flex items-center justify-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={gdriveToImg(b.image_url)} alt={b.name} className="max-h-6 max-w-14 object-contain" onError={e => { (e.target as HTMLImageElement).style.display = "none" }} />
+                  </div>
+                </td>
+                <td className="px-4 py-3"><p className="text-[13px] font-medium text-white truncate max-w-[220px]">{b.name}</p></td>
+                <td className="px-4 py-3">
+                  {b.href ? <code className="block text-[10.5px] text-white/70 max-w-[220px] truncate">{b.href}</code> : <span className="text-[10.5px] text-white/70 italic">Tanpa tautan</span>}
+                </td>
+                <td className="px-4 py-3"><StatusBadge status={b.status} /></td>
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
+                    <button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="lg:hidden">
+        {data.map(b => (
+          <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
+            <p className="text-[13px] font-medium text-white truncate">{b.name}</p>
+            <p className="text-[10.5px] text-white/70 mt-0.5 line-clamp-1">{b.href || "Tanpa tautan"}</p>
+            <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
+              <span className="text-[10px] text-white/60">Urutan {b.sort_order}</span>
+              <StatusBadge status={b.status} />
+            </div>
+          </CardRow>
+        ))}
+      </div>
+    </>
+  )
+}
+
+// ── Logo Loop Modal ────────────────────────────────────────────────────────
+function LogoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
+  open: boolean; initial: LogoLoopItem | null; nextOrder: number
+  onClose: () => void; onSaved: () => void; onError: (msg: string, t: "error") => void
+}) {
+  const blank = { name: "", image_url: "", href: "", sort_order: nextOrder, status: "active" as "active" | "draft" }
+  const [form, setForm] = useState(blank)
+  const [saving, setSaving] = useState(false)
+  const stagedUploads = useRef<Set<string>>(new Set())
+  const replacedUrls = useRef<Set<string>>(new Set())
+  const trackImageChange = (oldUrl: string, newUrl: string) => {
+    if (oldUrl) replacedUrls.current.add(oldUrl)
+    if (newUrl) stagedUploads.current.add(newUrl)
+  }
+
+  useEffect(() => {
+    if (!open) return
+    stagedUploads.current.clear()
+    replacedUrls.current.clear()
+    if (initial) {
+      setForm({
+        name: initial.name, image_url: initial.image_url,
+        href: initial.href ?? "", sort_order: initial.sort_order, status: initial.status,
+      })
+    } else { setForm({ ...blank, sort_order: nextOrder }) }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, initial, nextOrder])
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const set = (k: string, v: any) => setForm(f => ({ ...f, [k]: v }))
+
+  const handleClose = () => {
+    stagedUploads.current.forEach(deleteMediaFile)
+    stagedUploads.current.clear()
+    replacedUrls.current.clear()
+    onClose()
+  }
+
+  const handleSubmit = async () => {
+    if (!form.image_url) { onError("Logo wajib diisi", "error"); return }
+    if (!form.name.trim()) { onError("Nama logo wajib diisi", "error"); return }
+    const href = form.href.trim()
+    if (href && !/^(https?:\/\/|\/)/i.test(href)) {
+      onError("Tautan harus alamat lengkap (https://...) atau halaman dalam situs (/services)", "error"); return
+    }
+    setSaving(true)
+    const payload = {
+      name: form.name.trim(),
+      image_url: form.image_url,
+      href: href || null,
+      sort_order: Number(form.sort_order) || 1,
+      status: form.status,
+    }
+    const res = initial
+      ? await fetch(`/api/admin/logo?id=${initial.id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      : await fetch("/api/admin/logo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+    setSaving(false)
+    if (!res.ok) { onError((await res.json()).error ?? "Save failed", "error"); return }
+    const toDelete = [...replacedUrls.current, ...stagedUploads.current].filter(u => u !== payload.image_url)
+    toDelete.forEach(deleteMediaFile)
+    stagedUploads.current.clear()
+    replacedUrls.current.clear()
+    onSaved()
+  }
+
+  return (
+    <Modal open={open} onClose={handleClose} maxW="max-w-lg">
+      <ModalHeader icon={<ImageIcon size={15} className="text-paper" />} iconBg="bg-paper/10" title={initial ? "Edit Logo" : "Tambah Logo"} onClose={handleClose} />
+      <div className="px-4 py-4 space-y-3.5 overflow-y-auto max-h-[75vh]">
+        <ImageUploadField value={form.image_url} onChange={v => set("image_url", v)} onTrackChange={trackImageChange} folder="logo" label="Logo (PNG/SVG/WebP)" />
+        <p className="text-[10.5px] text-white/70 -mt-1.5 leading-relaxed">
+          Logo tampil setinggi 40 px di garis berjalan pada hero. Pakai PNG atau SVG dengan latar transparan.
+        </p>
+
+        <Field label="Nama Logo" hint="Tampil sebagai tooltip saat logo disentuh">
+          <Input value={form.name} onChange={v => set("name", v)} placeholder="Geofold" />
+        </Field>
+
+        <Field label="Tautan Langsung" hint="Dibuka saat logo diklik, boleh dibiarkan kosong">
+          <Input value={form.href} onChange={v => set("href", v)} placeholder="https://geofold.sayba.id" />
+        </Field>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Urutan Tampil" hint="Angka kecil tampil lebih dulu">

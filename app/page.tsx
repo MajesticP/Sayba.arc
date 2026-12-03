@@ -9,7 +9,7 @@ import About from "@/components/about"
 import CTA from "@/components/cta"
 import Footer from "@/components/footer"
 import { supabase } from "@/lib/supabase"
-import type { PromoBanner, Berita, Informasi } from "@/lib/database.types"
+import type { PromoBanner, Berita, Informasi, LogoLoopItem } from "@/lib/database.types"
 import { getKategori, kategoriDariDokumen } from "@/lib/kategori"
 import { generateOrganizationSchema, generateLocalBusinessSchema } from "@/lib/structured-data"
 
@@ -73,10 +73,15 @@ async function ambilBeritaBeranda(): Promise<{ data: Berita[] | null; error: { m
 export default async function Home() {
   // Urutan section di beranda: Hero (dengan galeri), Layanan, Informasi, Berita.
   // Semua data diambil paralel supaya waktu render tidak menumpuk.
-  const [promoRes, beritaRes, informasiRes, kategoriInformasi, kategoriBerita] =
+  const [promoRes, logoRes, beritaRes, informasiRes, kategoriInformasi, kategoriBerita] =
     await Promise.all([
     supabase
       .from("promo_banner")
+      .select("*")
+      .eq("status", "active")
+      .order("sort_order", { ascending: true }),
+    supabase
+      .from("logo_loop")
       .select("*")
       .eq("status", "active")
       .order("sort_order", { ascending: true }),
@@ -101,6 +106,7 @@ export default async function Home() {
   if (informasiRes.error) console.error("Error fetching informasi:", informasiRes.error.message)
 
   const promoBanners: PromoBanner[] = promoRes.data ?? []
+  const logoLoop = (logoRes.data ?? []) as LogoLoopItem[]
   const beritaTerbaru = (beritaRes.data ?? []) as Berita[]
   const informasiTerbaru = (informasiRes.data ?? []) as Informasi[]
 
@@ -145,7 +151,7 @@ export default async function Home() {
 
           Efek tidak dipasang di Layanan dan Informasi karena keduanya dibaca
           untuk mengambil keputusan; gerak di sana hanya memperlambat. */}
-      <Hero data={hero} items={promoBanners} />
+      <Hero data={hero} items={promoBanners} logos={logoLoop} />
       <ProcessPinned />
       <InformasiHighlight articles={informasiTerbaru} kategori={kategoriInfo} />
       <NewsGrid articles={beritaTerbaru} kategori={kategoriBeritaList} />

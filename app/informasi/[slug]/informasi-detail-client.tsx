@@ -10,16 +10,15 @@ import {
   BookOpen,
   Check,
   ChevronRight,
-  Clock,
-  Eye,
+  Clock,
   FileText,
-  Link2,
   ListOrdered,
   MessageSquare,
   Tag,
 } from "lucide-react"
 import PageTransition from "@/components/page-transition"
 import IsiArtikel from "@/components/isi-artikel"
+import ArticleActions from "@/components/article-actions"
 import type { Informasi } from "@/lib/database.types"
 import { formatInformasiDate } from "@/lib/informasi-data"
 import { resolveKategori, type KategoriItem } from "@/lib/kategori"
@@ -184,31 +183,9 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                       <Clock className="h-3 w-3" aria-hidden="true" />
                       {article.read_minutes} menit baca
                     </span>
-                    <span aria-hidden="true" className="text-paper-line">·</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Eye className="h-3 w-3" aria-hidden="true" />
-                      {article.views.toLocaleString("id-ID")}
-                    </span>
                   </div>
 
                   <div className="flex shrink-0 items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={copyLink}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line-dark px-3 text-[12px] font-semibold text-paper transition-colors hover:border-accent-brand hover:text-accent-text"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                          Tersalin
-                        </>
-                      ) : (
-                        <>
-                          <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-                          Salin tautan
-                        </>
-                      )}
-                    </button>
                     <Link
                       href="/informasi"
                       className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line-dark px-3 text-[12px] font-semibold text-paper transition-colors hover:border-accent-brand hover:text-accent-text"
@@ -217,6 +194,10 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                       Semua
                     </Link>
                   </div>
+                </div>
+
+                <div className="mt-4">
+                  <ArticleActions title={article.title} url={`https://sayba.id/informasi/${article.slug}`} views={article.views} />
                 </div>
               </div>
 

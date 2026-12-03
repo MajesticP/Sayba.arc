@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Sembunyikan tombol indikator dev Next.js (lingkaran N) agar tidak terbaca sebagai logo situs.
+  devIndicators: false,
   // Redirect tautan lama supaya tidak ada pengunjung atau mesin pencari yang
   // mendarat di 404 setelah modul Produk dan Applications digabung.
   async redirects() {

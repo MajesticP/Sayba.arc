@@ -272,6 +272,22 @@ export type Database = {
         }
         Update: Partial<Database["public"]["Tables"]["promo_banner"]["Insert"]>
       }
+      logo_loop: {
+        Row: {
+          id: string
+          name: string
+          image_url: string
+          href: string | null
+          sort_order: number
+          status: "active" | "draft"
+          created_at: string
+        }
+        Insert: Omit<Database["public"]["Tables"]["logo_loop"]["Row"], "id" | "created_at"> & {
+          id?: string
+          created_at?: string
+        }
+        Update: Partial<Database["public"]["Tables"]["logo_loop"]["Insert"]>
+      }
     }
   }
 }
@@ -289,6 +305,7 @@ export type Berita = Database["public"]["Tables"]["berita"]["Row"]
 export type BeritaInsert = Database["public"]["Tables"]["berita"]["Insert"]
 
 export type PromoBanner = Database["public"]["Tables"]["promo_banner"]["Row"]
+export type LogoLoopItem = Database["public"]["Tables"]["logo_loop"]["Row"]
 export type PromoBannerInsert = Database["public"]["Tables"]["promo_banner"]["Insert"]
 
 export type Kategori = Database["public"]["Tables"]["kategori"]["Row"]

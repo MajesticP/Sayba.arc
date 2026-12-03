@@ -5,8 +5,9 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import GridMotion from "@/components/grid-motion"
 import CardSwap from "@/components/card-swap"
+import LogoLoop from "@/components/logo-loop"
 import { isGambarContoh } from "@/lib/image-path"
-import type { PromoBanner } from "@/lib/database.types"
+import type { PromoBanner, LogoLoopItem } from "@/lib/database.types"
 
 interface HeroData {
   title: string
@@ -37,7 +38,7 @@ function gambar(url: string): string {
  *
  * Tanpa pin dan tanpa WebGL.
  */
-export default function Hero({ data, items }: { data: HeroData; items: PromoBanner[] }) {
+export default function Hero({ data, items, logos = [] }: { data: HeroData; items: PromoBanner[]; logos?: LogoLoopItem[] }) {
   const [ringan, setRingan] = useState(false)
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)")
@@ -100,7 +101,7 @@ export default function Hero({ data, items }: { data: HeroData; items: PromoBann
         />
       </div>
 
-      <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-[1280px] grid-cols-1 items-start gap-10 px-5 pb-16 pt-24 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-8 lg:pb-10 lg:pt-[8.5rem]">
+      <div className={`relative z-10 mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-10 px-5 pb-16 pt-24 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-8 lg:pb-10 lg:pt-[8.5rem] ${logos.length > 0 ? "min-h-[calc(100svh-9rem)]" : "min-h-[100svh]"}`}>
         {/* Kiri: teks */}
         <div className="lg:pr-2">
           {data.badge && (
@@ -154,7 +155,7 @@ export default function Hero({ data, items }: { data: HeroData; items: PromoBann
 
         {/* Kanan: tumpukan kartu produk */}
         {sah.length > 0 && (
-          <div className="relative h-[340px] w-full sm:h-[480px]">
+          <div className="relative h-[380px] w-full sm:h-[480px]">
             <CardSwap
               items={sah.map((it) => ({
                 title: it.title ?? it.eyebrow ?? "",
@@ -169,7 +170,7 @@ export default function Hero({ data, items }: { data: HeroData; items: PromoBann
               verticalDistance={ringan ? 32 : 42}
               depth={5}
               skewAmount={0}
-              visibleCards={2}
+              visibleCards={3}
               delay={4000}
               autoplay
               pauseOnHover
@@ -186,6 +187,33 @@ export default function Hero({ data, items }: { data: HeroData; items: PromoBann
           </div>
         )}
       </div>
+
+      {logos.length > 0 && (
+        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-12 pt-6 sm:px-8">
+          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/40">
+            Klien dan mitra
+          </p>
+          <LogoLoop
+            logos={logos.map((l) => ({
+              src: gambar(l.image_url) || l.image_url,
+              alt: l.name,
+              title: l.name,
+              href: l.href ?? undefined,
+            }))}
+            speed={50}
+            direction="left"
+            logoHeight={40}
+            gap={56}
+            labels="hover"
+            muted={0.4}
+            hoverSpeed={0}
+            draggable
+            fadeOut
+            fadeOutWidth={0.1}
+            ariaLabel="Klien dan mitra SAYBA ARC"
+          />
+        </div>
+      )}
     </section>
   )
 }
