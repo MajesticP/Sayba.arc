@@ -3,7 +3,7 @@ import { timingSafeEqual } from "crypto"
 import { revalidatePath } from "next/cache"
 import { z } from "zod"
 import { supabaseAdmin } from "@/lib/supabase-admin"
-import { ambilGambarSumber } from "@/lib/ambil-gambar"
+import { ambilGambarSumber, kunciGambar } from "@/lib/ambil-gambar"
 import { simpanGambarUtama } from "@/lib/simpan-gambar"
 
 // Endpoint mesin untuk automation berita (Qoder Cloud / cron eksternal).
@@ -124,6 +124,33 @@ function sisipkanGambar(body: string, urls: string[]): string {
   return hasil.join("\n\n")
 }
 
+/**
+ * Buang gambar isi yang sebenarnya foto yang sama dengan gambar utama atau
+ * yang muncul dua kali. Pemeriksaan memakai identitas gambar, bukan URL mentah,
+ * karena sumber sering menyajikan foto yang sama lewat host atau ukuran berbeda.
+ */
+function bersihkanGambarBody(body: string, utama: string | null): string {
+  const kunciUtama = utama ? kunciGambar(utama) : null
+  const terpakai = new Set<string>()
+  const hasil: string[] = []
+
+  for (const baris of body.split("\n")) {
+    const t = baris.trim()
+    const markdown = t.match(/^!\[[^\]]*\]\(([^)]+)\)$/)
+    const mentah = /^https?:\/\/\S+$/.test(t) ? t.replace(/[),.;]+$/, "") : null
+    const url = markdown?.[1] ?? mentah
+
+    if (url) {
+      const kunci = kunciGambar(url)
+      if ((kunciUtama && kunci === kunciUtama) || terpakai.has(kunci)) continue
+      terpakai.add(kunci)
+    }
+    hasil.push(baris)
+  }
+
+  return hasil.join("\n")
+}
+
 export async function POST(req: NextRequest) {
   if (!authorized(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -158,9 +185,15 @@ export async function POST(req: NextRequest) {
   // pernah menggagalkan penerbitan.
   let body = input.body
   let imageUrl = input.image_url ?? null
+
+  // Bersihkan duplikat dulu: foto yang sama dengan gambar utama atau foto
+  // kembar di dalam isi dibuang sebelum menghitung kekurangan gambar.
+  body = bersihkanGambarBody(body, imageUrl)
+
   if ((!imageUrl || hitungGambarBody(body) < 2) && input.source_url) {
     const dariSumber = await ambilGambarSumber(input.source_url)
     if (!imageUrl && dariSumber.utama) imageUrl = dariSumber.utama
+    body = bersihkanGambarBody(body, imageUrl)
     const butuh = Math.max(0, 2 - hitungGambarBody(body))
     const muat = Math.max(0, MAX_GAMBAR_PER_ARTIKEL - hitungGambar(body, imageUrl))
     const pakai = dariSumber.isi.slice(0, Math.min(butuh, muat))

@@ -19,10 +19,33 @@ function absolut(src: string, dasar: string): string | null {
   }
 }
 
+/**
+ * Identitas gambar untuk mendeteksi foto yang sama meski URL-nya berbeda.
+ * Sumber sering menyajikan foto yang sama lewat host berbeda atau dengan
+ * segmen ukuran berbeda (1200x800, 270x180). Kunci ini membuang perbedaan itu
+ * supaya foto yang sama tidak tampil dua kali dalam satu artikel.
+ */
+export function kunciGambar(url: string): string {
+  try {
+    const u = new URL(url)
+    const path = decodeURIComponent(u.pathname)
+      .toLowerCase()
+      .replace(/\/\d{2,4}x\d{2,4}\//g, "/")
+      .replace(/[-_]\d{2,4}x\d{2,4}(?=\.)/g, "")
+    return path || url.toLowerCase()
+  } catch {
+    return url.toLowerCase()
+  }
+}
+
 function layak(url: string): boolean {
   if (JUNK.test(url)) return false
   // SVG dan GIF sering ikon animasi kecil, bukan foto berita.
   if (/\.(svg|gif)(\?|$)/i.test(url)) return false
+  // Thumbnail jaringan (mis. /270x180/) biasanya dari blok "artikel lain",
+  // bukan foto di dalam berita. Hanya pakai gambar yang cukup besar.
+  const ukuran = url.match(/\/(\d{2,4})x(\d{2,4})\//)
+  if (ukuran && (Number(ukuran[1]) < 400 || Number(ukuran[2]) < 250)) return false
   return true
 }
 
@@ -47,6 +70,8 @@ function atribut(tag: string, nama: string): string | null {
 
 function ambilGambarIsi(html: string, dasar: string, utama: string | null): string[] {
   const hasil: string[] = []
+  const kunciUtama = utama ? kunciGambar(utama) : null
+  const terpakai = new Set<string>()
   const tags = html.match(/<img\b[^>]*>/gi) ?? []
 
   for (const tag of tags) {
@@ -62,12 +87,15 @@ function ambilGambarIsi(html: string, dasar: string, utama: string | null): stri
       if (!EKSTENSI.test(src) && !/image|photo|img/i.test(src)) continue
       const url = absolut(src, dasar)
       if (!url || !layak(url)) continue
-      if (utama && url === utama) continue
+      const kunci = kunciGambar(url)
+      if (kunciUtama && kunci === kunciUtama) continue
       // Kadang gambar kecil (ikon penulis) punya atribut ukuran; buang yang jelas kecil.
       const w = Number(atribut(tag, "width") ?? 0)
       const h = Number(atribut(tag, "height") ?? 0)
       if ((w && w < 300) || (h && h < 200)) continue
-      if (!hasil.includes(url)) hasil.push(url)
+      if (terpakai.has(kunci)) continue
+      terpakai.add(kunci)
+      hasil.push(url)
       break
     }
     if (hasil.length >= 2) break
