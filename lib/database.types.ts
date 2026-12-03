@@ -242,12 +242,26 @@ export type Database = {
           meta_keywords: string[] | null
           og_image: string | null
           canonical_url: string | null
+          /** URL asal artikel bila dibuat automation dari sumber eksternal. */
+          source_url: string | null
+          source_name: string | null
+          /** Penanda artikel buatan automation (bot). */
+          auto_generated: boolean
+          /** Asal automation, mis. "qoder-cloud". */
+          source: string | null
           created_at: string
         }
-        Insert: Omit<Database["public"]["Tables"]["berita"]["Row"], "id" | "created_at"> & {
+        Insert: Omit<
+          Database["public"]["Tables"]["berita"]["Row"],
+          "id" | "created_at" | "source_url" | "source_name" | "auto_generated" | "source"
+        > & {
           id?: string
           created_at?: string
           featured_order?: number | null
+          source_url?: string | null
+          source_name?: string | null
+          auto_generated?: boolean
+          source?: string | null
         }
         Update: Partial<Database["public"]["Tables"]["berita"]["Insert"]>
       }

@@ -2554,6 +2554,7 @@ function BeritaTable({ data, loading, labelKategori, onEdit, onDelete }: {
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-1.5">
                     {b.featured && <span className="text-[8.5px] font-bold uppercase tracking-widest text-paper bg-paper/10 border border-paper/25 px-1.5 py-0.5 rounded-md flex-shrink-0">Sorotan</span>}
+                    {b.auto_generated && <span title="Dibuat automation" className="text-[8.5px] font-bold uppercase tracking-widest text-white/70 bg-white/[0.06] border border-white/[0.07] px-1.5 py-0.5 rounded-md flex-shrink-0">Bot</span>}
                     <p className="text-[13px] font-medium text-white truncate max-w-[260px]">{b.title}</p>
                   </div>
                   {b.excerpt && <p className="text-[11px] text-white/70 mt-0.5 max-w-[260px] truncate">{b.excerpt}</p>}
@@ -2594,6 +2595,7 @@ function BeritaTable({ data, loading, labelKategori, onEdit, onDelete }: {
             {b.excerpt && <p className="text-[11px] text-white/70 mt-0.5 line-clamp-1">{b.excerpt}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
               {b.featured && <span className="text-[8.5px] font-bold uppercase tracking-widest text-paper bg-paper/10 border border-paper/25 px-1.5 py-0.5 rounded-md">Sorotan</span>}
+              {b.auto_generated && <span className="text-[8.5px] font-bold uppercase tracking-widest text-white/70 bg-white/[0.06] border border-white/[0.07] px-1.5 py-0.5 rounded-md">Bot</span>}
               <span className="text-[10px] text-white/70">{labelKategori(b.category)}</span>
               <StatusBadge status={b.status} />
               <span className="text-[10px] text-white/60">{beritaDateLabel(b.published_at)}</span>
