@@ -14,7 +14,14 @@ export const runtime = "nodejs"
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabaseAdmin as any
 
-const MAX_ARTIKEL_PER_HARI = 4
+const MAX_ARTIKEL_PER_HARI = 6
+const MAX_GAMBAR_PER_ARTIKEL = 3
+
+const urlGambar = z
+  .string()
+  .trim()
+  .max(1000)
+  .refine((v) => /^https?:\/\/\S+$/i.test(v), "URL gambar harus http atau https")
 
 const Payload = z.object({
   title: z.string().trim().min(10).max(160),
@@ -24,7 +31,18 @@ const Payload = z.object({
   tags: z.array(z.string().trim().min(1).max(40)).max(8).optional(),
   source_url: z.string().url().max(1000).optional(),
   source_name: z.string().trim().max(120).optional(),
+  /** Gambar utama (kartu dan kepala artikel). Maksimal 3 gambar per artikel. */
+  image_url: urlGambar.optional(),
 })
+
+function hitungGambar(body: string, imageUrl?: string): number {
+  const markdown = body.match(/!\[[^\]]*\]\([^)]+\)/g)?.length ?? 0
+  const urlMentah = body
+    .split("\n")
+    .filter((l) => /^https?:\/\/\S+\.(png|jpe?g|gif|webp|avif)(\?\S*)?$/i.test(l.trim()))
+    .length
+  return markdown + urlMentah + (imageUrl ? 1 : 0)
+}
 
 function slugify(input: string): string {
   return input
@@ -77,6 +95,14 @@ export async function POST(req: NextRequest) {
   }
   const input = parsed.data
 
+  const jumlahGambar = hitungGambar(input.body, input.image_url)
+  if (jumlahGambar > MAX_GAMBAR_PER_ARTIKEL) {
+    return NextResponse.json(
+      { error: `Maksimal ${MAX_GAMBAR_PER_ARTIKEL} gambar per artikel (utama + isi). Diterima ${jumlahGambar}.` },
+      { status: 422 },
+    )
+  }
+
   // Batas kiriman per 24 jam supaya salah prompt tidak membanjiri situs.
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
   const { count } = await db
@@ -127,7 +153,7 @@ export async function POST(req: NextRequest) {
       slug,
       excerpt,
       category: input.category,
-      image_url: null,
+      image_url: input.image_url ?? null,
       author: "Redaksi SAYBA ARC",
       body: input.body,
       published_at: today,
