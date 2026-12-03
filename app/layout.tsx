@@ -5,7 +5,6 @@ import { headers } from "next/headers"
 import { ogImage } from "@/lib/data"
 import CuttingBoardBackground from "@/components/cutting-board-bg"
 import KartuSorot from "@/components/kartu-sorot"
-import ScrollProgress from "@/components/scroll-progress"
 import "./globals.css"
 
 export const viewport: Viewport = {
@@ -101,7 +100,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       </head>
       <body className={`${interTight.className} ${interTight.variable} antialiased bg-ink text-body-dark`}>
         <KartuSorot />
-        <ScrollProgress />
         <CuttingBoardBackground variant="page" />
         <div className="relative z-10">{children}</div>
       </body>

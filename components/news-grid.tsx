@@ -103,18 +103,12 @@ export default function NewsGrid({
         {/* ── Kaki section ── */}
         <Reveal delay={200}>
           <div className="mt-9 md:mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-line-dark bg-ink px-5 py-4 md:px-6 md:py-5">
-            <div className="flex items-start gap-3">
-              <span className="mt-0.5 hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brass/40 text-brass-soft">
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </span>
-              <p className="text-[13px] md:text-[13.5px] text-body-dark leading-relaxed max-w-lg">
-                Ada pertanyaan tentang cara kami bekerja? Kami balas lewat
-                WhatsApp atau email.
-              </p>
-            </div>
-            <Link href="/contact" className="btn-outline w-full sm:w-auto shrink-0">
+            <p className="max-w-lg text-[13px] leading-relaxed text-body-dark md:text-[13.5px]">
+              Ada pertanyaan tentang cara kami bekerja? Kami balas lewat
+              WhatsApp atau email.
+            </p>
+            <Link href="/contact" className="btn-outline w-full shrink-0 sm:w-auto">
               Hubungi kami
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
         </Reveal>

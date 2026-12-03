@@ -206,3 +206,42 @@
     transition: none;
   }
 }
+
+/* Logo bulat: lingkaran charcoal tipis dengan sorotan copper saat jadi fokus. */
+/* Lingkaran mengikuti ukuran logo: tanpa padding, gambar di-zoom sampai
+   memenuhi lingkaran supaya tidak ada ruang kosong di tepi. */
+.logoloop__circle {
+  display: grid;
+  place-items: center;
+  width: var(--logoloop-logoHeight);
+  height: var(--logoloop-logoHeight);
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: #221f1c;
+  border: 1px solid #2d2924;
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.logoloop__circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+.logoloop__item[data-active] .logoloop__circle,
+.logoloop__item:hover .logoloop__circle {
+  border-color: rgba(227, 161, 122, 0.55);
+  box-shadow: 0 0 0 1px rgba(227, 161, 122, 0.25), 0 10px 28px -10px rgba(227, 161, 122, 0.35);
+}
+
+/* Spotlight berwarna: logo yang lewat tengah menyala dengan warnanya sendiri. */
+.logoloop__item[data-color]:hover .logoloop__content,
+.logoloop__item[data-color]:focus-within .logoloop__content,
+.logoloop__item[data-color][data-active] .logoloop__content {
+  filter: grayscale(0) drop-shadow(0 0 10px var(--logoloop-item-color)) drop-shadow(0 0 2px var(--logoloop-item-color));
+}
+.logoloop__item[data-color][data-active] .logoloop__label {
+  color: var(--logoloop-item-color);
+  opacity: 1;
+}

@@ -7,27 +7,26 @@ import { proses } from "@/lib/data"
 /**
  * Runtutan pekerjaan: folder berisi tahap di kiri, daftar tahap di kanan.
  *
- * Folder mulai tertutup. Begitu section mulai digulir, folder terbuka dan
- * tahap di daftar kanan menyala satu per satu; deskripsi tahap yang menyala
- * dibuka dengan animasi tinggi, tahap lain tinggal judul. Di ponsel pin
- * dilepas: folder dibuka dengan menekan salah satu judul tahap.
+ * Section menempel penuh layar di semua ukuran, termasuk ponsel. Posisi
+ * gulir menentukan tahap yang menyala; folder baru terbuka setelah section
+ * mulai digulir. Di ponsel tata letaknya dipadatkan supaya judul, folder,
+ * dan empat baris tahap tetap muat dalam satu layar.
  */
 export default function ProcessPinned() {
   const wrapRef = useRef<HTMLDivElement>(null)
   const [aktif, setAktif] = useState(-1)
   const [lewat, setLewat] = useState(0)
-  const [pin, setPin] = useState(true)
+  const [ringan, setRingan] = useState(false)
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)")
-    const sync = () => setPin(mq.matches)
+    const mq = window.matchMedia("(max-width: 1023px)")
+    const sync = () => setRingan(mq.matches)
     sync()
     mq.addEventListener("change", sync)
     return () => mq.removeEventListener("change", sync)
   }, [])
 
   useEffect(() => {
-    if (!pin) return
     const el = wrapRef.current
     if (!el) return
     let raf = 0
@@ -50,16 +49,13 @@ export default function ProcessPinned() {
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", onScroll)
     }
-  }, [pin])
+  }, [])
 
-  const folderTerbuka = pin ? lewat > 0.06 : aktif >= 0
+  const folderTerbuka = lewat > 0.06
 
   const lompat = (i: number) => {
     const el = wrapRef.current
-    if (!pin || !el) {
-      setAktif((prev) => (prev === i ? -1 : i))
-      return
-    }
+    if (!el) return
     const total = el.offsetHeight - window.innerHeight
     const atas = el.offsetTop + total * ((i + 0.5) / proses.steps.length)
     window.scrollTo({ top: atas, behavior: "smooth" })
@@ -71,23 +67,23 @@ export default function ProcessPinned() {
       className="relative border-t border-line-dark bg-ink"
       aria-labelledby="proses-heading"
     >
-      <div ref={wrapRef} style={pin ? { height: `${proses.steps.length * 80}vh` } : undefined}>
-        <div className="lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:items-center">
-          <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 py-16 sm:px-8 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-10 lg:py-0">
+      <div ref={wrapRef} style={{ height: `${proses.steps.length * (ringan ? 72 : 80)}vh` }}>
+        <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
+          <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-6 px-5 pb-8 pt-20 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-10 lg:py-0">
             <div>
               <span className="eyebrow">Cara kerja</span>
               <h2
                 id="proses-heading"
-                className="display mt-4 max-w-[18ch] text-[30px] text-paper sm:text-[42px] lg:text-[48px]"
+                className="display mt-3 max-w-[18ch] text-[26px] text-paper sm:text-[38px] lg:mt-4 lg:text-[48px]"
               >
                 Dari obrolan awal sampai <span className="text-[#e3a17a]">berkas di tangan Anda</span>
               </h2>
-              <p className="mt-4 max-w-[46ch] text-[14px] leading-[1.72] text-body-dark md:text-[15px]">
+              <p className="mt-3 max-w-[46ch] text-[12.5px] leading-[1.65] text-body-dark sm:text-[14px] lg:mt-4 lg:text-[15px]">
                 Empat tahap, satu penanggung jawab. Tiap tahap punya keluaran yang
                 bisa Anda periksa sebelum lanjut ke tahap berikutnya.
               </p>
 
-              <div className="mt-32 flex justify-center lg:mt-16">
+              <div className="mt-28 flex justify-center sm:mt-24 lg:mt-16">
                 <FolderFloat
                   items={proses.steps.map((s) => s.judul)}
                   label="Runtutan kerja"
@@ -103,11 +99,11 @@ export default function ProcessPinned() {
                   itemColor="#221f1c"
                   itemTextColor="#ece6da"
                   labelColor="#f7f1e7"
-                  width={280}
-                  height={200}
+                  width={ringan ? 230 : 280}
+                  height={ringan ? 160 : 200}
                   radius={14}
-                  spread={196}
-                  lift={28}
+                  spread={ringan ? 165 : 196}
+                  lift={ringan ? 24 : 28}
                   tilt={7}
                   onSelect={(_, i) => lompat(i)}
                 />
@@ -123,19 +119,19 @@ export default function ProcessPinned() {
                       type="button"
                       onClick={() => lompat(i)}
                       aria-expanded={nyala}
-                      className={`flex w-full items-start gap-4 py-5 text-left transition-opacity duration-300 md:gap-6 md:py-6 ${
+                      className={`flex w-full items-start gap-3 py-3.5 text-left transition-opacity duration-300 sm:gap-4 sm:py-4 lg:gap-6 lg:py-6 ${
                         nyala ? "opacity-100" : aktif === -1 ? "opacity-80 hover:opacity-100" : "opacity-45 hover:opacity-70"
                       }`}
                     >
                       <span
-                        className={`mt-1 w-7 shrink-0 text-[12px] font-semibold tabular-nums transition-colors duration-300 ${
+                        className={`mt-0.5 w-6 shrink-0 text-[11px] font-semibold tabular-nums transition-colors duration-300 sm:text-[12px] ${
                           nyala ? "text-[#e3a17a]" : "text-dim-dark"
                         }`}
                       >
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[17px] font-semibold leading-snug text-paper transition-colors duration-300 md:text-[19px]">
+                        <span className="block text-[15px] font-semibold leading-snug text-paper transition-colors duration-300 sm:text-[17px] lg:text-[19px]">
                           {s.judul}
                         </span>
                         <span
@@ -145,7 +141,7 @@ export default function ProcessPinned() {
                           aria-hidden={!nyala}
                         >
                           <span className="overflow-hidden">
-                            <span className="mt-1.5 block max-w-[52ch] text-[13.5px] leading-[1.7] text-body-dark md:text-[14.5px]">
+                            <span className="mt-1 block max-w-[52ch] text-[12.5px] leading-[1.6] text-body-dark sm:text-[13.5px] lg:mt-1.5 lg:text-[14.5px]">
                               {s.isi}
                             </span>
                           </span>

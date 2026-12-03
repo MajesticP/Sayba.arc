@@ -38,6 +38,8 @@ function gambar(url: string): string {
  *
  * Tanpa pin dan tanpa WebGL.
  */
+const MITRA_WARNA = ["#e3a17a", "#c2703f", "#d4b483", "#9fbfa8", "#c9a0a8", "#b9a48f"]
+
 export default function Hero({ data, items, logos = [] }: { data: HeroData; items: PromoBanner[]; logos?: LogoLoopItem[] }) {
   const [ringan, setRingan] = useState(false)
   useEffect(() => {
@@ -101,7 +103,7 @@ export default function Hero({ data, items, logos = [] }: { data: HeroData; item
         />
       </div>
 
-      <div className={`relative z-10 mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-10 px-5 pb-16 pt-24 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-8 lg:pb-10 lg:pt-[8.5rem] ${logos.length > 0 ? "min-h-[calc(100svh-9rem)]" : "min-h-[100svh]"}`}>
+      <div className={`relative z-10 mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-10 px-5 pb-16 pt-24 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-8 lg:pb-10 lg:pt-[8.5rem] min-h-[100svh]`}>
         {/* Kiri: teks */}
         <div className="lg:pr-2">
           {data.badge && (
@@ -151,6 +153,37 @@ export default function Hero({ data, items, logos = [] }: { data: HeroData; item
               {data.facts.map((f) => `${f.value} ${f.label}`).join(" · ")}
             </p>
           )}
+
+          {logos.length > 0 && (
+            <div className="animate-fade-in-up stagger-6 mt-9 max-w-[360px]">
+              <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/40">
+                Partnership
+              </p>
+              <LogoLoop
+                logos={logos.map((l, i) => ({
+                  src: gambar(l.image_url) || l.image_url,
+                  alt: l.name,
+                  title: l.name,
+                  href: l.href ?? undefined,
+                  hoverColor: MITRA_WARNA[i % MITRA_WARNA.length],
+                }))}
+                speed={26}
+                direction="left"
+                logoHeight={30}
+                gap={36}
+                labels="below"
+                focus={0}
+                magnify={0}
+                muted={0.6}
+                step
+                hoverSpeed={0}
+                draggable
+                fadeOut
+                fadeOutWidth={0.29}
+                ariaLabel="Partnership SAYBA ARC"
+              />
+            </div>
+          )}
         </div>
 
         {/* Kanan: tumpukan kartu produk */}
@@ -187,33 +220,6 @@ export default function Hero({ data, items, logos = [] }: { data: HeroData; item
           </div>
         )}
       </div>
-
-      {logos.length > 0 && (
-        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-12 pt-6 sm:px-8">
-          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/40">
-            Klien dan mitra
-          </p>
-          <LogoLoop
-            logos={logos.map((l) => ({
-              src: gambar(l.image_url) || l.image_url,
-              alt: l.name,
-              title: l.name,
-              href: l.href ?? undefined,
-            }))}
-            speed={50}
-            direction="left"
-            logoHeight={40}
-            gap={56}
-            labels="hover"
-            muted={0.4}
-            hoverSpeed={0}
-            draggable
-            fadeOut
-            fadeOutWidth={0.1}
-            ariaLabel="Klien dan mitra SAYBA ARC"
-          />
-        </div>
-      )}
     </section>
   )
 }

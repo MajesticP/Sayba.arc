@@ -1,8 +1,10 @@
 "use client"
 
+import { useEffect, useRef } from "react"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import Reveal from "@/components/reveal"
+import AnimatedList from "@/components/animated-list"
 import type { Informasi } from "@/lib/database.types"
 import type { KategoriItem } from "@/lib/kategori"
 import { formatInformasiDate } from "@/lib/informasi-data"
@@ -38,9 +40,66 @@ export default function InformasiHighlight({
   const labelOf = (slug: string) =>
     kategori.find((k) => k.slug.toLowerCase() === slug.toLowerCase())?.label ?? slug
 
+  const gandaan = [...articles, ...articles]
+  const listRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const root = listRef.current
+    if (!root) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let hover = false
+    let tahan = 0
+    const tunda = () => {
+      tahan = performance.now() + 1800
+    }
+    const masuk = () => {
+      hover = true
+    }
+    const keluar = () => {
+      hover = false
+      tunda()
+    }
+    root.addEventListener("pointerenter", masuk)
+    root.addEventListener("pointerleave", keluar)
+    root.addEventListener("wheel", tunda, { passive: true })
+    root.addEventListener("touchstart", tunda, { passive: true })
+    root.addEventListener("pointerdown", tunda)
+
+    let raf = 0
+    let last = performance.now()
+    let pos: number | null = null
+    const tick = (now: number) => {
+      const dt = Math.min(48, now - last)
+      last = now
+      const el = listRef.current?.querySelector<HTMLDivElement>(".animated-list__viewport")
+      if (el) {
+        const jalan = !hover && now >= tahan
+        if (jalan) {
+          if (pos === null) pos = el.scrollTop
+          pos += dt * 0.03
+          const separuh = el.scrollHeight / 2
+          if (pos >= separuh) pos -= separuh
+          el.scrollTop = pos
+        } else {
+          pos = el.scrollTop
+        }
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => {
+      cancelAnimationFrame(raf)
+      root.removeEventListener("pointerenter", masuk)
+      root.removeEventListener("pointerleave", keluar)
+      root.removeEventListener("wheel", tunda)
+      root.removeEventListener("touchstart", tunda)
+      root.removeEventListener("pointerdown", tunda)
+    }
+  }, [])
+
   return (
-    <section id="informasi" className="relative bg-ink" aria-labelledby="informasi-heading">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24 lg:px-10">
+    <section id="informasi" className="relative z-10 bg-ink" aria-labelledby="informasi-heading">
+      <div className="parallax-rise mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24 lg:px-10">
         <Reveal className="mb-8 md:mb-12">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
@@ -66,48 +125,51 @@ export default function InformasiHighlight({
         </Reveal>
 
         <Reveal delay={80}>
-          <div className="border-t border-line-dark">
-              {articles.map((article) => (
-                  <Link key={article.id}
+          <div ref={listRef} className="border-t border-line-dark">
+            <AnimatedList
+              items={gandaan.map((a, i) => ({ id: `${a.id}-${i}`, title: a.title }))}
+              animation="none"
+              stagger={0.04}
+              showGradients
+              fadeSize={40}
+              displayScrollbar={false}
+              frame={false}
+              theme="dark"
+              radius={0}
+              gap={0}
+              width="100%"
+              maxHeight={300}
+              selectOnHover={false}
+              enableArrowNavigation={false}
+              itemClassName="!rounded-none !bg-transparent !shadow-none !p-0"
+              className="info-animated"
+              renderItem={(_, index) => {
+                const article = gandaan[index]
+                return (
+                  <Link
                     href={`/informasi/${article.slug}`}
-                    className="group relative grid grid-cols-[1fr_auto] items-center gap-4 border-b border-line-dark py-4 transition-colors md:grid-cols-[1fr_auto_auto] md:gap-8 md:py-5"
+                    className="group relative grid w-full grid-cols-[1fr_auto] items-center gap-4 border-b border-line-dark px-3 py-3 transition-colors md:grid-cols-[1fr_auto_auto] md:gap-8 md:px-4 md:py-4"
                   >
-                    {/* Garis aksen kiri yang tumbuh saat baris disorot:
-                        penanda baris aktif tanpa menggeser teks. */}
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-y-1 left-0 w-[2px] origin-top scale-y-0 bg-brass transition-transform duration-300 ease-out group-hover:scale-y-100"
-                    />
-                    {/* Judul + kategori */}
-                    <div className="min-w-0 pl-0 transition-[padding] duration-300 group-hover:pl-3">
+                    <span aria-hidden="true" className="absolute inset-y-1 left-0 w-[2px] origin-top scale-y-0 bg-brass transition-transform duration-300 ease-out group-hover:scale-y-100" />
+                    <div className="min-w-0 transition-[padding] duration-300 group-hover:pl-3">
                       <div className="mb-1 flex items-center gap-2">
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-text">
-                          {labelOf(article.category)}
-                        </span>
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-text">{labelOf(article.category)}</span>
                       </div>
-                      <h3 className="text-[15px] font-semibold leading-snug tracking-[-0.01em] text-paper transition-colors group-hover:text-accent-text md:text-[17px]">
-                        {article.title}
-                      </h3>
+                      <h3 className="text-[15px] font-semibold leading-snug tracking-[-0.01em] text-paper transition-colors group-hover:text-accent-text md:text-[17px]">{article.title}</h3>
                       {article.excerpt && (
-                        <p className="mt-1 line-clamp-1 max-w-[68ch] text-[12.5px] leading-relaxed text-muted-dark md:text-[13px]">
-                          {article.excerpt}
-                        </p>
+                        <p className="mt-1 line-clamp-1 max-w-[68ch] text-[12.5px] leading-relaxed text-muted-dark md:text-[13px]">{article.excerpt}</p>
                       )}
                     </div>
-
-                    {/* Tanggal + waktu baca: hanya di layar lebar */}
                     <div className="hidden shrink-0 items-center gap-3 text-[11.5px] tabular-nums text-dim-dark md:flex">
                       <span>{formatInformasiDate(article.published_at)}</span>
                       <span aria-hidden="true" className="text-paper-line">·</span>
                       <span>{article.read_minutes} mnt</span>
                     </div>
-
-                    <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-muted-dark transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-text"
-                      aria-hidden="true"
-                    />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-dark transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-text" aria-hidden="true" />
                   </Link>
-              ))}
+                )
+              }}
+            />
           </div>
         </Reveal>
 
