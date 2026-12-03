@@ -261,7 +261,7 @@ export function renderSebaris(teks: string, warnaTebal?: string): React.ReactNod
       keluar.push(
         <code
           key={kunci++}
-          className="px-1.5 py-0.5 rounded-md bg-paper-dim border border-paper-line text-[0.9em] font-mono text-ink"
+          className="rounded-md border border-line-dark bg-ink-700 px-1.5 py-0.5 font-mono text-[0.9em] text-[#e3a17a]"
         >
           {bagian.slice(1, -1)}
         </code>

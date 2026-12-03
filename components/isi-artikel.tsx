@@ -49,7 +49,7 @@ function GambarIsi({ url, alt }: { url: string; alt: string }) {
         className="w-full rounded-2xl border border-dashed px-4 py-6 text-center"
         style={{ borderColor: "#302b26", backgroundColor: "#1e1c19" }}
       >
-        <p className="text-[13px] mb-1.5" style={{ color: "#6b6660" }}>
+        <p className="text-[13px] mb-1.5" style={{ color: "#a89f91" }}>
           Gambar ini tidak bisa ditampilkan karena sumbernya menolak ditampilkan di situs lain.
         </p>
         <a
@@ -211,7 +211,7 @@ export default function IsiArtikel({
             <figure key={i} className="my-7">
               <GambarIsi url={b.url} alt={b.alt} />
               {b.alt && (
-                <figcaption className="text-[12px] mt-2 text-center" style={{ color: "#6b6660" }}>
+                <figcaption className="text-[12px] mt-2 text-center" style={{ color: "#a89f91" }}>
                   {b.alt}
                 </figcaption>
               )}

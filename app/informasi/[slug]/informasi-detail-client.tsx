@@ -48,7 +48,7 @@ const NAVY = "#f3eee5"
 const NAVY_800 = "#1e1c19"
 const ORANGE = "#9c4522"
 const ORANGE_TEXT = "#9c4522"
-const SLATE = "#6b6660"
+const SLATE = "#b2aa9d"
 const ICE = "#1e1c19"
 const ICE_LINE = "#302b26"
 
