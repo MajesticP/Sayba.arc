@@ -181,9 +181,10 @@ async function buangDuplikatVisual(body: string, utama: string | null, log?: str
 
   for (const baris of body.split("\n")) {
     const t = baris.trim()
-    const markdown = t.match(/^!\[[^\]]*\]\(([^)]+)\)$/)
+    const markdown = t.match(/^!\[([^\]]*)\]\(([^)]+)\)$/)
     const mentah = /^https?:\/\/\S+$/.test(t) ? t.replace(/[),.;]+$/, "") : null
-    const url = markdown?.[1] ?? mentah
+    const url = (markdown?.[2] ?? mentah)?.replace(/&amp;/gi, "&").trim() ?? null
+    const alt = markdown?.[1] ?? ""
 
     if (url) {
       let buang = false
@@ -206,6 +207,8 @@ async function buangDuplikatVisual(body: string, utama: string | null, log?: str
         if (!buang) terpakai.push(k)
       }
       if (buang) continue
+      hasil.push(markdown ? `![${alt}](${url})` : url)
+      continue
     }
     hasil.push(baris)
   }
