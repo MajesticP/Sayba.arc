@@ -3,7 +3,7 @@ import { timingSafeEqual } from "crypto"
 import { revalidatePath } from "next/cache"
 import { z } from "zod"
 import { supabaseAdmin } from "@/lib/supabase-admin"
-import { ambilGambarSumber, kunciGambar } from "@/lib/ambil-gambar"
+import { ambilGambarSumber, kunciGambar, sidikGambar, jarakSidik } from "@/lib/ambil-gambar"
 import { simpanGambarUtama } from "@/lib/simpan-gambar"
 
 // Endpoint mesin untuk automation berita (Qoder Cloud / cron eksternal).
@@ -151,6 +151,61 @@ function bersihkanGambarBody(body: string, utama: string | null): string {
   return hasil.join("\n")
 }
 
+/**
+ * Buang foto kembar berdasarkan isi gambar, bukan URL. Sumber berita sering
+ * menyajikan foto yang sama lewat transformasi CDN berbeda, sehingga
+ * perbandingan URL tidak cukup.
+ */
+async function buangDuplikatVisual(body: string, utama: string | null): Promise<string> {
+  if (!utama) return body
+
+  const hashUtama = await sidikGambar(utama)
+  const terpakai: string[] = []
+  const hasil: string[] = []
+
+  for (const baris of body.split("\n")) {
+    const t = baris.trim()
+    const markdown = t.match(/^!\[[^\]]*\]\(([^)]+)\)$/)
+    const mentah = /^https?:\/\/\S+$/.test(t) ? t.replace(/[),.;]+$/, "") : null
+    const url = markdown?.[1] ?? mentah
+
+    if (url) {
+      let buang = false
+      if (hashUtama) {
+        const h = await sidikGambar(url)
+        if (h) {
+          buang = jarakSidik(hashUtama, h) <= 10 || terpakai.some((x) => jarakSidik(x, h) <= 10)
+          if (!buang) terpakai.push(h)
+        } else {
+          const k = kunciGambar(url)
+          buang = k === kunciGambar(utama) || terpakai.includes(k)
+          if (!buang) terpakai.push(k)
+        }
+      } else {
+        const k = kunciGambar(url)
+        buang = k === kunciGambar(utama) || terpakai.includes(k)
+        if (!buang) terpakai.push(k)
+      }
+      if (buang) continue
+    }
+    hasil.push(baris)
+  }
+
+  return hasil.join("\n")
+}
+
+/**
+ * Sorotan bergilir: artikel terbaru menempati posisi 1, sorotan sebelumnya
+ * turun satu peringkat, dan posisi 3 dilepas. Dengan begitu blok Sorotan
+ * selalu berisi berita terbaru tanpa perlu disentuh admin.
+ */
+async function putarSorotan(id: string): Promise<void> {
+  await db.from("berita").update({ featured: false, featured_order: null }).eq("featured_order", 3)
+  await db.from("berita").update({ featured_order: 3 }).eq("featured_order", 2)
+  await db.from("berita").update({ featured_order: 2 }).eq("featured_order", 1)
+  await db.from("berita").update({ featured: true, featured_order: 1 }).eq("id", id)
+}
+
 export async function POST(req: NextRequest) {
   if (!authorized(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -190,15 +245,19 @@ export async function POST(req: NextRequest) {
   // kembar di dalam isi dibuang sebelum menghitung kekurangan gambar.
   body = bersihkanGambarBody(body, imageUrl)
 
-  if ((!imageUrl || hitungGambarBody(body) < 2) && input.source_url) {
+  // Cukup satu gambar isi sebagai pelengkap; tidak memaksakan tiga.
+  if ((!imageUrl || hitungGambarBody(body) < 1) && input.source_url) {
     const dariSumber = await ambilGambarSumber(input.source_url)
     if (!imageUrl && dariSumber.utama) imageUrl = dariSumber.utama
     body = bersihkanGambarBody(body, imageUrl)
-    const butuh = Math.max(0, 2 - hitungGambarBody(body))
+    const butuh = Math.max(0, 1 - hitungGambarBody(body))
     const muat = Math.max(0, MAX_GAMBAR_PER_ARTIKEL - hitungGambar(body, imageUrl))
     const pakai = dariSumber.isi.slice(0, Math.min(butuh, muat))
     if (pakai.length > 0) body = sisipkanGambar(body, pakai)
   }
+
+  // Foto yang sama lewat URL transformasi berbeda tetap terdeteksi di sini.
+  body = await buangDuplikatVisual(body, imageUrl)
 
   // Gambar utama disalin ke Storage: diunduh, dikompres WebP di bawah 100 KB,
   // lalu URL publiknya yang disimpan. Bila gagal, URL asli dipertahankan
@@ -282,6 +341,14 @@ export async function POST(req: NextRequest) {
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 })
+  }
+
+  if (data?.id) {
+    try {
+      await putarSorotan(data.id)
+    } catch {
+      // Sorotan gagal digilir tidak boleh menggagalkan penerbitan.
+    }
   }
 
   revalidatePath("/berita")

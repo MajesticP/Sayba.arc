@@ -6,7 +6,9 @@
 // ditelan dan menghasilkan null/kosong supaya penerbitan artikel tidak pernah
 // gagal gara-gara gambar.
 
-const JUNK = /(logo|icon|favicon|sprite|avatar|gravatar|pixel|tracking|spacer|1x1|placeholder|default[-_]?image|ads?[-_\/]|\/ads\/|banner)/i
+import sharp from "sharp"
+
+const JUNK = /(logo|icon|favicon|sprite|avatar|gravatar|pixel|tracking|spacer|1x1|placeholder|default[-_]?image|ads?[-_\/]|\/ads\/|banner|newsletter|card|social|share|header[-_]?image)/i
 const EKSTENSI = /\.(jpe?g|png|webp)(\?[^\s]*)?$/i
 
 function absolut(src: string, dasar: string): string | null {
@@ -148,4 +150,55 @@ export async function ambilGambarSumber(
   } finally {
     clearTimeout(timer)
   }
+}
+
+/**
+ * Sidik jari visual gambar (dHash 64 bit): foto yang sama akan menghasilkan
+ * kode mirip meski URL, ukuran, atau kompresinya berbeda. Dipakai untuk
+ * membuang foto kembar yang lolos perbandingan URL.
+ */
+export async function sidikGambar(url: string | null | undefined): Promise<string | null> {
+  if (!url || !/^https?:\/\//i.test(url)) return null
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 8000)
+  try {
+    const res = await fetch(url, {
+      redirect: "follow",
+      signal: ctrl.signal,
+      headers: {
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/126",
+        accept: "image/*",
+      },
+    })
+    if (!res.ok) return null
+    if (!(res.headers.get("content-type") ?? "").startsWith("image/")) return null
+    const buffer = Buffer.from(await res.arrayBuffer())
+    if (buffer.length === 0 || buffer.length > 8 * 1024 * 1024) return null
+
+    const { data } = await sharp(buffer)
+      .resize(9, 8, { fit: "fill" })
+      .grayscale()
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+
+    let bit = ""
+    for (let y = 0; y < 8; y++) {
+      for (let x = 0; x < 8; x++) {
+        bit += data[y * 9 + x] > data[y * 9 + x + 1] ? "1" : "0"
+      }
+    }
+    return bit
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/** Jumlah bit berbeda antara dua sidik jari. */
+export function jarakSidik(a: string, b: string): number {
+  if (a.length !== b.length) return 64
+  let beda = 0
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) beda++
+  return beda
 }
