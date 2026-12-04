@@ -219,7 +219,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
               </div>
 
               <div className="mt-5">
-                <ArticleActions title={article.title} url={`https://sayba.id/berita/${article.slug}`} views={article.views} />
+                <ArticleActions title={article.title} url={`https://sayba.id/berita/${article.slug}`} jenis="berita" slug={article.slug} views={article.views} />
               </div>
             </div>
 

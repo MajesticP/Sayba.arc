@@ -4,77 +4,97 @@ import { useEffect, useState } from "react"
 import { Bookmark, Eye, Heart, Share2 } from "lucide-react"
 import ClickSpark from "@/components/click-spark"
 
-type Kunci = "simpan" | "suka" | "share"
+type Kunci = "simpan" | "suka" | "bagikan"
 
-const baca = (k: string, url: string, fallback: number) => {
+const bacaAktif = (k: string, url: string) => {
   try {
-    const v = localStorage.getItem(`sayba:${k}:${url}`)
-    return v === null ? fallback : Number(v) || 0
+    return localStorage.getItem(`sayba:aktif:${k}:${url}`) === "1"
   } catch {
-    return fallback
+    return false
   }
 }
 
-const tulis = (k: string, url: string, nilai: number) => {
+const simpanAktif = (k: string, url: string, nilai: boolean) => {
   try {
-    localStorage.setItem(`sayba:${k}:${url}`, String(nilai))
+    if (nilai) localStorage.setItem(`sayba:aktif:${k}:${url}`, "1")
+    else localStorage.removeItem(`sayba:aktif:${k}:${url}`)
   } catch {}
 }
 
 /**
  * Aksi artikel: simpan, suka, share, dan jumlah dibaca.
  *
- * Hitungan aksi disimpan di peramban pembaca per artikel, jadi angka berubah
- * saat tombol ditekan dan tetap ada saat halaman dibuka lagi. Jumlah dibaca
- * diambil dari penghitung server yang sudah berjalan.
+ * Hitungan disimpan di server (tabel interaksi_artikel) sehingga angka sama
+ * untuk semua pembaca. Status aktif per pembaca tetap dicatat di peramban
+ * supaya satu orang tidak menambah hitungan berkali-kali.
  */
 export default function ArticleActions({
   title,
   url,
+  jenis,
+  slug,
   views = 0,
 }: {
   title: string
   url: string
+  jenis: "berita" | "informasi"
+  slug: string
   views?: number
 }) {
   const [simpan, setSimpan] = useState(false)
   const [suka, setSuka] = useState(false)
-  const [jumlah, setJumlah] = useState<Record<Kunci, number>>({ simpan: 0, suka: 0, share: 0 })
+  const [jumlah, setJumlah] = useState<Record<Kunci, number>>({ simpan: 0, suka: 0, bagikan: 0 })
+  const [jumlahViews, setJumlahViews] = useState(views)
   const [statusShare, setStatusShare] = useState<"idle" | "ok" | "gagal">("idle")
 
+  const ambil = async () => {
+    try {
+      const res = await fetch(`/api/interaksi?jenis=${jenis}&slug=${encodeURIComponent(slug)}`, { cache: "no-store" })
+      if (!res.ok) return
+      const d = await res.json()
+      setJumlah({ simpan: Number(d.simpan) || 0, suka: Number(d.suka) || 0, bagikan: Number(d.bagikan) || 0 })
+      setJumlahViews(Number(d.views) || 0)
+    } catch {}
+  }
+
   useEffect(() => {
-    setSimpan(baca("aktif:simpan", url, 0) === 1)
-    setSuka(baca("aktif:suka", url, 0) === 1)
-    setJumlah({
-      simpan: baca("n:simpan", url, 0),
-      suka: baca("n:suka", url, 0),
-      share: baca("n:share", url, 0),
-    })
+    setSimpan(bacaAktif("simpan", url))
+    setSuka(bacaAktif("suka", url))
+    ambil()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [url])
 
-  const ubahHitungan = (k: Kunci, delta: number) => {
-    setJumlah((prev) => {
-      const next = Math.max(0, prev[k] + delta)
-      tulis(`n:${k}`, url, next)
-      return { ...prev, [k]: next }
-    })
+  const kirim = async (aksi: Kunci, delta: number) => {
+    try {
+      const res = await fetch("/api/interaksi", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jenis, slug, aksi, delta }),
+      })
+      if (!res.ok) return null
+      const d = await res.json()
+      setJumlah({ simpan: Number(d.simpan) || 0, suka: Number(d.suka) || 0, bagikan: Number(d.bagikan) || 0 })
+      setJumlahViews(Number(d.views) || 0)
+      return d
+    } catch {
+      return null
+    }
   }
 
   const toggle = (k: "simpan" | "suka") => {
-    const aktifSekarang = k === "simpan" ? simpan : suka
+    const sekarang = k === "simpan" ? simpan : suka
     const setAktif = k === "simpan" ? setSimpan : setSuka
-    const next = !aktifSekarang
+    const next = !sekarang
     setAktif(next)
-    try {
-      if (next) localStorage.setItem(`sayba:aktif:${k}:${url}`, "1")
-      else localStorage.removeItem(`sayba:aktif:${k}:${url}`)
-    } catch {}
-    ubahHitungan(k, next ? 1 : -1)
+    simpanAktif(k, url, next)
+    setJumlah((prev) => ({ ...prev, [k]: Math.max(0, prev[k] + (next ? 1 : -1)) }))
+    kirim(k, next ? 1 : -1)
   }
 
   const bagikan = async () => {
     const tautan = url.startsWith("http") ? url : `https://sayba.id${url}`
-    ubahHitungan("share", 1)
+    setJumlah((prev) => ({ ...prev, bagikan: prev.bagikan + 1 }))
+    kirim("bagikan", 1)
     try {
       if (navigator.share) {
         await navigator.share({ title, text: title, url: tautan })
@@ -132,24 +152,19 @@ export default function ArticleActions({
           <span className={`${angka} ${suka ? "text-[#e3a17a]" : ""}`}>{jumlah.suka}</span>
         </button>
 
-        <button
-          type="button"
-          onClick={bagikan}
-          aria-label={`Bagikan artikel, ${jumlah.share} kali dibagikan`}
-          className={dasar}
-        >
+        <button type="button" onClick={bagikan} aria-label={`Bagikan artikel, ${jumlah.bagikan} kali dibagikan`} className={dasar}>
           <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{statusShare === "ok" ? "Terbagi" : statusShare === "gagal" ? "Gagal" : "Share"}</span>
-          <span className={`${angka} ${statusShare === "ok" ? "text-accent-text" : ""}`}>{jumlah.share}</span>
+          <span className={`${angka} ${statusShare === "ok" ? "text-accent-text" : ""}`}>{jumlah.bagikan}</span>
         </button>
 
         <span
           className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full border border-line-dark bg-ink-800 px-2 text-[11px] font-semibold text-muted-dark sm:flex-none sm:gap-2 sm:px-3.5 sm:text-[12.5px]"
-          aria-label={`${views.toLocaleString("id-ID")} kali dibaca`}
+          aria-label={`${jumlahViews.toLocaleString("id-ID")} kali dibaca`}
         >
           <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Dibaca</span>
-          <span className={`${angka}`}>{views.toLocaleString("id-ID")}</span>
+          <span className={angka}>{jumlahViews.toLocaleString("id-ID")}</span>
         </span>
       </div>
     </ClickSpark>

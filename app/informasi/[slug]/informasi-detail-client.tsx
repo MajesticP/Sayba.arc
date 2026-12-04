@@ -197,7 +197,7 @@ export default function InformasiDetailClient({ article, related, heroImg, categ
                 </div>
 
                 <div className="mt-4">
-                  <ArticleActions title={article.title} url={`https://sayba.id/informasi/${article.slug}`} views={article.views} />
+                  <ArticleActions title={article.title} url={`https://sayba.id/informasi/${article.slug}`} jenis="informasi" slug={article.slug} views={article.views} />
                 </div>
               </div>
 
