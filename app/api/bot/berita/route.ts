@@ -168,14 +168,10 @@ function berbagiNamaBerkas(a: string, b: string): boolean {
   return false
 }
 
-async function buangDuplikatVisual(body: string, utama: string | null, log?: string[]): Promise<string> {
-  if (!utama) {
-    log?.push("utama kosong")
-    return body
-  }
+async function buangDuplikatVisual(body: string, utama: string | null): Promise<string> {
+  if (!utama) return body
 
   const hashUtama = await sidikGambar(utama)
-  log?.push("utama=" + utama + " hash=" + (hashUtama ?? "null"))
   const terpakai: string[] = []
   const hasil: string[] = []
 
@@ -191,14 +187,11 @@ async function buangDuplikatVisual(body: string, utama: string | null, log?: str
       if (hashUtama) {
         const h = await sidikGambar(url)
         if (h) {
-          const jarak = jarakSidik(hashUtama, h)
-          buang = jarak <= 10 || terpakai.some((x) => jarakSidik(x, h) <= 10)
-          log?.push("kandidat=" + url + " jarak=" + jarak + " buang=" + buang)
+          buang = jarakSidik(hashUtama, h) <= 10 || terpakai.some((x) => jarakSidik(x, h) <= 10)
           if (!buang) terpakai.push(h)
         } else {
           const k = kunciGambar(url)
           buang = k === kunciGambar(utama) || terpakai.includes(k) || berbagiNamaBerkas(url, utama)
-          log?.push("kandidat-null-hash=" + url + " kunci=" + k + " buang=" + buang)
           if (!buang) terpakai.push(k)
         }
       } else {
@@ -281,8 +274,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Foto yang sama lewat URL transformasi berbeda tetap terdeteksi di sini.
-  const dbg: string[] = []
-  body = await buangDuplikatVisual(body, imageUrl, dbg)
+  body = await buangDuplikatVisual(body, imageUrl)
 
   // Gambar utama disalin ke Storage: diunduh, dikompres WebP di bawah 100 KB,
   // lalu URL publiknya yang disimpan. Bila gagal, URL asli dipertahankan
@@ -381,7 +373,7 @@ export async function POST(req: NextRequest) {
   if (data?.slug) revalidatePath(`/berita/${data.slug}`)
 
   return NextResponse.json(
-    { ok: true, id: data?.id, slug: data?.slug, url: `/berita/${data?.slug}`, ...(req.nextUrl.searchParams.get("debug") === "1" ? { debug: dbg } : {}) },
+    { ok: true, id: data?.id, slug: data?.slug, url: `/berita/${data?.slug}` },
     { status: 201 },
   )
 }
