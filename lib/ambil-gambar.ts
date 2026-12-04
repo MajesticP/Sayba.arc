@@ -202,3 +202,13 @@ export function jarakSidik(a: string, b: string): number {
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) beda++
   return beda
 }
+
+/** Nama berkas gambar tanpa ekstensi, untuk mencocokkan foto lintas URL. */
+export function namaBerkasGambar(url: string): string {
+  try {
+    const path = decodeURIComponent(new URL(url).pathname).toLowerCase()
+    return (path.split("/").pop() ?? "").replace(/\.(jpe?g|png|webp|gif|avif)$/, "")
+  } catch {
+    return ""
+  }
+}

@@ -3,7 +3,7 @@ import { timingSafeEqual } from "crypto"
 import { revalidatePath } from "next/cache"
 import { z } from "zod"
 import { supabaseAdmin } from "@/lib/supabase-admin"
-import { ambilGambarSumber, kunciGambar, sidikGambar, jarakSidik } from "@/lib/ambil-gambar"
+import { ambilGambarSumber, kunciGambar, sidikGambar, jarakSidik, namaBerkasGambar } from "@/lib/ambil-gambar"
 import { simpanGambarUtama } from "@/lib/simpan-gambar"
 
 // Endpoint mesin untuk automation berita (Qoder Cloud / cron eksternal).
@@ -156,6 +156,18 @@ function bersihkanGambarBody(body: string, utama: string | null): string {
  * menyajikan foto yang sama lewat transformasi CDN berbeda, sehingga
  * perbandingan URL tidak cukup.
  */
+function berbagiNamaBerkas(a: string, b: string): boolean {
+  const na = namaBerkasGambar(a)
+  const nb = namaBerkasGambar(b)
+  const la = a.toLowerCase()
+  const lb = b.toLowerCase()
+  // Transformasi CDN kadang menyembunyikan nama berkas di parameter (mis.
+  // /_image?href=...01M8XW5....png), jadi URL mentah juga diperiksa.
+  if (nb.length >= 10 && (na.includes(nb) || la.includes(nb))) return true
+  if (na.length >= 10 && (nb.includes(na) || lb.includes(na))) return true
+  return false
+}
+
 async function buangDuplikatVisual(body: string, utama: string | null): Promise<string> {
   if (!utama) return body
 
@@ -178,12 +190,12 @@ async function buangDuplikatVisual(body: string, utama: string | null): Promise<
           if (!buang) terpakai.push(h)
         } else {
           const k = kunciGambar(url)
-          buang = k === kunciGambar(utama) || terpakai.includes(k)
+          buang = k === kunciGambar(utama) || terpakai.includes(k) || berbagiNamaBerkas(url, utama)
           if (!buang) terpakai.push(k)
         }
       } else {
         const k = kunciGambar(url)
-        buang = k === kunciGambar(utama) || terpakai.includes(k)
+        buang = k === kunciGambar(utama) || terpakai.includes(k) || berbagiNamaBerkas(url, utama)
         if (!buang) terpakai.push(k)
       }
       if (buang) continue
@@ -238,7 +250,9 @@ export async function POST(req: NextRequest) {
   // Jaring pengaman gambar: bila pengirim tidak menyertakan gambar utama atau
   // gambar isi, server membaca halaman sumber sendiri. Kegagalan di sini tidak
   // pernah menggagalkan penerbitan.
-  let body = input.body
+  // URL gambar yang disalin dari HTML sumber sering membawa entitas "&amp;".
+  // Tanpa dinormalkan, unduhan gambar isi gagal dan pemeriksaan kembar meleset.
+  let body = input.body.replace(/&amp;/gi, "&")
   let imageUrl = input.image_url ?? null
 
   // Bersihkan duplikat dulu: foto yang sama dengan gambar utama atau foto
