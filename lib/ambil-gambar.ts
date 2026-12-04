@@ -13,7 +13,8 @@ const EKSTENSI = /\.(jpe?g|png|webp)(\?[^\s]*)?$/i
 
 function absolut(src: string, dasar: string): string | null {
   try {
-    const u = new URL(src, dasar)
+    // Atribut HTML membawa entitas (mis. &amp;); URL harus dibersihkan dulu.
+    const u = new URL(src.replace(/&amp;/gi, "&").trim(), dasar)
     if (u.protocol !== "http:" && u.protocol !== "https:") return null
     return u.toString()
   } catch {
