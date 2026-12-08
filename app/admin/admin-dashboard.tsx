@@ -177,14 +177,18 @@ export default function AdminDashboard() {
   // Nama berkas unggahan diambil dari hash isinya, jadi mengunggah berkas yang
   // identik mengembalikan URL yang sudah dipakai record lain. Modal yang
   // dibatalkan hanya boleh menghapus objek yang tidak dirujuk data mana pun.
-  const urlMediaDipakai = useCallback((url: string) => {
+  // `kecualiId` dipakai jalur simpan: baris yang sedang diedit memang sengaja
+  // meninggalkan URL lamanya, tapi baris LAIN yang kebetulan memakai URL sama
+  // tidak boleh ikut kehilangan gambarnya.
+  const urlMediaDipakai = useCallback((url: string, kecualiId?: string) => {
     const sama = (v: string | null | undefined) => !!v && v === url
-    return portfolioData.some(p => sama(p.image_url) || sama(p.og_image))
-      || layananData.some(l => sama(l.image_url) || sama(l.og_image) || (l.gallery ?? []).some(sama) || (l.content_blocks ?? []).some(b => b.type === "image" && sama(b.image_url)))
-      || informasiData.some(i => sama(i.image_url) || sama(i.og_image))
-      || beritaData.some(b => sama(b.image_url) || sama(b.og_image))
-      || promoData.some(p => sama(p.image_url))
-      || logoData.some(l => sama(l.image_url))
+    const hidup = (id: string) => id !== kecualiId
+    return portfolioData.some(p => hidup(p.id) && (sama(p.image_url) || sama(p.og_image)))
+      || layananData.some(l => hidup(l.id) && (sama(l.image_url) || sama(l.og_image) || (l.gallery ?? []).some(sama) || (l.content_blocks ?? []).some(b => b.type === "image" && sama(b.image_url))))
+      || informasiData.some(i => hidup(i.id) && (sama(i.image_url) || sama(i.og_image)))
+      || beritaData.some(b => hidup(b.id) && (sama(b.image_url) || sama(b.og_image)))
+      || promoData.some(p => hidup(p.id) && sama(p.image_url))
+      || logoData.some(l => hidup(l.id) && sama(l.image_url))
   }, [portfolioData, layananData, informasiData, beritaData, promoData, logoData])
   const [loadingP, setLoadingP] = useState(true)
   const [loadingL, setLoadingL] = useState(true)
@@ -987,7 +991,7 @@ function LayananTable({ data, loading, onEdit, onDelete, depts }: {
 // ── Portfolio Modal ────────────────────────────────────────────────────────
 function PortfolioModal({ open, initial, onClose, onSaved, onError, depts, urlDipakai }: {
   open: boolean; initial: Portfolio | null; depts: LayananDept[]
-  urlDipakai: (url: string) => boolean
+  urlDipakai: (url: string, kecualiId?: string) => boolean
   onClose: () => void; onSaved: () => void; onError: (msg: string, t: "error") => void
 }) {
   type PF = Omit<PortfolioInsert, "id" | "created_at" | "features" | "tech_stack" | "meta_keywords"> & { features: string; tech_stack: string; meta_keywords: string }
@@ -1042,7 +1046,7 @@ function PortfolioModal({ open, initial, onClose, onSaved, onError, depts, urlDi
     setSaving(false)
     if (!res.ok) { onError((await res.json()).error ?? "Save failed", "error"); return }
     const finalUrls = new Set([payload.image_url, payload.og_image].filter(Boolean) as string[])
-    const toDelete = [...replacedUrls.current, ...stagedUploads.current].filter(u => !finalUrls.has(u))
+    const toDelete = [...replacedUrls.current, ...stagedUploads.current].filter(u => !finalUrls.has(u) && !urlDipakai(u, initial?.id))
     toDelete.forEach(deleteMediaFile)
     stagedUploads.current.clear()
     replacedUrls.current.clear()
@@ -1303,7 +1307,7 @@ type LayananForm = {
 
 function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLayanan, urlDipakai }: {
   open: boolean; initial: Layanan | null; depts: LayananDept[]; allLayanan: Layanan[]
-  urlDipakai: (url: string) => boolean
+  urlDipakai: (url: string, kecualiId?: string) => boolean
   onClose: () => void; onSaved: () => void; onError: (msg: string, t: "error") => void
 }) {
   const blank: LayananForm = {
@@ -1382,7 +1386,7 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
       ...form.gallery,
       ...form.content_blocks.filter(b => b.type === "image" && b.image_url).map(b => b.image_url),
     ].filter(Boolean) as string[])
-    const toDelete = [...replacedUrls.current, ...stagedUploads.current].filter(u => !finalUrls.has(u))
+    const toDelete = [...replacedUrls.current, ...stagedUploads.current].filter(u => !finalUrls.has(u) && !urlDipakai(u, initial?.id))
     toDelete.forEach(deleteMediaFile)
     stagedUploads.current.clear()
     replacedUrls.current.clear()
@@ -1632,7 +1636,7 @@ function InformasiTable({ data, loading, kategori, onEdit, onDelete }: {
 // ── Informasi Modal ───────────────────────────────────────────────────────────
 function InformasiModal({ open, initial, kategori, onClose, onSaved, onError, urlDipakai }: {
   open: boolean; initial: Informasi | null; kategori: KategoriRow[]
-  urlDipakai: (url: string) => boolean
+  urlDipakai: (url: string, kecualiId?: string) => boolean
   onClose: () => void; onSaved: () => void; onError: (msg: string, t: "error") => void
 }) {
   const today = new Date().toISOString().slice(0, 10)
@@ -1706,7 +1710,7 @@ function InformasiModal({ open, initial, kategori, onClose, onSaved, onError, ur
     setSaving(false)
     if (!res.ok) { onError((await res.json()).error ?? "Save failed", "error"); return }
     const finalUrls = new Set([payload.image_url, payload.og_image].filter(Boolean) as string[])
-    const toDelete = [...replacedUrls.current, ...stagedUploads.current].filter(u => !finalUrls.has(u))
+    const toDelete = [...replacedUrls.current, ...stagedUploads.current].filter(u => !finalUrls.has(u) && !urlDipakai(u, initial?.id))
     toDelete.forEach(deleteMediaFile)
     stagedUploads.current.clear()
     replacedUrls.current.clear()
@@ -2701,7 +2705,7 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
   labelKategori: (slug: string) => string
   /** Semua berita, dipakai untuk memeriksa posisi sorotan yang sudah terpakai. */
   allBerita: Berita[]
-  urlDipakai: (url: string) => boolean
+  urlDipakai: (url: string, kecualiId?: string) => boolean
   onClose: () => void; onSaved: () => void; onError: (msg: string, t: "error") => void
 }) {
   const today = new Date().toISOString().slice(0, 10)
@@ -2780,7 +2784,7 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
     setSaving(false)
     if (!res.ok) { onError((await res.json()).error ?? "Save failed", "error"); return }
     const finalUrls = new Set([payload.image_url, payload.og_image].filter(Boolean) as string[])
-    const toDelete = [...replacedUrls.current, ...stagedUploads.current].filter(u => !finalUrls.has(u))
+    const toDelete = [...replacedUrls.current, ...stagedUploads.current].filter(u => !finalUrls.has(u) && !urlDipakai(u, initial?.id))
     toDelete.forEach(deleteMediaFile)
     stagedUploads.current.clear()
     replacedUrls.current.clear()
@@ -3021,7 +3025,7 @@ function PromoTable({ data, loading, onEdit, onDelete }: {
 // ── Promo Banner Modal ─────────────────────────────────────────────────────
 function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError, urlDipakai }: {
   open: boolean; initial: PromoBanner | null; nextOrder: number
-  urlDipakai: (url: string) => boolean
+  urlDipakai: (url: string, kecualiId?: string) => boolean
   onClose: () => void; onSaved: () => void; onError: (msg: string, t: "error") => void
 }) {
   const blank = {
@@ -3089,7 +3093,7 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError, urlDi
       : await fetch("/api/admin/promo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
     setSaving(false)
     if (!res.ok) { onError((await res.json()).error ?? "Save failed", "error"); return }
-    const toDelete = [...replacedUrls.current, ...stagedUploads.current].filter(u => u !== payload.image_url)
+    const toDelete = [...replacedUrls.current, ...stagedUploads.current].filter(u => u !== payload.image_url && !urlDipakai(u, initial?.id))
     toDelete.forEach(deleteMediaFile)
     stagedUploads.current.clear()
     replacedUrls.current.clear()
@@ -3205,7 +3209,7 @@ function LogoTable({ data, loading, onEdit, onDelete }: {
 // ── Logo Loop Modal ────────────────────────────────────────────────────────
 function LogoModal({ open, initial, nextOrder, onClose, onSaved, onError, urlDipakai }: {
   open: boolean; initial: LogoLoopItem | null; nextOrder: number
-  urlDipakai: (url: string) => boolean
+  urlDipakai: (url: string, kecualiId?: string) => boolean
   onClose: () => void; onSaved: () => void; onError: (msg: string, t: "error") => void
 }) {
   const blank = { name: "", image_url: "", href: "", sort_order: nextOrder, status: "active" as "active" | "draft" }
@@ -3263,7 +3267,7 @@ function LogoModal({ open, initial, nextOrder, onClose, onSaved, onError, urlDip
       : await fetch("/api/admin/logo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
     setSaving(false)
     if (!res.ok) { onError((await res.json()).error ?? "Save failed", "error"); return }
-    const toDelete = [...replacedUrls.current, ...stagedUploads.current].filter(u => u !== payload.image_url)
+    const toDelete = [...replacedUrls.current, ...stagedUploads.current].filter(u => u !== payload.image_url && !urlDipakai(u, initial?.id))
     toDelete.forEach(deleteMediaFile)
     stagedUploads.current.clear()
     replacedUrls.current.clear()
