@@ -45,7 +45,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:gap-y-1.5">
               {footerLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="inline-flex min-h-[32px] items-center text-[12.5px] text-muted-dark transition-colors duration-200 hover:text-accent-text">{link.label}</Link>
+                  <Link href={link.href} className="inline-flex min-h-[44px] md:min-h-[32px] items-center text-[12.5px] text-muted-dark transition-colors duration-200 hover:text-accent-text">{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -101,7 +101,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-[32px] items-center text-[11.5px] text-muted-dark underline decoration-paper-line underline-offset-2 transition-colors duration-200 hover:text-accent-text hover:decoration-accent-soft"
+                    className="inline-flex min-h-[44px] md:min-h-[32px] items-center text-[11.5px] text-muted-dark underline decoration-paper-line underline-offset-2 transition-colors duration-200 hover:text-accent-text hover:decoration-accent-soft"
                   >
                     {link.label}
                   </Link>
@@ -114,7 +114,7 @@ export default function Footer({ footerLinks, socialLinks }: FooterProps) {
           <div className="col-span-2 md:col-span-1 order-4 md:order-3 border-t border-line-dark pt-5 md:border-t-0 md:pt-0">
             <h3 className="text-paper font-semibold text-[11.5px] uppercase tracking-wider mb-2 md:mb-4">Kontak</h3>
             <div className="space-y-1.5 mb-3">
-              <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-1.5 text-[12.5px] text-muted-dark hover:text-accent-text transition-colors break-all">
+              <a href={`mailto:${siteConfig.email}`} className="inline-flex min-h-[44px] items-center gap-1.5 text-[12.5px] text-muted-dark hover:text-accent-text transition-colors break-all">
                 <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                 {siteConfig.email}
               </a>

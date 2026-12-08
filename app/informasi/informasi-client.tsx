@@ -235,7 +235,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                   title="Tampilan grid"
                   aria-label="Tampilan grid"
                   aria-pressed={viewMode === "grid"}
-                  className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
+                  className={`w-11 h-11 md:w-8 md:h-8 rounded-lg flex items-center justify-center transition-all ${
                     viewMode === "grid"
                       ? "bg-ink-800 text-paper shadow-sm"
                       : "text-muted-dark hover:text-paper"
@@ -249,7 +249,7 @@ export default function InformasiClient({ initialArticles, kategori }: Props) {
                   title="Tampilan daftar"
                   aria-label="Tampilan daftar"
                   aria-pressed={viewMode === "list"}
-                  className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
+                  className={`w-11 h-11 md:w-8 md:h-8 rounded-lg flex items-center justify-center transition-all ${
                     viewMode === "list"
                       ? "bg-ink-800 text-paper shadow-sm"
                       : "text-muted-dark hover:text-paper"

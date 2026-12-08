@@ -9,20 +9,40 @@ import Container from "@/components/container"
 import PageTransition from "@/components/page-transition"
 import { supabase } from "@/lib/supabase"
 import type { Portfolio } from "@/lib/database.types"
+import { generateBreadcrumbSchema, generateItemListSchema } from "@/lib/structured-data"
 import { ArrowRight, ArrowUpRight, FolderOpen } from "lucide-react"
 import { getDepts } from "@/lib/layanan-config"
 import TiltCard from "@/components/tilt-card"
 
+const judulPortofolio = "Portofolio Proyek IT dan Pemetaan | SAYBA ARC"
+const deskripsiPortofolio =
+  "Kumpulan proyek SAYBA ARC: sistem informasi, website, pemetaan GIS, dan gambar teknik untuk klien di Pontianak dan Kalimantan Barat."
+
 export const metadata: Metadata = {
-  title: `Portofolio: ${siteConfig.name}`,
-  description: "Portofolio proyek GIS dan IT dari SAYBA ARC.",
+  title: judulPortofolio,
+  description: deskripsiPortofolio,
+  keywords: [
+    "portofolio sistem informasi",
+    "portofolio pemetaan GIS",
+    "proyek IT Kalimantan Barat",
+    "proyek gambar teknik",
+    "SAYBA ARC",
+  ],
   alternates: { canonical: `${siteConfig.url}/portfolio` },
   openGraph: {
-    title: `Portofolio: ${siteConfig.name}`,
-    description: "Portofolio proyek GIS dan IT dari SAYBA ARC.",
+    title: judulPortofolio,
+    description: deskripsiPortofolio,
     url: `${siteConfig.url}/portfolio`,
     type: "website",
+    locale: "id_ID",
+    siteName: siteConfig.name,
     images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: judulPortofolio,
+    description: deskripsiPortofolio,
+    images: [ogImage.url],
   },
 }
 
@@ -60,12 +80,23 @@ export default async function PortfolioPage() {
   // jadi departemen yang ditambah dari admin langsung tampil di sini.
   const deptMap = new Map<string, DeptConfig>()
   for (const row of deptRows) {
-    deptMap.set(row.value, { value: row.value, label: row.label, color: row.color ?? "#000000" })
+    deptMap.set(row.value, { value: row.value, label: row.label, color: row.color ?? "#b45a2a" })
   }
-  const fallback: DeptConfig = { value: "unknown", label: "DEPT", color: "#000000" }
+  const fallback: DeptConfig = { value: "unknown", label: "Proyek", color: "#b45a2a" }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Beranda", url: siteConfig.url },
+    { name: "Portofolio", url: `${siteConfig.url}/portfolio` },
+  ])
+  const itemListSchema = generateItemListSchema(
+    "Portofolio SAYBA ARC",
+    items.map((item) => ({ name: item.title, url: `${siteConfig.url}/portfolio/${item.slug}` }))
+  )
 
   return (
     <main className="board-area min-h-screen flex flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <Header navItems={navItems} />
 
       {/* ══ KEPALA HALAMAN ══
@@ -76,7 +107,7 @@ export default async function PortfolioPage() {
       <PageHeader
         eyebrow="Karya Kami"
         title="Portofolio"
-        description="Hasil kerja nyata dari berbagai proyek yang telah kami selesaikan untuk klien."
+        description="Proyek IT dan pemetaan yang kami kerjakan, masing-masing dengan lingkup, keluaran, dan berkas yang diserahkan."
       />
 
       {/* ══ ISI ══

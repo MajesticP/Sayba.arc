@@ -142,12 +142,45 @@ function susunKeyword(input: SeoInput): string[] | undefined {
   return hasil.length > 0 ? hasil : undefined
 }
 
+/**
+ * Tempel nama situs di ujung judul, kecuali judul itu sudah menyebutnya.
+ * "Alur Kerja Proyek di SAYBA ARC, SAYBA ARC" terbaca sebagai halaman rusak
+ * di hasil pencarian, dan brand yang ganda tidak menambah peringkat.
+ */
+export function pasangMerek(judul: string): string {
+  const brand = siteConfig.name
+  if (judul.toLowerCase().includes(brand.toLowerCase())) return judul
+  const penuh = `${judul} | ${brand}`
+  // Judul yang sudah panjang dipotong Google di tengah kalimat; tanpa nama
+  // situs sekalipun, hasilnya lebih utuh di daftar pencarian.
+  return penuh.length <= 60 ? penuh : judul
+}
+
+/**
+ * Metadata untuk slug yang tidak ada.
+ *
+ * Halaman detail memanggil notFound(), dan Next menambahkan noindex sendiri.
+ * Tanpa robots di sini, nilai dari layout akar (index, follow) ikut terkirim
+ * di dokumen yang sama, jadi isinya bertentangan: satu meta menyuruh
+ * mengindeks, satu lagi melarang.
+ */
+export function metadataTidakDitemukan(judul: string): Metadata {
+  return {
+    title: judul,
+    robots: {
+      index: false,
+      follow: false,
+      googleBot: { index: false, follow: false },
+    },
+  }
+}
+
 export function buildSeoMetadata(input: SeoInput): Metadata {
   const url = `${siteConfig.url}${input.path}`
 
   // ── Pengambilan otomatis, dengan penimpa manual bila ada ──
   const metaTitle = input.metaTitle?.trim()
-  const title = metaTitle || `${input.title}, ${siteConfig.name}`
+  const title = metaTitle || pasangMerek(input.title)
 
   const description = clampDescription(
     input.metaDescription?.trim() ||

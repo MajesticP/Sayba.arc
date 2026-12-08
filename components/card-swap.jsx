@@ -118,7 +118,7 @@ const ItemCard = ({ item }) => (
       )}
       {item.image && (
         <div className="card-swap-media">
-          <img src={item.image} alt={item.alt ?? item.title ?? ''} draggable={false} />
+          <img src={item.image} alt={item.alt || item.title || ''} draggable={false} />
           {item.href && (
             <a className="card-swap-cta" href={item.href}>
               {item.cta ?? 'Lihat'}

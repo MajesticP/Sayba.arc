@@ -11,18 +11,41 @@ import Footer from "@/components/footer"
 import { supabase } from "@/lib/supabase"
 import type { PromoBanner, Berita, Informasi, LogoLoopItem } from "@/lib/database.types"
 import { getKategori, kategoriDariDokumen } from "@/lib/kategori"
-import { generateOrganizationSchema, generateLocalBusinessSchema } from "@/lib/structured-data"
+import { generateOrganizationSchema, generateLocalBusinessSchema, generateWebSiteSchema } from "@/lib/structured-data"
+
+const judulBeranda = "SAYBA ARC: Jasa IT dan Pemetaan Pontianak"
+const deskripsiBeranda =
+  "SAYBA ARC mengerjakan perangkat lunak, sistem informasi, pemetaan GIS, dan gambar teknik untuk bisnis dan instansi di Pontianak, Kalimantan Barat."
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name}: Layanan IT & Pemetaan Pontianak`,
-  description: siteConfig.description,
-  alternates: { canonical: siteConfig.url },
+  title: judulBeranda,
+  description: deskripsiBeranda,
+  keywords: [
+    "jasa IT Pontianak",
+    "jasa pemetaan Pontianak",
+    "jasa GIS Kalimantan Barat",
+    "pembuatan sistem informasi Pontianak",
+    "pembuatan website Pontianak",
+    "jasa gambar teknik AutoCAD",
+    "survei dan pemetaan Kalimantan Barat",
+    "studio IT dan pemetaan",
+    "SAYBA ARC",
+  ],
+  alternates: { canonical: siteConfig.url, languages: { "id-ID": siteConfig.url } },
   openGraph: {
-    title: `${siteConfig.name}: Layanan IT & Pemetaan Pontianak`,
-    description: siteConfig.description,
+    title: judulBeranda,
+    description: deskripsiBeranda,
     url: siteConfig.url,
     type: "website",
+    locale: "id_ID",
+    siteName: siteConfig.name,
     images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: judulBeranda,
+    description: deskripsiBeranda,
+    images: [ogImage.url],
   },
 }
 
@@ -126,6 +149,7 @@ export default async function Home() {
 
   const organizationSchema = generateOrganizationSchema()
   const localBusinessSchema = generateLocalBusinessSchema()
+  const webSiteSchema = generateWebSiteSchema()
 
   return (
     <main className="min-h-screen flex flex-col">
@@ -136,6 +160,10 @@ export default async function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteSchema) }}
       />
 
       <Header navItems={navItems} />

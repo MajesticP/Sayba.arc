@@ -6,20 +6,31 @@ import { supabase } from "@/lib/supabase"
 import type { Informasi } from "@/lib/database.types"
 import { getKategori, kategoriDariDokumen } from "@/lib/kategori"
 import InformasiClient from "./informasi-client"
+import { generateBreadcrumbSchema, generateItemListSchema } from "@/lib/structured-data"
 
+const judul = "Informasi dan Panduan Kerja IT dan Pemetaan | SAYBA ARC"
 const description =
   "Panduan kerja, standar berkas, dan pengumuman layanan dari SAYBA ARC, studio IT dan pemetaan di Pontianak."
 
 export const metadata: Metadata = {
-  title: `Informasi: ${siteConfig.name}`,
+  title: judul,
   description,
+  keywords: ["panduan GIS", "standar berkas spasial", "panduan kerja IT", "SAYBA ARC", "Pontianak"],
   alternates: { canonical: `${siteConfig.url}/informasi` },
   openGraph: {
-    title: `Informasi: ${siteConfig.name}`,
+    title: judul,
     description,
     url: `${siteConfig.url}/informasi`,
     type: "website",
+    locale: "id_ID",
+    siteName: siteConfig.name,
     images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: judul,
+    description,
+    images: [ogImage.url],
   },
 }
 
@@ -46,8 +57,19 @@ export default async function InformasiPage() {
   const kategori =
     kategoriDb.length > 0 ? kategoriDb : kategoriDariDokumen(articles.map((a) => a.category))
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Beranda", url: siteConfig.url },
+    { name: "Informasi", url: `${siteConfig.url}/informasi` },
+  ])
+  const itemListSchema = generateItemListSchema(
+    "Informasi SAYBA ARC",
+    articles.map((a) => ({ name: a.title, url: `${siteConfig.url}/informasi/${a.slug}` }))
+  )
+
   return (
     <main className="board-area min-h-screen flex flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <Header navItems={navItems} />
       <InformasiClient initialArticles={articles} kategori={kategori} />
       <Footer footerLinks={footerLinks} socialLinks={socialLinks} />

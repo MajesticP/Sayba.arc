@@ -11,26 +11,27 @@ import FaqAccordion from "@/components/faq-accordion"
 import { supabase } from "@/lib/supabase"
 import { getDepts } from "@/lib/layanan-config"
 import type { ContentBlock, Layanan, LayananFAQ, ProcessStep } from "@/lib/database.types"
-import { generateServiceSchema, generateBreadcrumbSchema } from "@/lib/structured-data"
+import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/structured-data"
 
 const description =
-  "SAYBA ARC mengerjakan perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik dalam satu tim. Dari perancangan sampai serah terima berkas sumber, dikerjakan langsung dari Pontianak."
+  "Layanan pembuatan sistem informasi, website, aplikasi, pemetaan GIS, survei lapangan, dan gambar teknik untuk bisnis dan instansi di Kalimantan Barat."
 
 export const metadata: Metadata = {
-  title: `Layanan IT dan Pemetaan, ${siteConfig.name}`,
+  title: "Jasa IT dan Pemetaan di Pontianak | SAYBA ARC",
   description,
   keywords: [
-    "jasa pembuatan sistem informasi Pontianak",
-    "jasa pemetaan spasial Kalimantan Barat",
-    "jasa GIS Pontianak",
+    "jasa IT Pontianak",
+    "jasa pemetaan Pontianak",
+    "jasa GIS Kalimantan Barat",
+    "pembuatan sistem informasi Pontianak",
+    "pembuatan website dan aplikasi",
     "jasa gambar teknik AutoCAD",
-    "pengembangan perangkat lunak Pontianak",
+    "survei lapangan Kalimantan Barat",
     "dokumen teknik Kalimantan Barat",
-    "jasa survei dan pemetaan Pontianak",
   ],
   alternates: { canonical: `${siteConfig.url}/services` },
   openGraph: {
-    title: `Layanan IT dan Pemetaan, ${siteConfig.name}`,
+    title: "Jasa IT dan Pemetaan di Pontianak | SAYBA ARC",
     description,
     url: `${siteConfig.url}/services`,
     type: "website",
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Layanan IT dan Pemetaan, ${siteConfig.name}`,
+    title: "Jasa IT dan Pemetaan di Pontianak | SAYBA ARC",
     description,
     images: [ogImage.url],
   },
@@ -93,10 +94,18 @@ export default async function ServicesPage() {
     { name: "Layanan", url: `${siteConfig.url}/services` },
   ])
 
+  // FAQ yang ditulis admin dipertanyakan mesin pencari juga: tanpa FAQPage,
+  // accordion di halaman ini tidak menghasilkan apa-apa di hasil pencarian.
+  const semuaFaq = layanan.flatMap((l) => (l.faqs ?? []) as LayananFAQ[])
+  const faqSchema = semuaFaq.length > 0 ? generateFAQSchema(semuaFaq) : null
+
   return (
     <main className="board-area flex min-h-screen flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      {faqSchema && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      )}
 
       <Header navItems={navItems} />
 
@@ -234,7 +243,7 @@ export default async function ServicesPage() {
         <Container size="wide" className="py-14 md:py-20">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-5">
-              <span className="eyebrow mb-4">Cara Kerja</span>
+              <span className="eyebrow mb-4">Cara kerja</span>
               <h2 className="display mt-4 max-w-[18ch] t-section text-paper">
                 Dari diskusi <span className="display-dim">sampai berkas</span>
               </h2>

@@ -6,20 +6,31 @@ import { supabase } from "@/lib/supabase"
 import type { Berita } from "@/lib/database.types"
 import { getKategori, kategoriDariDokumen } from "@/lib/kategori"
 import NewsList from "@/components/news-list"
+import { generateBreadcrumbSchema, generateItemListSchema } from "@/lib/structured-data"
 
+const judul = "Berita dan Catatan Proyek IT dan Pemetaan | SAYBA ARC"
 const description =
-  "Catatan proyek, panduan teknis, dan kabar kerja SAYBA ARC, studio IT dan pemetaan di Pontianak."
+  "Catatan proyek, panduan teknis, dan kabar kerja SAYBA ARC, studio IT dan pemetaan di Pontianak, Kalimantan Barat."
 
 export const metadata: Metadata = {
-  title: `Berita: ${siteConfig.name}`,
+  title: judul,
   description,
+  keywords: ["berita IT", "berita pemetaan", "proyek GIS", "SAYBA ARC", "Pontianak"],
   alternates: { canonical: `${siteConfig.url}/berita` },
   openGraph: {
-    title: `Berita: ${siteConfig.name}`,
+    title: judul,
     description,
     url: `${siteConfig.url}/berita`,
     type: "website",
+    locale: "id_ID",
+    siteName: siteConfig.name,
     images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: judul,
+    description,
+    images: [ogImage.url],
   },
 }
 
@@ -76,8 +87,19 @@ export default async function BeritaPage() {
   const kategori =
     kategoriDb.length > 0 ? kategoriDb : kategoriDariDokumen(articles.map((a) => a.category))
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Beranda", url: siteConfig.url },
+    { name: "Berita", url: `${siteConfig.url}/berita` },
+  ])
+  const itemListSchema = generateItemListSchema(
+    "Berita SAYBA ARC",
+    articles.map((a) => ({ name: a.title, url: `${siteConfig.url}/berita/${a.slug}` }))
+  )
+
   return (
     <main className="board-area min-h-screen flex flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <Header navItems={navItems} />
       <NewsList initialArticles={articles} kategori={kategori} />
       <Footer footerLinks={footerLinks} socialLinks={socialLinks} />

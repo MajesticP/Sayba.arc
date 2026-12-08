@@ -218,7 +218,7 @@ export default function NewsList({
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={img}
-                              alt=""
+                              alt={utama.title}
                               className="card-img-fill transition-transform duration-500 group-hover:scale-105"
                             />
                           </span>
@@ -268,7 +268,7 @@ export default function NewsList({
                           {img ? (
                             <span className="relative w-24 sm:w-28 aspect-square rounded-xl overflow-hidden bg-ink-700 shrink-0">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={img} alt="" loading="lazy" className="card-img-fill transition-transform duration-500 group-hover:scale-105" />
+                              <img src={img} alt={item.title} loading="lazy" className="card-img-fill transition-transform duration-500 group-hover:scale-105" />
                             </span>
                           ) : (
                             <span className="relative w-24 sm:w-28 aspect-square rounded-xl overflow-hidden bg-ink-700 shrink-0 flex items-center justify-center">
@@ -361,7 +361,7 @@ export default function NewsList({
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={img}
-                            alt=""
+                            alt={article.title}
                             loading="lazy"
                             className="card-img-fill transition-transform duration-500 group-hover:scale-105"
                           />

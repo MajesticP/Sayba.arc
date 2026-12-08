@@ -57,7 +57,7 @@ function GambarIsi({ url, alt }: { url: string; alt: string }) {
           target="_blank"
           rel="noopener noreferrer"
           className="text-[13px] font-semibold underline break-all"
-          style={{ color: "#9c4522" }}
+          style={{ color: "#e3a17a" }}
         >
           Buka gambar di situs asalnya
         </a>
@@ -230,7 +230,7 @@ export default function IsiArtikel({
                   muat seluruhnya. Tanpa petunjuk ini, kolom yang terpotong di
                   tepi kanan terbaca seperti tabel yang rusak, bukan seperti
                   tabel yang bisa digeser. */}
-              <p className="sm:hidden text-[11px] mb-2" style={{ color: "#8a8d94" }}>
+              <p className="sm:hidden text-[11px] mb-2" style={{ color: "#a89f91" }}>
                 Geser tabel ke samping untuk melihat semua kolom →
               </p>
               <div className="-mx-1 px-1 overflow-x-auto">

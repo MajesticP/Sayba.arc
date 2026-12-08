@@ -408,7 +408,7 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
           <div className="px-3 pb-3 space-y-2.5">
             <p className="text-[10.5px] text-white/70 leading-relaxed">
               Semua tombol di atas bekerja pada teks yang sedang disorot. Kalau tidak ada yang disorot,
-              penanda disisipkan beserta contoh isi yang sudah tersorot — tinggal diketik penggantinya.
+              penanda disisipkan beserta contoh isi yang sudah tersorot, tinggal diketik penggantinya.
               Menekan tombol yang sama dua kali akan melepas penandanya.
             </p>
             <div className="flex flex-wrap gap-1.5">

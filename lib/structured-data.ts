@@ -59,7 +59,7 @@ export function generateOrganizationSchema() {
 export function generateLocalBusinessSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "LocalBusiness",
     "@id": `${BASE_URL}/#localbusiness`,
     name: "SAYBA ARC",
     image: OG_FALLBACK,
@@ -278,5 +278,36 @@ export function generatePortfolioSchema(item: {
       name: "SAYBA ARC",
       url: BASE_URL,
     },
+  }
+}
+
+export function generateWebSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${BASE_URL}/#website`,
+    url: BASE_URL,
+    name: "SAYBA ARC",
+    alternateName: "SAYBA ARC studio IT dan pemetaan Pontianak",
+    inLanguage: "id-ID",
+    publisher: { "@id": `${BASE_URL}/#organization` },
+  }
+}
+
+export function generateItemListSchema(
+  name: string,
+  items: Array<{ name: string; url: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: item.url,
+    })),
   }
 }

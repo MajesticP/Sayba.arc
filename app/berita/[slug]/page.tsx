@@ -13,7 +13,7 @@ import ViewCounter from "@/components/view-counter"
 import ArticleActions from "@/components/article-actions"
 import IsiArtikel from "@/components/isi-artikel"
 import { generateBreadcrumbSchema } from "@/lib/structured-data"
-import { buildSeoMetadata, gdriveToProxy } from "@/lib/seo"
+import { buildSeoMetadata, gdriveToProxy, metadataTidakDitemukan } from "@/lib/seo"
 import { gambarAmanAtau } from "@/lib/gambar"
 import { supabase } from "@/lib/supabase"
 import type { Berita } from "@/lib/database.types"
@@ -65,7 +65,7 @@ async function getArticle(slug: string): Promise<Berita | null> {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const article = await getArticle(slug)
-  if (!article) return { title: `Berita: ${siteConfig.name}` }
+  if (!article) return metadataTidakDitemukan(`Berita: ${siteConfig.name}`)
 
   // Label kategori ikut dikirim supaya masuk ke keyword otomatis.
   const kategori = await getKategori("berita")
@@ -121,12 +121,20 @@ export default async function BeritaDetailPage({ params }: PageProps) {
     ...others.filter((a) => a.category !== article.category),
   ].slice(0, 3)
 
+  // Gambar untuk data terstruktur: URL yang benar-benar bisa diambil Google.
+  // Tautan Drive langsung gagal diambil (butuh izin), jadi dipakai proksi
+  // situs ini; bila tidak ada gambar sama sekali, og-image situs.
+  const gambarAsli = gdriveToProxy(article.og_image || article.image_url)
+  const gambarSchema = gambarAsli
+    ? absoluteUrl(gambarAsli)
+    : `${siteConfig.url}/og-image.png`
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
     description: article.excerpt ?? undefined,
-    image: absoluteUrl(article.og_image || article.image_url || ""),
+    image: [gambarSchema],
     datePublished: article.published_at,
     author: { "@type": "Organization", name: article.author },
     publisher: {
@@ -257,7 +265,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
 
               <Link
                 href="/berita"
-                className="group mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-paper transition-colors hover:text-accent-text"
+                className="group mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-[12.5px] font-semibold text-paper transition-colors hover:text-accent-text"
               >
                 <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
                 Semua berita
@@ -352,7 +360,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
                     </ul>
                     <Link
                       href="/berita"
-                      className="group mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold text-paper transition-colors hover:text-accent-text"
+                      className="group mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-[12px] font-semibold text-paper transition-colors hover:text-accent-text"
                     >
                       Lihat semua
                       <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

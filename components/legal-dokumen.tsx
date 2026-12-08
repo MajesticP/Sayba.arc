@@ -76,7 +76,7 @@ function Blok({ blok, aksen }: { blok: LegalBlok; aksen: string }) {
   // terpotong di layar ponsel sempit.
   return (
     <div className="my-6">
-      <p className="sm:hidden text-[11px] mb-2" style={{ color: "#8a8d94" }}>
+      <p className="sm:hidden text-[11px] mb-2" style={{ color: SLATE }}>
         Geser tabel ke samping untuk melihat semua kolom →
       </p>
       <div className="-mx-1 px-1 overflow-x-auto">
@@ -173,7 +173,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                         aria-hidden="true"
                       />
                       <span>
-                        <span className="tabular-nums mr-1.5" style={{ color: "#9c4522" }}>
+                        <span className="tabular-nums mr-1.5" style={{ color: ORANGE }}>
                           {i + 1}.
                         </span>
                         {bagian.judul}
@@ -227,7 +227,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                 <details className="lg:hidden">
                   <summary
                     className="cursor-pointer text-[13px] font-semibold py-1.5 select-none"
-                    style={{ color: "#9c4522" }}
+                    style={{ color: ORANGE }}
                   >
                     Lihat daftar isi
                   </summary>
@@ -236,7 +236,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                       <li key={bagian.judul}>
                         <a
                           href={`#${idBagian(i)}`}
-                          className="flex items-start gap-2 py-1.5 text-[13px] leading-snug"
+                          className="flex items-start gap-2 py-1.5 min-h-[44px] md:min-h-0 text-[13px] leading-snug"
                           style={{ color: SLATE }}
                         >
                           <span className="tabular-nums shrink-0 opacity-60">{i + 1}.</span>
@@ -259,7 +259,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                           className={`flex items-start gap-2 py-1.5 text-[13px] leading-snug transition-colors ${
                             sedang ? "font-semibold" : ""
                           }`}
-                          style={{ color: sedang ? "#9c4522" : SLATE }}
+                          style={{ color: sedang ? ORANGE : SLATE }}
                         >
                           <span className="tabular-nums shrink-0 opacity-60">{i + 1}.</span>
                           <span>{bagian.judul}</span>
@@ -280,7 +280,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                     <li key={d.slug}>
                       <Link
                         href={`/${d.slug}`}
-                        className="group flex items-start gap-2.5 text-[13.5px] font-semibold text-paper hover:text-accent-text transition-colors"
+                        className="group flex items-start gap-2.5 min-h-[44px] md:min-h-0 text-[13.5px] font-semibold text-paper hover:text-accent-text transition-colors"
                       >
                         <FileText className="w-4 h-4 mt-0.5 shrink-0" style={{ color: SLATE }} aria-hidden="true" />
                         <span className="flex-1">{d.judul}</span>
@@ -312,7 +312,7 @@ export default function LegalDokumenView({ dok, semua }: Props) {
                   </p>
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-accent-soft hover:text-paper transition-colors break-all"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] text-[12.5px] font-semibold text-accent-soft hover:text-paper transition-colors break-all"
                   >
                     <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     {siteConfig.email}

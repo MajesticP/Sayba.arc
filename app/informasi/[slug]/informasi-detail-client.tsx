@@ -10,7 +10,7 @@ import {
   BookOpen,
   Check,
   ChevronRight,
-  Clock,
+  Clock,
   FileText,
   ListOrdered,
   MessageSquare,
@@ -35,19 +35,18 @@ interface Props {
   categories?: KategoriItem[]
 }
 
-/* ── Palet (DESIGN.md, Porcelain Studio) ─────────────────────────────────
- * ink         #1a1917  latar gelap, judul, blok penting
- * ink-800     #232220  permukaan terangkat di atas ink
- * accent      #9c4522  AKSEN saja (garis, tombol), maks 10%
- * accent-text #9c4522  cobalt sebagai TEKS di latar terang: 6.3:1 di paper
- * muted       #6b6660  teks sekunder di latar terang, 5.6:1 di paper
- * paper       #f8f7f4  latar terang utama
- * paper-line  #e6e2db  garis pemisah di latar terang
+/* ── Palet (charcoal + copper) ──────────────────────────────────────────
+ * ink         #1a1917  latar gelap
+ * panel       #211e1b  permukaan terangkat di atas ink
+ * accent      #b45a2a  garis, tombol, penanda aktif
+ * accent-text #e3a17a  copper sebagai TEKS di latar gelap: 8,1:1
+ * muted       #a89f91  teks sekunder di latar gelap: 5,5:1
+ * paper       #f3eee5  teks utama di latar gelap
  * ------------------------------------------------------------------------ */
 const NAVY = "#f3eee5"
 const NAVY_800 = "#1e1c19"
-const ORANGE = "#9c4522"
-const ORANGE_TEXT = "#9c4522"
+const ORANGE = "#b45a2a"
+const ORANGE_TEXT = "#e3a17a"
 const SLATE = "#b2aa9d"
 const ICE = "#1e1c19"
 const ICE_LINE = "#302b26"

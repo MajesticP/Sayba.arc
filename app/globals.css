@@ -153,7 +153,7 @@
   --line-dark: #2d2924;
   --body-dark: #c4bcaf;
   --muted-dark: #a89f92;
-  --dim-dark: #8d8376;
+  --dim-dark: #9a9184;
 }
 
 .dark {
@@ -976,6 +976,16 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .link-underline::after { transition: none; }
+}
+/* Sasaran sentuh: tautan bergaris bawah setinggi teks hanya 19-20px, terlalu
+   kecil untuk ibu jari. Pada layar sentuh dan ponsel bidang kacanya dilebarkan
+   tanpa mengubah ukuran hurufnya. */
+@media (pointer: coarse), (max-width: 767px) {
+  .link-underline {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 

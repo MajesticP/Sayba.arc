@@ -12,7 +12,7 @@ import PageTransition from "@/components/page-transition"
 import FeatureTabs from "@/components/portfolio-feature-tabs"
 import { ArrowLeft, ChevronRight, ExternalLink, Globe, Map } from "lucide-react"
 import { generatePortfolioSchema, generateBreadcrumbSchema } from "@/lib/structured-data"
-import { buildSeoMetadata } from "@/lib/seo"
+import { buildSeoMetadata, metadataTidakDitemukan } from "@/lib/seo"
 
 function resolveThumbnail(url: string | null): string | null {
   // Path gambar contoh dari versi lama diperlakukan sebagai "belum ada gambar",
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .eq("slug", slug)
     .single()
 
-  if (!data) return { title: `Portofolio: ${siteConfig.name}` }
+  if (!data) return metadataTidakDitemukan(`Portofolio: ${siteConfig.name}`)
 
   return buildSeoMetadata({
     title: data.title,

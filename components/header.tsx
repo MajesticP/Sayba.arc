@@ -61,7 +61,7 @@ export default function Header({ navItems, ctaText, ctaHref }: HeaderProps) {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-5 sm:px-8 lg:px-10">
         {/* Logo */}
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 group">
+        <Link href="/" className="flex min-h-[44px] shrink-0 items-center gap-2.5 group">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo-256.png"

@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react"
 import { siteConfig, navItems, footerLinks, socialLinks, ogImage } from "@/lib/data"
 import { legalDokumen, type LegalDokumen } from "@/lib/legal-data"
 import { generateBreadcrumbSchema } from "@/lib/structured-data"
+import { pasangMerek } from "@/lib/seo"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import PageHero from "@/components/page-hero"
@@ -24,7 +25,7 @@ import LegalDokumenView, { LegalMeta } from "@/components/legal-dokumen"
 /** Metadata SEO satu halaman legal. */
 export function legalMetadata(dok: LegalDokumen): Metadata {
   const url = `${siteConfig.url}/${dok.slug}`
-  const title = `${dok.judul}: ${siteConfig.name}`
+  const title = pasangMerek(dok.judul)
   return {
     title,
     description: dok.ringkasan,
@@ -51,7 +52,6 @@ export default function LegalPage({ dok }: { dok: LegalDokumen }) {
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Beranda", url: siteConfig.url },
-    { name: "Legal", url: `${siteConfig.url}/${legalDokumen[0]?.slug ?? "kebijakan-privasi"}` },
     { name: dok.judul, url },
   ])
 
@@ -75,7 +75,7 @@ export default function LegalPage({ dok }: { dok: LegalDokumen }) {
           style={{ color: "rgba(248,247,244,0.65)" }}
           aria-label="Breadcrumb"
         >
-          <Link href="/" className="hover:text-paper transition-colors">
+          <Link href="/" className="inline-flex items-center min-h-[44px] md:min-h-0 hover:text-paper transition-colors">
             Beranda
           </Link>
           <ChevronRight className="w-3 h-3 opacity-50" aria-hidden="true" />

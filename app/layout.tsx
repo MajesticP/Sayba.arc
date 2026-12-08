@@ -35,7 +35,7 @@ const interTight = Inter_Tight({
 export const metadata: Metadata = {
   title: "SAYBA ARC: Layanan IT dan Pemetaan Pontianak",
   description:
-    "SAYBA ARC mengerjakan perangkat lunak, sistem informasi, peta spasial, dan dokumen teknik untuk bisnis dan instansi di Kalimantan Barat. Berbasis di Pontianak sejak 2025.",
+    "SAYBA ARC mengerjakan perangkat lunak, sistem informasi, pemetaan GIS, dan gambar teknik untuk bisnis dan instansi di Pontianak, Kalimantan Barat.",
   applicationName: "SAYBA ARC",
   keywords: [
     "jasa pembuatan sistem informasi Pontianak",
@@ -79,6 +79,17 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  alternates: {
+    languages: { "id-ID": "https://sayba.id" },
+    types: { "application/rss+xml": "/berita/feed.xml" },
   },
   other: {
     "facebook-domain-verification": "marr0bprnwfpm0mlot2sixgg29lv36",
@@ -97,6 +108,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {/* Exposes nonce to Next.js runtime so it stamps all its inline scripts */}
         {nonce && <meta property="csp-nonce" content={nonce} />}
         <meta name="theme-color" content="#1a1917" />
+        <link rel="alternate" type="application/rss+xml" title="Berita SAYBA ARC" href="/berita/feed.xml" />
       </head>
       <body className={`${interTight.className} ${interTight.variable} antialiased bg-ink text-body-dark`}>
         <KartuSorot />

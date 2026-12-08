@@ -81,7 +81,7 @@ export default function AdminLoginPage() {
           position: absolute;
           font-family: ui-monospace, "SF Mono", Menlo, monospace;
           font-size: 10px;
-          color: rgba(87, 82, 76, 0.55);
+          color: rgba(87, 82, 76, 0.85);
           letter-spacing: 0.08em;
           line-height: 1.8;
           pointer-events: none;
@@ -247,7 +247,9 @@ export default function AdminLoginPage() {
           text-align: center;
           font-family: ui-monospace, "SF Mono", Menlo, monospace;
           font-size: 10px;
-          color: #8a857e;
+          /* Label kecil: warna harus tetap terbaca di latar putih, bukan hanya
+             terlihat samar. #8a857e hanya 3,66:1. */
+          color: #6f6a62;
           letter-spacing: 0.06em;
         }
 

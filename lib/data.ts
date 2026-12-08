@@ -75,46 +75,6 @@ export const hero = {
   ],
 }
 
-// Keunggulan ini harus bisa dibuktikan. Jangan tambah klaim tanpa bukti.
-export const features = [
-  {
-    icon: "users",
-    title: "IT dan Pemetaan, Satu Penanggung Jawab",
-    description:
-      "Pekerjaan IT dan pemetaan ditangani satu penanggung jawab, jadi Anda tidak perlu mengoordinasi dua vendor terpisah.",
-  },
-  {
-    icon: "map-pin",
-    title: "Paham Konteks Lapangan",
-    description:
-      "Berbasis di Pontianak sejak 2025. Kami tahu kondisi lapangan Kalimantan: akses, regulasi daerah, dan kualitas koneksi di lokasi kerja.",
-  },
-  {
-    icon: "file-text",
-    title: "Serah Terima Berkas Sumber",
-    description:
-      "Deliverable diserahkan lengkap dengan file sumbernya: DWG/DXF, SHP/GDB, atau repositori kode. Bukan hanya hasil akhir.",
-  },
-  {
-    icon: "refresh-cw",
-    title: "Progres Terbuka",
-    description:
-      "Laporan berkala dengan milestone yang jelas. Anda tahu pekerjaan sudah sampai mana tanpa harus menanyakan.",
-  },
-  {
-    icon: "cpu",
-    title: "Perkakas yang Relevan",
-    description:
-      "Next.js, Python, PostgreSQL, ArcGIS, dan AutoCAD. Kami pilih berdasarkan kebutuhan proyek, bukan karena sedang tren.",
-  },
-  {
-    icon: "shield",
-    title: "Revisi Sesuai Kesepakatan",
-    description:
-      "Jumlah siklus revisi dan masa garansi tertulis di KAK sejak awal, jadi tidak ada kejutan di tengah jalan.",
-  },
-]
-
 export const about = {
   title: "Dua Layanan, Satu Standar",
   description:
@@ -175,12 +135,6 @@ export const socialLinks = [
   { name: "WhatsApp", icon: "whatsapp", href: "https://wa.me/6287721916495" },
   { name: "GitHub", icon: "github", href: "https://github.com/sayba-arc" },
 ]
-
-export const servicesPage = {
-  title: "Layanan Kami",
-  subtitle:
-    "IT dan Pemetaan dikerjakan satu tim dari Pontianak. Lingkup keduanya dipisah jelas, jadi Anda tahu bagian mana yang sedang dikerjakan dan siapa yang menjawabnya.",
-}
 
 export const aboutPage = {
   hero: {

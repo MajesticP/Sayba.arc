@@ -178,3 +178,7 @@
 }
 .card-swap-cta:hover { background: #94471f; transform: translateY(-1px); }
 @media (prefers-reduced-motion: reduce) { .card-swap-cta { transition: none; } }
+/* Di layar sentuh tombol kecil di sudut kartu sulit dicapai ibu jari. */
+@media (pointer: coarse), (max-width: 767px) {
+  .card-swap-cta { min-height: 44px; padding: 0 18px; }
+}

@@ -19,6 +19,31 @@ interface Props {
  * ikon, dan warna ikonnya. Label tab dan isi daftar memakai navy, sehingga
  * kontrasnya tetap lolos berapa pun warna departemennya.
  */
+/**
+ * Tarik warna departemen ke arah terang sampai ikonnya terbaca di atas panel
+ * gelap. Beberapa warna departemen hanya 2:1 terhadap ink.
+ */
+function warnaIkon(hex: string): string {
+  const m = hex.replace("#", "")
+  if (m.length !== 6) return "#e3a17a"
+  const asal = [0, 2, 4].map((i) => parseInt(m.slice(i, i + 2), 16))
+  const sasaran = [243, 238, 229]
+  const lum = (c: number[]) => {
+    const f = (v: number) => {
+      v /= 255
+      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+    }
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2])
+  }
+  for (let t = 0; t <= 1.001; t += 0.1) {
+    const campur = asal.map((v, i) => Math.round(v + (sasaran[i] - v) * t))
+    if (lum(campur) >= 0.42) {
+      return `rgb(${campur.join(",")})`
+    }
+  }
+  return "#f3eee5"
+}
+
 export default function FeatureTabs({ features, techStack, accent }: Props) {
   const tabs = [
     ...(features.length > 0 ? [{ id: "features", label: "Fitur" }] : []),
@@ -29,7 +54,7 @@ export default function FeatureTabs({ features, techStack, accent }: Props) {
 
   if (tabs.length === 0) return null
 
-  const ikonWarna = accent === "#9c4522" ? "#9c4522" : accent
+  const ikonWarna = warnaIkon(accent)
 
   return (
     <div>

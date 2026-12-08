@@ -5,7 +5,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import ViewCounter from "@/components/view-counter"
 import { generateBreadcrumbSchema } from "@/lib/structured-data"
-import { buildSeoMetadata, gdriveToProxy } from "@/lib/seo"
+import { buildSeoMetadata, gdriveToProxy, absoluteUrl, metadataTidakDitemukan } from "@/lib/seo"
 import { gambarAman } from "@/lib/gambar"
 import { supabase } from "@/lib/supabase"
 import type { Informasi } from "@/lib/database.types"
@@ -45,7 +45,7 @@ async function getArticle(slug: string): Promise<Informasi | null> {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const article = await getArticle(slug)
-  if (!article) return { title: `Informasi: ${siteConfig.name}` }
+  if (!article) return metadataTidakDitemukan(`Informasi: ${siteConfig.name}`)
 
   // Label kategori ikut dikirim supaya masuk ke keyword otomatis.
   const kategori = await getKategori("informasi")
@@ -102,6 +102,10 @@ export default async function InformasiDetailPage({ params }: PageProps) {
     "@type": "TechArticle",
     headline: article.title,
     description: article.excerpt ?? undefined,
+    image: [
+      absoluteUrl(gdriveToProxy(article.og_image || article.image_url)) ||
+        `${siteConfig.url}/og-image.png`,
+    ],
     datePublished: article.published_at,
     author: { "@type": "Organization", name: article.author },
     publisher: {

@@ -141,7 +141,7 @@ export default function Hero({ data, items, logos = [] }: { data: HeroData; item
             </Link>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-paper transition-colors hover:text-[#e3a17a]"
+              className="group inline-flex min-h-[44px] items-center gap-1.5 text-[13.5px] font-semibold text-paper transition-colors hover:text-accent-text"
             >
               Mulai diskusi
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />

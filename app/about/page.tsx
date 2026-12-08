@@ -7,25 +7,43 @@ import Footer from "@/components/footer"
 import PageHeader from "@/components/page-header"
 import Container from "@/components/container"
 import PageTransition from "@/components/page-transition"
+import { generateBreadcrumbSchema } from "@/lib/structured-data"
+
+const judul = "Tentang SAYBA ARC, Studio IT dan Pemetaan Pontianak"
 
 export const metadata: Metadata = {
-  title: `Tentang Kami: ${siteConfig.name}`,
+  title: judul,
   description: aboutPage.hero.subtitle,
+  keywords: ["SAYBA ARC", "studio IT Pontianak", "jasa pemetaan Kalimantan Barat", "profil perusahaan"],
   alternates: { canonical: `${siteConfig.url}/about` },
   openGraph: {
-    title: `Tentang Kami: ${siteConfig.name}`,
+    title: judul,
     description: aboutPage.hero.subtitle,
     url: `${siteConfig.url}/about`,
     type: "website",
+    locale: "id_ID",
+    siteName: siteConfig.name,
     images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: judul,
+    description: aboutPage.hero.subtitle,
+    images: [ogImage.url],
   },
 }
 
 export const revalidate = 60
 
 export default function AboutPage() {
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Beranda", url: siteConfig.url },
+    { name: "Tentang Kami", url: `${siteConfig.url}/about` },
+  ])
+
   return (
     <main className="board-area flex min-h-screen flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Header navItems={navItems} />
 
       {/* ══ KEPALA HALAMAN ══
@@ -84,7 +102,7 @@ export default function AboutPage() {
         <Container size="wide" className="py-12 md:py-16">
           <PageTransition delay={100}>
             <div className="mb-7 md:mb-9">
-              <span className="eyebrow mb-3">Cara Kami Bekerja</span>
+              <span className="eyebrow mb-3">Prinsip Kerja</span>
               <h2 className="display mt-3 max-w-[20ch] t-sub text-paper">
                 Tiga hal yang <span className="display-dim">bisa Anda periksa</span>
               </h2>
@@ -166,20 +184,20 @@ export default function AboutPage() {
                 <div className="mt-4 flex flex-col gap-1.5 border-t border-line-dark pt-4">
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="text-[13px] font-medium text-paper transition-colors hover:text-accent-text"
+                    className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-paper transition-colors hover:text-accent-text"
                   >
                     {siteConfig.email}
                   </a>
                   <a
                     href={siteConfig.phone ? `tel:${siteConfig.phone.replace(/[^+\d]/g, "")}` : "/contact"}
-                    className="text-[13px] font-medium text-paper transition-colors hover:text-accent-text"
+                    className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-paper transition-colors hover:text-accent-text"
                   >
                     {siteConfig.phone}
                   </a>
                 </div>
                 <Link
                   href="/contact"
-                  className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-paper transition-colors hover:text-accent-text"
+                  className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-[12.5px] font-semibold text-paper transition-colors hover:text-accent-text md:mt-4"
                 >
                   Lihat peta di halaman Kontak
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
