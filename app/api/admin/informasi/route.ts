@@ -29,6 +29,12 @@ export async function POST(req: NextRequest) {
 
   const payload = await req.json()
 
+  // Hanya boleh ada satu dokumen Sorotan. Saat dokumen ini ditandai featured,
+  // lepas tanda dari dokumen lain supaya /informasi tidak menampilkan dua sorotan.
+  if (payload.featured === true) {
+    await db.from("informasi").update({ featured: false }).eq("featured", true)
+  }
+
   const { data, error } = await db.from("informasi").insert(payload).select().maybeSingle()
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
@@ -45,6 +51,12 @@ export async function PUT(req: NextRequest) {
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 })
 
   const payload = await req.json()
+
+  // Hanya boleh ada satu dokumen Sorotan. Saat dokumen ini ditandai featured,
+  // lepas tanda dari dokumen lain supaya /informasi tidak menampilkan dua sorotan.
+  if (payload.featured === true) {
+    await db.from("informasi").update({ featured: false }).eq("featured", true).neq("id", id)
+  }
 
   const { data, error } = await db.from("informasi").update(payload).eq("id", id).select().maybeSingle()
 

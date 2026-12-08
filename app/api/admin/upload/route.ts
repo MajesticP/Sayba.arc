@@ -29,7 +29,7 @@ const ALLOWED_FOLDERS = ["informasi", "layanan", "portfolio", "berita", "promo",
 // path = "<folder>/<sha256-of-contents>.<ext>". Unggahan baru SELALU ".webp",
 // tetapi svg/png masih diterima di sini supaya berkas lama (dari sebelum
 // konversi otomatis diberlakukan) tetap bisa dihapus lewat DELETE.
-const MEDIA_PATH_RE = /^(informasi|layanan|portfolio|tim|berita|promo)\/[a-f0-9]{64}\.(svg|png|webp)$/
+const MEDIA_PATH_RE = /^(informasi|layanan|portfolio|tim|berita|promo|logo)\/[a-f0-9]{64}\.(svg|png|webp)$/
 
 // Format masukan yang diterima. Format dideteksi dari isi berkas (bukan dari
 // Content-Type atau ekstensi), sehingga foto dengan MIME type yang salah pun

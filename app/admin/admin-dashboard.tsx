@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState, useCallback, useRef, useId } from "react"
+import { useEffect, useState, useCallback, useRef, useId, cloneElement, isValidElement } from "react"
 import type { Portfolio, PortfolioInsert, Layanan, Informasi, Berita, PromoBanner, LogoLoopItem, ContentBlock, LayananFAQ, ProcessStep, KategoriScope } from "@/lib/database.types"
 import { LAYANAN_DEPTS as DEFAULT_DEPTS, type LayananDept } from "@/lib/layanan-config"
 import { LayoutGrid, Layers, Settings, Plus, Pencil, Trash2, RefreshCw, Search, X, Save, ChevronDown, ChevronUp, ExternalLink, Map, CheckCircle, AlertCircle, Loader2, Tag, Users, ImageIcon, Menu, Newspaper, GalleryHorizontalEnd, ListOrdered, Heading, AlignLeft, ImagePlus, Info, AlertTriangle, Star, Wand2 } from "lucide-react"
@@ -92,12 +92,15 @@ function DeptBadge({ dept, depts }: { dept: string; depts: LayananDept[] }) {
     <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/5 text-white/60 ring-1 ring-white/10">{dept}</span>
   )
   // Warna aksen diambil dari data departemen (kolom `color`), bukan kelas Tailwind,
-  // supaya badge tetap benar walau warna dept diubah tanpa deploy.
+  // supaya badge tetap benar walau warna dept diubah tanpa deploy. Warna itu
+  // hanya dipakai untuk cincin dan titik; teks memakai `text-paper` supaya
+  // tetap terbaca walau warna dept gelap.
   return (
     <span
-      className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold"
-      style={{ color: cfg.color, backgroundColor: `${cfg.color}1a`, boxShadow: `inset 0 0 0 1px ${cfg.color}33` }}
+      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold text-paper"
+      style={{ backgroundColor: `${cfg.color}1a`, boxShadow: `inset 0 0 0 1px ${cfg.color}33` }}
     >
+      <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full border border-white/15 flex-shrink-0" style={{ backgroundColor: cfg.color }} />
       {cfg.label}
     </span>
   )
@@ -170,6 +173,19 @@ export default function AdminDashboard() {
   const kategoriLabel = (scope: KategoriScope, slug: string): string =>
     kategoriData.find((k) => k.scope === scope && k.slug === slug)?.label ?? slug
   const kategoriLabelBerita = (slug: string) => kategoriLabel("berita", slug)
+
+  // Nama berkas unggahan diambil dari hash isinya, jadi mengunggah berkas yang
+  // identik mengembalikan URL yang sudah dipakai record lain. Modal yang
+  // dibatalkan hanya boleh menghapus objek yang tidak dirujuk data mana pun.
+  const urlMediaDipakai = useCallback((url: string) => {
+    const sama = (v: string | null | undefined) => !!v && v === url
+    return portfolioData.some(p => sama(p.image_url) || sama(p.og_image))
+      || layananData.some(l => sama(l.image_url) || sama(l.og_image) || (l.gallery ?? []).some(sama) || (l.content_blocks ?? []).some(b => b.type === "image" && sama(b.image_url)))
+      || informasiData.some(i => sama(i.image_url) || sama(i.og_image))
+      || beritaData.some(b => sama(b.image_url) || sama(b.og_image))
+      || promoData.some(p => sama(p.image_url))
+      || logoData.some(l => sama(l.image_url))
+  }, [portfolioData, layananData, informasiData, beritaData, promoData, logoData])
   const [loadingP, setLoadingP] = useState(true)
   const [loadingL, setLoadingL] = useState(true)
   const [loadingI, setLoadingI] = useState(true)
@@ -206,60 +222,81 @@ export default function AdminDashboard() {
 
   const fetchPortfolio = useCallback(async () => {
     setLoadingP(true)
-    const res = await fetch("/api/admin/portfolio")
-    if (!res.ok) showToast("Gagal memuat portfolio", "error")
-    else setPortfolioData(await res.json())
-    setLoadingP(false)
+    try {
+      const res = await fetch("/api/admin/portfolio")
+      if (!res.ok) showToast("Gagal memuat portfolio", "error")
+      else setPortfolioData(await res.json())
+    } catch {
+      showToast("Gagal memuat portfolio", "error")
+    } finally { setLoadingP(false) }
   }, [showToast])
 
   const fetchLayanan = useCallback(async () => {
     setLoadingL(true)
-    const res = await fetch("/api/admin/layanan")
-    if (!res.ok) showToast("Gagal memuat layanan", "error")
-    else setLayananData(await res.json())
-    setLoadingL(false)
+    try {
+      const res = await fetch("/api/admin/layanan")
+      if (!res.ok) showToast("Gagal memuat layanan", "error")
+      else setLayananData(await res.json())
+    } catch {
+      showToast("Gagal memuat layanan", "error")
+    } finally { setLoadingL(false) }
   }, [showToast])
 
   const fetchInformasi = useCallback(async () => {
     setLoadingI(true)
-    const res = await fetch("/api/admin/informasi")
-    if (!res.ok) showToast("Gagal memuat informasi", "error")
-    else setInformasiData(await res.json())
-    setLoadingI(false)
+    try {
+      const res = await fetch("/api/admin/informasi")
+      if (!res.ok) showToast("Gagal memuat informasi", "error")
+      else setInformasiData(await res.json())
+    } catch {
+      showToast("Gagal memuat informasi", "error")
+    } finally { setLoadingI(false) }
   }, [showToast])
 
   const fetchBerita = useCallback(async () => {
     setLoadingB(true)
-    const res = await fetch("/api/admin/berita")
-    if (!res.ok) showToast("Gagal memuat berita", "error")
-    else setBeritaData(await res.json())
-    setLoadingB(false)
+    try {
+      const res = await fetch("/api/admin/berita")
+      if (!res.ok) showToast("Gagal memuat berita", "error")
+      else setBeritaData(await res.json())
+    } catch {
+      showToast("Gagal memuat berita", "error")
+    } finally { setLoadingB(false) }
   }, [showToast])
 
   const fetchPromo = useCallback(async () => {
     setLoadingPm(true)
-    const res = await fetch("/api/admin/promo")
-    if (!res.ok) showToast("Gagal memuat banner", "error")
-    else setPromoData(await res.json())
-    setLoadingPm(false)
+    try {
+      const res = await fetch("/api/admin/promo")
+      if (!res.ok) showToast("Gagal memuat banner", "error")
+      else setPromoData(await res.json())
+    } catch {
+      showToast("Gagal memuat banner", "error")
+    } finally { setLoadingPm(false) }
   }, [showToast])
 
   const fetchLogo = useCallback(async () => {
     setLoadingLg(true)
-    const res = await fetch("/api/admin/logo")
-    if (!res.ok) showToast("Gagal memuat logo", "error")
-    else setLogoData(await res.json())
-    setLoadingLg(false)
+    try {
+      const res = await fetch("/api/admin/logo")
+      if (!res.ok) showToast("Gagal memuat logo", "error")
+      else setLogoData(await res.json())
+    } catch {
+      showToast("Gagal memuat logo", "error")
+    } finally { setLoadingLg(false) }
   }, [showToast])
 
   // Kategori terpusat: satu endpoint melayani Layanan, Berita, dan Informasi.
   // Data disimpan lengkap lalu disaring per scope saat dipakai.
   const fetchKategori = useCallback(async () => {
     setLoadingK(true)
-    const res = await fetch("/api/admin/kategori")
-    if (!res.ok) showToast("Gagal memuat kategori", "error")
-    else setKategoriData(await res.json())
-    setLoadingK(false)
+    try {
+      const res = await fetch("/api/admin/kategori")
+      if (!res.ok) showToast("Gagal memuat kategori", "error")
+      else setKategoriData(await res.json())
+    } catch {
+      showToast("Gagal memuat kategori", "error")
+    } finally { setLoadingK(false) }
   }, [showToast])
 
   useEffect(() => { fetchDepts(); fetchPortfolio(); fetchLayanan(); fetchInformasi(); fetchKategori(); fetchBerita(); fetchPromo(); fetchLogo() }, [fetchDepts, fetchPortfolio, fetchLayanan, fetchInformasi, fetchKategori, fetchBerita, fetchPromo, fetchLogo])
@@ -388,7 +425,7 @@ export default function AdminDashboard() {
             <p className="font-extrabold text-[12.5px] tracking-tight leading-none">SAYBA ARC</p>
             <p className="text-[9.5px] text-white/70 mt-0.5">Admin Panel</p>
           </div>
-          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-white/70 hover:text-white/70 p-1">
+          <button onClick={() => setSidebarOpen(false)} aria-label="Tutup menu" className="lg:hidden text-white/70 hover:text-white/70 p-1">
             <X size={15} />
           </button>
         </div>
@@ -459,6 +496,7 @@ export default function AdminDashboard() {
         <header className="h-12 bg-ink-800 border-b border-white/[0.07] flex items-center px-3 gap-2 sticky top-0 z-30">
           <button
             onClick={() => setSidebarOpen(true)}
+            aria-label="Buka menu"
             className="lg:hidden text-white/60 hover:text-white/70 p-1.5 rounded-lg hover:bg-white/[0.05] transition-all flex-shrink-0"
           >
             <Menu size={18} />
@@ -468,7 +506,8 @@ export default function AdminDashboard() {
 
           {(tab === "portfolio" || tab === "layanan" || tab === "informasi" || tab === "kategori" || tab === "berita") && (
             <button
-              onClick={() => setShowSearch(v => !v)}
+              onClick={() => { if (showSearch) setSearch(""); setShowSearch(v => !v) }}
+              aria-label={showSearch ? "Sembunyikan pencarian" : "Tampilkan pencarian"}
               className={cn("p-1.5 rounded-lg transition-all", showSearch ? "text-paper bg-paper/10" : "text-white/60 hover:text-white/70 hover:bg-white/[0.05]")}
             >
               <Search size={15} />
@@ -476,7 +515,8 @@ export default function AdminDashboard() {
           )}
 
           <button
-            onClick={() => { if (tab === "portfolio") fetchPortfolio(); else if (tab === "layanan") fetchLayanan(); else if (tab === "informasi") fetchInformasi(); else if (tab === "kategori") fetchKategori(); else if (tab === "berita") fetchBerita(); else fetchPromo() }}
+            onClick={() => { if (tab === "portfolio") fetchPortfolio(); else if (tab === "layanan") fetchLayanan(); else if (tab === "informasi") fetchInformasi(); else if (tab === "kategori") fetchKategori(); else if (tab === "berita") fetchBerita(); else if (tab === "logo") fetchLogo(); else fetchPromo() }}
+            aria-label="Muat ulang data"
             className="p-1.5 rounded-lg text-white/60 hover:text-white/70 hover:bg-white/[0.05] transition-all"
           >
             <RefreshCw size={14} className={cn(isLoading ? "animate-spin" : "")} />
@@ -484,7 +524,7 @@ export default function AdminDashboard() {
 
           <button
             onClick={handleAdd}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-brand transition-all flex-shrink-0"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-text transition-all flex-shrink-0"
           >
             <Plus size={13} />
             <span className="hidden sm:inline">
@@ -493,6 +533,10 @@ export default function AdminDashboard() {
                 : "Tambah"}
             </span>
           </button>
+
+          <form method="post" action="/admin/logout">
+            <button type="submit" className="px-2.5 py-1.5 rounded-lg text-[12px] font-semibold text-white/60 hover:text-white/70 hover:bg-white/[0.05] transition-all flex-shrink-0">Keluar</button>
+          </form>
         </header>
         {/* Garis ukur kuningan: penanda batas kepala panel, menggemakan
             penggaris pada emblem di situs publik. */}
@@ -506,10 +550,10 @@ export default function AdminDashboard() {
               autoFocus
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder={`Cari ${tab}…`}
+              placeholder={`Cari ${tabLabel(tab)}…`}
               className="flex-1 bg-transparent text-[13px] text-white placeholder:text-white/70 outline-none"
             />
-            {search && <button onClick={() => setSearch("")} className="text-white/70 hover:text-white/60"><X size={12} /></button>}
+            {search && <button onClick={() => setSearch("")} aria-label="Hapus pencarian" className="text-white/70 hover:text-white/60"><X size={12} /></button>}
           </div>
         )}
 
@@ -568,9 +612,9 @@ export default function AdminDashboard() {
         <main key={tab} className="page-enter p-3 sm:p-5 flex-1">
           {/* Stats */}
           <div className="flex sm:grid sm:grid-cols-3 lg:grid-cols-4 gap-2 mb-3 overflow-x-auto sm:overflow-visible scrollbar-none -mx-3 px-3 sm:mx-0 sm:px-0">
-            <StatCard label="Total Portofolio" value={portfolioData.length} color="#9c4522" />
-            <StatCard label="Total Layanan" value={layananData.length} color="#9c4522" />
-            <StatCard label="Total Informasi" value={informasiData.length} color="#9c4522" />
+            <StatCard label="Total Portofolio" value={portfolioData.length} color="#e3a17a" />
+            <StatCard label="Total Layanan" value={layananData.length} color="#e3a17a" />
+            <StatCard label="Total Informasi" value={informasiData.length} color="#e3a17a" />
             {depts.map(d => (
               <StatCard key={d.value} label={`Layanan ${d.label}`} value={layananData.filter(l => l.dept === d.value).length} color={d.color} />
             ))}
@@ -678,22 +722,22 @@ export default function AdminDashboard() {
       </nav>
 
       {/* ── MODALS ─────────────────────────────────────────────── */}
-      <PortfolioModal open={pfModal} initial={pfEdit} depts={depts} onClose={() => setPfModal(false)}
+      <PortfolioModal open={pfModal} initial={pfEdit} depts={depts} urlDipakai={urlMediaDipakai} onClose={() => setPfModal(false)}
         onSaved={() => { setPfModal(false); fetchPortfolio(); showToast(pfEdit ? "Portofolio diperbarui" : "Portofolio ditambahkan") }}
         onError={showToast} />
-      <LayananModal open={lvModal} initial={lvEdit} depts={depts} allLayanan={layananData} onClose={() => setLvModal(false)}
+      <LayananModal open={lvModal} initial={lvEdit} depts={depts} allLayanan={layananData} urlDipakai={urlMediaDipakai} onClose={() => setLvModal(false)}
         onSaved={() => { setLvModal(false); fetchLayanan(); showToast(lvEdit ? "Layanan diperbarui" : "Layanan ditambahkan") }}
         onError={showToast} />
-      <InformasiModal open={inModal} initial={inEdit} kategori={kategoriData} onClose={() => setInModal(false)}
+      <InformasiModal open={inModal} initial={inEdit} kategori={kategoriInformasi} urlDipakai={urlMediaDipakai} onClose={() => setInModal(false)}
         onSaved={() => { setInModal(false); fetchInformasi(); showToast(inEdit ? "Informasi diperbarui" : "Informasi ditambahkan") }}
         onError={showToast} />
-      <BeritaModal open={brModal} initial={brEdit} kategori={kategoriBerita} labelKategori={kategoriLabelBerita} allBerita={beritaData} onClose={() => setBrModal(false)}
+      <BeritaModal open={brModal} initial={brEdit} kategori={kategoriBerita} labelKategori={kategoriLabelBerita} allBerita={beritaData} urlDipakai={urlMediaDipakai} onClose={() => setBrModal(false)}
         onSaved={() => { setBrModal(false); fetchBerita(); showToast(brEdit ? "Berita diperbarui" : "Berita ditambahkan") }}
         onError={showToast} />
-      <PromoModal open={pmModal} initial={pmEdit} nextOrder={promoData.length + 1} onClose={() => setPmModal(false)}
+      <PromoModal open={pmModal} initial={pmEdit} nextOrder={promoData.length + 1} urlDipakai={urlMediaDipakai} onClose={() => setPmModal(false)}
         onSaved={() => { setPmModal(false); fetchPromo(); showToast(pmEdit ? "Produk diperbarui" : "Produk ditambahkan") }}
         onError={showToast} />
-      <LogoModal open={lgModal} initial={lgEdit} nextOrder={logoData.length + 1} onClose={() => setLgModal(false)}
+      <LogoModal open={lgModal} initial={lgEdit} nextOrder={logoData.length + 1} urlDipakai={urlMediaDipakai} onClose={() => setLgModal(false)}
         onSaved={() => { setLgModal(false); fetchLogo(); showToast(lgEdit ? "Logo diperbarui" : "Logo ditambahkan") }}
         onError={showToast} />
       <DepartemenModal open={deptModal} initial={deptEdit}
@@ -741,6 +785,19 @@ export default function AdminDashboard() {
 }
 
 // ── Stat Card ──────────────────────────────────────────────────────────────
+// Warna sebuah bidang dipakai sebagai aksen kartu statistik. Warna itu bisa
+// sangat gelap (baru dibuat default-nya #1a1917), dan angka gelap di atas
+// ink-800 tidak terbaca sama sekali, jadi angka jatuh ke tembaga terang.
+function warnaAngka(hex: string): string {
+  const n = hex.replace("#", "")
+  if (n.length !== 6) return "#e3a17a"
+  const bobot = [0.2126, 0.7152, 0.0722]
+  const L = [0, 2, 4]
+    .map((i) => parseInt(n.slice(i, i + 2), 16) / 255)
+    .reduce((acc, c, idx) => acc + bobot[idx] * (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4), 0)
+  return L < 0.142 ? "#e3a17a" : hex
+}
+
 function StatCard({ label, value, color }: { label: string; value: number; color: string }) {
   return (
     <div className="group bg-ink-800 border border-white/[0.07] rounded-xl p-2.5 sm:p-3 relative overflow-hidden hover:border-white/15 transition-colors min-w-[122px] flex-shrink-0 sm:min-w-0 sm:flex-shrink">
@@ -758,7 +815,7 @@ function StatCard({ label, value, color }: { label: string; value: number; color
         }}
       />
       <p className="text-[9px] font-bold uppercase tracking-wider text-white/70 mb-1 sm:mb-1.5 leading-tight truncate">{label}</p>
-      <p className="text-[21px] sm:text-[26px] font-extrabold leading-none tracking-tight tabular-nums" style={{ color }}>{value}</p>
+      <p className="text-[21px] sm:text-[26px] font-extrabold leading-none tracking-tight tabular-nums" style={{ color: warnaAngka(color) }}>{value}</p>
     </div>
   )
 }
@@ -802,9 +859,9 @@ function PortfolioTable({ data, loading, onEdit, onDelete, depts }: {
                 <td className="px-4 py-3"><code className="text-[10px] bg-ink-700 text-white/60 px-1.5 py-0.5 rounded-md">{p.slug}</code></td>
                 <td className="px-4 py-3"><StatusBadge status={p.status} /></td>
                 <td className="px-4 py-3">
-                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button onClick={() => onEdit(p)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
-                    <button onClick={() => onDelete(p)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
+                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
+                    <button onClick={() => onEdit(p)} aria-label={`Edit ${p.title}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
+                    <button onClick={() => onDelete(p)} aria-label={`Hapus ${p.title}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
                   </div>
                 </td>
               </tr>
@@ -814,7 +871,7 @@ function PortfolioTable({ data, loading, onEdit, onDelete, depts }: {
       </div>
       <div className="lg:hidden">
         {data.map(p => (
-          <CardRow key={p.id} actions={<><button onClick={() => onEdit(p)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(p)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
+          <CardRow key={p.id} actions={<><button onClick={() => onEdit(p)} aria-label={`Edit ${p.title}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(p)} aria-label={`Hapus ${p.title}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
             <p className="text-[13px] font-medium text-white truncate">{p.title}</p>
             {p.description && <p className="text-[11px] text-white/70 mt-0.5 line-clamp-1">{p.description}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
@@ -879,7 +936,7 @@ function LayananTable({ data, loading, onEdit, onDelete, depts }: {
                       />
                     </div>
                   ) : (
-                    <code className="text-[10px] bg-paper/10 text-paper px-1.5 py-0.5 rounded-md">{l.icon || ", "}</code>
+                    <code className="text-[10px] bg-paper/10 text-paper px-1.5 py-0.5 rounded-md">{l.icon || "Tanpa gambar"}</code>
                   )}
                 </td>
                 <td className="px-4 py-3">
@@ -889,9 +946,9 @@ function LayananTable({ data, loading, onEdit, onDelete, depts }: {
                 </td>
                 <td className="px-4 py-3"><StatusBadge status={l.status} /></td>
                 <td className="px-4 py-3">
-                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button onClick={() => onEdit(l)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
-                    <button onClick={() => onDelete(l)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
+                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
+                    <button onClick={() => onEdit(l)} aria-label={`Edit ${l.title}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
+                    <button onClick={() => onDelete(l)} aria-label={`Hapus ${l.title}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
                   </div>
                 </td>
               </tr>
@@ -901,7 +958,7 @@ function LayananTable({ data, loading, onEdit, onDelete, depts }: {
       </div>
       <div className="lg:hidden">
         {data.map(l => (
-          <CardRow key={l.id} actions={<><button onClick={() => onEdit(l)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(l)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
+          <CardRow key={l.id} actions={<><button onClick={() => onEdit(l)} aria-label={`Edit ${l.title}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(l)} aria-label={`Hapus ${l.title}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
             <div className="flex items-center gap-1.5 truncate">
               <p className="text-[13px] font-medium text-white truncate">{l.title}</p>
               {l.featured_order !== null && l.featured_order !== undefined && (
@@ -928,8 +985,9 @@ function LayananTable({ data, loading, onEdit, onDelete, depts }: {
 }
 
 // ── Portfolio Modal ────────────────────────────────────────────────────────
-function PortfolioModal({ open, initial, onClose, onSaved, onError, depts }: {
+function PortfolioModal({ open, initial, onClose, onSaved, onError, depts, urlDipakai }: {
   open: boolean; initial: Portfolio | null; depts: LayananDept[]
+  urlDipakai: (url: string) => boolean
   onClose: () => void; onSaved: () => void; onError: (msg: string, t: "error") => void
 }) {
   type PF = Omit<PortfolioInsert, "id" | "created_at" | "features" | "tech_stack" | "meta_keywords"> & { features: string; tech_stack: string; meta_keywords: string }
@@ -963,7 +1021,9 @@ function PortfolioModal({ open, initial, onClose, onSaved, onError, depts }: {
   const handleTitle = (v: string) => { set("title", v); if (!slugManual) set("slug", slugify(v)) }
 
   const handleClose = () => {
-    stagedUploads.current.forEach(deleteMediaFile)
+    // Unggahan ber-hash isi bisa mengembalikan URL yang sudah dipakai record
+    // lain, jadi hanya objek yang tidak dirujuk data mana pun yang dihapus.
+    stagedUploads.current.forEach(u => { if (!urlDipakai(u)) deleteMediaFile(u) })
     stagedUploads.current.clear()
     replacedUrls.current.clear()
     onClose()
@@ -1036,7 +1096,7 @@ function PortfolioModal({ open, initial, onClose, onSaved, onError, depts }: {
       </div>
       <ModalFooter>
         <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/60 border border-white/[0.08] hover:text-white/70 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-brand transition-all disabled:opacity-50">
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-text transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -1097,10 +1157,10 @@ function GalleryEditor({ items, onChange, onTrackChange }: {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={url} alt={`Galeri ${i + 1}`} className="w-full h-full object-cover" onError={e => { (e.target as HTMLImageElement).style.opacity = "0.25" }} />
               <span className="absolute top-1 left-1 text-[9px] font-bold text-white/80 bg-black/50 px-1 rounded">{i + 1}</span>
-              <button type="button" onClick={() => remove(i)} className="absolute top-1 right-1 w-5 h-5 rounded-md bg-black/60 text-white/70 hover:text-red-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"><X size={11} /></button>
+              <button type="button" onClick={() => remove(i)} aria-label={`Hapus foto ${i + 1}`} className="absolute top-1 right-1 w-5 h-5 rounded-md bg-black/60 text-white/70 hover:text-red-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"><X size={11} /></button>
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-1.5 py-1 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity">
-                <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="text-white/70 hover:text-white disabled:opacity-25"><ChevronUp size={12} /></button>
-                <button type="button" onClick={() => move(i, 1)} disabled={i === items.length - 1} className="text-white/70 hover:text-white disabled:opacity-25"><ChevronDown size={12} /></button>
+                <button type="button" onClick={() => move(i, -1)} aria-label={`Geser foto ${i + 1} ke atas`} disabled={i === 0} className="text-white/70 hover:text-white disabled:opacity-25"><ChevronUp size={12} /></button>
+                <button type="button" onClick={() => move(i, 1)} aria-label={`Geser foto ${i + 1} ke bawah`} disabled={i === items.length - 1} className="text-white/70 hover:text-white disabled:opacity-25"><ChevronDown size={12} /></button>
               </div>
             </div>
           ))}
@@ -1138,9 +1198,9 @@ function ContentBlocksEditor({ blocks, onChange, onTrackChange }: {
                 {meta(b.type)?.icon}{meta(b.type)?.label ?? b.type}
               </span>
               <div className="ml-auto flex items-center gap-1.5">
-                <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="text-white/70 hover:text-white disabled:opacity-20"><ChevronUp size={12} /></button>
-                <button type="button" onClick={() => move(i, 1)} disabled={i === blocks.length - 1} className="text-white/70 hover:text-white disabled:opacity-20"><ChevronDown size={12} /></button>
-                <button type="button" onClick={() => remove(i)} className="text-white/70 hover:text-red-400"><X size={12} /></button>
+                <button type="button" onClick={() => move(i, -1)} aria-label={`Geser blok ${i + 1} ke atas`} disabled={i === 0} className="text-white/70 hover:text-white disabled:opacity-20"><ChevronUp size={12} /></button>
+                <button type="button" onClick={() => move(i, 1)} aria-label={`Geser blok ${i + 1} ke bawah`} disabled={i === blocks.length - 1} className="text-white/70 hover:text-white disabled:opacity-20"><ChevronDown size={12} /></button>
+                <button type="button" onClick={() => remove(i)} aria-label={`Hapus blok ${i + 1}`} className="text-white/70 hover:text-red-400"><X size={12} /></button>
               </div>
             </div>
             {b.type === "heading" && <Input value={b.text ?? ""} onChange={v => update(i, { text: v })} placeholder="Sub-judul bagian…" />}
@@ -1184,9 +1244,9 @@ function FaqEditor({ items, onChange }: { items: LayananFAQ[]; onChange: (v: Lay
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-bold text-white/70">#{i + 1}</span>
               <div className="ml-auto flex items-center gap-1.5">
-                <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="text-white/70 hover:text-white disabled:opacity-20"><ChevronUp size={12} /></button>
-                <button type="button" onClick={() => move(i, 1)} disabled={i === items.length - 1} className="text-white/70 hover:text-white disabled:opacity-20"><ChevronDown size={12} /></button>
-                <button type="button" onClick={() => onChange(items.filter((_, idx) => idx !== i))} className="text-white/70 hover:text-red-400"><X size={12} /></button>
+                <button type="button" onClick={() => move(i, -1)} aria-label={`Geser FAQ ${i + 1} ke atas`} disabled={i === 0} className="text-white/70 hover:text-white disabled:opacity-20"><ChevronUp size={12} /></button>
+                <button type="button" onClick={() => move(i, 1)} aria-label={`Geser FAQ ${i + 1} ke bawah`} disabled={i === items.length - 1} className="text-white/70 hover:text-white disabled:opacity-20"><ChevronDown size={12} /></button>
+                <button type="button" onClick={() => onChange(items.filter((_, idx) => idx !== i))} aria-label={`Hapus FAQ ${i + 1}`} className="text-white/70 hover:text-red-400"><X size={12} /></button>
               </div>
             </div>
             <Input value={f.question} onChange={v => update(i, { question: v })} placeholder="Pertanyaan…" />
@@ -1214,9 +1274,9 @@ function ProcessStepsEditor({ steps, onChange }: { steps: ProcessStep[]; onChang
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-bold text-white/70">Tahap {i + 1}</span>
               <div className="ml-auto flex items-center gap-1.5">
-                <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="text-white/70 hover:text-white disabled:opacity-20"><ChevronUp size={12} /></button>
-                <button type="button" onClick={() => move(i, 1)} disabled={i === steps.length - 1} className="text-white/70 hover:text-white disabled:opacity-20"><ChevronDown size={12} /></button>
-                <button type="button" onClick={() => onChange(steps.filter((_, idx) => idx !== i))} className="text-white/70 hover:text-red-400"><X size={12} /></button>
+                <button type="button" onClick={() => move(i, -1)} aria-label={`Geser tahap ${i + 1} ke atas`} disabled={i === 0} className="text-white/70 hover:text-white disabled:opacity-20"><ChevronUp size={12} /></button>
+                <button type="button" onClick={() => move(i, 1)} aria-label={`Geser tahap ${i + 1} ke bawah`} disabled={i === steps.length - 1} className="text-white/70 hover:text-white disabled:opacity-20"><ChevronDown size={12} /></button>
+                <button type="button" onClick={() => onChange(steps.filter((_, idx) => idx !== i))} aria-label={`Hapus tahap ${i + 1}`} className="text-white/70 hover:text-red-400"><X size={12} /></button>
               </div>
             </div>
             <Input value={s.title} onChange={v => update(i, { title: v })} placeholder="Nama tahap, mis. Konsultasi" />
@@ -1241,8 +1301,9 @@ type LayananForm = {
   meta_title: string; meta_description: string; meta_keywords: string; og_image: string; canonical_url: string
 }
 
-function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLayanan }: {
+function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLayanan, urlDipakai }: {
   open: boolean; initial: Layanan | null; depts: LayananDept[]; allLayanan: Layanan[]
+  urlDipakai: (url: string) => boolean
   onClose: () => void; onSaved: () => void; onError: (msg: string, t: "error") => void
 }) {
   const blank: LayananForm = {
@@ -1286,10 +1347,12 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
   const set = <K extends keyof LayananForm>(k: K, v: LayananForm[K]) => setForm(f => ({ ...f, [k]: v }))
   const handleTitle = (v: string) => { set("title", v); if (!slugManual) set("slug", slugify(v)) }
 
-  // Modal closed/cancelled without saving, none of this session's uploads
-  // ever made it into the DB, so they're all safe (and only them) to delete.
+  // Modal closed/cancelled without saving: this session's uploads never made
+  // it into the DB, so they're safe to delete as long as no record uses them.
   const handleClose = () => {
-    stagedUploads.current.forEach(deleteMediaFile)
+    // Unggahan ber-hash isi bisa mengembalikan URL yang sudah dipakai record
+    // lain, jadi hanya objek yang tidak dirujuk data mana pun yang dihapus.
+    stagedUploads.current.forEach(u => { if (!urlDipakai(u)) deleteMediaFile(u) })
     stagedUploads.current.clear()
     replacedUrls.current.clear()
     onClose()
@@ -1477,7 +1540,7 @@ function LayananModal({ open, initial, onClose, onSaved, onError, depts, allLaya
       </div>
       <ModalFooter>
         <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/60 border border-white/[0.08] hover:text-white/70 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-brand transition-all disabled:opacity-50">
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-text transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -1529,7 +1592,7 @@ function InformasiTable({ data, loading, kategori, onEdit, onDelete }: {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={gdriveToImg(b.image_url)} alt={b.title} className="w-full object-cover" style={{ height: "100%" }} onError={e => { (e.target as HTMLImageElement).style.display = "none" }} />
                     </div>
-                  ) : <span className="text-[10px] text-white/70 italic">, </span>}
+                  ) : <span className="text-[10px] text-white/70 italic">Tanpa gambar</span>}
                 </td>
                 <td className="px-4 py-3">
                   <span className="text-[11.5px] text-white/70">{beritaDateLabel(b.published_at)}</span>
@@ -1537,10 +1600,10 @@ function InformasiTable({ data, loading, kategori, onEdit, onDelete }: {
                 </td>
                 <td className="px-4 py-3"><StatusBadge status={b.status} /></td>
                 <td className="px-4 py-3">
-                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <a href={`/informasi/${b.slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><ExternalLink size={12} /></a>
-                    <button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
-                    <button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
+                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
+                    <a href={`/informasi/${b.slug}`} target="_blank" rel="noreferrer" aria-label={`Buka ${b.title} di tab baru`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><ExternalLink size={12} /></a>
+                    <button onClick={() => onEdit(b)} aria-label={`Edit ${b.title ?? "produk"}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
+                    <button onClick={() => onDelete(b)} aria-label={`Hapus ${b.title ?? "produk"}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
                   </div>
                 </td>
               </tr>
@@ -1550,7 +1613,7 @@ function InformasiTable({ data, loading, kategori, onEdit, onDelete }: {
       </div>
       <div className="lg:hidden">
         {data.map(b => (
-          <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
+          <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} aria-label={`Edit ${b.title ?? "produk"}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} aria-label={`Hapus ${b.title ?? "produk"}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
             <p className="text-[13px] font-medium text-white truncate">{b.title}</p>
             {b.excerpt && <p className="text-[11px] text-white/70 mt-0.5 line-clamp-1">{b.excerpt}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
@@ -1567,8 +1630,9 @@ function InformasiTable({ data, loading, kategori, onEdit, onDelete }: {
 }
 
 // ── Informasi Modal ───────────────────────────────────────────────────────────
-function InformasiModal({ open, initial, kategori, onClose, onSaved, onError }: {
+function InformasiModal({ open, initial, kategori, onClose, onSaved, onError, urlDipakai }: {
   open: boolean; initial: Informasi | null; kategori: KategoriRow[]
+  urlDipakai: (url: string) => boolean
   onClose: () => void; onSaved: () => void; onError: (msg: string, t: "error") => void
 }) {
   const today = new Date().toISOString().slice(0, 10)
@@ -1612,7 +1676,9 @@ function InformasiModal({ open, initial, kategori, onClose, onSaved, onError }: 
   const handleTitle = (v: string) => { set("title", v); if (!slugManual) set("slug", slugifyTitle(v)) }
 
   const handleClose = () => {
-    stagedUploads.current.forEach(deleteMediaFile)
+    // Unggahan ber-hash isi bisa mengembalikan URL yang sudah dipakai record
+    // lain, jadi hanya objek yang tidak dirujuk data mana pun yang dihapus.
+    stagedUploads.current.forEach(u => { if (!urlDipakai(u)) deleteMediaFile(u) })
     stagedUploads.current.clear()
     replacedUrls.current.clear()
     onClose()
@@ -1754,7 +1820,7 @@ function InformasiModal({ open, initial, kategori, onClose, onSaved, onError }: 
       </div>
       <ModalFooter>
         <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/60 border border-white/[0.08] hover:text-white/70 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-brand transition-all disabled:opacity-50">
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-text transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -1767,10 +1833,23 @@ function InformasiModal({ open, initial, kategori, onClose, onSaved, onError }: 
 
 // ── Reusable UI ────────────────────────────────────────────────────────────
 function Modal({ open, onClose, maxW = "max-w-lg", children }: { open: boolean; onClose: () => void; maxW?: string; children: React.ReactNode }) {
+  const onCloseRef = useRef(onClose)
+  const pembukaRef = useRef<HTMLElement | null>(null)
+  useEffect(() => { onCloseRef.current = onClose })
+  useEffect(() => {
+    if (!open) return
+    pembukaRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const onKeyDown = (e: KeyboardEvent) => { if (e.key === "Escape") onCloseRef.current() }
+    document.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.removeEventListener("keydown", onKeyDown)
+      pembukaRef.current?.focus()
+    }
+  }, [open])
   if (!open) return null
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center sm:p-4" onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className={cn("bg-ink-800 border border-white/[0.07] w-full sm:rounded-2xl rounded-t-2xl overflow-hidden shadow-2xl", maxW)}>{children}</div>
+      <div role="dialog" aria-modal="true" className={cn("bg-ink-800 border border-white/[0.07] w-full sm:rounded-2xl rounded-t-2xl overflow-hidden shadow-2xl", maxW)}>{children}</div>
     </div>
   )
 }
@@ -1780,7 +1859,7 @@ function ModalHeader({ icon, iconBg, title, onClose }: { icon: React.ReactNode; 
     <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/[0.07]">
       <div className={cn("w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0", iconBg)}>{icon}</div>
       <h2 className="font-bold text-[14px] flex-1">{title}</h2>
-      <button onClick={onClose} className="text-white/70 hover:text-white/70 transition-colors p-1 rounded-lg hover:bg-white/[0.06]"><X size={16} /></button>
+      <button onClick={onClose} aria-label="Tutup" className="text-white/70 hover:text-white/70 transition-colors p-1 rounded-lg hover:bg-white/[0.06]"><X size={16} /></button>
     </div>
   )
 }
@@ -1790,27 +1869,33 @@ function ModalFooter({ children }: { children: React.ReactNode }) {
 }
 
 function Field({ label, required, hint, children }: { label: string; required?: boolean; hint?: string; children: React.ReactNode }) {
+  const id = useId()
+  // Hanya kontrol milik panel ini yang diberi id: anak lain (editor isi, daftar
+  // blok, input berkas dengan labelnya sendiri) tidak bisa dilabeli cara ini.
+  const kontrol = isValidElement(children) && (children.type === Input || children.type === Textarea || children.type === Select)
+    ? cloneElement(children as React.ReactElement<{ id?: string }>, { id })
+    : null
   return (
     <div>
-      <label className="block text-[11px] font-semibold text-white/70 mb-1.5">{label}{required && <span className="text-paper ml-0.5">*</span>}</label>
-      {children}
+      <label htmlFor={kontrol ? id : undefined} className="block text-[11px] font-semibold text-white/70 mb-1.5">{label}{required && <span className="text-paper ml-0.5">*</span>}</label>
+      {kontrol ?? children}
       {hint && <p className="text-[10px] text-white/70 mt-1">{hint}</p>}
     </div>
   )
 }
 
-function Input({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
-  return <input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} className="w-full bg-ink-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white placeholder:text-white/70 outline-none focus:border-paper/40 transition-colors" />
+function Input({ value, onChange, placeholder, id }: { value: string; onChange: (v: string) => void; placeholder?: string; id?: string }) {
+  return <input id={id} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} className="w-full bg-ink-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white placeholder:text-white/70 outline-none focus:border-paper/40 transition-colors" />
 }
 
-function Textarea({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
-  return <textarea value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} rows={3} className="w-full bg-ink-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white placeholder:text-white/70 outline-none focus:border-paper/40 transition-colors resize-y" />
+function Textarea({ value, onChange, placeholder, id }: { value: string; onChange: (v: string) => void; placeholder?: string; id?: string }) {
+  return <textarea id={id} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} rows={3} className="w-full bg-ink-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white placeholder:text-white/70 outline-none focus:border-paper/40 transition-colors resize-y" />
 }
 
-function Select({ value, onChange, options }: { value: string; onChange: (v: string) => void; options: { value: string; label: string }[] }) {
+function Select({ value, onChange, options, id }: { value: string; onChange: (v: string) => void; options: { value: string; label: string }[]; id?: string }) {
   return (
     <div className="relative">
-      <select value={value} onChange={e => onChange(e.target.value)} className="w-full appearance-none bg-ink-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-paper/40 transition-colors pr-8">
+      <select id={id} value={value} onChange={e => onChange(e.target.value)} className="w-full appearance-none bg-ink-700 border border-white/[0.07] rounded-lg px-3 py-2 text-[13px] text-white outline-none focus:border-paper/40 transition-colors pr-8">
         {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
       <ChevronDown size={12} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/70 pointer-events-none" />
@@ -2075,9 +2160,9 @@ function KategoriTable({ data, loading, onEdit, onDelete, scopeLabel }: {
                   </span>
                 </td>
                 <td className="px-4 py-3">
-                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button onClick={() => onEdit(k)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
-                    <button onClick={() => onDelete(k)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
+                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
+                    <button onClick={() => onEdit(k)} aria-label={`Edit ${k.label}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
+                    <button onClick={() => onDelete(k)} aria-label={`Hapus ${k.label}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
                   </div>
                 </td>
               </tr>
@@ -2087,7 +2172,7 @@ function KategoriTable({ data, loading, onEdit, onDelete, scopeLabel }: {
       </div>
       <div className="lg:hidden">
         {data.map(k => (
-          <CardRow key={k.slug} actions={<><button onClick={() => onEdit(k)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(k)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
+          <CardRow key={k.slug} actions={<><button onClick={() => onEdit(k)} aria-label={`Edit ${k.label}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(k)} aria-label={`Hapus ${k.label}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
             <div className="flex items-center gap-2">
               <span className="w-3.5 h-3.5 rounded-full border border-white/15 flex-shrink-0" style={{ backgroundColor: k.color }} />
               <p className="text-[13px] font-medium text-white truncate">{k.label}</p>
@@ -2141,10 +2226,10 @@ const KATEGORI_SCOPES: { value: KategoriScope | "departemen"; label: string; hin
 const KATEGORI_COLORS = [
   { color: "#1a1917", label: "Tinta" },
   { color: "#2e2c29", label: "Tinta Terang" },
-  { color: "#9c4522", label: "Cobalt" },
-  { color: "#b8663a", label: "Cobalt Muda" },
-  { color: "#6b6660", label: "Slate" },
-  { color: "#4f5d3a", label: "Teal" },
+  { color: "#9c4522", label: "Tembaga" },
+  { color: "#b8663a", label: "Tembaga Muda" },
+  { color: "#6b6660", label: "Abu Batu" },
+  { color: "#4f5d3a", label: "Zaitun" },
 ]
 
 function KategoriModal({ open, initial, defaultScope, onClose, onSaved, onError }: {
@@ -2282,7 +2367,7 @@ function KategoriModal({ open, initial, defaultScope, onClose, onSaved, onError 
       </div>
       <ModalFooter>
         <button onClick={onClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/60 border border-white/[0.08] hover:text-white/70 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-brand transition-all disabled:opacity-50">
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-text transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -2312,9 +2397,9 @@ function DepartemenTable({ data, loading, jumlahLayanan, onEdit, onDelete }: {
   if (!data.length) {
     return (
       <div className="text-center py-12 px-4">
-        <p className="text-white/70 text-[13px] font-medium mb-1.5">Belum ada departemen</p>
+        <p className="text-white/70 text-[13px] font-medium mb-1.5">Belum ada bidang</p>
         <p className="text-white/70 text-[11.5px] max-w-sm mx-auto leading-relaxed">
-          Tekan tombol Tambah Departemen untuk membuat yang pertama. Departemen dipakai
+          Tekan tombol Tambah Bidang untuk membuat yang pertama. Bidang dipakai
           untuk mengelompokkan layanan dan portofolio.
         </p>
       </div>
@@ -2357,9 +2442,9 @@ function DepartemenTable({ data, loading, jumlahLayanan, onEdit, onDelete }: {
                     </div>
                   </td>
                   <td className="px-4 py-3">
-                    <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button onClick={() => onEdit(d)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
-                      <button onClick={() => onDelete(d)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
+                    <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
+                      <button onClick={() => onEdit(d)} aria-label={`Edit ${d.label}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
+                      <button onClick={() => onDelete(d)} aria-label={`Hapus ${d.label}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
                     </div>
                   </td>
                 </tr>
@@ -2390,8 +2475,8 @@ function DepartemenTable({ data, loading, jumlahLayanan, onEdit, onDelete }: {
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 flex-shrink-0">
-                  <button onClick={() => onEdit(d)} className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-white/70 border border-white/[0.07]"><Pencil size={13} /></button>
-                  <button onClick={() => onDelete(d)} className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-white/70 border border-white/[0.07]"><Trash2 size={13} /></button>
+                  <button onClick={() => onEdit(d)} aria-label={`Edit ${d.label}`} className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-white/70 border border-white/[0.07]"><Pencil size={13} /></button>
+                  <button onClick={() => onDelete(d)} aria-label={`Hapus ${d.label}`} className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-white/70 border border-white/[0.07]"><Trash2 size={13} /></button>
                 </div>
               </div>
             </div>
@@ -2468,7 +2553,7 @@ function DepartemenModal({ open, initial, onClose, onSaved, onError }: {
   return (
     <Modal open={open} onClose={onClose} maxW="max-w-lg">
       <ModalHeader icon={<Layers size={15} className="text-paper" />} iconBg="bg-paper/10"
-        title={initial ? "Edit Departemen" : "Tambah Departemen"} onClose={onClose} />
+        title={initial ? "Edit Bidang" : "Tambah Bidang"} onClose={onClose} />
       <div className="px-4 py-4 space-y-3.5 overflow-y-auto max-h-[75vh]">
         <Field label="Nama Bidang" required hint="Tampil sebagai judul lingkup di halaman Layanan, mis. “IT”.">
           <Input value={label} onChange={handleLabel} placeholder="IT" />
@@ -2513,7 +2598,7 @@ function DepartemenModal({ open, initial, onClose, onSaved, onError }: {
       </div>
       <ModalFooter>
         <button onClick={onClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/60 border border-white/[0.08] hover:text-white/70 hover:border-white/20 transition-all">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-brand transition-all disabled:opacity-50">
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-text transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -2569,7 +2654,7 @@ function BeritaTable({ data, loading, labelKategori, onEdit, onDelete }: {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={gdriveToImg(b.image_url)} alt={b.title} className="w-full object-cover" style={{ height: "100%" }} onError={e => { (e.target as HTMLImageElement).style.display = "none" }} />
                     </div>
-                  ) : <span className="text-[10px] text-white/70 italic">, </span>}
+                  ) : <span className="text-[10px] text-white/70 italic">Tanpa gambar</span>}
                 </td>
                 <td className="px-4 py-3">
                   <span className="text-[11.5px] text-white/70">{beritaDateLabel(b.published_at)}</span>
@@ -2577,10 +2662,10 @@ function BeritaTable({ data, loading, labelKategori, onEdit, onDelete }: {
                 </td>
                 <td className="px-4 py-3"><StatusBadge status={b.status} /></td>
                 <td className="px-4 py-3">
-                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <a href={`/berita/${b.slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><ExternalLink size={12} /></a>
-                    <button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
-                    <button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
+                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
+                    <a href={`/berita/${b.slug}`} target="_blank" rel="noreferrer" aria-label={`Buka ${b.title} di tab baru`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><ExternalLink size={12} /></a>
+                    <button onClick={() => onEdit(b)} aria-label={`Edit ${b.title ?? "produk"}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
+                    <button onClick={() => onDelete(b)} aria-label={`Hapus ${b.title ?? "produk"}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
                   </div>
                 </td>
               </tr>
@@ -2590,7 +2675,7 @@ function BeritaTable({ data, loading, labelKategori, onEdit, onDelete }: {
       </div>
       <div className="lg:hidden">
         {data.map(b => (
-          <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
+          <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} aria-label={`Edit ${b.title ?? "produk"}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} aria-label={`Hapus ${b.title ?? "produk"}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
             <p className="text-[13px] font-medium text-white truncate">{b.title}</p>
             {b.excerpt && <p className="text-[11px] text-white/70 mt-0.5 line-clamp-1">{b.excerpt}</p>}
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
@@ -2608,7 +2693,7 @@ function BeritaTable({ data, loading, labelKategori, onEdit, onDelete }: {
 }
 
 // ── Berita Modal ───────────────────────────────────────────────────────────
-function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClose, onSaved, onError }: {
+function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClose, onSaved, onError, urlDipakai }: {
   open: boolean; initial: Berita | null
   /** Kategori scope "berita" dari tabel `kategori` */
   kategori: KategoriRow[]
@@ -2616,6 +2701,7 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
   labelKategori: (slug: string) => string
   /** Semua berita, dipakai untuk memeriksa posisi sorotan yang sudah terpakai. */
   allBerita: Berita[]
+  urlDipakai: (url: string) => boolean
   onClose: () => void; onSaved: () => void; onError: (msg: string, t: "error") => void
 }) {
   const today = new Date().toISOString().slice(0, 10)
@@ -2660,7 +2746,9 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
   const handleTitle = (v: string) => { set("title", v); if (!slugManual) set("slug", slugifyTitle(v)) }
 
   const handleClose = () => {
-    stagedUploads.current.forEach(deleteMediaFile)
+    // Unggahan ber-hash isi bisa mengembalikan URL yang sudah dipakai record
+    // lain, jadi hanya objek yang tidak dirujuk data mana pun yang dihapus.
+    stagedUploads.current.forEach(u => { if (!urlDipakai(u)) deleteMediaFile(u) })
     stagedUploads.current.clear()
     replacedUrls.current.clear()
     onClose()
@@ -2668,6 +2756,7 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
 
   const handleSubmit = async () => {
     if (!form.title || !form.slug) { onError("Judul dan slug wajib diisi", "error"); return }
+    if (!form.category) { onError("Pilih kategori berita (kelola dulu di tab Kategori Berita)", "error"); return }
     setSaving(true)
     const payload = {
       title: form.title, slug: form.slug, excerpt: form.excerpt || null, category: form.category,
@@ -2849,7 +2938,7 @@ function BeritaModal({ open, initial, kategori, labelKategori, allBerita, onClos
       </div>
       <ModalFooter>
         <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/60 border border-white/[0.08] hover:text-white/70 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-brand transition-all disabled:opacity-50">
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-text transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -2901,9 +2990,9 @@ function PromoTable({ data, loading, onEdit, onDelete }: {
                 </td>
                 <td className="px-4 py-3"><StatusBadge status={b.status} /></td>
                 <td className="px-4 py-3">
-                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
-                    <button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
+                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
+                    <button onClick={() => onEdit(b)} aria-label={`Edit ${b.title ?? "produk"}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
+                    <button onClick={() => onDelete(b)} aria-label={`Hapus ${b.title ?? "produk"}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
                   </div>
                 </td>
               </tr>
@@ -2913,7 +3002,7 @@ function PromoTable({ data, loading, onEdit, onDelete }: {
       </div>
       <div className="lg:hidden">
         {data.map(b => (
-          <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
+          <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} aria-label={`Edit ${b.title ?? "produk"}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} aria-label={`Hapus ${b.title ?? "produk"}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
             <p className="text-[13px] font-medium text-white truncate">{b.title || b.alt || "Tanpa nama produk"}</p>
             <p className="text-[10.5px] text-white/70 mt-0.5 line-clamp-1">
               {b.cta_text ? `Tombol: ${b.cta_text}` : "Tanpa tombol"}
@@ -2930,8 +3019,9 @@ function PromoTable({ data, loading, onEdit, onDelete }: {
 }
 
 // ── Promo Banner Modal ─────────────────────────────────────────────────────
-function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
+function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError, urlDipakai }: {
   open: boolean; initial: PromoBanner | null; nextOrder: number
+  urlDipakai: (url: string) => boolean
   onClose: () => void; onSaved: () => void; onError: (msg: string, t: "error") => void
 }) {
   const blank = {
@@ -2968,7 +3058,9 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
   const set = (k: string, v: any) => setForm(f => ({ ...f, [k]: v }))
 
   const handleClose = () => {
-    stagedUploads.current.forEach(deleteMediaFile)
+    // Unggahan ber-hash isi bisa mengembalikan URL yang sudah dipakai record
+    // lain, jadi hanya objek yang tidak dirujuk data mana pun yang dihapus.
+    stagedUploads.current.forEach(u => { if (!urlDipakai(u)) deleteMediaFile(u) })
     stagedUploads.current.clear()
     replacedUrls.current.clear()
     onClose()
@@ -3041,7 +3133,7 @@ function PromoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
       </div>
       <ModalFooter>
         <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/60 border border-white/[0.08] hover:text-white/70 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-brand transition-all disabled:opacity-50">
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-text transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>
@@ -3084,9 +3176,9 @@ function LogoTable({ data, loading, onEdit, onDelete }: {
                 </td>
                 <td className="px-4 py-3"><StatusBadge status={b.status} /></td>
                 <td className="px-4 py-3">
-                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
-                    <button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
+                  <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
+                    <button onClick={() => onEdit(b)} aria-label={`Edit ${b.name}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={12} /></button>
+                    <button onClick={() => onDelete(b)} aria-label={`Hapus ${b.name}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={12} /></button>
                   </div>
                 </td>
               </tr>
@@ -3096,7 +3188,7 @@ function LogoTable({ data, loading, onEdit, onDelete }: {
       </div>
       <div className="lg:hidden">
         {data.map(b => (
-          <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
+          <CardRow key={b.id} actions={<><button onClick={() => onEdit(b)} aria-label={`Edit ${b.name}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-white/80 hover:bg-white/[0.06] transition-all flex-shrink-0"><Pencil size={13} /></button><button onClick={() => onDelete(b)} aria-label={`Hapus ${b.name}`} className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white/70 border border-white/[0.07] hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all flex-shrink-0"><Trash2 size={13} /></button></>}>
             <p className="text-[13px] font-medium text-white truncate">{b.name}</p>
             <p className="text-[10.5px] text-white/70 mt-0.5 line-clamp-1">{b.href || "Tanpa tautan"}</p>
             <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
@@ -3111,8 +3203,9 @@ function LogoTable({ data, loading, onEdit, onDelete }: {
 }
 
 // ── Logo Loop Modal ────────────────────────────────────────────────────────
-function LogoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
+function LogoModal({ open, initial, nextOrder, onClose, onSaved, onError, urlDipakai }: {
   open: boolean; initial: LogoLoopItem | null; nextOrder: number
+  urlDipakai: (url: string) => boolean
   onClose: () => void; onSaved: () => void; onError: (msg: string, t: "error") => void
 }) {
   const blank = { name: "", image_url: "", href: "", sort_order: nextOrder, status: "active" as "active" | "draft" }
@@ -3142,7 +3235,9 @@ function LogoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
   const set = (k: string, v: any) => setForm(f => ({ ...f, [k]: v }))
 
   const handleClose = () => {
-    stagedUploads.current.forEach(deleteMediaFile)
+    // Unggahan ber-hash isi bisa mengembalikan URL yang sudah dipakai record
+    // lain, jadi hanya objek yang tidak dirujuk data mana pun yang dihapus.
+    stagedUploads.current.forEach(u => { if (!urlDipakai(u)) deleteMediaFile(u) })
     stagedUploads.current.clear()
     replacedUrls.current.clear()
     onClose()
@@ -3204,7 +3299,7 @@ function LogoModal({ open, initial, nextOrder, onClose, onSaved, onError }: {
       </div>
       <ModalFooter>
         <button onClick={handleClose} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold text-white/60 border border-white/[0.08] hover:text-white/70 hover:border-white/20 transition-all disabled:opacity-50">Batal</button>
-        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-brand transition-all disabled:opacity-50">
+        <button onClick={handleSubmit} disabled={saving} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12px] font-semibold bg-paper text-ink hover:bg-accent-text transition-all disabled:opacity-50">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
           {saving ? "Menyimpan…" : "Simpan"}
         </button>

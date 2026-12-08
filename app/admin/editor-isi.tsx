@@ -56,13 +56,19 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
   const posisiRef = useRef<{ awal: number; akhir: number } | null>(null)
 
   useEffect(() => {
+    // Di luar mode tulis posisi tersimpan tidak boleh dipakai lagi: nilainya
+    // basi begitu penulis mengetik, dan menempelkannya membuat kursor melompat.
+    if (mode !== "tulis") {
+      posisiRef.current = null
+      return
+    }
     const el = ref.current
     const posisi = posisiRef.current
     if (!el || !posisi) return
     posisiRef.current = null
     el.focus()
     el.setSelectionRange(posisi.awal, posisi.akhir)
-  }, [value])
+  }, [value, mode])
 
   const jumlahKata = value.trim() ? value.trim().split(/\s+/).length : 0
   const perkiraanMenit = Math.max(1, Math.round(jumlahKata / KATA_PER_MENIT))
@@ -211,7 +217,7 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
   )
 
   return (
-    <div className="rounded-xl border border-white/[0.07] bg-[#302e2a] overflow-hidden">
+    <div className="rounded-xl border border-white/[0.07] bg-ink-700 overflow-hidden">
       {/* ── Baris atas: tab Tulis/Pratinjau + jumlah kata ── */}
       <div className="flex items-center gap-2 px-2 py-1.5 border-b border-white/[0.07] bg-white/[0.02]">
         <div className="flex items-center gap-0.5 rounded-lg bg-black/20 p-0.5">
@@ -381,7 +387,7 @@ export default function EditorIsi({ value, onChange, onUsulWaktuBaca }: Props) {
               <IsiArtikel body={value} />
             </div>
           ) : (
-            <p className="px-4 py-8 text-center text-[12.5px] text-gray-400">
+            <p className="px-4 py-8 text-center text-[12.5px] text-gray-600">
               Belum ada isi untuk dipratinjau.
             </p>
           )}

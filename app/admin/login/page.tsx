@@ -15,21 +15,26 @@ export default function AdminLoginPage() {
     setLoading(true)
     setError("")
 
-    const res = await fetch("/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    })
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      })
 
-    if (!res.ok) {
-      const data = await res.json().catch(() => ({}))
-      setError(data.error ?? "Terjadi kesalahan. Coba lagi.")
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}))
+        setError(data.error ?? "Terjadi kesalahan. Coba lagi.")
+        return
+      }
+
+      router.push("/admin")
+      router.refresh()
+    } catch {
+      setError("Gagal terhubung ke server. Periksa sambungan Anda, lalu coba lagi.")
+    } finally {
       setLoading(false)
-      return
     }
-
-    router.push("/admin")
-    router.refresh()
   }
 
   return (

@@ -29,10 +29,12 @@ export async function POST(req: NextRequest) {
 
   const payload = await req.json()
 
-  // Hanya boleh ada satu artikel Sorotan. Saat artikel ini ditandai featured,
-  // lepas tanda dari artikel lain supaya /berita tidak menampilkan dua sorotan.
-  if (payload.featured === true) {
-    await db.from("berita").update({ featured: false }).eq("featured", true)
+  // Sorotan berita memakai tiga posisi (featured_order 1, 2, 3). Menyimpan
+  // artikel di posisi N harus mengosongkan posisi itu dari artikel lain supaya
+  // tidak ada dua artikel di sorotan yang sama.
+  const posisi = payload.featured_order
+  if (typeof posisi === "number") {
+    await db.from("berita").update({ featured: false, featured_order: null }).eq("featured_order", posisi)
   }
 
   const { data, error } = await db.from("berita").insert(payload).select().maybeSingle()
@@ -52,10 +54,16 @@ export async function PUT(req: NextRequest) {
 
   const payload = await req.json()
 
-  // Hanya boleh ada satu artikel Sorotan. Saat artikel ini ditandai featured,
-  // lepas tanda dari artikel lain supaya /berita tidak menampilkan dua sorotan.
-  if (payload.featured === true) {
-    await db.from("berita").update({ featured: false }).eq("featured", true).neq("id", id)
+  // Sorotan berita memakai tiga posisi (featured_order 1, 2, 3). Menyimpan
+  // artikel di posisi N harus mengosongkan posisi itu dari artikel lain supaya
+  // tidak ada dua artikel di sorotan yang sama.
+  const posisi = payload.featured_order
+  if (typeof posisi === "number") {
+    await db
+      .from("berita")
+      .update({ featured: false, featured_order: null })
+      .eq("featured_order", posisi)
+      .neq("id", id)
   }
 
   const { data, error } = await db.from("berita").update(payload).eq("id", id).select().maybeSingle()
